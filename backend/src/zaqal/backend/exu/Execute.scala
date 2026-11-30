@@ -744,6 +744,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val int_snap     = VecInit(exe_uop_int.map(_.snapshotIdx))
   val int_ftq      = VecInit(exe_uop_raw_int.map(_.ftqPtr))
   val int_rob      = VecInit(exe_uop_int.map(_.robIdx))
+  val int_rvc      = VecInit(exe_uop_raw_int.map(_.pre.is_rvc))
 
   csr.io.csr_addr  := int_csr_addr(csr_lane)
   csr.io.csr_cmd   := Mux(has_csr, int_csr_cmd(csr_lane), 0.U)
@@ -863,18 +864,18 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     io.memPredUpdate.stpc    := lq.io.violation.storePC
   } .elsewhen(csr.io.flush_pipe) {
     io.redirect.valid := true.B
-    io.redirect.target := exe_uop_raw_int(0).pc + Mux(exe_uop_raw_int(0).pre.is_rvc, 2.U, 4.U)
-    io.redirect.epoch  := exe_uop_raw_int(0).epoch
+    io.redirect.target := int_pc(csr_lane) + Mux(int_rvc(csr_lane), 2.U, 4.U)
+    io.redirect.epoch  := int_epoch(csr_lane)
     io.redirect.is_exception := true.B
     io.redirect.exc_cause    := 0.U
-    io.redirect.snapshotIdx  := r0_snap
-    io.redirect.pc           := exe_uop_raw_int(0).pc
+    io.redirect.snapshotIdx  := 0.U
+    io.redirect.pc           := int_pc(csr_lane)
     io.redirect.taken        := false.B
     io.redirect.is_cfi       := false.B
     io.redirect.is_jal       := false.B
     io.redirect.is_jalr      := false.B
-    io.redirect.ftqPtr       := exe_uop_raw_int(0).ftqPtr
-    io.redirect.robIdx       := exe_uop_int(0).robIdx
+    io.redirect.ftqPtr       := int_ftq(csr_lane)
+    io.redirect.robIdx       := int_rob(csr_lane)
   } .elsewhen(trap_valid) {
     io.redirect.valid := true.B
     io.redirect.target := csr.io.trap_target
@@ -1086,7 +1087,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   ptw.io.priv_mode   := csr.io.priv_mode
   ptw.io.pmpcfg      := csr.io.pmpcfg_out
   ptw.io.pmpaddr     := csr.io.pmpaddr_out
-  ptw.io.flush       := (io.redirect.valid && io.redirect.is_exception) || is_sfence_vma
+  ptw.io.flush       := (io.redirect.valid && (io.redirect.is_exception || csr.io.flush_pipe)) || is_sfence_vma
 
   // PTW Memory access directly backed by DataMem
   dmem.io.ptw_raddr     := ptw.io.mem_req.bits
@@ -1106,7 +1107,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     tlb(i).io.refill.valid    := ptw.io.resp.valid && !ptw.io.resp.bits.page_fault && !ptw.io.resp.bits.access_fault
     tlb(i).io.refill.bits.vpn := ptw.io.resp.bits.vaddr(xLen - 1, 12)
     tlb(i).io.refill.bits.ppn := ptw.io.resp.bits.paddr(xLen - 1, 12)
-    tlb(i).io.flush           := (io.redirect.valid && io.redirect.is_exception) || is_sfence_vma
+    tlb(i).io.flush           := (io.redirect.valid && (io.redirect.is_exception || csr.io.flush_pipe)) || is_sfence_vma
   }
 
   for (i <- 0 until 3) {

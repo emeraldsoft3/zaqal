@@ -97,18 +97,20 @@ class RenameTable(val numLogicalRegs: Int, val isFP: Boolean = false, val isVec:
     restoredSnapshot(r) := Mux1H(restoreOH, snapshots.io.snapshots.map(_(r)))
   }
 
-  when (io.redirect) {
-    spec_table := Mux(io.useSnapshot, restoredSnapshot, arch_table)
-  } .otherwise {
-    spec_table := curr_spec_table(decodeWidth)
-  }
-
   // 2. Commit Stage (Architectural)
+  val next_arch_table = WireInit(arch_table)
   for (i <- 0 until decodeWidth) {
     val wen = if (isFP || isVec) io.commitPorts(i).wen else io.commitPorts(i).wen && io.commitPorts(i).addr =/= 0.U
     when (wen) {
-      arch_table(io.commitPorts(i).addr) := io.commitPorts(i).data
+      next_arch_table(io.commitPorts(i).addr) := io.commitPorts(i).data
     }
+  }
+  arch_table := next_arch_table
+
+  when (io.redirect) {
+    spec_table := Mux(io.useSnapshot, restoredSnapshot, next_arch_table)
+  } .otherwise {
+    spec_table := curr_spec_table(decodeWidth)
   }
   
   io.debug_rat := spec_table

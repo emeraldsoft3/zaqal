@@ -42,23 +42,30 @@ class FreeList(val numPhyRegs: Int, val numLogicalRegs: Int)(implicit val p: Par
   val size = numPhyRegs - numLogicalRegs
   require(size > decodeWidth, "FreeList size must be greater than decode width")
 
-  // The list of free physical registers
+  // The list of free physical registers (storage is of size `size`)
   val freeList = RegInit(VecInit(Seq.tabulate(size)(i => (i + numLogicalRegs).U(phyRegIdxWidth.W))))
   dontTouch(freeList)
   
-  // Pointers for circular buffer
-  val headPtr = RegInit(0.U(log2Up(size).W))   // Speculative allocation pointer
-  val tailPtr = RegInit(0.U(log2Up(size).W))   // Reclaim/Free pointer (where new free regs are put)
+  // Extended pointer domain [0, 2 * size) to unambiguously distinguish full vs empty
+  val ptrMax = 2 * size
+  val ptrWidth = log2Up(ptrMax)
+  val headPtr = RegInit(0.U(ptrWidth.W))   // Speculative allocation pointer in [0, 2*size)
+  val tailPtr = RegInit(0.U(ptrWidth.W))   // Reclaim/Free pointer in [0, 2*size)
   
-  val snapshots = Module(new SnapshotGenerator(new FreeListSnapshot(log2Up(size))))
+  val snapshots = Module(new SnapshotGenerator(new FreeListSnapshot(ptrWidth)))
 
   def wrapAdd(ptr: UInt, add: UInt): UInt = {
     val next = ptr +& add
-    Mux(next >= size.U, next - size.U, next)(log2Up(size) - 1, 0)
+    Mux(next >= ptrMax.U, next - ptrMax.U, next)(ptrWidth - 1, 0)
+  }
+
+  def arrayIdx(ptr: UInt): UInt = {
+    Mux(ptr >= size.U, ptr - size.U, ptr)(log2Up(size) - 1, 0)
   }
 
   // Exact in-flight tracking: distance from tailPtr (last committed reclaim) to headPtr (latest speculative allocation)
-  val inFlight = Mux(headPtr >= tailPtr, headPtr - tailPtr, size.U - (tailPtr - headPtr))
+  // Distance in [0, 2*size) modulo 2*size:
+  val inFlight = Mux(headPtr >= tailPtr, headPtr - tailPtr, ptrMax.U - (tailPtr - headPtr))
   val freeCount = size.U - inFlight
 
   // 1. Speculative Allocation
@@ -67,7 +74,8 @@ class FreeList(val numPhyRegs: Int, val numLogicalRegs: Int)(implicit val p: Par
 
   for (i <- 0 until decodeWidth) {
     val offset = PopCount(io.allocateReq.take(i))
-    io.allocatePhyReg(i) := freeList(wrapAdd(headPtr, offset))
+    val ptr = wrapAdd(headPtr, offset)
+    io.allocatePhyReg(i) := freeList(arrayIdx(ptr))
   }
 
   // 2. Architectural Freeing
@@ -78,14 +86,15 @@ class FreeList(val numPhyRegs: Int, val numLogicalRegs: Int)(implicit val p: Par
   val numFree = PopCount(effectiveFreeReq)
   for (i <- 0 until decodeWidth) {
     val offset = PopCount(effectiveFreeReq.take(i))
+    val ptr = wrapAdd(tailPtr, offset)
     when (effectiveFreeReq(i)) {
-      freeList(wrapAdd(tailPtr, offset)) := io.freePhyReg(i)
+      freeList(arrayIdx(ptr)) := io.freePhyReg(i)
     }
   }
 
   val allocMask = (1.U(decodeWidth.W) << io.snptEnqIdx) - 1.U
   val numAllocPre = PopCount(io.allocateReq.asUInt & allocMask)
-  val snpt_data = Wire(new FreeListSnapshot(log2Up(size)))
+  val snpt_data = Wire(new FreeListSnapshot(ptrWidth))
   snpt_data.headPtr := wrapAdd(headPtr, numAllocPre)
 
   snapshots.io.enq := io.snptEnq

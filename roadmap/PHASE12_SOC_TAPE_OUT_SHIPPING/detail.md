@@ -18,12 +18,12 @@ The final milestone: integrating Zaqal into an industry-grade SoC, proving full-
 - **Detailed Plan**: Superscalar corner cases—such as a branch mispredict happening on the exact cycle as a page fault, while a store buffer drain encounters a cache miss—are discovered through constrained random instruction generation. We will use Google's RISCV-DV framework to generate millions of randomized instruction sequences, running them through Difftest to guarantee silicon-grade stability.
 
 ## Day 7-9: AXI4 Bus & Peripherals
-- [ ] Implement AXI4 managers for I-Cache and D-Cache.
-- [ ] Integrate UART, SPI, DRAM Controller, and MMIO crossbars.
+- [x] Implement AXI4 managers for I-Cache and D-Cache.
+- [x] Integrate UART, SPI, DRAM Controller, and MMIO crossbars.
 - **Detailed Plan**: We will standardize the memory interfaces on AMBA AXI4, integrating standard MMIO peripherals (UART serial console, SPI Flash/SD-card reader, and DRAM memory controller) to create a self-contained SoC.
 
 ## Day 10-12: Bootloader, Benchmarks & Linux Bring-up
-- [ ] Write Zero-Stage Bootloader (ZSBL) and integrate OpenSBI.
+- [x] Write Zero-Stage Bootloader (ZSBL) and integrate OpenSBI.
 - [ ] Run CoreMark and SPECint performance benchmarks.
 - [ ] Boot BusyBox Linux into an interactive shell.
 - **Detailed Plan**: We will load OpenSBI and U-Boot, booting a customized RISC-V Linux kernel (Buildroot/BusyBox) in simulation and on FPGA. We will measure architectural IPC across CoreMark and SPECint benchmarks.

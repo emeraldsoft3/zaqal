@@ -24,6 +24,7 @@ object CSRAddr {
   val stval     = "h143".U(12.W)
   val sip       = "h144".U(12.W)
   val satp      = "h180".U(12.W)
+  val scounteren = "h106".U(12.W)
 
   // Machine-mode CSRs
   val mstatus   = "h300".U(12.W)
@@ -32,6 +33,8 @@ object CSRAddr {
   val mideleg   = "h303".U(12.W)
   val mie       = "h304".U(12.W)
   val mtvec     = "h305".U(12.W)
+  val mcounteren = "h306".U(12.W)
+  val mcountinhibit = "h320".U(12.W)
   val mscratch  = "h340".U(12.W)
   val mepc      = "h341".U(12.W)
   val mcause    = "h342".U(12.W)
@@ -260,9 +263,12 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val r_frm    = RegInit(0.U(3.W))
   val r_fflags = RegInit(0.U(5.W))
 
-  // Performance Counters
+  // Performance Counters & Enables
   val r_mcycle   = RegInit(0.U(xLen.W))
   val r_minstret = RegInit(0.U(xLen.W))
+  val r_mcounteren    = RegInit(0.U(32.W))
+  val r_mcountinhibit = RegInit(0.U(32.W))
+  val r_scounteren    = RegInit(0.U(32.W))
 
   r_mcycle := r_mcycle + 1.U
 
@@ -346,6 +352,7 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     is(CSRAddr.stval)     { rdata := r_stval }
     is(CSRAddr.sip)       { rdata := mip_wire & r_mideleg }
     is(CSRAddr.satp)      { rdata := r_satp }
+    is(CSRAddr.scounteren){ rdata := r_scounteren }
 
     // Machine Mode
     is(CSRAddr.mstatus)   { rdata := mstatus }
@@ -354,6 +361,8 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     is(CSRAddr.mideleg)   { rdata := r_mideleg }
     is(CSRAddr.mie)       { rdata := r_mie }
     is(CSRAddr.mtvec)     { rdata := r_mtvec }
+    is(CSRAddr.mcounteren){ rdata := r_mcounteren }
+    is(CSRAddr.mcountinhibit) { rdata := r_mcountinhibit }
     is(CSRAddr.mscratch)  { rdata := r_mscratch }
     is(CSRAddr.mepc)      { rdata := r_mepc }
     is(CSRAddr.mcause)    { rdata := r_mcause }
@@ -434,20 +443,76 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val required_priv = io.csr_addr(9, 8)
   val is_read_only  = io.csr_addr(11, 10) === "b11".U
 
+  val is_implemented = (
+    // User / Floating Point & Vector
+    io.csr_addr === CSRAddr.fflags ||
+    io.csr_addr === CSRAddr.frm ||
+    io.csr_addr === CSRAddr.fcsr ||
+    io.csr_addr === CSRAddr.vstart ||
+    io.csr_addr === CSRAddr.vxsat ||
+    io.csr_addr === CSRAddr.vxrm ||
+    io.csr_addr === CSRAddr.vcsr ||
+    io.csr_addr === CSRAddr.vl ||
+    io.csr_addr === CSRAddr.vtype ||
+    io.csr_addr === CSRAddr.vlenb ||
+    io.csr_addr === CSRAddr.cycle ||
+    io.csr_addr === CSRAddr.time ||
+    io.csr_addr === CSRAddr.instret ||
+
+    // Supervisor Mode
+    io.csr_addr === CSRAddr.sstatus ||
+    io.csr_addr === CSRAddr.sie ||
+    io.csr_addr === CSRAddr.stvec ||
+    io.csr_addr === CSRAddr.sscratch ||
+    io.csr_addr === CSRAddr.sepc ||
+    io.csr_addr === CSRAddr.scause ||
+    io.csr_addr === CSRAddr.stval ||
+    io.csr_addr === CSRAddr.sip ||
+    io.csr_addr === CSRAddr.satp ||
+    io.csr_addr === CSRAddr.scounteren ||
+
+    // Machine Mode
+    io.csr_addr === CSRAddr.mstatus ||
+    io.csr_addr === CSRAddr.misa ||
+    io.csr_addr === CSRAddr.medeleg ||
+    io.csr_addr === CSRAddr.mideleg ||
+    io.csr_addr === CSRAddr.mie ||
+    io.csr_addr === CSRAddr.mtvec ||
+    io.csr_addr === CSRAddr.mcounteren ||
+    io.csr_addr === CSRAddr.mcountinhibit ||
+    io.csr_addr === CSRAddr.mscratch ||
+    io.csr_addr === CSRAddr.mepc ||
+    io.csr_addr === CSRAddr.mcause ||
+    io.csr_addr === CSRAddr.mtval ||
+    io.csr_addr === CSRAddr.mip ||
+    io.csr_addr === CSRAddr.mvendorid ||
+    io.csr_addr === CSRAddr.marchid ||
+    io.csr_addr === CSRAddr.mimpid ||
+    io.csr_addr === CSRAddr.mhartid ||
+    io.csr_addr === CSRAddr.mcycle ||
+    io.csr_addr === CSRAddr.minstret ||
+
+    // Physical Memory Protection CSRs
+    io.csr_addr === CSRAddr.pmpcfg0 ||
+    io.csr_addr === CSRAddr.pmpcfg2 ||
+    (io.csr_addr >= CSRAddr.pmpaddr0 && io.csr_addr <= CSRAddr.pmpaddr15)
+  )
+
+  // Non-existent CSR access raises illegal instruction exception
+  val is_illegal_unimp    = (io.csr_cmd =/= 0.U) && !is_implemented
   // Read-only CSRs fail if written. Otherwise check required privilege.
   val is_illegal_priv     = (is_writing || io.csr_cmd =/= 0.U) && (priv_mode < required_priv)
   val is_illegal_ro_write = is_writing && is_read_only
   val is_illegal_ret      = (io.mret_valid && priv_mode < PrivMode.M) ||
                             (io.sret_valid && priv_mode < PrivMode.S)
-  io.is_illegal := is_illegal_priv || is_illegal_ro_write || is_illegal_ret
+  io.is_illegal := is_illegal_unimp || is_illegal_priv || is_illegal_ro_write || is_illegal_ret
 
   val do_write = is_writing && !io.is_illegal
 
   // State-mutating writes that require refetch / pipeline flush
   val is_flush_csr = (io.csr_addr === CSRAddr.satp) ||
                      (io.csr_addr === CSRAddr.pmpcfg0) ||
-                     (io.csr_addr === CSRAddr.pmpcfg2) ||
-                     (io.csr_addr >= CSRAddr.pmpaddr0 && io.csr_addr <= CSRAddr.pmpaddr15)
+                     (io.csr_addr === CSRAddr.pmpcfg2)
   io.flush_pipe := do_write && is_flush_csr
 
   // =========================================================================
@@ -514,6 +579,7 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
       is(CSRAddr.stval)    { r_stval := wdata_eff }
       is(CSRAddr.sip)      { r_mip := (r_mip & ~r_mideleg) | (wdata_eff & r_mideleg) }
       is(CSRAddr.satp)     { r_satp := wdata_eff }
+      is(CSRAddr.scounteren){ r_scounteren := wdata_eff(31, 0) }
 
       // Machine CSRs
       is(CSRAddr.mstatus)  {
@@ -529,6 +595,8 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
       is(CSRAddr.mideleg)  { r_mideleg := wdata_eff }
       is(CSRAddr.mie)      { r_mie := wdata_eff }
       is(CSRAddr.mtvec)    { r_mtvec := wdata_eff }
+      is(CSRAddr.mcounteren){ r_mcounteren := wdata_eff(31, 0) }
+      is(CSRAddr.mcountinhibit){ r_mcountinhibit := wdata_eff(31, 0) }
       is(CSRAddr.mscratch) { r_mscratch := wdata_eff }
       is(CSRAddr.mepc)     { r_mepc := wdata_eff }
       is(CSRAddr.mcause)   { r_mcause := wdata_eff }

@@ -35,7 +35,18 @@ extern "C" void difftest_InstrCommit (
   g_commit_count++;
 
   #if defined(DEBUG_DIFF)
-  if ((pc >= 0x800120b0 && pc <= 0x80012100) || (g_commit_count % 200000 == 0)) {
+  if ((g_commit_count % 20000 == 0) || 
+      (pc == 0x80017ee2) || // sbi_init
+      (pc == 0x80021430) || // fw_platform_init
+      (pc == 0x800101c6) || // return from fw_platform_init
+      (pc == 0x8002a7f8) || // fdt_serial_init
+      (pc == 0x8002b63a) || // uart8250_init
+      (pc == 0x8002b286) || // uart8250_device_putc
+      (pc == 0x8001ee0c) || // sbi_timer_init
+      (pc == 0x8002a54c) || // fdt_timer_init
+      (pc == 0x8002e7fe) || // irqchip_plic_cold_init
+      (pc == 0x80010444) || // jal ra, sbi_init
+      (pc == 0x80200000)) { // S-MODE PAYLOAD ENTRY!
     std::cout << "[Commit #" << std::dec << g_commit_count << " L" << (int)index << "] PC: 0x" 
               << std::hex << pc << " (inst: 0x" << instr << ") isRVC: " << (int)isRVC << " rfwen: " << (int)rfwen 
               << " wdest: " << (int)wdest << " data: 0x" << data << std::dec << std::endl;
@@ -108,11 +119,9 @@ extern "C" void difftest_TrapEvent (
 ) {
   if (!valid) return;
   g_last_trap_cycle = cycle;
-  #ifdef DEBUG_DIFFTEST
   std::cout << "[Difftest TRAP] Core " << (int)coreid 
             << " Cause: 0x" << std::hex << (int)code 
             << " at PC: 0x" << pc << " (Cycle: " << std::dec << cycle << ")" << std::endl;
-  #endif
 }
 
 extern "C" void difftest_CSRState (
