@@ -87,11 +87,37 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
                  io_bpu_update_is_jal,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
                  io_bpu_update_is_jalr,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   input  [5:0]   io_bpu_update_ftqPtr,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input          io_commits_commitValid_0,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_commitValid_1,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_commitValid_2,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_commitValid_3,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_commitValid_4,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_commitValid_5,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_info_0_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_info_0_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input  [63:0]  io_commits_info_0_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input          io_commits_info_1_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_info_1_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input  [63:0]  io_commits_info_1_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input          io_commits_info_2_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_info_2_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input  [63:0]  io_commits_info_2_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input          io_commits_info_3_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_info_3_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input  [63:0]  io_commits_info_3_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input          io_commits_info_4_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_info_4_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input  [63:0]  io_commits_info_4_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input          io_commits_info_5_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_commits_info_5_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+  input  [63:0]  io_commits_info_5_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   input          io_dispatch_0_ready,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_0_valid,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [63:0]  io_dispatch_0_bits_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_0_bits_inst_raw,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_0_bits_pre_is_rvc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_0_bits_pre_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_0_bits_pre_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_0_bits_pre_expanded_inst,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [5:0]   io_dispatch_0_bits_ftqPtr,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_0_bits_is_predicted_taken,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
@@ -102,6 +128,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
   output [63:0]  io_dispatch_1_bits_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_1_bits_inst_raw,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_1_bits_pre_is_rvc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_1_bits_pre_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_1_bits_pre_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_1_bits_pre_expanded_inst,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [5:0]   io_dispatch_1_bits_ftqPtr,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_1_bits_is_predicted_taken,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
@@ -112,6 +140,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
   output [63:0]  io_dispatch_2_bits_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_2_bits_inst_raw,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_2_bits_pre_is_rvc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_2_bits_pre_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_2_bits_pre_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_2_bits_pre_expanded_inst,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [5:0]   io_dispatch_2_bits_ftqPtr,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_2_bits_is_predicted_taken,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
@@ -122,6 +152,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
   output [63:0]  io_dispatch_3_bits_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_3_bits_inst_raw,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_3_bits_pre_is_rvc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_3_bits_pre_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_3_bits_pre_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_3_bits_pre_expanded_inst,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [5:0]   io_dispatch_3_bits_ftqPtr,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_3_bits_is_predicted_taken,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
@@ -132,6 +164,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
   output [63:0]  io_dispatch_4_bits_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_4_bits_inst_raw,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_4_bits_pre_is_rvc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_4_bits_pre_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_4_bits_pre_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_4_bits_pre_expanded_inst,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [5:0]   io_dispatch_4_bits_ftqPtr,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_4_bits_is_predicted_taken,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
@@ -142,6 +176,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
   output [63:0]  io_dispatch_5_bits_pc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_5_bits_inst_raw,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_5_bits_pre_is_rvc,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_5_bits_pre_is_call,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
+                 io_dispatch_5_bits_pre_is_ret,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [31:0]  io_dispatch_5_bits_pre_expanded_inst,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output [5:0]   io_dispatch_5_bits_ftqPtr,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
   output         io_dispatch_5_bits_is_predicted_taken,	// frontend/src/zaqal/frontend/Frontend.scala:12:14
@@ -345,51 +381,83 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
   wire [31:0] _ifu_skid_io_deq_bits_instructions_15;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_0_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_0_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_0_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_0_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_0_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_1_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_1_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_1_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_1_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_1_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_2_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_2_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_2_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_2_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_2_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_3_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_3_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_3_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_3_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_3_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_4_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_4_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_4_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_4_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_4_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_5_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_5_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_5_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_5_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_5_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_6_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_6_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_6_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_6_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_6_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_7_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_7_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_7_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_7_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_7_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_8_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_8_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_8_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_8_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_8_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_9_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_9_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_9_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_9_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_9_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_10_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_10_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_10_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_10_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_10_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_11_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_11_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_11_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_11_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_11_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_12_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_12_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_12_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_12_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_12_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_13_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_13_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_13_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_13_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_13_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_14_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_14_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_14_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_14_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_14_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_15_is_rvc;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire        _ifu_skid_io_deq_bits_pre_decoded_15_is_cfi;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_15_is_call;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+  wire        _ifu_skid_io_deq_bits_pre_decoded_15_is_ret;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [31:0] _ifu_skid_io_deq_bits_pre_decoded_15_expanded_inst;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [15:0] _ifu_skid_io_deq_bits_mask;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
   wire [63:0] _ifu_skid_io_deq_bits_prediction_target;	// frontend/src/zaqal/frontend/Frontend.scala:91:24
@@ -610,6 +678,30 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
     .io_bpu_update_is_jal          (io_bpu_update_is_jal),
     .io_bpu_update_is_jalr         (io_bpu_update_is_jalr),
     .io_bpu_update_ftqPtr          (io_bpu_update_ftqPtr),
+    .io_commits_commitValid_0      (io_commits_commitValid_0),
+    .io_commits_commitValid_1      (io_commits_commitValid_1),
+    .io_commits_commitValid_2      (io_commits_commitValid_2),
+    .io_commits_commitValid_3      (io_commits_commitValid_3),
+    .io_commits_commitValid_4      (io_commits_commitValid_4),
+    .io_commits_commitValid_5      (io_commits_commitValid_5),
+    .io_commits_info_0_is_call     (io_commits_info_0_is_call),
+    .io_commits_info_0_is_ret      (io_commits_info_0_is_ret),
+    .io_commits_info_0_pc          (io_commits_info_0_pc),
+    .io_commits_info_1_is_call     (io_commits_info_1_is_call),
+    .io_commits_info_1_is_ret      (io_commits_info_1_is_ret),
+    .io_commits_info_1_pc          (io_commits_info_1_pc),
+    .io_commits_info_2_is_call     (io_commits_info_2_is_call),
+    .io_commits_info_2_is_ret      (io_commits_info_2_is_ret),
+    .io_commits_info_2_pc          (io_commits_info_2_pc),
+    .io_commits_info_3_is_call     (io_commits_info_3_is_call),
+    .io_commits_info_3_is_ret      (io_commits_info_3_is_ret),
+    .io_commits_info_3_pc          (io_commits_info_3_pc),
+    .io_commits_info_4_is_call     (io_commits_info_4_is_call),
+    .io_commits_info_4_is_ret      (io_commits_info_4_is_ret),
+    .io_commits_info_4_pc          (io_commits_info_4_pc),
+    .io_commits_info_5_is_call     (io_commits_info_5_is_call),
+    .io_commits_info_5_is_ret      (io_commits_info_5_is_ret),
+    .io_commits_info_5_pc          (io_commits_info_5_pc),
     .io_out_ready                  (_bpu_skid_io_enq_ready),	// frontend/src/zaqal/frontend/Frontend.scala:58:25
     .io_out_valid                  (_bpu_io_out_valid),
     .io_out_bits_pc                (_bpu_io_out_bits_pc),
@@ -1357,96 +1449,160 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
       (_ifu_skid_io_deq_bits_pre_decoded_0_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_0_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_0_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_0_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_0_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_0_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_0_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_0_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_0_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_1_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_1_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_1_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_1_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_1_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_1_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_1_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_1_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_1_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_1_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_2_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_2_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_2_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_2_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_2_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_2_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_2_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_2_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_2_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_2_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_3_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_3_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_3_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_3_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_3_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_3_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_3_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_3_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_3_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_3_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_4_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_4_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_4_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_4_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_4_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_4_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_4_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_4_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_4_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_4_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_5_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_5_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_5_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_5_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_5_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_5_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_5_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_5_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_5_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_5_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_6_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_6_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_6_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_6_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_6_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_6_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_6_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_6_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_6_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_6_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_7_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_7_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_7_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_7_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_7_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_7_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_7_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_7_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_7_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_7_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_8_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_8_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_8_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_8_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_8_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_8_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_8_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_8_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_8_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_8_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_9_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_9_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_9_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_9_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_9_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_9_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_9_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_9_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_9_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_9_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_10_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_10_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_10_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_10_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_10_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_10_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_10_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_10_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_10_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_10_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_11_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_11_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_11_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_11_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_11_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_11_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_11_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_11_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_11_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_11_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_12_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_12_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_12_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_12_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_12_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_12_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_12_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_12_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_12_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_12_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_13_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_13_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_13_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_13_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_13_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_13_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_13_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_13_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_13_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_13_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_14_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_14_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_14_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_14_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_14_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_14_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_14_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_14_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_14_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_14_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_15_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_15_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_15_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_15_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_15_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_15_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
+    .io_inst_data_bits_pre_decoded_15_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_15_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_pre_decoded_15_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_15_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
     .io_inst_data_bits_mask                         (_ifu_skid_io_deq_bits_mask),	// frontend/src/zaqal/frontend/Frontend.scala:91:24
@@ -1464,6 +1620,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
     .io_out_0_bits_pc                               (io_dispatch_0_bits_pc),
     .io_out_0_bits_inst_raw                         (io_dispatch_0_bits_inst_raw),
     .io_out_0_bits_pre_is_rvc                       (io_dispatch_0_bits_pre_is_rvc),
+    .io_out_0_bits_pre_is_call                      (io_dispatch_0_bits_pre_is_call),
+    .io_out_0_bits_pre_is_ret                       (io_dispatch_0_bits_pre_is_ret),
     .io_out_0_bits_pre_expanded_inst
       (io_dispatch_0_bits_pre_expanded_inst),
     .io_out_0_bits_ftqPtr                           (io_dispatch_0_bits_ftqPtr),
@@ -1476,6 +1634,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
     .io_out_1_bits_pc                               (io_dispatch_1_bits_pc),
     .io_out_1_bits_inst_raw                         (io_dispatch_1_bits_inst_raw),
     .io_out_1_bits_pre_is_rvc                       (io_dispatch_1_bits_pre_is_rvc),
+    .io_out_1_bits_pre_is_call                      (io_dispatch_1_bits_pre_is_call),
+    .io_out_1_bits_pre_is_ret                       (io_dispatch_1_bits_pre_is_ret),
     .io_out_1_bits_pre_expanded_inst
       (io_dispatch_1_bits_pre_expanded_inst),
     .io_out_1_bits_ftqPtr                           (io_dispatch_1_bits_ftqPtr),
@@ -1488,6 +1648,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
     .io_out_2_bits_pc                               (io_dispatch_2_bits_pc),
     .io_out_2_bits_inst_raw                         (io_dispatch_2_bits_inst_raw),
     .io_out_2_bits_pre_is_rvc                       (io_dispatch_2_bits_pre_is_rvc),
+    .io_out_2_bits_pre_is_call                      (io_dispatch_2_bits_pre_is_call),
+    .io_out_2_bits_pre_is_ret                       (io_dispatch_2_bits_pre_is_ret),
     .io_out_2_bits_pre_expanded_inst
       (io_dispatch_2_bits_pre_expanded_inst),
     .io_out_2_bits_ftqPtr                           (io_dispatch_2_bits_ftqPtr),
@@ -1500,6 +1662,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
     .io_out_3_bits_pc                               (io_dispatch_3_bits_pc),
     .io_out_3_bits_inst_raw                         (io_dispatch_3_bits_inst_raw),
     .io_out_3_bits_pre_is_rvc                       (io_dispatch_3_bits_pre_is_rvc),
+    .io_out_3_bits_pre_is_call                      (io_dispatch_3_bits_pre_is_call),
+    .io_out_3_bits_pre_is_ret                       (io_dispatch_3_bits_pre_is_ret),
     .io_out_3_bits_pre_expanded_inst
       (io_dispatch_3_bits_pre_expanded_inst),
     .io_out_3_bits_ftqPtr                           (io_dispatch_3_bits_ftqPtr),
@@ -1512,6 +1676,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
     .io_out_4_bits_pc                               (io_dispatch_4_bits_pc),
     .io_out_4_bits_inst_raw                         (io_dispatch_4_bits_inst_raw),
     .io_out_4_bits_pre_is_rvc                       (io_dispatch_4_bits_pre_is_rvc),
+    .io_out_4_bits_pre_is_call                      (io_dispatch_4_bits_pre_is_call),
+    .io_out_4_bits_pre_is_ret                       (io_dispatch_4_bits_pre_is_ret),
     .io_out_4_bits_pre_expanded_inst
       (io_dispatch_4_bits_pre_expanded_inst),
     .io_out_4_bits_ftqPtr                           (io_dispatch_4_bits_ftqPtr),
@@ -1524,6 +1690,8 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
     .io_out_5_bits_pc                               (io_dispatch_5_bits_pc),
     .io_out_5_bits_inst_raw                         (io_dispatch_5_bits_inst_raw),
     .io_out_5_bits_pre_is_rvc                       (io_dispatch_5_bits_pre_is_rvc),
+    .io_out_5_bits_pre_is_call                      (io_dispatch_5_bits_pre_is_call),
+    .io_out_5_bits_pre_is_ret                       (io_dispatch_5_bits_pre_is_ret),
     .io_out_5_bits_pre_expanded_inst
       (io_dispatch_5_bits_pre_expanded_inst),
     .io_out_5_bits_ftqPtr                           (io_dispatch_5_bits_ftqPtr),
@@ -1621,96 +1789,160 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
       (_ifu_io_toIbuffer_bits_pre_decoded_0_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_0_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_0_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_0_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_0_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_0_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_0_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_0_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_0_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_1_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_1_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_1_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_1_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_1_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_1_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_1_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_1_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_1_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_1_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_2_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_2_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_2_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_2_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_2_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_2_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_2_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_2_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_2_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_2_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_3_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_3_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_3_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_3_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_3_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_3_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_3_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_3_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_3_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_3_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_4_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_4_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_4_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_4_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_4_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_4_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_4_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_4_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_4_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_4_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_5_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_5_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_5_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_5_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_5_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_5_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_5_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_5_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_5_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_5_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_6_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_6_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_6_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_6_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_6_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_6_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_6_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_6_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_6_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_6_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_7_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_7_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_7_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_7_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_7_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_7_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_7_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_7_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_7_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_7_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_8_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_8_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_8_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_8_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_8_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_8_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_8_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_8_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_8_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_8_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_9_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_9_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_9_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_9_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_9_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_9_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_9_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_9_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_9_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_9_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_10_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_10_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_10_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_10_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_10_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_10_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_10_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_10_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_10_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_10_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_11_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_11_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_11_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_11_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_11_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_11_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_11_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_11_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_11_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_11_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_12_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_12_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_12_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_12_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_12_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_12_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_12_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_12_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_12_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_12_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_13_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_13_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_13_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_13_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_13_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_13_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_13_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_13_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_13_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_13_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_14_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_14_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_14_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_14_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_14_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_14_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_14_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_14_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_14_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_14_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_15_is_rvc
       (_ifu_io_toIbuffer_bits_pre_decoded_15_is_rvc),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_15_is_cfi
       (_ifu_io_toIbuffer_bits_pre_decoded_15_is_cfi),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_15_is_call
+      (_ifu_io_toIbuffer_bits_pre_decoded_15_is_call),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
+    .io_enq_bits_pre_decoded_15_is_ret
+      (_ifu_io_toIbuffer_bits_pre_decoded_15_is_ret),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_pre_decoded_15_expanded_inst
       (_ifu_io_toIbuffer_bits_pre_decoded_15_expanded_inst),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
     .io_enq_bits_mask                         (_ifu_io_toIbuffer_bits_mask),	// frontend/src/zaqal/frontend/Frontend.scala:41:24
@@ -1757,96 +1989,160 @@ module Frontend(	// frontend/src/zaqal/frontend/Frontend.scala:11:7
       (_ifu_skid_io_deq_bits_pre_decoded_0_is_rvc),
     .io_deq_bits_pre_decoded_0_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_0_is_cfi),
+    .io_deq_bits_pre_decoded_0_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_0_is_call),
+    .io_deq_bits_pre_decoded_0_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_0_is_ret),
     .io_deq_bits_pre_decoded_0_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_0_expanded_inst),
     .io_deq_bits_pre_decoded_1_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_1_is_rvc),
     .io_deq_bits_pre_decoded_1_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_1_is_cfi),
+    .io_deq_bits_pre_decoded_1_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_1_is_call),
+    .io_deq_bits_pre_decoded_1_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_1_is_ret),
     .io_deq_bits_pre_decoded_1_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_1_expanded_inst),
     .io_deq_bits_pre_decoded_2_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_2_is_rvc),
     .io_deq_bits_pre_decoded_2_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_2_is_cfi),
+    .io_deq_bits_pre_decoded_2_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_2_is_call),
+    .io_deq_bits_pre_decoded_2_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_2_is_ret),
     .io_deq_bits_pre_decoded_2_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_2_expanded_inst),
     .io_deq_bits_pre_decoded_3_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_3_is_rvc),
     .io_deq_bits_pre_decoded_3_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_3_is_cfi),
+    .io_deq_bits_pre_decoded_3_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_3_is_call),
+    .io_deq_bits_pre_decoded_3_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_3_is_ret),
     .io_deq_bits_pre_decoded_3_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_3_expanded_inst),
     .io_deq_bits_pre_decoded_4_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_4_is_rvc),
     .io_deq_bits_pre_decoded_4_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_4_is_cfi),
+    .io_deq_bits_pre_decoded_4_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_4_is_call),
+    .io_deq_bits_pre_decoded_4_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_4_is_ret),
     .io_deq_bits_pre_decoded_4_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_4_expanded_inst),
     .io_deq_bits_pre_decoded_5_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_5_is_rvc),
     .io_deq_bits_pre_decoded_5_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_5_is_cfi),
+    .io_deq_bits_pre_decoded_5_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_5_is_call),
+    .io_deq_bits_pre_decoded_5_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_5_is_ret),
     .io_deq_bits_pre_decoded_5_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_5_expanded_inst),
     .io_deq_bits_pre_decoded_6_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_6_is_rvc),
     .io_deq_bits_pre_decoded_6_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_6_is_cfi),
+    .io_deq_bits_pre_decoded_6_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_6_is_call),
+    .io_deq_bits_pre_decoded_6_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_6_is_ret),
     .io_deq_bits_pre_decoded_6_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_6_expanded_inst),
     .io_deq_bits_pre_decoded_7_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_7_is_rvc),
     .io_deq_bits_pre_decoded_7_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_7_is_cfi),
+    .io_deq_bits_pre_decoded_7_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_7_is_call),
+    .io_deq_bits_pre_decoded_7_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_7_is_ret),
     .io_deq_bits_pre_decoded_7_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_7_expanded_inst),
     .io_deq_bits_pre_decoded_8_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_8_is_rvc),
     .io_deq_bits_pre_decoded_8_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_8_is_cfi),
+    .io_deq_bits_pre_decoded_8_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_8_is_call),
+    .io_deq_bits_pre_decoded_8_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_8_is_ret),
     .io_deq_bits_pre_decoded_8_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_8_expanded_inst),
     .io_deq_bits_pre_decoded_9_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_9_is_rvc),
     .io_deq_bits_pre_decoded_9_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_9_is_cfi),
+    .io_deq_bits_pre_decoded_9_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_9_is_call),
+    .io_deq_bits_pre_decoded_9_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_9_is_ret),
     .io_deq_bits_pre_decoded_9_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_9_expanded_inst),
     .io_deq_bits_pre_decoded_10_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_10_is_rvc),
     .io_deq_bits_pre_decoded_10_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_10_is_cfi),
+    .io_deq_bits_pre_decoded_10_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_10_is_call),
+    .io_deq_bits_pre_decoded_10_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_10_is_ret),
     .io_deq_bits_pre_decoded_10_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_10_expanded_inst),
     .io_deq_bits_pre_decoded_11_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_11_is_rvc),
     .io_deq_bits_pre_decoded_11_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_11_is_cfi),
+    .io_deq_bits_pre_decoded_11_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_11_is_call),
+    .io_deq_bits_pre_decoded_11_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_11_is_ret),
     .io_deq_bits_pre_decoded_11_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_11_expanded_inst),
     .io_deq_bits_pre_decoded_12_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_12_is_rvc),
     .io_deq_bits_pre_decoded_12_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_12_is_cfi),
+    .io_deq_bits_pre_decoded_12_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_12_is_call),
+    .io_deq_bits_pre_decoded_12_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_12_is_ret),
     .io_deq_bits_pre_decoded_12_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_12_expanded_inst),
     .io_deq_bits_pre_decoded_13_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_13_is_rvc),
     .io_deq_bits_pre_decoded_13_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_13_is_cfi),
+    .io_deq_bits_pre_decoded_13_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_13_is_call),
+    .io_deq_bits_pre_decoded_13_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_13_is_ret),
     .io_deq_bits_pre_decoded_13_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_13_expanded_inst),
     .io_deq_bits_pre_decoded_14_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_14_is_rvc),
     .io_deq_bits_pre_decoded_14_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_14_is_cfi),
+    .io_deq_bits_pre_decoded_14_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_14_is_call),
+    .io_deq_bits_pre_decoded_14_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_14_is_ret),
     .io_deq_bits_pre_decoded_14_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_14_expanded_inst),
     .io_deq_bits_pre_decoded_15_is_rvc
       (_ifu_skid_io_deq_bits_pre_decoded_15_is_rvc),
     .io_deq_bits_pre_decoded_15_is_cfi
       (_ifu_skid_io_deq_bits_pre_decoded_15_is_cfi),
+    .io_deq_bits_pre_decoded_15_is_call
+      (_ifu_skid_io_deq_bits_pre_decoded_15_is_call),
+    .io_deq_bits_pre_decoded_15_is_ret
+      (_ifu_skid_io_deq_bits_pre_decoded_15_is_ret),
     .io_deq_bits_pre_decoded_15_expanded_inst
       (_ifu_skid_io_deq_bits_pre_decoded_15_expanded_inst),
     .io_deq_bits_mask                         (_ifu_skid_io_deq_bits_mask),

@@ -17,7 +17,6 @@ ITTageTable_2.sv
 ITTagePredictor.sv
 SCPredictor.sv
 RAS.sv
-uFTB.sv
 chooserTable_2048x2.sv
 BPUComposer.sv
 BPU.sv
@@ -32,9 +31,6 @@ SkidBuffer.sv
 SkidBuffer_2.sv
 Frontend.sv
 Decoder.sv
-SSIT.sv
-LFST.sv
-StoreSet.sv
 FusionDecoder.sv
 SnapshotGenerator.sv
 RenameTable.sv
@@ -44,6 +40,7 @@ SnapshotGenerator_3.sv
 FreeList.sv
 SnapshotGenerator_5.sv
 FreeList_2.sv
+BusyTable.sv
 Adder.sv
 Logical.sv
 Shifter.sv
@@ -59,6 +56,7 @@ FPDivider.sv
 FPMisc.sv
 CLINT.sv
 PLIC.sv
+extern_modules.sv
 DataMem.sv
 FastTLB.sv
 CSRFile.sv
@@ -77,16 +75,14 @@ RegFile.sv
 FPRegFile.sv
 RegisterCache.sv
 RegisterCache_1.sv
-ram_8x137.sv
+ram_8x129.sv
 Queue8_1_Anon.sv
 Execute.sv
 Dispatch.sv
-BusyTable.sv
 AgeDetector.sv
 IssueQueue.sv
 AgeDetector_1.sv
 IssueQueue_1.sv
-extern_modules.sv
 Rob.sv
 SkidBuffer_3.sv
 VectorDispatchQueue.sv
@@ -103,5 +99,6 @@ L1Prefetcher.sv
 DCache.sv
 Backend.sv
 Core.sv
+./DataMemDpi.v
 ./DifftestInstrCommit.v
 ./DifftestTrapEvent.v

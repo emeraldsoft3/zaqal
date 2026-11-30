@@ -73,7 +73,6 @@ module RAS(	// frontend/src/zaqal/frontend/RAS.scala:8:7
   input  [63:0] io_spec_push_addr,	// frontend/src/zaqal/frontend/RAS.scala:9:14
   input         io_spec_pop_valid,	// frontend/src/zaqal/frontend/RAS.scala:9:14
   output [63:0] io_spec_pop_addr,	// frontend/src/zaqal/frontend/RAS.scala:9:14
-  output        io_spec_pop_valid_out,	// frontend/src/zaqal/frontend/RAS.scala:9:14
   output [3:0]  io_spec_sp,	// frontend/src/zaqal/frontend/RAS.scala:9:14
   input         io_commit_push_valid,	// frontend/src/zaqal/frontend/RAS.scala:9:14
   input  [63:0] io_commit_push_addr,	// frontend/src/zaqal/frontend/RAS.scala:9:14
@@ -459,7 +458,6 @@ module RAS(	// frontend/src/zaqal/frontend/RAS.scala:8:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
   assign io_spec_pop_addr = _GEN[(|spec_sp) ? spec_sp - 4'h1 : 4'hF];	// frontend/src/zaqal/frontend/RAS.scala:8:7, :33:27, :37:25, :58:25, :66:{20,66}, :67:25
-  assign io_spec_pop_valid_out = |spec_sp;	// frontend/src/zaqal/frontend/RAS.scala:8:7, :33:27, :68:36
   assign io_spec_sp = spec_sp;	// frontend/src/zaqal/frontend/RAS.scala:8:7, :33:27
 endmodule
 

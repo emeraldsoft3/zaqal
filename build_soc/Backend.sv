@@ -74,6 +74,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   input  [63:0] io_dispatch_0_bits_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_0_bits_inst_raw,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_0_bits_pre_is_rvc,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_0_bits_pre_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_0_bits_pre_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_0_bits_pre_expanded_inst,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [5:0]  io_dispatch_0_bits_ftqPtr,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_0_bits_is_predicted_taken,	// backend/src/zaqal/backend/Backend.scala:15:14
@@ -84,6 +86,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   input  [63:0] io_dispatch_1_bits_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_1_bits_inst_raw,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_1_bits_pre_is_rvc,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_1_bits_pre_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_1_bits_pre_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_1_bits_pre_expanded_inst,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [5:0]  io_dispatch_1_bits_ftqPtr,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_1_bits_is_predicted_taken,	// backend/src/zaqal/backend/Backend.scala:15:14
@@ -94,6 +98,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   input  [63:0] io_dispatch_2_bits_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_2_bits_inst_raw,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_2_bits_pre_is_rvc,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_2_bits_pre_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_2_bits_pre_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_2_bits_pre_expanded_inst,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [5:0]  io_dispatch_2_bits_ftqPtr,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_2_bits_is_predicted_taken,	// backend/src/zaqal/backend/Backend.scala:15:14
@@ -104,6 +110,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   input  [63:0] io_dispatch_3_bits_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_3_bits_inst_raw,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_3_bits_pre_is_rvc,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_3_bits_pre_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_3_bits_pre_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_3_bits_pre_expanded_inst,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [5:0]  io_dispatch_3_bits_ftqPtr,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_3_bits_is_predicted_taken,	// backend/src/zaqal/backend/Backend.scala:15:14
@@ -114,6 +122,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   input  [63:0] io_dispatch_4_bits_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_4_bits_inst_raw,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_4_bits_pre_is_rvc,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_4_bits_pre_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_4_bits_pre_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_4_bits_pre_expanded_inst,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [5:0]  io_dispatch_4_bits_ftqPtr,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_4_bits_is_predicted_taken,	// backend/src/zaqal/backend/Backend.scala:15:14
@@ -124,6 +134,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   input  [63:0] io_dispatch_5_bits_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_5_bits_inst_raw,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_5_bits_pre_is_rvc,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_5_bits_pre_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_dispatch_5_bits_pre_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [31:0] io_dispatch_5_bits_pre_expanded_inst,	// backend/src/zaqal/backend/Backend.scala:15:14
   input  [5:0]  io_dispatch_5_bits_ftqPtr,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_dispatch_5_bits_is_predicted_taken,	// backend/src/zaqal/backend/Backend.scala:15:14
@@ -147,6 +159,30 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
                 io_bpu_update_is_jal,	// backend/src/zaqal/backend/Backend.scala:15:14
                 io_bpu_update_is_jalr,	// backend/src/zaqal/backend/Backend.scala:15:14
   output [5:0]  io_bpu_update_ftqPtr,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output        io_commits_commitValid_0,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_commitValid_1,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_commitValid_2,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_commitValid_3,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_commitValid_4,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_commitValid_5,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_info_0_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_info_0_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output [63:0] io_commits_info_0_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output        io_commits_info_1_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_info_1_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output [63:0] io_commits_info_1_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output        io_commits_info_2_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_info_2_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output [63:0] io_commits_info_2_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output        io_commits_info_3_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_info_3_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output [63:0] io_commits_info_3_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output        io_commits_info_4_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_info_4_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output [63:0] io_commits_info_4_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output        io_commits_info_5_is_call,	// backend/src/zaqal/backend/Backend.scala:15:14
+                io_commits_info_5_is_ret,	// backend/src/zaqal/backend/Backend.scala:15:14
+  output [63:0] io_commits_info_5_pc,	// backend/src/zaqal/backend/Backend.scala:15:14
   input         io_tl_d_a_ready,	// backend/src/zaqal/backend/Backend.scala:15:14
   output        io_tl_d_a_valid,	// backend/src/zaqal/backend/Backend.scala:15:14
   output [63:0] io_tl_d_a_bits_address,	// backend/src/zaqal/backend/Backend.scala:15:14
@@ -2695,6 +2731,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire        _intIq_io_deq_2_valid;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire [63:0] _intIq_io_deq_2_bits_uop_pc;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire [31:0] _intIq_io_deq_2_bits_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:290:21
+  wire        _intIq_io_deq_2_bits_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire [5:0]  _intIq_io_deq_2_bits_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire        _intIq_io_deq_2_bits_uop_epoch;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire        _intIq_io_deq_2_bits_decode_rs2_use;	// backend/src/zaqal/backend/Backend.scala:290:21
@@ -2790,6 +2827,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire        _intIq_io_deq_3_valid;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire [63:0] _intIq_io_deq_3_bits_uop_pc;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire [31:0] _intIq_io_deq_3_bits_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:290:21
+  wire        _intIq_io_deq_3_bits_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire [5:0]  _intIq_io_deq_3_bits_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire        _intIq_io_deq_3_bits_uop_epoch;	// backend/src/zaqal/backend/Backend.scala:290:21
   wire        _intIq_io_deq_3_bits_decode_rs2_use;	// backend/src/zaqal/backend/Backend.scala:290:21
@@ -7957,6 +7995,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire [63:0] _fusionDecoder_io_out_0_uop_pc;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [31:0] _fusionDecoder_io_out_0_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_0_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_0_uop_pre_is_call;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_0_uop_pre_is_ret;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [5:0]  _fusionDecoder_io_out_0_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_0_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [63:0] _fusionDecoder_io_out_0_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -8168,6 +8208,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire [63:0] _fusionDecoder_io_out_1_uop_pc;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [31:0] _fusionDecoder_io_out_1_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_1_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_1_uop_pre_is_call;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_1_uop_pre_is_ret;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [5:0]  _fusionDecoder_io_out_1_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_1_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [63:0] _fusionDecoder_io_out_1_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -8379,6 +8421,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire [63:0] _fusionDecoder_io_out_2_uop_pc;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [31:0] _fusionDecoder_io_out_2_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_2_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_2_uop_pre_is_call;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_2_uop_pre_is_ret;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [5:0]  _fusionDecoder_io_out_2_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_2_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [63:0] _fusionDecoder_io_out_2_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -8590,6 +8634,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire [63:0] _fusionDecoder_io_out_3_uop_pc;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [31:0] _fusionDecoder_io_out_3_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_3_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_3_uop_pre_is_call;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_3_uop_pre_is_ret;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [5:0]  _fusionDecoder_io_out_3_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_3_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [63:0] _fusionDecoder_io_out_3_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -8801,6 +8847,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire [63:0] _fusionDecoder_io_out_4_uop_pc;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [31:0] _fusionDecoder_io_out_4_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_4_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_4_uop_pre_is_call;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_4_uop_pre_is_ret;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [5:0]  _fusionDecoder_io_out_4_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_4_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [63:0] _fusionDecoder_io_out_4_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -9012,6 +9060,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire [63:0] _fusionDecoder_io_out_5_uop_pc;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [31:0] _fusionDecoder_io_out_5_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_5_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_5_uop_pre_is_call;	// backend/src/zaqal/backend/Backend.scala:90:29
+  wire        _fusionDecoder_io_out_5_uop_pre_is_ret;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [5:0]  _fusionDecoder_io_out_5_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire        _fusionDecoder_io_out_5_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:90:29
   wire [63:0] _fusionDecoder_io_out_5_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -13986,6 +14036,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_in_0_uop_pc                  (io_dispatch_0_bits_pc),
     .io_in_0_uop_inst_raw            (io_dispatch_0_bits_inst_raw),
     .io_in_0_uop_pre_is_rvc          (io_dispatch_0_bits_pre_is_rvc),
+    .io_in_0_uop_pre_is_call         (io_dispatch_0_bits_pre_is_call),
+    .io_in_0_uop_pre_is_ret          (io_dispatch_0_bits_pre_is_ret),
     .io_in_0_uop_ftqPtr              (io_dispatch_0_bits_ftqPtr),
     .io_in_0_uop_is_predicted_taken  (io_dispatch_0_bits_is_predicted_taken),
     .io_in_0_uop_predicted_target    (io_dispatch_0_bits_predicted_target),
@@ -14197,6 +14249,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_in_1_uop_pc                  (io_dispatch_1_bits_pc),
     .io_in_1_uop_inst_raw            (io_dispatch_1_bits_inst_raw),
     .io_in_1_uop_pre_is_rvc          (io_dispatch_1_bits_pre_is_rvc),
+    .io_in_1_uop_pre_is_call         (io_dispatch_1_bits_pre_is_call),
+    .io_in_1_uop_pre_is_ret          (io_dispatch_1_bits_pre_is_ret),
     .io_in_1_uop_ftqPtr              (io_dispatch_1_bits_ftqPtr),
     .io_in_1_uop_is_predicted_taken  (io_dispatch_1_bits_is_predicted_taken),
     .io_in_1_uop_predicted_target    (io_dispatch_1_bits_predicted_target),
@@ -14408,6 +14462,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_in_2_uop_pc                  (io_dispatch_2_bits_pc),
     .io_in_2_uop_inst_raw            (io_dispatch_2_bits_inst_raw),
     .io_in_2_uop_pre_is_rvc          (io_dispatch_2_bits_pre_is_rvc),
+    .io_in_2_uop_pre_is_call         (io_dispatch_2_bits_pre_is_call),
+    .io_in_2_uop_pre_is_ret          (io_dispatch_2_bits_pre_is_ret),
     .io_in_2_uop_ftqPtr              (io_dispatch_2_bits_ftqPtr),
     .io_in_2_uop_is_predicted_taken  (io_dispatch_2_bits_is_predicted_taken),
     .io_in_2_uop_predicted_target    (io_dispatch_2_bits_predicted_target),
@@ -14619,6 +14675,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_in_3_uop_pc                  (io_dispatch_3_bits_pc),
     .io_in_3_uop_inst_raw            (io_dispatch_3_bits_inst_raw),
     .io_in_3_uop_pre_is_rvc          (io_dispatch_3_bits_pre_is_rvc),
+    .io_in_3_uop_pre_is_call         (io_dispatch_3_bits_pre_is_call),
+    .io_in_3_uop_pre_is_ret          (io_dispatch_3_bits_pre_is_ret),
     .io_in_3_uop_ftqPtr              (io_dispatch_3_bits_ftqPtr),
     .io_in_3_uop_is_predicted_taken  (io_dispatch_3_bits_is_predicted_taken),
     .io_in_3_uop_predicted_target    (io_dispatch_3_bits_predicted_target),
@@ -14830,6 +14888,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_in_4_uop_pc                  (io_dispatch_4_bits_pc),
     .io_in_4_uop_inst_raw            (io_dispatch_4_bits_inst_raw),
     .io_in_4_uop_pre_is_rvc          (io_dispatch_4_bits_pre_is_rvc),
+    .io_in_4_uop_pre_is_call         (io_dispatch_4_bits_pre_is_call),
+    .io_in_4_uop_pre_is_ret          (io_dispatch_4_bits_pre_is_ret),
     .io_in_4_uop_ftqPtr              (io_dispatch_4_bits_ftqPtr),
     .io_in_4_uop_is_predicted_taken  (io_dispatch_4_bits_is_predicted_taken),
     .io_in_4_uop_predicted_target    (io_dispatch_4_bits_predicted_target),
@@ -15041,6 +15101,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_in_5_uop_pc                  (io_dispatch_5_bits_pc),
     .io_in_5_uop_inst_raw            (io_dispatch_5_bits_inst_raw),
     .io_in_5_uop_pre_is_rvc          (io_dispatch_5_bits_pre_is_rvc),
+    .io_in_5_uop_pre_is_call         (io_dispatch_5_bits_pre_is_call),
+    .io_in_5_uop_pre_is_ret          (io_dispatch_5_bits_pre_is_ret),
     .io_in_5_uop_ftqPtr              (io_dispatch_5_bits_ftqPtr),
     .io_in_5_uop_is_predicted_taken  (io_dispatch_5_bits_is_predicted_taken),
     .io_in_5_uop_predicted_target    (io_dispatch_5_bits_predicted_target),
@@ -15252,6 +15314,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_out_0_uop_pc                 (_fusionDecoder_io_out_0_uop_pc),
     .io_out_0_uop_inst_raw           (_fusionDecoder_io_out_0_uop_inst_raw),
     .io_out_0_uop_pre_is_rvc         (_fusionDecoder_io_out_0_uop_pre_is_rvc),
+    .io_out_0_uop_pre_is_call        (_fusionDecoder_io_out_0_uop_pre_is_call),
+    .io_out_0_uop_pre_is_ret         (_fusionDecoder_io_out_0_uop_pre_is_ret),
     .io_out_0_uop_ftqPtr             (_fusionDecoder_io_out_0_uop_ftqPtr),
     .io_out_0_uop_is_predicted_taken (_fusionDecoder_io_out_0_uop_is_predicted_taken),
     .io_out_0_uop_predicted_target   (_fusionDecoder_io_out_0_uop_predicted_target),
@@ -15463,6 +15527,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_out_1_uop_pc                 (_fusionDecoder_io_out_1_uop_pc),
     .io_out_1_uop_inst_raw           (_fusionDecoder_io_out_1_uop_inst_raw),
     .io_out_1_uop_pre_is_rvc         (_fusionDecoder_io_out_1_uop_pre_is_rvc),
+    .io_out_1_uop_pre_is_call        (_fusionDecoder_io_out_1_uop_pre_is_call),
+    .io_out_1_uop_pre_is_ret         (_fusionDecoder_io_out_1_uop_pre_is_ret),
     .io_out_1_uop_ftqPtr             (_fusionDecoder_io_out_1_uop_ftqPtr),
     .io_out_1_uop_is_predicted_taken (_fusionDecoder_io_out_1_uop_is_predicted_taken),
     .io_out_1_uop_predicted_target   (_fusionDecoder_io_out_1_uop_predicted_target),
@@ -15674,6 +15740,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_out_2_uop_pc                 (_fusionDecoder_io_out_2_uop_pc),
     .io_out_2_uop_inst_raw           (_fusionDecoder_io_out_2_uop_inst_raw),
     .io_out_2_uop_pre_is_rvc         (_fusionDecoder_io_out_2_uop_pre_is_rvc),
+    .io_out_2_uop_pre_is_call        (_fusionDecoder_io_out_2_uop_pre_is_call),
+    .io_out_2_uop_pre_is_ret         (_fusionDecoder_io_out_2_uop_pre_is_ret),
     .io_out_2_uop_ftqPtr             (_fusionDecoder_io_out_2_uop_ftqPtr),
     .io_out_2_uop_is_predicted_taken (_fusionDecoder_io_out_2_uop_is_predicted_taken),
     .io_out_2_uop_predicted_target   (_fusionDecoder_io_out_2_uop_predicted_target),
@@ -15885,6 +15953,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_out_3_uop_pc                 (_fusionDecoder_io_out_3_uop_pc),
     .io_out_3_uop_inst_raw           (_fusionDecoder_io_out_3_uop_inst_raw),
     .io_out_3_uop_pre_is_rvc         (_fusionDecoder_io_out_3_uop_pre_is_rvc),
+    .io_out_3_uop_pre_is_call        (_fusionDecoder_io_out_3_uop_pre_is_call),
+    .io_out_3_uop_pre_is_ret         (_fusionDecoder_io_out_3_uop_pre_is_ret),
     .io_out_3_uop_ftqPtr             (_fusionDecoder_io_out_3_uop_ftqPtr),
     .io_out_3_uop_is_predicted_taken (_fusionDecoder_io_out_3_uop_is_predicted_taken),
     .io_out_3_uop_predicted_target   (_fusionDecoder_io_out_3_uop_predicted_target),
@@ -16096,6 +16166,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_out_4_uop_pc                 (_fusionDecoder_io_out_4_uop_pc),
     .io_out_4_uop_inst_raw           (_fusionDecoder_io_out_4_uop_inst_raw),
     .io_out_4_uop_pre_is_rvc         (_fusionDecoder_io_out_4_uop_pre_is_rvc),
+    .io_out_4_uop_pre_is_call        (_fusionDecoder_io_out_4_uop_pre_is_call),
+    .io_out_4_uop_pre_is_ret         (_fusionDecoder_io_out_4_uop_pre_is_ret),
     .io_out_4_uop_ftqPtr             (_fusionDecoder_io_out_4_uop_ftqPtr),
     .io_out_4_uop_is_predicted_taken (_fusionDecoder_io_out_4_uop_is_predicted_taken),
     .io_out_4_uop_predicted_target   (_fusionDecoder_io_out_4_uop_predicted_target),
@@ -16307,6 +16379,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_out_5_uop_pc                 (_fusionDecoder_io_out_5_uop_pc),
     .io_out_5_uop_inst_raw           (_fusionDecoder_io_out_5_uop_inst_raw),
     .io_out_5_uop_pre_is_rvc         (_fusionDecoder_io_out_5_uop_pre_is_rvc),
+    .io_out_5_uop_pre_is_call        (_fusionDecoder_io_out_5_uop_pre_is_call),
+    .io_out_5_uop_pre_is_ret         (_fusionDecoder_io_out_5_uop_pre_is_ret),
     .io_out_5_uop_ftqPtr             (_fusionDecoder_io_out_5_uop_ftqPtr),
     .io_out_5_uop_is_predicted_taken (_fusionDecoder_io_out_5_uop_is_predicted_taken),
     .io_out_5_uop_predicted_target   (_fusionDecoder_io_out_5_uop_predicted_target),
@@ -19126,6 +19200,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_int_in_2_valid                         (_intIq_io_deq_2_valid),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_2_bits_uop_pc                   (_intIq_io_deq_2_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_2_bits_uop_inst_raw             (_intIq_io_deq_2_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:290:21
+    .io_int_in_2_bits_uop_pre_is_rvc           (_intIq_io_deq_2_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_2_bits_uop_ftqPtr               (_intIq_io_deq_2_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_2_bits_uop_epoch                (_intIq_io_deq_2_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_2_bits_decode_rs2_use           (_intIq_io_deq_2_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:290:21
@@ -19222,6 +19297,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_int_in_3_valid                         (_intIq_io_deq_3_valid),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_3_bits_uop_pc                   (_intIq_io_deq_3_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_3_bits_uop_inst_raw             (_intIq_io_deq_3_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:290:21
+    .io_int_in_3_bits_uop_pre_is_rvc           (_intIq_io_deq_3_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_3_bits_uop_ftqPtr               (_intIq_io_deq_3_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_3_bits_uop_epoch                (_intIq_io_deq_3_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:290:21
     .io_int_in_3_bits_decode_rs2_use           (_intIq_io_deq_3_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:290:21
@@ -35286,6 +35362,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_deq_2_valid                         (_intIq_io_deq_2_valid),
     .io_deq_2_bits_uop_pc                   (_intIq_io_deq_2_bits_uop_pc),
     .io_deq_2_bits_uop_inst_raw             (_intIq_io_deq_2_bits_uop_inst_raw),
+    .io_deq_2_bits_uop_pre_is_rvc           (_intIq_io_deq_2_bits_uop_pre_is_rvc),
     .io_deq_2_bits_uop_ftqPtr               (_intIq_io_deq_2_bits_uop_ftqPtr),
     .io_deq_2_bits_uop_epoch                (_intIq_io_deq_2_bits_uop_epoch),
     .io_deq_2_bits_decode_rs2_use           (_intIq_io_deq_2_bits_decode_rs2_use),
@@ -35408,6 +35485,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_deq_3_valid                         (_intIq_io_deq_3_valid),
     .io_deq_3_bits_uop_pc                   (_intIq_io_deq_3_bits_uop_pc),
     .io_deq_3_bits_uop_inst_raw             (_intIq_io_deq_3_bits_uop_inst_raw),
+    .io_deq_3_bits_uop_pre_is_rvc           (_intIq_io_deq_3_bits_uop_pre_is_rvc),
     .io_deq_3_bits_uop_ftqPtr               (_intIq_io_deq_3_bits_uop_ftqPtr),
     .io_deq_3_bits_uop_epoch                (_intIq_io_deq_3_bits_uop_epoch),
     .io_deq_3_bits_decode_rs2_use           (_intIq_io_deq_3_bits_decode_rs2_use),
@@ -37901,6 +37979,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_deq_2_valid                         (_fpIq_io_deq_2_valid),
     .io_deq_2_bits_uop_pc                   (/* unused */),
     .io_deq_2_bits_uop_inst_raw             (_fpIq_io_deq_2_bits_uop_inst_raw),
+    .io_deq_2_bits_uop_pre_is_rvc           (/* unused */),
     .io_deq_2_bits_uop_ftqPtr               (/* unused */),
     .io_deq_2_bits_uop_epoch                (/* unused */),
     .io_deq_2_bits_decode_rs2_use           (/* unused */),
@@ -38022,6 +38101,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_deq_3_valid                         (_fpIq_io_deq_3_valid),
     .io_deq_3_bits_uop_pc                   (/* unused */),
     .io_deq_3_bits_uop_inst_raw             (_fpIq_io_deq_3_bits_uop_inst_raw),
+    .io_deq_3_bits_uop_pre_is_rvc           (/* unused */),
     .io_deq_3_bits_uop_ftqPtr               (/* unused */),
     .io_deq_3_bits_uop_epoch                (/* unused */),
     .io_deq_3_bits_decode_rs2_use           (/* unused */),
@@ -38200,6 +38280,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_0_bits_uop_pc                (_fusionDecoder_io_out_0_uop_pc),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_0_bits_uop_inst_raw          (_fusionDecoder_io_out_0_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_0_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_0_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_0_bits_uop_pre_is_call       (_fusionDecoder_io_out_0_uop_pre_is_call),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_0_bits_uop_pre_is_ret        (_fusionDecoder_io_out_0_uop_pre_is_ret),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_0_bits_decode_is_branch      (_fusionDecoder_io_out_0_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_0_bits_decode_is_jal         (_fusionDecoder_io_out_0_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_0_bits_decode_is_jalr        (_fusionDecoder_io_out_0_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -38214,6 +38296,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_1_bits_uop_pc                (_fusionDecoder_io_out_1_uop_pc),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_1_bits_uop_inst_raw          (_fusionDecoder_io_out_1_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_1_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_1_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_1_bits_uop_pre_is_call       (_fusionDecoder_io_out_1_uop_pre_is_call),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_1_bits_uop_pre_is_ret        (_fusionDecoder_io_out_1_uop_pre_is_ret),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_1_bits_decode_is_branch      (_fusionDecoder_io_out_1_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_1_bits_decode_is_jal         (_fusionDecoder_io_out_1_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_1_bits_decode_is_jalr        (_fusionDecoder_io_out_1_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -38228,6 +38312,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_2_bits_uop_pc                (_fusionDecoder_io_out_2_uop_pc),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_2_bits_uop_inst_raw          (_fusionDecoder_io_out_2_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_2_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_2_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_2_bits_uop_pre_is_call       (_fusionDecoder_io_out_2_uop_pre_is_call),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_2_bits_uop_pre_is_ret        (_fusionDecoder_io_out_2_uop_pre_is_ret),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_2_bits_decode_is_branch      (_fusionDecoder_io_out_2_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_2_bits_decode_is_jal         (_fusionDecoder_io_out_2_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_2_bits_decode_is_jalr        (_fusionDecoder_io_out_2_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -38242,6 +38328,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_3_bits_uop_pc                (_fusionDecoder_io_out_3_uop_pc),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_3_bits_uop_inst_raw          (_fusionDecoder_io_out_3_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_3_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_3_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_3_bits_uop_pre_is_call       (_fusionDecoder_io_out_3_uop_pre_is_call),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_3_bits_uop_pre_is_ret        (_fusionDecoder_io_out_3_uop_pre_is_ret),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_3_bits_decode_is_branch      (_fusionDecoder_io_out_3_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_3_bits_decode_is_jal         (_fusionDecoder_io_out_3_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_3_bits_decode_is_jalr        (_fusionDecoder_io_out_3_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -38256,6 +38344,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_4_bits_uop_pc                (_fusionDecoder_io_out_4_uop_pc),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_4_bits_uop_inst_raw          (_fusionDecoder_io_out_4_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_4_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_4_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_4_bits_uop_pre_is_call       (_fusionDecoder_io_out_4_uop_pre_is_call),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_4_bits_uop_pre_is_ret        (_fusionDecoder_io_out_4_uop_pre_is_ret),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_4_bits_decode_is_branch      (_fusionDecoder_io_out_4_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_4_bits_decode_is_jal         (_fusionDecoder_io_out_4_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_4_bits_decode_is_jalr        (_fusionDecoder_io_out_4_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -38270,6 +38360,8 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_5_bits_uop_pc                (_fusionDecoder_io_out_5_uop_pc),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_5_bits_uop_inst_raw          (_fusionDecoder_io_out_5_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_5_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_5_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_5_bits_uop_pre_is_call       (_fusionDecoder_io_out_5_uop_pre_is_call),	// backend/src/zaqal/backend/Backend.scala:90:29
+    .io_enq_5_bits_uop_pre_is_ret        (_fusionDecoder_io_out_5_uop_pre_is_ret),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_5_bits_decode_is_branch      (_fusionDecoder_io_out_5_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_5_bits_decode_is_jal         (_fusionDecoder_io_out_5_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:90:29
     .io_enq_5_bits_decode_is_jalr        (_fusionDecoder_io_out_5_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:90:29
@@ -38331,7 +38423,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_commits_info_0_rfWen             (_rob_io_commits_info_0_rfWen),
     .io_commits_info_0_fpWen             (_rob_io_commits_info_0_fpWen),
     .io_commits_info_0_vecWen            (_rob_io_commits_info_0_vecWen),
+    .io_commits_info_0_is_call           (io_commits_info_0_is_call),
+    .io_commits_info_0_is_ret            (io_commits_info_0_is_ret),
     .io_commits_info_0_is_cfi            (_rob_io_commits_info_0_is_cfi),
+    .io_commits_info_0_pc                (io_commits_info_0_pc),
     .io_commits_info_0_old_pdest         (_rob_io_commits_info_0_old_pdest),
     .io_commits_info_0_pdest             (_rob_io_commits_info_0_pdest),
     .io_commits_info_0_rd                (_rob_io_commits_info_0_rd),
@@ -38339,7 +38434,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_commits_info_1_rfWen             (_rob_io_commits_info_1_rfWen),
     .io_commits_info_1_fpWen             (_rob_io_commits_info_1_fpWen),
     .io_commits_info_1_vecWen            (_rob_io_commits_info_1_vecWen),
+    .io_commits_info_1_is_call           (io_commits_info_1_is_call),
+    .io_commits_info_1_is_ret            (io_commits_info_1_is_ret),
     .io_commits_info_1_is_cfi            (_rob_io_commits_info_1_is_cfi),
+    .io_commits_info_1_pc                (io_commits_info_1_pc),
     .io_commits_info_1_old_pdest         (_rob_io_commits_info_1_old_pdest),
     .io_commits_info_1_pdest             (_rob_io_commits_info_1_pdest),
     .io_commits_info_1_rd                (_rob_io_commits_info_1_rd),
@@ -38347,7 +38445,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_commits_info_2_rfWen             (_rob_io_commits_info_2_rfWen),
     .io_commits_info_2_fpWen             (_rob_io_commits_info_2_fpWen),
     .io_commits_info_2_vecWen            (_rob_io_commits_info_2_vecWen),
+    .io_commits_info_2_is_call           (io_commits_info_2_is_call),
+    .io_commits_info_2_is_ret            (io_commits_info_2_is_ret),
     .io_commits_info_2_is_cfi            (_rob_io_commits_info_2_is_cfi),
+    .io_commits_info_2_pc                (io_commits_info_2_pc),
     .io_commits_info_2_old_pdest         (_rob_io_commits_info_2_old_pdest),
     .io_commits_info_2_pdest             (_rob_io_commits_info_2_pdest),
     .io_commits_info_2_rd                (_rob_io_commits_info_2_rd),
@@ -38355,7 +38456,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_commits_info_3_rfWen             (_rob_io_commits_info_3_rfWen),
     .io_commits_info_3_fpWen             (_rob_io_commits_info_3_fpWen),
     .io_commits_info_3_vecWen            (_rob_io_commits_info_3_vecWen),
+    .io_commits_info_3_is_call           (io_commits_info_3_is_call),
+    .io_commits_info_3_is_ret            (io_commits_info_3_is_ret),
     .io_commits_info_3_is_cfi            (_rob_io_commits_info_3_is_cfi),
+    .io_commits_info_3_pc                (io_commits_info_3_pc),
     .io_commits_info_3_old_pdest         (_rob_io_commits_info_3_old_pdest),
     .io_commits_info_3_pdest             (_rob_io_commits_info_3_pdest),
     .io_commits_info_3_rd                (_rob_io_commits_info_3_rd),
@@ -38363,7 +38467,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_commits_info_4_rfWen             (_rob_io_commits_info_4_rfWen),
     .io_commits_info_4_fpWen             (_rob_io_commits_info_4_fpWen),
     .io_commits_info_4_vecWen            (_rob_io_commits_info_4_vecWen),
+    .io_commits_info_4_is_call           (io_commits_info_4_is_call),
+    .io_commits_info_4_is_ret            (io_commits_info_4_is_ret),
     .io_commits_info_4_is_cfi            (_rob_io_commits_info_4_is_cfi),
+    .io_commits_info_4_pc                (io_commits_info_4_pc),
     .io_commits_info_4_old_pdest         (_rob_io_commits_info_4_old_pdest),
     .io_commits_info_4_pdest             (_rob_io_commits_info_4_pdest),
     .io_commits_info_4_rd                (_rob_io_commits_info_4_rd),
@@ -38371,7 +38478,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_commits_info_5_rfWen             (_rob_io_commits_info_5_rfWen),
     .io_commits_info_5_fpWen             (_rob_io_commits_info_5_fpWen),
     .io_commits_info_5_vecWen            (_rob_io_commits_info_5_vecWen),
+    .io_commits_info_5_is_call           (io_commits_info_5_is_call),
+    .io_commits_info_5_is_ret            (io_commits_info_5_is_ret),
     .io_commits_info_5_is_cfi            (_rob_io_commits_info_5_is_cfi),
+    .io_commits_info_5_pc                (io_commits_info_5_pc),
     .io_commits_info_5_old_pdest         (_rob_io_commits_info_5_old_pdest),
     .io_commits_info_5_pdest             (_rob_io_commits_info_5_pdest),
     .io_commits_info_5_rd                (_rob_io_commits_info_5_rd),
@@ -44549,5 +44659,11 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   assign io_redirect_valid = _exec_io_redirect_valid;	// backend/src/zaqal/backend/Backend.scala:14:7, :285:20
   assign io_redirect_is_exception = _exec_io_redirect_is_exception;	// backend/src/zaqal/backend/Backend.scala:14:7, :285:20
   assign io_redirect_is_cfi = _exec_io_redirect_is_cfi;	// backend/src/zaqal/backend/Backend.scala:14:7, :285:20
+  assign io_commits_commitValid_0 = _rob_io_commits_commitValid_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :293:19
+  assign io_commits_commitValid_1 = _rob_io_commits_commitValid_1;	// backend/src/zaqal/backend/Backend.scala:14:7, :293:19
+  assign io_commits_commitValid_2 = _rob_io_commits_commitValid_2;	// backend/src/zaqal/backend/Backend.scala:14:7, :293:19
+  assign io_commits_commitValid_3 = _rob_io_commits_commitValid_3;	// backend/src/zaqal/backend/Backend.scala:14:7, :293:19
+  assign io_commits_commitValid_4 = _rob_io_commits_commitValid_4;	// backend/src/zaqal/backend/Backend.scala:14:7, :293:19
+  assign io_commits_commitValid_5 = _rob_io_commits_commitValid_5;	// backend/src/zaqal/backend/Backend.scala:14:7, :293:19
 endmodule
 

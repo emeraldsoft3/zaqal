@@ -1484,6 +1484,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
   output        io_deq_2_valid,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   output [63:0] io_deq_2_bits_uop_pc,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   output [31:0] io_deq_2_bits_uop_inst_raw,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
+  output        io_deq_2_bits_uop_pre_is_rvc,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   output [5:0]  io_deq_2_bits_uop_ftqPtr,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   output        io_deq_2_bits_uop_epoch,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
                 io_deq_2_bits_decode_rs2_use,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
@@ -1605,6 +1606,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
   output        io_deq_3_valid,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   output [63:0] io_deq_3_bits_uop_pc,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   output [31:0] io_deq_3_bits_uop_inst_raw,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
+  output        io_deq_3_bits_uop_pre_is_rvc,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   output [5:0]  io_deq_3_bits_uop_ftqPtr,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   output        io_deq_3_bits_uop_epoch,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
                 io_deq_3_bits_decode_rs2_use,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
@@ -42329,6 +42331,23 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
     | (_ageDetector_io_out_2[13] ? entries_13_uop_uop_inst_raw : 32'h0)
     | (_ageDetector_io_out_2[14] ? entries_14_uop_uop_inst_raw : 32'h0)
     | (_ageDetector_io_out_2[15] ? entries_15_uop_uop_inst_raw : 32'h0);	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7, :37:{24,66}, :61:27, src/main/scala/chisel3/util/Mux.scala:30:73, :32:36
+  assign io_deq_2_bits_uop_pre_is_rvc =
+    _ageDetector_io_out_2[0] & entries_0_uop_uop_pre_is_rvc | _ageDetector_io_out_2[1]
+    & entries_1_uop_uop_pre_is_rvc | _ageDetector_io_out_2[2]
+    & entries_2_uop_uop_pre_is_rvc | _ageDetector_io_out_2[3]
+    & entries_3_uop_uop_pre_is_rvc | _ageDetector_io_out_2[4]
+    & entries_4_uop_uop_pre_is_rvc | _ageDetector_io_out_2[5]
+    & entries_5_uop_uop_pre_is_rvc | _ageDetector_io_out_2[6]
+    & entries_6_uop_uop_pre_is_rvc | _ageDetector_io_out_2[7]
+    & entries_7_uop_uop_pre_is_rvc | _ageDetector_io_out_2[8]
+    & entries_8_uop_uop_pre_is_rvc | _ageDetector_io_out_2[9]
+    & entries_9_uop_uop_pre_is_rvc | _ageDetector_io_out_2[10]
+    & entries_10_uop_uop_pre_is_rvc | _ageDetector_io_out_2[11]
+    & entries_11_uop_uop_pre_is_rvc | _ageDetector_io_out_2[12]
+    & entries_12_uop_uop_pre_is_rvc | _ageDetector_io_out_2[13]
+    & entries_13_uop_uop_pre_is_rvc | _ageDetector_io_out_2[14]
+    & entries_14_uop_uop_pre_is_rvc | _ageDetector_io_out_2[15]
+    & entries_15_uop_uop_pre_is_rvc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7, :37:24, :61:27, src/main/scala/chisel3/util/Mux.scala:30:73, :32:36
   assign io_deq_2_bits_uop_ftqPtr =
     (_ageDetector_io_out_2[0] ? entries_0_uop_uop_ftqPtr : 6'h0)
     | (_ageDetector_io_out_2[1] ? entries_1_uop_uop_ftqPtr : 6'h0)
@@ -44282,6 +44301,23 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
     | (_ageDetector_io_out_3[13] ? entries_13_uop_uop_inst_raw : 32'h0)
     | (_ageDetector_io_out_3[14] ? entries_14_uop_uop_inst_raw : 32'h0)
     | (_ageDetector_io_out_3[15] ? entries_15_uop_uop_inst_raw : 32'h0);	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7, :37:{24,66}, :61:27, src/main/scala/chisel3/util/Mux.scala:30:73, :32:36
+  assign io_deq_3_bits_uop_pre_is_rvc =
+    _ageDetector_io_out_3[0] & entries_0_uop_uop_pre_is_rvc | _ageDetector_io_out_3[1]
+    & entries_1_uop_uop_pre_is_rvc | _ageDetector_io_out_3[2]
+    & entries_2_uop_uop_pre_is_rvc | _ageDetector_io_out_3[3]
+    & entries_3_uop_uop_pre_is_rvc | _ageDetector_io_out_3[4]
+    & entries_4_uop_uop_pre_is_rvc | _ageDetector_io_out_3[5]
+    & entries_5_uop_uop_pre_is_rvc | _ageDetector_io_out_3[6]
+    & entries_6_uop_uop_pre_is_rvc | _ageDetector_io_out_3[7]
+    & entries_7_uop_uop_pre_is_rvc | _ageDetector_io_out_3[8]
+    & entries_8_uop_uop_pre_is_rvc | _ageDetector_io_out_3[9]
+    & entries_9_uop_uop_pre_is_rvc | _ageDetector_io_out_3[10]
+    & entries_10_uop_uop_pre_is_rvc | _ageDetector_io_out_3[11]
+    & entries_11_uop_uop_pre_is_rvc | _ageDetector_io_out_3[12]
+    & entries_12_uop_uop_pre_is_rvc | _ageDetector_io_out_3[13]
+    & entries_13_uop_uop_pre_is_rvc | _ageDetector_io_out_3[14]
+    & entries_14_uop_uop_pre_is_rvc | _ageDetector_io_out_3[15]
+    & entries_15_uop_uop_pre_is_rvc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7, :37:24, :61:27, src/main/scala/chisel3/util/Mux.scala:30:73, :32:36
   assign io_deq_3_bits_uop_ftqPtr =
     (_ageDetector_io_out_3[0] ? entries_0_uop_uop_ftqPtr : 6'h0)
     | (_ageDetector_io_out_3[1] ? entries_1_uop_uop_ftqPtr : 6'h0)

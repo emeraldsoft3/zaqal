@@ -68,8 +68,7 @@
 
 module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
   input  [31:0] io_inst,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output        io_out_is_rvc,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_rs1_use,	// backend/src/zaqal/backend/Decoder.scala:10:14
+  output        io_out_rs1_use,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_rs2_use,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_rs3_use,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_is_addi,	// backend/src/zaqal/backend/Decoder.scala:10:14
@@ -369,7 +368,6 @@ module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
   wire io_out_is_vec_strided_0 = io_out_is_vec_mem_0 & io_inst[27:26] == 2'h2;	// backend/src/zaqal/backend/Decoder.scala:41:59, :326:41, :327:{59,70,79}
   assign io_out_vec_vm_0 = io_inst[25];	// backend/src/zaqal/backend/Decoder.scala:337:29
   wire _io_out_rs2_use_T = is_op_v | io_out_is_vec_mem_0;	// backend/src/zaqal/backend/Decoder.scala:315:25, :326:41, :346:100
-  assign io_out_is_rvc = io_inst[1:0] != 2'h3;	// backend/src/zaqal/backend/Decoder.scala:9:7, :31:{27,34}
   assign io_out_rs1_use =
     is_csr_op
       ? ~is_csr_imm_op
