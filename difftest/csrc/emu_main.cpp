@@ -16,6 +16,21 @@ static uint64_t max_cycles = 1000000ULL;
 static const char *image_path = nullptr;
 static const char *diff_so_path = "/home/emerald/xs-env/NEMU/ready-to-run/riscv64-nemu-interpreter-so";
 
+extern "C" uint64_t ram_read_dword(uint64_t addr) {
+  if (ram && addr >= RAM_BASE && (addr - RAM_BASE) + 8 <= RAM_SIZE) {
+    uint64_t val = 0;
+    std::memcpy(&val, ram + (addr - RAM_BASE), 8);
+    return val;
+  }
+  return 0ULL;
+}
+
+extern "C" void ram_write_byte(uint64_t addr, uint8_t byte) {
+  if (ram && addr >= RAM_BASE && (addr - RAM_BASE) < RAM_SIZE) {
+    ram[addr - RAM_BASE] = byte;
+  }
+}
+
 extern uint64_t g_commit_count;
 
 void print_help(const char *prog) {

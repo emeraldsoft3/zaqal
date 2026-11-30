@@ -141,9 +141,16 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
   val match_valids = Wire(Vec(numEntries, Bool()))
   for (i <- 0 until numEntries) {
     val e = entries(i)
-    val is_younger = e.valid && e.executed && isYoungerInRob(e.robIdx, io.store_snoop.robIdx, io.robHeadPtr)
-    val addr_match = (e.paddr(xLen - 1, 3) === io.store_snoop.paddr(xLen - 1, 3))
-    val mask_overlap = (e.mask & io.store_snoop.mask) =/= 0.U
+    // Include same-cycle load executions so concurrent store snoop never misses a violation.
+    val fwd_exec0 = io.exec_update(0).valid && e.valid && (e.robIdx === io.exec_update(0).robIdx)
+    val fwd_exec1 = io.exec_update(1).valid && e.valid && (e.robIdx === io.exec_update(1).robIdx)
+    val eff_executed = e.executed || fwd_exec0 || fwd_exec1
+    val eff_paddr    = Mux(fwd_exec0, io.exec_update(0).paddr, Mux(fwd_exec1, io.exec_update(1).paddr, e.paddr))
+    val eff_mask     = Mux(fwd_exec0, io.exec_update(0).mask, Mux(fwd_exec1, io.exec_update(1).mask, e.mask))
+
+    val is_younger = e.valid && eff_executed && isYoungerInRob(e.robIdx, io.store_snoop.robIdx, io.robHeadPtr)
+    val addr_match = (eff_paddr(xLen - 1, 3) === io.store_snoop.paddr(xLen - 1, 3))
+    val mask_overlap = (eff_mask & io.store_snoop.mask) =/= 0.U
     match_valids(i) := io.store_snoop.valid && is_younger && addr_match && mask_overlap
   }
   val has_match = match_valids.asUInt.orR
