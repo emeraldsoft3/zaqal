@@ -72,6 +72,13 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     val debug_vec_rat = Input(Vec(numVRegs, UInt(phyRegIdxWidth.W)))
     val vec_vl        = Output(UInt(xLen.W))
     val vec_vtype     = Output(UInt(xLen.W))
+
+    // Frontend iTLB & PTW Sharing
+    val translation_enabled = Output(Bool())
+    val priv_mode           = Output(UInt(2.W))
+    val tlb_flush           = Output(Bool())
+    val itlb_ptw_req        = Flipped(Decoupled(new PTWReqBundle))
+    val itlb_ptw_resp       = Valid(new PTWRespBundle)
   })
 
   // ---------------- EXECUTION UNITS (KUNMINGHU PARITY) ----------------
@@ -84,7 +91,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val fpdiv = Module(new FPDivider)
   val fpmisc = Seq.fill(2)(Module(new FPMisc))
   val dmem = Module(new DataMem)
-  val tlb  = Seq.fill(3)(Module(new FastTLB))
+  val tlb  = Seq.fill(3)(Module(new FastTLB(16)))
   val csr  = Module(new zaqal.backend.csr.CSRFile(hartId))
   val ptw  = Module(new zaqal.backend.mmu.PageTableWalker)
   val amx  = Module(new zaqal.backend.fu.amx.AMXUnit)
@@ -125,12 +132,13 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   lq.io.redirect.robIdx       := io.redirect.robIdx
 
   // ---------------- AGU-TO-CACHE PIPELINE REGISTERS (MEM STAGE 2) ----------------
-  val r_agu_val   = RegInit(VecInit(Seq.fill(3)(false.B)))
-  val r_agu_uop   = Reg(Vec(3, new DecodedMicroOp))
-  val r_agu_vaddr = Reg(Vec(3, UInt(xLen.W)))
-  val r_agu_paddr = Reg(Vec(3, UInt(xLen.W)))
-  val r_agu_src2  = Reg(Vec(3, UInt(xLen.W)))
-  val r_agu_fsrc2 = Reg(Vec(3, UInt(fLen.W)))
+  val r_agu_val     = RegInit(VecInit(Seq.fill(3)(false.B)))
+  val r_agu_uop     = Reg(Vec(3, new DecodedMicroOp))
+  val r_agu_vaddr   = Reg(Vec(3, UInt(xLen.W)))
+  val r_agu_paddr   = Reg(Vec(3, UInt(xLen.W)))
+  val r_agu_tlb_hit = RegInit(VecInit(Seq.fill(3)(true.B)))
+  val r_agu_src2    = Reg(Vec(3, UInt(xLen.W)))
+  val r_agu_fsrc2   = Reg(Vec(3, UInt(fLen.W)))
 
   // Multi-cycle Dividers tracking
   val div_rd_latch = RegInit(VecInit(Seq.fill(2)(0.U(phyRegIdxWidth.W))))
@@ -457,7 +465,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val wb_ld_data = Wire(Vec(2, UInt(xLen.W)))
 
   for (i <- 0 until 2) {
-    wb_ld_val(i)  := r_agu_val(i) && r_agu_uop(i).pdest =/= 0.U && !r_agu_uop(i).decode.is_fload && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_atomic)
+    wb_ld_val(i)  := r_agu_val(i) && r_agu_tlb_hit(i) && r_agu_uop(i).pdest =/= 0.U && !r_agu_uop(i).decode.is_fload && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_atomic)
     wb_ld_dest(i) := r_agu_uop(i).pdest
     val raw_ld = lsu(i).io.result
     val fused_alu = MuxLookup(r_agu_uop(i).decode.fused_alu_op, raw_ld)(Seq(
@@ -656,6 +664,21 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   io.vec_vl      := csr.io.vec_vl
   io.vec_vtype   := csr.io.vec_vtype
 
+  // ---------------- dTLB MISS / REPLAY / FAULT WIRES ----------------
+  val translation_enabled = (csr.io.satp_mode === 8.U) && (csr.io.priv_mode =/= zaqal.backend.csr.PrivMode.M)
+  io.translation_enabled := translation_enabled
+  io.priv_mode           := csr.io.priv_mode
+
+  val dtlb_fault_fire       = WireDefault(false.B)
+  val dtlb_replay_fire      = WireDefault(false.B)
+  val dtlb_miss_pc_wire     = WireDefault(0.U(xLen.W))
+  val dtlb_miss_vaddr_wire  = WireDefault(0.U(xLen.W))
+  val dtlb_miss_epoch_wire  = WireDefault(false.B)
+  val dtlb_miss_snap_wire   = WireDefault(0.U(log2Up(renameSnapshotNum).W))
+  val dtlb_miss_ftq_wire    = WireDefault(0.U.asTypeOf(chiselTypeOf(io.redirect.ftqPtr)))
+  val dtlb_miss_robIdx_wire = WireDefault(0.U(log2Up(128).W))
+  val dtlb_fault_cause_wire = WireDefault(0.U(6.W))
+
   // ---------------- PMP & PMA ACCESS PROTECTION ----------------
   val is_store_agu = Wire(Vec(3, Bool()))
   val is_load_agu  = Wire(Vec(3, Bool()))
@@ -667,8 +690,8 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   for (i <- 0 until 3) {
     val is_amo_agu = r_agu_uop(i).decode.is_amo_w || r_agu_uop(i).decode.is_amo_d
     val is_sc_agu  = r_agu_uop(i).decode.is_sc
-    is_store_agu(i) := r_agu_val(i) && (r_agu_uop(i).decode.is_store || r_agu_uop(i).decode.is_fstore || is_amo_agu || is_sc_agu)
-    is_load_agu(i)  := r_agu_val(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload || r_agu_uop(i).decode.is_lr)
+    is_store_agu(i) := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_store || r_agu_uop(i).decode.is_fstore || is_amo_agu || is_sc_agu)
+    is_load_agu(i)  := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload || r_agu_uop(i).decode.is_lr)
 
 
     pmp_mem_checker(i).io.addr        := r_agu_paddr(i)
@@ -705,34 +728,41 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val has_sret   = VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_sret)).asUInt.orR
   val sret_lane  = PriorityEncoder(VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_sret)))
 
+  val int_exc_type = VecInit(exe_uop_raw_int.map(_.exception_type))
+  val has_ifault   = VecInit((0 until 4).map(i => exe_val_int(i) && (int_exc_type(i) =/= 0.U))).asUInt.orR
+  val ifault_lane  = PriorityEncoder(VecInit((0 until 4).map(i => exe_val_int(i) && (int_exc_type(i) =/= 0.U))))
+  val ifault_cause = Mux(int_exc_type(ifault_lane) === 1.U, 12.U, 1.U)
+
   val is_ecall      = has_ecall
   val is_ebreak     = has_ebreak
   val is_mret       = has_mret
   val is_sret       = has_sret
   val is_sfence_vma = exe_val_int(0) && exe_dec_int(0).is_sfence_vma
   val is_illegal    = has_csr && csr.io.is_illegal
-  val is_int_trap   = is_ecall || is_ebreak || is_illegal
+  val is_int_trap   = has_ifault || is_ecall || is_ebreak || is_illegal
 
-  val sys_lane = Mux(has_ebreak, ebreak_lane,
+  val sys_lane = Mux(has_ifault, ifault_lane,
+                 Mux(has_ebreak, ebreak_lane,
                  Mux(has_ecall,  ecall_lane,
                  Mux(has_mret,   mret_lane,
-                 Mux(has_sret,   sret_lane, csr_lane))))
+                 Mux(has_sret,   sret_lane, csr_lane)))))
 
   val ecall_cause = Mux(csr.io.priv_mode === zaqal.backend.csr.PrivMode.U, 8.U,
                     Mux(csr.io.priv_mode === zaqal.backend.csr.PrivMode.S, 9.U, 11.U))
-  val int_trap_cause = Mux(is_illegal, 2.U, Mux(is_ebreak, 3.U, ecall_cause))
+  val int_trap_cause = Mux(has_ifault, ifault_cause, Mux(is_illegal, 2.U, Mux(is_ebreak, 3.U, ecall_cause)))
   val mem_trap_cause = Mux(is_store_pmp_fault, 7.U, 5.U) // 7: Store Access Fault, 5: Load Access Fault
 
   val trap_cause  = Mux(is_async_interrupt, csr.io.interrupt_cause,
-                    Mux(is_int_trap, int_trap_cause, mem_trap_cause))
-  val trap_valid  = is_async_interrupt || is_int_trap || is_mem_fault
+                    Mux(is_int_trap, int_trap_cause,
+                    Mux(is_mem_fault, mem_trap_cause, dtlb_fault_cause_wire)))
+  val trap_valid  = is_async_interrupt || is_int_trap || is_mem_fault || dtlb_fault_fire
 
-  val mem_fault_pc    = r_agu_uop(fault_mem_idx).uop.pc
-  val mem_fault_paddr = r_agu_paddr(fault_mem_idx)
-  val mem_fault_epoch = r_agu_uop(fault_mem_idx).uop.epoch
-  val mem_fault_snap  = r_agu_uop(fault_mem_idx).snapshotIdx
-  val mem_fault_ftq   = r_agu_uop(fault_mem_idx).uop.ftqPtr
-  val mem_fault_rob   = r_agu_uop(fault_mem_idx).robIdx
+  val mem_fault_pc    = Mux(is_mem_fault, r_agu_uop(fault_mem_idx).uop.pc, dtlb_miss_pc_wire)
+  val mem_fault_paddr = Mux(is_mem_fault, r_agu_paddr(fault_mem_idx), dtlb_miss_vaddr_wire)
+  val mem_fault_epoch = Mux(is_mem_fault, r_agu_uop(fault_mem_idx).uop.epoch, dtlb_miss_epoch_wire)
+  val mem_fault_snap  = Mux(is_mem_fault, r_agu_uop(fault_mem_idx).snapshotIdx, dtlb_miss_snap_wire)
+  val mem_fault_ftq   = Mux(is_mem_fault, r_agu_uop(fault_mem_idx).uop.ftqPtr, dtlb_miss_ftq_wire)
+  val mem_fault_rob   = Mux(is_mem_fault, r_agu_uop(fault_mem_idx).robIdx, dtlb_miss_robIdx_wire)
 
   val int_csr_addr = VecInit(exe_dec_int.map(_.csr_addr))
   val int_csr_cmd  = VecInit(exe_dec_int.map(_.csr_cmd))
@@ -758,7 +788,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
                           Mux(is_int_trap, int_pc(sys_lane), mem_fault_pc))
   csr.io.trap_in.cause := trap_cause
   csr.io.trap_in.tval  := Mux(is_async_interrupt, 0.U,
-                          Mux(is_int_trap, Mux(is_illegal, int_raw(sys_lane), 0.U), mem_fault_paddr))
+                          Mux(is_int_trap, Mux(has_ifault, int_pc(ifault_lane), Mux(is_illegal, int_raw(sys_lane), 0.U)), mem_fault_paddr))
   csr.io.mret_valid    := is_mret && !is_async_interrupt
   csr.io.sret_valid    := is_sret && !is_async_interrupt
 
@@ -802,7 +832,35 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val r0_valid = exe_val_int(0) && (bru(0).io.exc_valid || (bru(0).io.mispredict && io.snptValids(r0_snap)))
   val r1_valid = exe_val_int(1) && (bru(1).io.exc_valid || (bru(1).io.mispredict && io.snptValids(r1_snap)))
 
-  when(r0_valid && r1_valid) {
+  when(dtlb_replay_fire) {
+    io.redirect.valid := true.B
+    io.redirect.target := dtlb_miss_pc_wire
+    io.redirect.epoch  := dtlb_miss_epoch_wire
+    io.redirect.is_exception := true.B
+    io.redirect.exc_cause    := 0.U
+    io.redirect.snapshotIdx  := dtlb_miss_snap_wire
+    io.redirect.pc           := dtlb_miss_pc_wire
+    io.redirect.taken        := false.B
+    io.redirect.is_cfi       := false.B
+    io.redirect.is_jal       := false.B
+    io.redirect.is_jalr      := false.B
+    io.redirect.ftqPtr       := dtlb_miss_ftq_wire
+    io.redirect.robIdx       := dtlb_miss_robIdx_wire
+  } .elsewhen(dtlb_fault_fire) {
+    io.redirect.valid := true.B
+    io.redirect.target := csr.io.trap_target
+    io.redirect.epoch  := dtlb_miss_epoch_wire
+    io.redirect.is_exception := true.B
+    io.redirect.exc_cause    := dtlb_fault_cause_wire
+    io.redirect.snapshotIdx  := dtlb_miss_snap_wire
+    io.redirect.pc           := dtlb_miss_pc_wire
+    io.redirect.taken        := false.B
+    io.redirect.is_cfi       := false.B
+    io.redirect.is_jal       := false.B
+    io.redirect.is_jalr      := false.B
+    io.redirect.ftqPtr       := dtlb_miss_ftq_wire
+    io.redirect.robIdx       := dtlb_miss_robIdx_wire
+  } .elsewhen(r0_valid && r1_valid) {
     io.redirect.valid := true.B
     io.redirect.target := Mux(lane0_is_older, bru(0).io.target, bru(1).io.target)
     io.redirect.epoch  := Mux(lane0_is_older, exe_uop_raw_int(0).epoch, exe_uop_raw_int(1).epoch)
@@ -939,6 +997,9 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     io.redirect.robIdx       := exe_uop_int(0).robIdx
   }
 
+  val tlb_flush_signal = is_sfence_vma || csr.io.flush_pipe
+  io.tlb_flush := tlb_flush_signal
+
   // Non-Flushing BPU Update
   val update0_valid = exe_val_int(0) && (exe_dec_int(0).is_branch || exe_dec_int(0).is_jal || exe_dec_int(0).is_jalr) && !r0_valid
   val update1_valid = exe_val_int(1) && (exe_dec_int(1).is_branch || exe_dec_int(1).is_jal || exe_dec_int(1).is_jalr) && !r1_valid
@@ -1070,15 +1131,16 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     } .otherwise {
       r_agu_val(i) := next_r_val
     }
-    r_agu_uop(i)   := exe_uop_mem(i)
-    r_agu_vaddr(i) := agu_vaddr
-    r_agu_paddr(i) := tlb(i).io.paddr
-    r_agu_src2(i)  := src_mem_2(i)
-    r_agu_fsrc2(i) := fsrc_mem_2(i)
+    r_agu_uop(i)     := exe_uop_mem(i)
+    r_agu_vaddr(i)   := agu_vaddr
+    r_agu_paddr(i)   := Mux(translation_enabled, tlb(i).io.paddr, agu_vaddr)
+    r_agu_tlb_hit(i) := !translation_enabled || tlb(i).io.hit
+    r_agu_src2(i)    := src_mem_2(i)
+    r_agu_fsrc2(i)   := fsrc_mem_2(i)
 
   }
 
-  // ---------------- PAGE TABLE WALKER (PTW) CONNECTIONS ----------------
+  // ---------------- PAGE TABLE WALKER (PTW) CONNECTIONS & ARBITER ----------------
   ptw.io.satp_mode   := csr.io.satp_mode
   ptw.io.satp_asid   := csr.io.satp_asid
   ptw.io.satp_ppn    := csr.io.satp_ppn
@@ -1087,7 +1149,8 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   ptw.io.priv_mode   := csr.io.priv_mode
   ptw.io.pmpcfg      := csr.io.pmpcfg_out
   ptw.io.pmpaddr     := csr.io.pmpaddr_out
-  ptw.io.flush       := (io.redirect.valid && (io.redirect.is_exception || csr.io.flush_pipe)) || is_sfence_vma
+  val ptw_flush_cond = (io.redirect.valid && io.redirect.is_exception && !dtlb_replay_fire) || csr.io.flush_pipe || is_sfence_vma
+  ptw.io.flush       := ptw_flush_cond
 
   // PTW Memory access directly backed by DataMem
   dmem.io.ptw_raddr     := ptw.io.mem_req.bits
@@ -1095,19 +1158,173 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   ptw.io.mem_resp.valid := RegNext(ptw.io.mem_req.valid, false.B)
   ptw.io.mem_resp.bits  := RegNext(dmem.io.ptw_rdata, 0.U)
 
-  // PTW Request from LSU Miss on Lane 0
-  val tlb_miss_lane0 = r_agu_val(0) && !tlb(0).io.hit && (csr.io.satp_mode === 8.U)
-  ptw.io.req.valid            := tlb_miss_lane0
-  ptw.io.req.bits.vaddr       := r_agu_vaddr(0)
-  ptw.io.req.bits.access_type := Mux(r_agu_uop(0).decode.is_store, zaqal.backend.mmu.PTWAccessType.STORE, zaqal.backend.mmu.PTWAccessType.LOAD)
-  ptw.io.req.bits.priv_mode   := csr.io.priv_mode
+  // dTLB Miss State Machine
+  val s_DTLB_IDLE :: s_DTLB_WAIT_PTW :: s_DTLB_REPLAY :: s_DTLB_FAULT :: Nil = Enum(4)
+  val dtlb_state         = RegInit(s_DTLB_IDLE)
+  val dtlb_req_sent      = RegInit(false.B)
+  val dtlb_miss_vaddr    = RegInit(0.U(xLen.W))
+  val dtlb_miss_is_store = RegInit(false.B)
+  val dtlb_miss_robIdx   = RegInit(0.U(log2Up(128).W))
+  val dtlb_miss_pc       = RegInit(0.U(xLen.W))
+  val dtlb_miss_epoch    = RegInit(false.B)
+  val dtlb_miss_snap     = RegInit(0.U(log2Up(renameSnapshotNum).W))
+  val dtlb_miss_ftq      = RegInit(0.U.asTypeOf(chiselTypeOf(io.redirect.ftqPtr)))
+  val dtlb_fault_cause   = RegInit(0.U(6.W))
 
-  // FastTLB Refill from PTW
+  val dtlb_miss_is_st = Wire(Vec(3, Bool()))
+  val dtlb_miss_vec   = Wire(Vec(3, Bool()))
   for (i <- 0 until 3) {
-    tlb(i).io.refill.valid    := ptw.io.resp.valid && !ptw.io.resp.bits.page_fault && !ptw.io.resp.bits.access_fault
+    val is_amo_i = r_agu_uop(i).decode.is_amo_w || r_agu_uop(i).decode.is_amo_d
+    val is_sc_i  = r_agu_uop(i).decode.is_sc
+    val is_st_i  = r_agu_uop(i).decode.is_store || r_agu_uop(i).decode.is_fstore || is_amo_i || is_sc_i
+    val is_ld_i  = r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload || r_agu_uop(i).decode.is_lr
+    dtlb_miss_is_st(i) := is_st_i
+    dtlb_miss_vec(i)   := r_agu_val(i) && (is_st_i || is_ld_i) && !r_agu_tlb_hit(i)
+  }
+
+  def dtlbRobDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + 128.U - io.robDeqPtr)
+  val dtlb_0_older_1 = !dtlb_miss_vec(1) || (dtlb_miss_vec(0) && (dtlbRobDist(r_agu_uop(0).robIdx) <= dtlbRobDist(r_agu_uop(1).robIdx)))
+  val cand_01_lane   = Mux(dtlb_0_older_1, 0.U(2.W), 1.U(2.W))
+  val cand_01_valid  = dtlb_miss_vec(0) || dtlb_miss_vec(1)
+  val oldest_miss_lane = Mux(!dtlb_miss_vec(2), cand_01_lane,
+                         Mux(!cand_01_valid, 2.U(2.W),
+                         Mux(dtlbRobDist(r_agu_uop(cand_01_lane).robIdx) <= dtlbRobDist(r_agu_uop(2).robIdx), cand_01_lane, 2.U(2.W))))
+
+  // PTW 2-Client Arbiter: 0 = idle, 1 = dTLB, 2 = iTLB
+  val ptw_busy   = RegInit(false.B)
+  val ptw_client = RegInit(0.U(2.W))
+
+  val dtlb_wants_ptw = (dtlb_state === s_DTLB_WAIT_PTW) && !dtlb_req_sent
+  ptw.io.req.valid            := !ptw_busy && (dtlb_wants_ptw || io.itlb_ptw_req.valid)
+  ptw.io.req.bits.vaddr       := Mux(dtlb_wants_ptw, dtlb_miss_vaddr, io.itlb_ptw_req.bits.vaddr)
+  ptw.io.req.bits.access_type := Mux(dtlb_wants_ptw,
+    Mux(dtlb_miss_is_store, zaqal.backend.mmu.PTWAccessType.STORE, zaqal.backend.mmu.PTWAccessType.LOAD),
+    io.itlb_ptw_req.bits.access_type)
+  ptw.io.req.bits.priv_mode   := Mux(dtlb_wants_ptw, csr.io.priv_mode, io.itlb_ptw_req.bits.priv_mode)
+  io.itlb_ptw_req.ready       := !ptw_busy && !dtlb_wants_ptw && ptw.io.req.ready
+
+  io.itlb_ptw_resp.valid             := ptw.io.resp.valid && (ptw_client === 2.U) && !ptw_flush_cond
+  io.itlb_ptw_resp.bits.vaddr        := ptw.io.resp.bits.vaddr
+  io.itlb_ptw_resp.bits.paddr        := ptw.io.resp.bits.paddr
+  io.itlb_ptw_resp.bits.pte          := ptw.io.resp.bits.pte
+  io.itlb_ptw_resp.bits.level        := ptw.io.resp.bits.level
+  io.itlb_ptw_resp.bits.page_fault   := ptw.io.resp.bits.page_fault
+  io.itlb_ptw_resp.bits.access_fault := ptw.io.resp.bits.access_fault
+  io.itlb_ptw_resp.bits.fault_cause  := ptw.io.resp.bits.fault_cause
+
+  when(ptw_flush_cond) {
+    ptw_busy      := false.B
+    ptw_client    := 0.U
+    dtlb_req_sent := false.B
+  } .elsewhen(ptw.io.req.fire) {
+    ptw_busy   := true.B
+    ptw_client := Mux(dtlb_wants_ptw, 1.U, 2.U)
+    when(dtlb_wants_ptw) {
+      dtlb_req_sent := true.B
+    }
+  } .elsewhen(ptw.io.resp.valid) {
+    ptw_busy   := false.B
+    ptw_client := 0.U
+    when(ptw_client === 1.U) {
+      dtlb_req_sent := false.B
+    }
+  }
+
+  // dTLB Miss State Transitions & ROB-Head Replay/Fault Firing
+  dtlb_miss_pc_wire     := dtlb_miss_pc
+  dtlb_miss_vaddr_wire  := dtlb_miss_vaddr
+  dtlb_miss_epoch_wire  := dtlb_miss_epoch
+  dtlb_miss_snap_wire   := dtlb_miss_snap
+  dtlb_miss_ftq_wire    := dtlb_miss_ftq
+  dtlb_miss_robIdx_wire := dtlb_miss_robIdx
+  dtlb_fault_cause_wire := dtlb_fault_cause
+
+  val dtlb_at_rob_head = dtlb_miss_robIdx === io.robDeqPtr
+  dtlb_replay_fire := (dtlb_state === s_DTLB_REPLAY) && dtlb_at_rob_head
+  dtlb_fault_fire  := (dtlb_state === s_DTLB_FAULT) && dtlb_at_rob_head
+
+  val dtlb_flushed_by_older = io.redirect.valid && (io.redirect.is_exception || is_younger_than_redirect(dtlb_miss_robIdx))
+
+  val older_miss_valid    = RegInit(false.B)
+  val older_miss_vaddr    = RegInit(0.U(xLen.W))
+  val older_miss_is_store = RegInit(false.B)
+  val older_miss_robIdx   = RegInit(0.U(log2Up(128).W))
+  val older_miss_pc       = RegInit(0.U(xLen.W))
+  val older_miss_epoch    = RegInit(false.B)
+  val older_miss_snap     = RegInit(0.U(log2Up(renameSnapshotNum).W))
+  val older_miss_ftq      = RegInit(0.U.asTypeOf(chiselTypeOf(io.redirect.ftqPtr)))
+
+  val cand_rob             = r_agu_uop(oldest_miss_lane).robIdx
+  val cand_flushed         = io.redirect.valid && (io.redirect.is_exception || is_younger_than_redirect(cand_rob))
+  val cand_valid           = dtlb_miss_vec.asUInt.orR && !cand_flushed
+  val cand_older_than_curr = cand_valid && (dtlbRobDist(cand_rob) < dtlbRobDist(dtlb_miss_robIdx))
+
+  when(dtlb_state === s_DTLB_IDLE) {
+    older_miss_valid := false.B
+    when(cand_valid) {
+      dtlb_miss_vaddr    := r_agu_vaddr(oldest_miss_lane)
+      dtlb_miss_is_store := dtlb_miss_is_st(oldest_miss_lane)
+      dtlb_miss_robIdx   := cand_rob
+      dtlb_miss_pc       := r_agu_uop(oldest_miss_lane).uop.pc
+      dtlb_miss_epoch    := r_agu_uop(oldest_miss_lane).uop.epoch
+      dtlb_miss_snap     := r_agu_uop(oldest_miss_lane).snapshotIdx
+      dtlb_miss_ftq      := r_agu_uop(oldest_miss_lane).uop.ftqPtr
+      dtlb_state         := s_DTLB_WAIT_PTW
+    }
+  } .elsewhen(dtlb_flushed_by_older || dtlb_replay_fire || dtlb_fault_fire) {
+    older_miss_valid := false.B
+    dtlb_state       := s_DTLB_IDLE
+  } .elsewhen((dtlb_state === s_DTLB_REPLAY || dtlb_state === s_DTLB_FAULT) && cand_older_than_curr) {
+    older_miss_valid   := false.B
+    dtlb_miss_vaddr    := r_agu_vaddr(oldest_miss_lane)
+    dtlb_miss_is_store := dtlb_miss_is_st(oldest_miss_lane)
+    dtlb_miss_robIdx   := cand_rob
+    dtlb_miss_pc       := r_agu_uop(oldest_miss_lane).uop.pc
+    dtlb_miss_epoch    := r_agu_uop(oldest_miss_lane).uop.epoch
+    dtlb_miss_snap     := r_agu_uop(oldest_miss_lane).snapshotIdx
+    dtlb_miss_ftq      := r_agu_uop(oldest_miss_lane).uop.ftqPtr
+    dtlb_state         := s_DTLB_WAIT_PTW
+  } .elsewhen(dtlb_state === s_DTLB_WAIT_PTW) {
+    val older_flushed = older_miss_valid && io.redirect.valid && (io.redirect.is_exception || is_younger_than_redirect(older_miss_robIdx))
+    when(older_flushed) {
+      older_miss_valid := false.B
+    }
+    when(cand_older_than_curr && (!older_miss_valid || older_flushed || (dtlbRobDist(cand_rob) < dtlbRobDist(older_miss_robIdx)))) {
+      older_miss_valid    := true.B
+      older_miss_vaddr    := r_agu_vaddr(oldest_miss_lane)
+      older_miss_is_store := dtlb_miss_is_st(oldest_miss_lane)
+      older_miss_robIdx   := cand_rob
+      older_miss_pc       := r_agu_uop(oldest_miss_lane).uop.pc
+      older_miss_epoch    := r_agu_uop(oldest_miss_lane).uop.epoch
+      older_miss_snap     := r_agu_uop(oldest_miss_lane).snapshotIdx
+      older_miss_ftq      := r_agu_uop(oldest_miss_lane).uop.ftqPtr
+    }
+    when(ptw.io.resp.valid && ptw_client === 1.U) {
+      when(older_miss_valid && !older_flushed) {
+        dtlb_miss_vaddr    := older_miss_vaddr
+        dtlb_miss_is_store := older_miss_is_store
+        dtlb_miss_robIdx   := older_miss_robIdx
+        dtlb_miss_pc       := older_miss_pc
+        dtlb_miss_epoch    := older_miss_epoch
+        dtlb_miss_snap     := older_miss_snap
+        dtlb_miss_ftq      := older_miss_ftq
+        older_miss_valid   := false.B
+        dtlb_state         := s_DTLB_WAIT_PTW
+      } .elsewhen(ptw.io.resp.bits.page_fault || ptw.io.resp.bits.access_fault) {
+        dtlb_fault_cause := ptw.io.resp.bits.fault_cause
+        dtlb_state       := s_DTLB_FAULT
+      } .otherwise {
+        dtlb_state       := s_DTLB_REPLAY
+      }
+    }
+  }
+
+  // FastTLB Refill from PTW (dTLB client only)
+  for (i <- 0 until 3) {
+    tlb(i).io.refill.valid    := ptw.io.resp.valid && (ptw_client === 1.U) && !ptw_flush_cond && !ptw.io.resp.bits.page_fault && !ptw.io.resp.bits.access_fault
     tlb(i).io.refill.bits.vpn := ptw.io.resp.bits.vaddr(xLen - 1, 12)
     tlb(i).io.refill.bits.ppn := ptw.io.resp.bits.paddr(xLen - 1, 12)
-    tlb(i).io.flush           := (io.redirect.valid && (io.redirect.is_exception || csr.io.flush_pipe)) || is_sfence_vma
+    tlb(i).io.flush           := tlb_flush_signal
   }
 
   for (i <- 0 until 3) {
@@ -1130,12 +1347,12 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
       (r_agu_uop(i).decode.is_ld || r_agu_uop(i).decode.is_fld) -> ("h00ff".U(16.W) << lsu(i).io.mem_addr(2, 0))
     ))
 
-    sq.io.stlf_query(i).valid  := r_agu_val(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload)
+    sq.io.stlf_query(i).valid  := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload)
     sq.io.stlf_query(i).robIdx := r_agu_uop(i).robIdx
     sq.io.stlf_query(i).paddr  := lsu(i).io.mem_addr
     sq.io.stlf_query(i).mask   := ld_mask
 
-    lq.io.exec_update(i).valid  := r_agu_val(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload)
+    lq.io.exec_update(i).valid  := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload)
     lq.io.exec_update(i).robIdx := r_agu_uop(i).robIdx
     lq.io.exec_update(i).paddr  := lsu(i).io.mem_addr
     lq.io.exec_update(i).mask   := ld_mask
@@ -1153,7 +1370,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
     // Writeback to PRF / Write-back Staging (Port 4 for LSU 0, Port 5 for LSU 1)
     val is_this_ld_fault = load_pmp_fault(i)
-    when(r_agu_val(i) && r_agu_uop(i).pdest =/= 0.U && !is_this_ld_fault) {
+    when(r_agu_val(i) && r_agu_tlb_hit(i) && r_agu_uop(i).pdest =/= 0.U && !is_this_ld_fault) {
       when(r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_atomic) {
         when(!r_agu_uop(i).decode.is_fload) {
           next_regFile_wen(4 + i)   := true.B
@@ -1268,8 +1485,8 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     amx_inflight := false.B
   }
 
-  val load_req_0 = r_agu_val(0) && (r_agu_uop(0).decode.is_load || r_agu_uop(0).decode.is_fload) && !sq.io.stlf_resp(0).hit
-  val load_req_1 = r_agu_val(1) && (r_agu_uop(1).decode.is_load || r_agu_uop(1).decode.is_fload) && !sq.io.stlf_resp(1).hit
+  val load_req_0 = r_agu_val(0) && r_agu_tlb_hit(0) && (r_agu_uop(0).decode.is_load || r_agu_uop(0).decode.is_fload) && !sq.io.stlf_resp(0).hit
+  val load_req_1 = r_agu_val(1) && r_agu_tlb_hit(1) && (r_agu_uop(1).decode.is_load || r_agu_uop(1).decode.is_fload) && !sq.io.stlf_resp(1).hit
   val has_load_req = load_req_0 || load_req_1
   val chosen_load_addr = Mux(load_req_0, lsu(0).io.mem_addr, lsu(1).io.mem_addr)
   val chosen_load_pdest = Mux(load_req_0, r_agu_uop(0).pdest, r_agu_uop(1).pdest)
@@ -1297,7 +1514,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   }
   io.dcache_resp.ready := true.B
 
-  io.pf_train.valid := r_agu_val(0) && (r_agu_uop(0).decode.is_load || r_agu_uop(0).decode.is_fload)
+  io.pf_train.valid := r_agu_val(0) && r_agu_tlb_hit(0) && (r_agu_uop(0).decode.is_load || r_agu_uop(0).decode.is_fload)
   io.pf_train.bits.pc := r_agu_uop(0).uop.pc
   io.pf_train.bits.addr := lsu(0).io.mem_addr
 
@@ -1446,14 +1663,14 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
   // LSU 0 & 1 (Load pipes, Ports 4, 5)
   for (i <- 0 until 2) {
-    io.exuWriteback(4 + i).valid := r_agu_val(i)
+    io.exuWriteback(4 + i).valid := r_agu_val(i) && r_agu_tlb_hit(i)
     io.exuWriteback(4 + i).bits.robIdx := r_agu_uop(i).robIdx
     io.exuWriteback(4 + i).bits.data := wb_ld_data(i)
     io.exuWriteback(4 + i).bits.exceptionVec := Mux(store_pmp_fault(i), 7.U, Mux(load_pmp_fault(i), 5.U, 0.U))
   }
 
   // LSU 2 (Store pipe, Port 6)
-  io.exuWriteback(6).valid := r_agu_val(2)
+  io.exuWriteback(6).valid := r_agu_val(2) && r_agu_tlb_hit(2)
   io.exuWriteback(6).bits.robIdx := r_agu_uop(2).robIdx
   io.exuWriteback(6).bits.exceptionVec := Mux(store_pmp_fault(2), 7.U, Mux(load_pmp_fault(2), 5.U, 0.U))
 

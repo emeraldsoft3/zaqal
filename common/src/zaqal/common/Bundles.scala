@@ -329,6 +329,7 @@ class MicroOp(implicit val p: Parameters) extends Bundle with HasZaqalParameter 
   val is_predicted_taken = Bool()
   val predicted_target = UInt(xLen.W)
   val epoch    = Bool()
+  val exception_type = UInt(2.W) // 0: none, 1: page fault, 2: access fault
 }
 
 // Decoded MicroOp (Backend Internal)

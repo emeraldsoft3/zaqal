@@ -39,6 +39,13 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     val debug_vec_rat = Output(Vec(32, UInt(phyRegIdxWidth.W)))
     val vec_vl        = Output(UInt(xLen.W))
     val vec_vtype     = Output(UInt(xLen.W))
+
+    // Frontend iTLB & PTW Sharing
+    val translation_enabled = Output(Bool())
+    val priv_mode           = Output(UInt(2.W))
+    val tlb_flush           = Output(Bool())
+    val itlb_ptw_req        = Flipped(Decoupled(new PTWReqBundle))
+    val itlb_ptw_resp       = Valid(new PTWRespBundle)
   })
 
   import zaqal.cache.DCache
@@ -558,6 +565,13 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   io.debug_vregs := exec.io.debug_vregs
   io.vec_vl      := exec.io.vec_vl
   io.vec_vtype   := exec.io.vec_vtype
+
+  // Frontend iTLB & PTW Sharing
+  io.translation_enabled := exec.io.translation_enabled
+  io.priv_mode           := exec.io.priv_mode
+  io.tlb_flush           := exec.io.tlb_flush
+  exec.io.itlb_ptw_req   <> io.itlb_ptw_req
+  io.itlb_ptw_resp       := exec.io.itlb_ptw_resp
   io.debug_vec_rat := rat.io.debug_vec_rat
 
   val dcache = Module(new DCache)

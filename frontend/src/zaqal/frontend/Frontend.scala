@@ -21,6 +21,13 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
     val ftq_read_ptr  = Input(UInt(ftqPtrWidth.W))
     val ftq_read_data = Output(new FetchPacket)
 
+    // Sv39 iTLB & PTW Interface
+    val translation_enabled = Input(Bool())
+    val priv_mode           = Input(UInt(2.W))
+    val tlb_flush           = Input(Bool())
+    val ptw_req             = Decoupled(new PTWReqBundle)
+    val ptw_resp            = Flipped(Valid(new PTWRespBundle))
+
     // Debug ports
     val debug_ftq_valid       = Output(Bool())
     val debug_ftq_flush       = Output(Bool())
@@ -90,15 +97,68 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
 
   val ifu_skid = Module(new SkidBuffer(new FetchPacket))
 
-  // Lock-step Handshake: Fire only if both are ready (or if we hit in uOp cache and ifu_skid is ready)
-  ftq_skid.io.deq.ready := Mux(uop_hit, ifu_skid.io.enq.ready, ifu.io.fetch_req.ready && icache.io.ready)
+  // Sv39 Instruction TLB (16-entry)
+  val itlb = Module(new FastTLB(16))
+  val fetch_vaddr = ftq_skid.io.deq.bits.pc
+  itlb.io.vaddr := fetch_vaddr
+  itlb.io.flush := io.tlb_flush
+  itlb.io.refill.valid    := io.ptw_resp.valid && !io.ptw_resp.bits.page_fault && !io.ptw_resp.bits.access_fault
+  itlb.io.refill.bits.vpn := io.ptw_resp.bits.vaddr(xLen - 1, 12)
+  itlb.io.refill.bits.ppn := io.ptw_resp.bits.paddr(xLen - 1, 12)
+
+  val itlb_miss = io.translation_enabled && ftq_skid.io.deq.valid && !uop_hit && !itlb.io.hit
+  val fetch_paddr = Mux(io.translation_enabled, itlb.io.paddr, fetch_vaddr)
+
+  val itlb_ptw_pending = RegInit(false.B)
+  val itlb_fault_pending = RegInit(0.U(2.W)) // 0: none, 1: page fault, 2: access fault
+  val itlb_fault_now = io.ptw_resp.valid && (io.ptw_resp.bits.page_fault || io.ptw_resp.bits.access_fault)
+  val itlb_fault_type_now = Mux(io.ptw_resp.bits.page_fault, 1.U(2.W), 2.U(2.W))
+  val has_itlb_fault = itlb_miss && !is_valid_redirect && !io.tlb_flush && (itlb_fault_now || (itlb_fault_pending =/= 0.U))
+  val paddr_is_executable = (fetch_paddr < "h00100000".U) || (fetch_paddr >= "h80000000".U && fetch_paddr < "h90000000".U)
+  val has_pma_fault = ftq_skid.io.deq.valid && !uop_hit && !itlb_miss && !paddr_is_executable && !is_valid_redirect && !io.tlb_flush
+  val has_fetch_fault = has_itlb_fault || has_pma_fault
+  val active_fault_type = Mux(has_itlb_fault, Mux(itlb_fault_now, itlb_fault_type_now, itlb_fault_pending), 2.U(2.W))
+
+  when(is_valid_redirect || io.tlb_flush) {
+    itlb_ptw_pending := false.B
+    itlb_fault_pending := 0.U
+  }.otherwise {
+    when(io.ptw_req.fire) {
+      itlb_ptw_pending := true.B
+    }.elsewhen(io.ptw_resp.valid) {
+      itlb_ptw_pending := false.B
+    }
+    when(has_itlb_fault && ifu_skid.io.enq.ready) {
+      itlb_fault_pending := 0.U
+    }.elsewhen(itlb_fault_now && !ifu_skid.io.enq.ready) {
+      itlb_fault_pending := itlb_fault_type_now
+    }
+  }
+
+  io.ptw_req.valid            := itlb_miss && !itlb_ptw_pending && (itlb_fault_pending === 0.U) && !is_valid_redirect && !io.tlb_flush
+  io.ptw_req.bits.vaddr       := fetch_vaddr
+  io.ptw_req.bits.access_type := 0.U // FETCH
+  io.ptw_req.bits.priv_mode   := io.priv_mode
+
+  val fault_packet = WireDefault(0.U.asTypeOf(new FetchPacket))
+  fault_packet.pc(0) := ftq_skid.io.deq.bits.pc
+  fault_packet.instructions(0) := "h00000013".U // NOP
+  fault_packet.pre_decoded(0).expanded_inst := "h00000013".U
+  fault_packet.mask := 1.U
+  fault_packet.exception_type(0) := active_fault_type
+  fault_packet.prediction := ftq_skid.io.deq.bits.prediction
+  fault_packet.ftqPtr := ftq_skid.io.deq.bits.ftqPtr
+  fault_packet.epoch := ftq_skid.io.deq.bits.epoch
+
+  // Lock-step Handshake: Fire only if both are ready (or if we hit in uOp cache or inject fetch fault)
+  ftq_skid.io.deq.ready := Mux(uop_hit || has_fetch_fault, ifu_skid.io.enq.ready, ifu.io.fetch_req.ready && icache.io.ready && !itlb_miss)
   ftq.io.toICache.ready := ftq_skid.io.deq.ready
 
-  ifu.io.fetch_req.valid := ftq_skid.io.deq.valid && icache.io.ready && !uop_hit
+  ifu.io.fetch_req.valid := ftq_skid.io.deq.valid && icache.io.ready && !uop_hit && !itlb_miss && paddr_is_executable && !is_valid_redirect && !io.tlb_flush
   ifu.io.fetch_req.bits  := ftq_skid.io.deq.bits
 
-  icache.io.pc := ftq_skid.io.deq.bits.pc
-  icache.io.req_valid := ftq_skid.io.deq.valid
+  icache.io.pc := fetch_paddr
+  icache.io.req_valid := ftq_skid.io.deq.valid && !uop_hit && !itlb_miss && paddr_is_executable && !is_valid_redirect && !io.tlb_flush
 
   // 3. ICache -> IFU (Instruction Data Path)
   ifu.io.icache_ready := icache.io.ready
@@ -106,9 +166,9 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
   ifu.io.flush        := is_valid_redirect
 
   // 4. IFU -> IBUF (Data Path - Buffered!)
-  ifu_skid.io.enq.valid := ifu.io.toIbuffer.valid || uop_hit
-  ifu_skid.io.enq.bits := Mux(uop_hit, uop_packet, ifu.io.toIbuffer.bits)
-  ifu.io.toIbuffer.ready := ifu_skid.io.enq.ready && !uop_hit
+  ifu_skid.io.enq.valid := ifu.io.toIbuffer.valid || uop_hit || has_fetch_fault
+  ifu_skid.io.enq.bits := Mux(uop_hit, uop_packet, Mux(has_fetch_fault, fault_packet, ifu.io.toIbuffer.bits))
+  ifu.io.toIbuffer.ready := ifu_skid.io.enq.ready && !uop_hit && !has_fetch_fault
 
   ifu_skid.io.flush := is_valid_redirect
   ibuf.io.inst_data <> ifu_skid.io.deq
@@ -116,7 +176,7 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
   // 5. uOp Cache Probe & Update Logic
   uopCache.io.read.req.valid := ftq_skid.io.deq.valid
   uopCache.io.read.req.bits.pc := ftq_skid.io.deq.bits.pc
-  uopCache.io.flush := is_valid_redirect
+  uopCache.io.flush := is_valid_redirect || io.tlb_flush
 
   // Populate uOp Cache on IFU packet dispatch
   uopCache.io.write.req.valid := ifu.io.toIbuffer.valid && !is_valid_redirect

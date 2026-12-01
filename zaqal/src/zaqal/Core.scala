@@ -86,6 +86,13 @@ class Core(val hartId: Int = 0)(implicit val p: Parameters) extends Module with 
   io.tl_d  <> backend.io.tl_d
   
   io.mem <> frontend.io.mem
+
+  // Frontend iTLB & PTW Sharing
+  frontend.io.translation_enabled := backend.io.translation_enabled
+  frontend.io.priv_mode           := backend.io.priv_mode
+  frontend.io.tlb_flush           := backend.io.tlb_flush
+  backend.io.itlb_ptw_req         <> frontend.io.ptw_req
+  frontend.io.ptw_resp            := backend.io.itlb_ptw_resp
   io.uart_tx_valid := backend.io.uart_tx_valid
   io.uart_tx_char  := backend.io.uart_tx_char
   backend.io.plic_ext_irq := io.plic_ext_irq
