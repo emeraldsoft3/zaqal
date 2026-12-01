@@ -7,7 +7,7 @@
     model = "Zaqal 6-Wide Out-of-Order RV64GCV SoC";
 
     chosen {
-        bootargs = "earlycon=uart8250,mmio,0x10000000,115200 console=ttyS0,115200 root=/dev/ram0 rw";
+        bootargs = "earlycon=sbi console=hvc0,115200";
         stdout-path = "/soc/serial@10000000:115200";
     };
 
@@ -35,7 +35,7 @@
 
     memory@80000000 {
         device_type = "memory";
-        reg = <0x0 0x80000000 0x0 0x10000000>; // 256MB DRAM
+        reg = <0x0 0x80000000 0x0 0x04000000>; // 64MB DRAM
     };
 
     soc {

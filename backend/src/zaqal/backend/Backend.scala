@@ -293,6 +293,8 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val rob = Module(new zaqal.backend.rob.Rob(numWb = 14))
   val can_allocate_all = free_lists_can_allocate && !rob.io.robFull && !(has_incoming_cfi && rat.io.isFull)
   intBusyTable.io.flushedPorts <> rob.io.flushed_pdest
+  intBusyTable.io.flush_all    := exec.io.redirect.valid && exec.io.redirect.is_exception
+  fpBusyTable.io.flush_all     := exec.io.redirect.valid && exec.io.redirect.is_exception
   for (i <- 0 until 128) {
     fpBusyTable.io.flushedPorts(i).valid := false.B
     fpBusyTable.io.flushedPorts(i).bits  := 0.U

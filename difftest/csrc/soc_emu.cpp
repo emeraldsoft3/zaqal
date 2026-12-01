@@ -12,7 +12,7 @@
 #include "debug_dump.h"
 
 #define DRAM_BASE 0x80000000ULL
-#define DRAM_WORDS 2097152ULL
+#define DRAM_WORDS 8388608ULL
 
 static uint64_t max_cycles = 1000ULL;
 static const char *image_path = nullptr;

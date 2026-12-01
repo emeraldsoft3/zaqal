@@ -119,6 +119,6 @@ class ZaqalSoCTop(val hartId: Int = 0)(implicit val p: Parameters) extends Modul
   io.spi_cs_n := spi.io.cs_n
 
   // 9. Slave 3: Main Memory Burst RAM Controller
-  val dram = Module(new AXI4RAM(xbarSlaveConfig, memSizeBytes = 16 * 1024 * 1024))
+  val dram = Module(new AXI4RAM(xbarSlaveConfig, memSizeBytes = 64 * 1024 * 1024))
   dram.io.in <> xbar.io.slaves(3)
 }

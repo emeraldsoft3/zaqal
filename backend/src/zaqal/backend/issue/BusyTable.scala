@@ -19,6 +19,8 @@ class BusyTable(val numWakeup: Int = 14, val numFlushed: Int = 128)(implicit val
     val wakeupPorts = Vec(numWakeup, Input(Valid(UInt(phyRegIdxWidth.W))))
     // Flushed instructions in ROB release their busy registers
     val flushedPorts = Vec(numFlushed, Input(Valid(UInt(phyRegIdxWidth.W))))
+    // Full pipeline flush (exception / trap / sfence.vma / csrw satp) clears all busy bits
+    val flush_all = Input(Bool())
   })
 
   // Physical register readiness table. Initialized to true (ready)
@@ -48,6 +50,13 @@ class BusyTable(val numWakeup: Int = 14, val numFlushed: Int = 128)(implicit val
   for (i <- 0 until decodeWidth) {
     when (io.allocPorts(i).valid && io.allocPorts(i).bits =/= 0.U) {
       next_ready_table(io.allocPorts(i).bits) := false.B
+    }
+  }
+
+  // 4. Full pipeline flush releases all speculative busy bits
+  when (io.flush_all) {
+    for (i <- 0 until phyRegs) {
+      next_ready_table(i) := true.B
     }
   }
 

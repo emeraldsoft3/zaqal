@@ -62,8 +62,10 @@ class PMPChecker(numEntries: Int = 16)(implicit val p: Parameters) extends Modul
     // ...01 -> 16-byte block
     // ...011 -> 32-byte block
     val is_napot = cfg.a === PMPMode.NAPOT
+    val all_ones = cur_addr.andR
     val trailing_ones = PriorityEncoder(~cur_addr)
-    val napot_mask = ~(((1.U << (trailing_ones + 3.U)) - 1.U).asUInt)
+    val shift_amt = trailing_ones +& 3.U
+    val napot_mask = Mux(all_ones || shift_amt >= xLen.U, 0.U(xLen.W), ~(((1.U(xLen.W) << shift_amt) - 1.U)(xLen - 1, 0)))
     val napot_match = ((io.addr & napot_mask) === ((cur_addr << 2) & napot_mask))
 
     matches(i) := (cfg.a =/= PMPMode.OFF) && Mux(is_tor, tor_match,
