@@ -136,6 +136,8 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
     // Hardware Interrupt Lines (CLINT & PLIC - Day 17-20)
     val clint_mtip   = Output(Bool())
     val clint_msip   = Output(Bool())
+    val clint_mtime  = Output(UInt(64.W))
+    val wfi_active   = Input(Bool())
     val plic_meip    = Output(Bool())
     val plic_seip    = Output(Bool())
     val plic_ext_irq = Input(UInt(32.W))
@@ -148,10 +150,12 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
   val plic  = Module(new PLIC(32))
 
   plic.io.external_sources := io.plic_ext_irq
-  io.clint_mtip := clint.io.mtip
-  io.clint_msip := clint.io.msip
-  io.plic_meip  := plic.io.meip
-  io.plic_seip  := plic.io.seip
+  clint.io.wfi_active := io.wfi_active
+  io.clint_mtip  := clint.io.mtip
+  io.clint_msip  := clint.io.msip
+  io.clint_mtime := clint.io.mtime
+  io.plic_meip   := plic.io.meip
+  io.plic_seip   := plic.io.seip
 
   clint.io.wen   := io.wen
   clint.io.waddr := io.addr

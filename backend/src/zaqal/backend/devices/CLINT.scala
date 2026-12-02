@@ -29,7 +29,8 @@ class CLINTIO(implicit val p: Parameters) extends Bundle with HasZaqalParameter 
   val mtip  = Output(Bool())
 
   // Continuous cycle counter output
-  val mtime = Output(UInt(64.W))
+  val mtime      = Output(UInt(64.W))
+  val wfi_active = Input(Bool())
 }
 
 class CLINT(implicit val p: Parameters) extends Module with HasZaqalParameter {
@@ -40,8 +41,12 @@ class CLINT(implicit val p: Parameters) extends Module with HasZaqalParameter {
   val r_mtimecmp = RegInit(~0.U(64.W)) // Initialized to max value to prevent spurious timer interrupt on boot
   val r_mtime    = RegInit(0.U(64.W))
 
-  // mtime increments every processor cycle
-  r_mtime := r_mtime + 1.U
+  // mtime increments every processor cycle, or fast-forwards to mtimecmp on WFI
+  when(io.wfi_active && (r_mtime < r_mtimecmp) && (r_mtimecmp =/= ~0.U(64.W))) {
+    r_mtime := r_mtimecmp
+  } .otherwise {
+    r_mtime := r_mtime + 1.U
+  }
   io.mtime := r_mtime
 
   // Interrupt conditions
@@ -53,17 +58,22 @@ class CLINT(implicit val p: Parameters) extends Module with HasZaqalParameter {
   val w_offset = io.waddr(15, 0)
   val w_lane   = io.waddr(3)
   val w_val64  = Mux(w_lane, io.wdata(127, 64), io.wdata(63, 0))
+  val w_mask64 = Mux(w_lane, io.wmask(15, 8), io.wmask(7, 0))
+
+  def mergeBytes64(oldVal: UInt, newVal: UInt, byteMask: UInt): UInt = {
+    Cat((0 until 8).reverse.map(b => Mux(byteMask(b), newVal(8 * b + 7, 8 * b), oldVal(8 * b + 7, 8 * b))))
+  }
 
   when(is_clint_write) {
     when(w_offset === "h0000".U) {
-      r_msip := w_val64(31, 0)
-      printf(p"[CLINT WRITE] msip := ${Hexadecimal(w_val64(31, 0))}\n")
+      r_msip := mergeBytes64(Cat(0.U(32.W), r_msip), w_val64, w_mask64)(31, 0)
+      // printf(p"[CLINT WRITE] msip := ${Hexadecimal(w_val64(31, 0))}\n")
     } .elsewhen(w_offset >= "h4000".U && w_offset <= "h4007".U) {
-      r_mtimecmp := w_val64
-      printf(p"[CLINT WRITE] mtimecmp := ${Hexadecimal(w_val64)} (mtime=${Hexadecimal(r_mtime)})\n")
+      r_mtimecmp := mergeBytes64(r_mtimecmp, w_val64, w_mask64)
+      // printf(p"[CLINT WRITE] mtimecmp := ${Hexadecimal(w_val64)} (mtime=${Hexadecimal(r_mtime)})\n")
     } .elsewhen(w_offset >= "hBFF8".U && w_offset <= "hBFFF".U) {
-      r_mtime := w_val64
-      printf(p"[CLINT WRITE] mtime := ${Hexadecimal(w_val64)}\n")
+      r_mtime := mergeBytes64(r_mtime, w_val64, w_mask64)
+      // printf(p"[CLINT WRITE] mtime := ${Hexadecimal(w_val64)}\n")
     }
   }
 

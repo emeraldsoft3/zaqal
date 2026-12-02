@@ -1518,9 +1518,23 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   io.uart_tx_char  := dmem.io.uart_tx_char
 
   // CLINT & PLIC Interrupt Notification Wiring (Day 17-20)
+  val wfi_stalled   = RegInit(false.B)
+  val wfi_robIdx    = RegInit(0.U(log2Up(128).W))
+  val wfi_flushed   = io.redirect.valid && (io.redirect.is_exception || is_younger_than_redirect(wfi_robIdx))
+  val wfi_wake_fire = WireDefault(false.B)
+  val wfi_start     = exe_val_int(0) && exe_dec_int(0).is_wfi && !exe_int_is_flushed(0) && !is_async_interrupt && !csr.io.wfi_wake
+  when(wfi_flushed || wfi_wake_fire) {
+    wfi_stalled := false.B
+  } .elsewhen(wfi_start) {
+    wfi_stalled := true.B
+    wfi_robIdx  := exe_uop_int(0).robIdx
+  }
+
   dmem.io.plic_ext_irq := io.plic_ext_irq
+  dmem.io.wfi_active   := wfi_stalled && !csr.io.wfi_wake
   csr.io.clint_mtip    := dmem.io.clint_mtip
   csr.io.clint_msip    := dmem.io.clint_msip
+  csr.io.clint_mtime   := dmem.io.clint_mtime
   csr.io.plic_meip     := dmem.io.plic_meip
   csr.io.plic_seip     := dmem.io.plic_seip
   io.clint_mtip        := dmem.io.clint_mtip
@@ -1725,10 +1739,13 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
     val is_amx_multi = if (i == 0) is_amx_multi0 else false.B
     val is_vec_multi = if (i == 0) is_vec_multi0 else false.B
-    val wb_val_int = exe_val_int(i) && (int_exc_type(i) === 0.U) && !exe_int_is_flushed(i) && !is_div && !is_mul && !is_amx_multi && !is_vec_multi && (if (i == 0) !is_async_interrupt else true.B)
+    val wb_val_int = exe_val_int(i) && (int_exc_type(i) === 0.U) && !exe_int_is_flushed(i) && !is_div && !is_mul && !is_amx_multi && !is_vec_multi && (if (i == 0) (!is_async_interrupt && !(exe_dec_int(0).is_wfi && !csr.io.wfi_wake)) else true.B)
+    if (i == 0) {
+      wfi_wake_fire := wfi_stalled && !wfi_flushed && csr.io.wfi_wake && !wb_val_int && !(amx.io.done && amx_inflight) && !(vlsu.io.done && vec_inflight)
+    }
 
-    io.exuWriteback(i).valid := (if (i == 0) (wb_val_int || (amx.io.done && amx_inflight) || (vlsu.io.done && vec_inflight)) else wb_val_int)
-    io.exuWriteback(i).bits.robIdx := (if (i == 0) Mux(vlsu.io.done && vec_inflight, vec_rob_idx, Mux(amx.io.done && amx_inflight, amx_rob_idx, exe_uop_int(i).robIdx)) else exe_uop_int(i).robIdx)
+    io.exuWriteback(i).valid := (if (i == 0) (wb_val_int || (amx.io.done && amx_inflight) || (vlsu.io.done && vec_inflight) || wfi_wake_fire) else wb_val_int)
+    io.exuWriteback(i).bits.robIdx := (if (i == 0) Mux(vlsu.io.done && vec_inflight, vec_rob_idx, Mux(amx.io.done && amx_inflight, amx_rob_idx, Mux(wfi_wake_fire, wfi_robIdx, exe_uop_int(i).robIdx))) else exe_uop_int(i).robIdx)
     io.exuWriteback(i).bits.data   := Mux(is_link, link_addr,
                                       Mux(exe_dec_int(i).is_vset, vcfg.io.vl_out,
                                       Mux(exe_dec_int(i).is_vec_arith && valu.io.is_reduction, valu.io.red_scalar,

@@ -131,10 +131,12 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     // Hardware Interrupt Lines (CLINT & PLIC - Day 17-20)
     val clint_mtip   = Input(Bool())
     val clint_msip   = Input(Bool())
+    val clint_mtime  = Input(UInt(xLen.W))
     val plic_meip    = Input(Bool())
     val plic_seip    = Input(Bool())
     val interrupt_pending = Output(Bool())
     val interrupt_cause   = Output(UInt(xLen.W))
+    val wfi_wake          = Output(Bool())
 
     // Vector Control Interface (RVV 1.0 - Day 13-17)
     val vec_vl_upd    = Input(Bool())
@@ -283,15 +285,15 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   // =========================================================================
   val mip_wire = Cat(
     r_mip(63, 12),
-    (r_mip(11) | io.plic_meip),       // 11: MEIP
+    io.plic_meip,                     // 11: MEIP (read-only from PLIC)
     r_mip(10),
-    (r_mip(9) | io.plic_seip),        // 9: SEIP
+    (r_mip(9) | io.plic_seip),        // 9: SEIP (M-mode writable | PLIC)
     r_mip(8),
-    (r_mip(7) | io.clint_mtip),       // 7: MTIP
+    io.clint_mtip,                    // 7: MTIP (read-only from CLINT)
     r_mip(6),
-    r_mip(5),                         // 5: STIP
+    r_mip(5),                         // 5: STIP (M-mode writable)
     r_mip(4),
-    (r_mip(3) | io.clint_msip),       // 3: MSIP
+    io.clint_msip,                    // 3: MSIP (read-only from CLINT)
     r_mip(2, 0)
   )
 
@@ -320,6 +322,7 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
   io.interrupt_pending := (m_cand =/= 0.U) || (s_cand =/= 0.U)
   io.interrupt_cause   := int_cause
+  io.wfi_wake          := (mip_wire & r_mie) =/= 0.U
 
   // =========================================================================
   // CSR Read Multiplexer
@@ -339,7 +342,7 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     is(CSRAddr.vtype)     { rdata := r_vtype }
     is(CSRAddr.vlenb)     { rdata := vLenB.U(xLen.W) }
     is(CSRAddr.cycle)     { rdata := r_mcycle }
-    is(CSRAddr.time)      { rdata := r_mcycle }
+    is(CSRAddr.time)      { rdata := io.clint_mtime }
     is(CSRAddr.instret)   { rdata := r_minstret }
 
     // Supervisor Mode
@@ -601,7 +604,7 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
       is(CSRAddr.mepc)     { r_mepc := wdata_eff }
       is(CSRAddr.mcause)   { r_mcause := wdata_eff }
       is(CSRAddr.mtval)    { r_mtval := wdata_eff }
-      is(CSRAddr.mip)      { r_mip := wdata_eff }
+      is(CSRAddr.mip)      { r_mip := wdata_eff & "h222".U(xLen.W) }
       is(CSRAddr.mcycle)   { r_mcycle := wdata_eff }
       is(CSRAddr.minstret) { r_minstret := wdata_eff }
 

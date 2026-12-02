@@ -88,12 +88,12 @@ class IFU(implicit val p: Parameters) extends Module with HasZaqalParameter {
     }
   }
 
-  when(io.toIbuffer.fire && (io.fetch_req.bits.pc === "h800120c0".U || io.fetch_req.bits.pc === "h800120c8".U)) {
-    printf(p"[IFU FIRE pc=0x${Hexadecimal(io.fetch_req.bits.pc)}] in_mask=0x${Hexadecimal(io.fetch_req.bits.mask)} out_mask=0x${Hexadecimal(packet.mask)} cross=$is_cross_match\n")
-    for (i <- 0 until predictWidth) {
-      printf(p"  slot $i: pc=0x${Hexadecimal(packet.pc(i))} rvc=${is_rvc(i)} raw_mask=${raw_mask(i)} inst=0x${Hexadecimal(packet.instructions(i))}\n")
-    }
-  }
+  // when(io.toIbuffer.fire && (io.fetch_req.bits.pc === "h800120c0".U || io.fetch_req.bits.pc === "h800120c8".U)) {
+  //   printf(p"[IFU FIRE pc=0x${Hexadecimal(io.fetch_req.bits.pc)}] in_mask=0x${Hexadecimal(io.fetch_req.bits.mask)} out_mask=0x${Hexadecimal(packet.mask)} cross=$is_cross_match\n")
+  //   for (i <- 0 until predictWidth) {
+  //     printf(p"  slot $i: pc=0x${Hexadecimal(packet.pc(i))} rvc=${is_rvc(i)} raw_mask=${raw_mask(i)} inst=0x${Hexadecimal(packet.instructions(i))}\n")
+  //   }
+  // }
 
   // Pass through the handshake
   io.toIbuffer.valid := io.fetch_req.valid
