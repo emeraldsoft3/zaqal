@@ -202,6 +202,12 @@ int main(int argc, char **argv) {
                 << " ROB deq=" << (int)deq << " enq=" << (int)enq << "\n";
       dump_rob(top, deq, 8);
       dump_debug(top);
+      std::cout << "  dTLB: state=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_state
+                << " robIdx=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_miss_robIdx
+                << " req_sent=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_req_sent
+                << " ptw_busy=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__ptw_busy
+                << " ptw_client=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__ptw_client
+                << "\n";
       break;
     }
   }

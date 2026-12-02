@@ -99,7 +99,8 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
   }
 
   // 1. Allocation (Dispatch)
-  val canEnq = (numEntries.U - currentCount) >= decodeWidth.U && !io.redirect.valid
+  val slotsFree = !(0 until decodeWidth).map(i => entries((enqPtr + i.U)(log2Up(numEntries) - 1, 0)).valid).reduce(_ || _)
+  val canEnq = (numEntries.U - currentCount) >= decodeWidth.U && slotsFree && !io.redirect.valid
   val enqFires = io.enq.map(e => e.valid && canEnq)
 
   for (i <- 0 until decodeWidth) {

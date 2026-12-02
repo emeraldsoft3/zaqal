@@ -399,7 +399,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   // Asynchronous Hardware Interrupt Detection (Day 17-20)
   val has_mret_early = VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_mret)).asUInt.orR
   val has_sret_early = VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_sret)).asUInt.orR
-  val is_async_interrupt = csr.io.interrupt_pending && exe_val_int(0) && !has_mret_early && !has_sret_early
+  val is_async_interrupt = csr.io.interrupt_pending && exe_val_int(0) && (exe_uop_int(0).robIdx === io.robDeqPtr) && !has_mret_early && !has_sret_early
 
   // Combinational ALU writeback signals
   val wb_alu_val  = Wire(Vec(4, Bool()))
@@ -1348,7 +1348,33 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
       dtlb_miss_ftq      := r_agu_uop(oldest_miss_lane).uop.ftqPtr
       dtlb_state         := s_DTLB_WAIT_PTW
     }
-  } .elsewhen(dtlb_flushed_by_older || dtlb_replay_fire || dtlb_fault_fire) {
+  } .elsewhen(dtlb_flushed_by_older) {
+    val older_not_flushed = older_miss_valid && !(io.redirect.is_exception || is_younger_than_redirect(older_miss_robIdx))
+    older_miss_valid := false.B
+    when(older_not_flushed) {
+      dtlb_miss_vaddr    := older_miss_vaddr
+      dtlb_miss_is_store := older_miss_is_store
+      dtlb_miss_robIdx   := older_miss_robIdx
+      dtlb_miss_pc       := older_miss_pc
+      dtlb_miss_epoch    := older_miss_epoch
+      dtlb_miss_snap     := older_miss_snap
+      dtlb_miss_ftq      := older_miss_ftq
+      dtlb_state         := s_DTLB_WAIT_PTW
+      dtlb_req_sent      := false.B
+    } .elsewhen(cand_valid) {
+      dtlb_miss_vaddr    := r_agu_vaddr(oldest_miss_lane)
+      dtlb_miss_is_store := dtlb_miss_is_st(oldest_miss_lane)
+      dtlb_miss_robIdx   := cand_rob
+      dtlb_miss_pc       := r_agu_uop(oldest_miss_lane).uop.pc
+      dtlb_miss_epoch    := r_agu_uop(oldest_miss_lane).uop.epoch
+      dtlb_miss_snap     := r_agu_uop(oldest_miss_lane).snapshotIdx
+      dtlb_miss_ftq      := r_agu_uop(oldest_miss_lane).uop.ftqPtr
+      dtlb_state         := s_DTLB_WAIT_PTW
+      dtlb_req_sent      := false.B
+    } .otherwise {
+      dtlb_state         := s_DTLB_IDLE
+    }
+  } .elsewhen(dtlb_replay_fire || dtlb_fault_fire) {
     older_miss_valid := false.B
     dtlb_state       := s_DTLB_IDLE
   } .elsewhen((dtlb_state === s_DTLB_REPLAY || dtlb_state === s_DTLB_FAULT) && cand_older_than_curr) {
@@ -1385,6 +1411,16 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
         dtlb_miss_epoch    := older_miss_epoch
         dtlb_miss_snap     := older_miss_snap
         dtlb_miss_ftq      := older_miss_ftq
+        older_miss_valid   := false.B
+        dtlb_state         := s_DTLB_WAIT_PTW
+      } .elsewhen(cand_older_than_curr) {
+        dtlb_miss_vaddr    := r_agu_vaddr(oldest_miss_lane)
+        dtlb_miss_is_store := dtlb_miss_is_st(oldest_miss_lane)
+        dtlb_miss_robIdx   := cand_rob
+        dtlb_miss_pc       := r_agu_uop(oldest_miss_lane).uop.pc
+        dtlb_miss_epoch    := r_agu_uop(oldest_miss_lane).uop.epoch
+        dtlb_miss_snap     := r_agu_uop(oldest_miss_lane).snapshotIdx
+        dtlb_miss_ftq      := r_agu_uop(oldest_miss_lane).uop.ftqPtr
         older_miss_valid   := false.B
         dtlb_state         := s_DTLB_WAIT_PTW
       } .elsewhen(ptw.io.resp.bits.page_fault || ptw.io.resp.bits.access_fault) {

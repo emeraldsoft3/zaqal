@@ -141,8 +141,9 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
   io.ptw_req.bits.access_type := 0.U // FETCH
   io.ptw_req.bits.priv_mode   := io.priv_mode
 
+  val first_fault_slot = PriorityEncoder(ftq_skid.io.deq.bits.mask)
   val fault_packet = WireDefault(0.U.asTypeOf(new FetchPacket))
-  fault_packet.pc(0) := ftq_skid.io.deq.bits.pc
+  fault_packet.pc(0) := ftq_skid.io.deq.bits.pc + (first_fault_slot << 1)
   fault_packet.instructions(0) := "h00000013".U // NOP
   fault_packet.pre_decoded(0).expanded_inst := "h00000013".U
   fault_packet.mask := 1.U

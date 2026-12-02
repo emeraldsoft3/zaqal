@@ -176,6 +176,8 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val r_mstatus_spie = RegInit(false.B)
   val r_mstatus_spp  = RegInit(0.U(1.W))
   val r_mstatus_fs   = RegInit(1.U(2.W)) // 1 = Initial (FPU on)
+  val r_mstatus_sum  = RegInit(false.B)
+  val r_mstatus_mxr  = RegInit(false.B)
 
   // 32-bit Compatibility Mode / XLEN fields (WARL: hardwired to 64-bit for pure RV64 system)
   // 1 = RV32, 2 = RV64, 3 = RV128
@@ -188,7 +190,10 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     0.U(27.W),                    // 62:36: WPRI
     sxl_val,                      // 35:34: SXL (Supervisor XLEN = 64)
     uxl_val,                      // 33:32: UXL (User XLEN = 64)
-    0.U(17.W),                    // 31:15: WPRI
+    0.U(12.W),                    // 31:20: WPRI
+    r_mstatus_mxr.asUInt,         // 19: MXR
+    r_mstatus_sum.asUInt,         // 18: SUM
+    0.U(3.W),                     // 17:15: WPRI
     r_mstatus_fs,                 // 14:13: FS
     r_mstatus_mpp,                // 12:11: MPP
     0.U(2.W),                     // 10:9
@@ -208,7 +213,10 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     mstatus_sd.asUInt,            // 63: SD
     0.U(29.W),                    // 62:34: WPRI
     uxl_val,                      // 33:32: UXL (User XLEN = 64)
-    0.U(17.W),                    // 31:15: WPRI
+    0.U(12.W),                    // 31:20: WPRI
+    r_mstatus_mxr.asUInt,         // 19: MXR
+    r_mstatus_sum.asUInt,         // 18: SUM
+    0.U(3.W),                     // 17:15: WPRI
     r_mstatus_fs,                 // 14:13: FS
     0.U(4.W),                     // 12:9: WPRI
     r_mstatus_spp,                // 8: SPP
@@ -573,6 +581,8 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
         r_mstatus_spie := wdata_eff(5)
         r_mstatus_spp  := wdata_eff(8)
         r_mstatus_fs   := wdata_eff(14, 13)
+        r_mstatus_sum  := wdata_eff(18)
+        r_mstatus_mxr  := wdata_eff(19)
       }
       is(CSRAddr.sie)      { r_mie := (r_mie & ~r_mideleg) | (wdata_eff & r_mideleg) }
       is(CSRAddr.stvec)    { r_stvec := wdata_eff }
@@ -593,6 +603,8 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
         r_mstatus_spp  := wdata_eff(8)
         r_mstatus_mpp  := wdata_eff(12, 11)
         r_mstatus_fs   := wdata_eff(14, 13)
+        r_mstatus_sum  := wdata_eff(18)
+        r_mstatus_mxr  := wdata_eff(19)
       }
       is(CSRAddr.medeleg)  { r_medeleg := wdata_eff }
       is(CSRAddr.mideleg)  { r_mideleg := wdata_eff }
