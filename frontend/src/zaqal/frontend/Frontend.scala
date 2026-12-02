@@ -111,7 +111,8 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
 
   val itlb_ptw_pending = RegInit(false.B)
   val itlb_fault_pending = RegInit(0.U(2.W)) // 0: none, 1: page fault, 2: access fault
-  val itlb_fault_now = io.ptw_resp.valid && (io.ptw_resp.bits.page_fault || io.ptw_resp.bits.access_fault)
+  val ptw_resp_match = io.ptw_resp.valid && (io.ptw_resp.bits.vaddr(xLen - 1, 12) === fetch_vaddr(xLen - 1, 12))
+  val itlb_fault_now = ptw_resp_match && (io.ptw_resp.bits.page_fault || io.ptw_resp.bits.access_fault)
   val itlb_fault_type_now = Mux(io.ptw_resp.bits.page_fault, 1.U(2.W), 2.U(2.W))
   val has_itlb_fault = itlb_miss && !is_valid_redirect && !io.tlb_flush && (itlb_fault_now || (itlb_fault_pending =/= 0.U))
   val paddr_is_executable = (fetch_paddr < "h00100000".U) || (fetch_paddr >= "h80000000".U && fetch_paddr < "h90000000".U)

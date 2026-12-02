@@ -85,7 +85,10 @@ inline void dump_debug(VZaqalSoCTop *top) {
 
   std::cout << "=== Dispatch Diagnostics ===\n"
             << "  disp0_valid=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT___frontend_io_dispatch_0_valid
-            << " disp0_ready=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT__io_dispatch_0_ready_0 << "\n"
+#if VM_TRACE
+            << " disp0_ready=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT__io_dispatch_0_ready_0
+#endif
+            << "\n"
             << "  redirect_valid=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid
             << " rat_isFull=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT___rat_io_isFull << "\n"
             << "  canAllocate: int=" << (int)top->rootp->ZaqalSoCTop__DOT__core__DOT__backend__DOT___intFreeList_io_canAllocate

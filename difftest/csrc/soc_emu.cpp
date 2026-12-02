@@ -5,7 +5,9 @@
 #include <cstring>
 #include <getopt.h>
 #include <verilated.h>
+#if VM_TRACE
 #include <verilated_vcd_c.h>
+#endif
 #include "VZaqalSoCTop.h"
 #include "VZaqalSoCTop___024root.h"
 #include "rob_dump.h"
@@ -79,12 +81,15 @@ int main(int argc, char **argv) {
             << "           ZAQAL AXI4 FULL-SoC SIMULATION HARNESS              \n"
             << "===============================================================\n";
 
+#if VM_TRACE
   if (vcd_path) {
     Verilated::traceEverOn(true);
   }
+#endif
 
   VZaqalSoCTop *top = new VZaqalSoCTop;
   g_soc_top = top;
+#if VM_TRACE
   VerilatedVcdC *tfp = nullptr;
 
   if (vcd_path) {
@@ -93,6 +98,7 @@ int main(int argc, char **argv) {
     tfp->open(vcd_path);
     std::cout << "[GTKWave] Recording waveform trace to: " << vcd_path << "\n";
   }
+#endif
 
   top->clock = 0;
   top->reset = 1;
@@ -125,9 +131,13 @@ int main(int argc, char **argv) {
   // Reset pulse
   for (int r = 0; r < 20; r++) {
     top->clock = 0; top->eval();
+#if VM_TRACE
     if (tfp) tfp->dump(sim_time++);
+#endif
     top->clock = 1; top->eval();
+#if VM_TRACE
     if (tfp) tfp->dump(sim_time++);
+#endif
   }
   top->reset = 0;
   std::cout << "[SoC Sim] Reset released. Executing SoC (" << max_cycles << " cycles)...\n";
@@ -138,11 +148,15 @@ int main(int argc, char **argv) {
   for (uint64_t cycle = 0; cycle < max_cycles; cycle++) {
     top->clock = 0;
     top->eval();
+#if VM_TRACE
     if (tfp && cycle >= 18310 && cycle <= 18360) tfp->dump(sim_time++);
+#endif
 
     top->clock = 1;
     top->eval();
+#if VM_TRACE
     if (tfp && cycle >= 18310 && cycle <= 18360) tfp->dump(sim_time++);
+#endif
 
 
     if (top->io_uart_tx_valid) {
@@ -203,10 +217,12 @@ int main(int argc, char **argv) {
   }
   std::cout << "===============================================================\n";
 
+#if VM_TRACE
   if (tfp) {
     tfp->close();
     delete tfp;
   }
+#endif
   g_soc_top = nullptr;
   delete top;
   return 0;

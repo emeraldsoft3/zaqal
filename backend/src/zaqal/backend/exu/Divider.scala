@@ -52,17 +52,19 @@ class Divider(implicit val p: Parameters) extends Module with HasZaqalParameter 
         val sign2 = Mux(is_w, io.src2(31), io.src2(xLen-1)) && is_signed
         val d1_abs = Mux(sign1, (-io.src1).asUInt, io.src1)
         val d2_abs = Mux(sign2, (-io.src2).asUInt, io.src2)
-        val op1 = Mux(is_w, d1_abs(31, 0), d1_abs)
+        val op1 = Mux(is_w, Cat(d1_abs(31, 0), 0.U(32.W)), d1_abs)
         val op2 = Mux(is_w, d2_abs(31, 0), d2_abs)
 
-        dividend_orig := io.src1
+        dividend_orig := Mux(is_w, Cat(Fill(32, io.src1(31)), io.src1(31, 0)), io.src1)
         dividend_sign := sign1
         divisor_sign  := sign2
         is_w_lat      := is_w
         is_signed_lat := is_signed
         is_rem_op_lat := io.dec.is_rem || io.dec.is_remu || io.dec.is_remw || io.dec.is_remuw
-        div_by_zero   := io.src2 === 0.U
-        overflow      := is_signed && !is_w && (io.src1 === (1.U << (xLen-1)).asUInt) && (io.src2 === (-1.S(xLen.W).asUInt))
+        div_by_zero   := Mux(is_w, io.src2(31, 0) === 0.U, io.src2 === 0.U)
+        overflow      := is_signed && Mux(is_w,
+                           (io.src1(31, 0) === "h80000000".U) && (io.src2(31, 0) === "hffffffff".U),
+                           (io.src1 === (1.U << (xLen-1)).asUInt) && (io.src2 === (-1.S(xLen.W).asUInt)))
         
         divisor  := op2
         div_reg  := op1
@@ -94,8 +96,9 @@ class Divider(implicit val p: Parameters) extends Module with HasZaqalParameter 
         val final_q = Mux(is_w_lat, Cat(Fill(32, q_signed(31)), q_signed(31, 0)), q_signed)
         val final_r = Mux(is_w_lat, Cat(Fill(32, r_signed(31)), r_signed(31, 0)), r_signed)
 
+        val ovf_q = Mux(is_w_lat, "hffffffff80000000".U(xLen.W), (1.U << (xLen-1)).asUInt)
         res_reg := Mux(div_by_zero,   Mux(is_rem_op_lat, dividend_orig, -1.S(xLen.W).asUInt),
-                   Mux(overflow,      Mux(is_rem_op_lat, 0.U, (1.U << (xLen-1)).asUInt),
+                   Mux(overflow,      Mux(is_rem_op_lat, 0.U, ovf_q),
                    Mux(is_rem_op_lat, final_r, final_q)))
       }
     }

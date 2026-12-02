@@ -728,10 +728,56 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val has_sret   = VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_sret)).asUInt.orR
   val sret_lane  = PriorityEncoder(VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_sret)))
 
+  def ifaultRobDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + 128.U - io.robDeqPtr)
   val int_exc_type = VecInit(exe_uop_raw_int.map(_.exception_type))
-  val has_ifault   = VecInit((0 until 4).map(i => exe_val_int(i) && (int_exc_type(i) =/= 0.U))).asUInt.orR
-  val ifault_lane  = PriorityEncoder(VecInit((0 until 4).map(i => exe_val_int(i) && (int_exc_type(i) =/= 0.U))))
-  val ifault_cause = Mux(int_exc_type(ifault_lane) === 1.U, 12.U, 1.U)
+  val int_exc_vec  = VecInit((0 until 4).map(i => exe_val_int(i) && (int_exc_type(i) =/= 0.U) && !exe_int_is_flushed(i)))
+
+  val ifault_01_older = !int_exc_vec(1) || (int_exc_vec(0) && (ifaultRobDist(exe_uop_int(0).robIdx) <= ifaultRobDist(exe_uop_int(1).robIdx)))
+  val ifault_01_lane  = Mux(ifault_01_older, 0.U(2.W), 1.U(2.W))
+  val ifault_01_val   = int_exc_vec(0) || int_exc_vec(1)
+  val ifault_23_older = !int_exc_vec(3) || (int_exc_vec(2) && (ifaultRobDist(exe_uop_int(2).robIdx) <= ifaultRobDist(exe_uop_int(3).robIdx)))
+  val ifault_23_lane  = Mux(ifault_23_older, 2.U(2.W), 3.U(2.W))
+  val ifault_23_val   = int_exc_vec(2) || int_exc_vec(3)
+  val ifault_cand_lane = Mux(!ifault_23_val, ifault_01_lane,
+                         Mux(!ifault_01_val, ifault_23_lane,
+                         Mux(ifaultRobDist(exe_uop_int(ifault_01_lane).robIdx) <= ifaultRobDist(exe_uop_int(ifault_23_lane).robIdx), ifault_01_lane, ifault_23_lane)))
+
+  val ifault_cand_valid = int_exc_vec.asUInt.orR
+  val ifault_cand_rob   = VecInit(exe_uop_int.map(_.robIdx))(ifault_cand_lane)
+  val ifault_cand_pc    = VecInit(exe_uop_raw_int.map(_.pc))(ifault_cand_lane)
+  val ifault_cand_cause = Mux(int_exc_type(ifault_cand_lane) === 1.U, 12.U(6.W), 1.U(6.W))
+  val ifault_cand_epoch = VecInit(exe_uop_raw_int.map(_.epoch))(ifault_cand_lane)
+  val ifault_cand_snap  = VecInit(exe_uop_int.map(_.snapshotIdx))(ifault_cand_lane)
+  val ifault_cand_ftq   = VecInit(exe_uop_raw_int.map(_.ftqPtr))(ifault_cand_lane)
+
+  val ifault_pending   = RegInit(false.B)
+  val ifault_robIdx    = RegInit(0.U(log2Up(128).W))
+  val ifault_pc_reg    = RegInit(0.U(xLen.W))
+  val ifault_cause_reg = RegInit(0.U(6.W))
+  val ifault_epoch_reg = RegInit(false.B)
+  val ifault_snap_reg  = RegInit(0.U(log2Up(renameSnapshotNum).W))
+  val ifault_ftq_reg   = RegInit(0.U.asTypeOf(chiselTypeOf(io.redirect.ftqPtr)))
+
+  val has_ifault             = ifault_pending && (ifault_robIdx === io.robDeqPtr)
+  val ifault_pc_out          = ifault_pc_reg
+  val ifault_cause           = ifault_cause_reg
+  val ifault_epoch_out       = ifault_epoch_reg
+  val ifault_snap_out        = ifault_snap_reg
+  val ifault_ftq_out         = ifault_ftq_reg
+  val ifault_rob_out         = ifault_robIdx
+
+  val ifault_flushed = ifault_pending && io.redirect.valid && (io.redirect.is_exception || is_younger_than_redirect(ifault_robIdx))
+  when(has_ifault || ifault_flushed) {
+    ifault_pending := false.B
+  }.elsewhen(ifault_cand_valid && (!ifault_pending || (ifaultRobDist(ifault_cand_rob) < ifaultRobDist(ifault_robIdx)))) {
+    ifault_pending   := true.B
+    ifault_robIdx    := ifault_cand_rob
+    ifault_pc_reg    := ifault_cand_pc
+    ifault_cause_reg := ifault_cand_cause
+    ifault_epoch_reg := ifault_cand_epoch
+    ifault_snap_reg  := ifault_cand_snap
+    ifault_ftq_reg   := ifault_cand_ftq
+  }
 
   val is_ecall      = has_ecall
   val is_ebreak     = has_ebreak
@@ -739,23 +785,24 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val is_sret       = has_sret
   val is_sfence_vma = exe_val_int(0) && exe_dec_int(0).is_sfence_vma
   val is_illegal    = has_csr && csr.io.is_illegal
-  val is_int_trap   = has_ifault || is_ecall || is_ebreak || is_illegal
+  val is_int_trap   = is_ecall || is_ebreak || is_illegal
 
-  val sys_lane = Mux(has_ifault, ifault_lane,
-                 Mux(has_ebreak, ebreak_lane,
+  val sys_lane = Mux(has_ebreak, ebreak_lane,
                  Mux(has_ecall,  ecall_lane,
                  Mux(has_mret,   mret_lane,
-                 Mux(has_sret,   sret_lane, csr_lane)))))
+                 Mux(has_sret,   sret_lane, csr_lane))))
 
   val ecall_cause = Mux(csr.io.priv_mode === zaqal.backend.csr.PrivMode.U, 8.U,
                     Mux(csr.io.priv_mode === zaqal.backend.csr.PrivMode.S, 9.U, 11.U))
-  val int_trap_cause = Mux(has_ifault, ifault_cause, Mux(is_illegal, 2.U, Mux(is_ebreak, 3.U, ecall_cause)))
+  val int_trap_cause = Mux(is_illegal, 2.U, Mux(is_ebreak, 3.U, ecall_cause))
   val mem_trap_cause = Mux(is_store_pmp_fault, 7.U, 5.U) // 7: Store Access Fault, 5: Load Access Fault
 
-  val trap_cause  = Mux(is_async_interrupt, csr.io.interrupt_cause,
+  val trap_cause  = Mux(is_async_interrupt && !dtlb_replay_fire && !dtlb_fault_fire && !has_ifault, csr.io.interrupt_cause,
+                    Mux(has_ifault, ifault_cause,
                     Mux(is_int_trap, int_trap_cause,
-                    Mux(is_mem_fault, mem_trap_cause, dtlb_fault_cause_wire)))
-  val trap_valid  = is_async_interrupt || is_int_trap || is_mem_fault || dtlb_fault_fire
+                    Mux(is_mem_fault, mem_trap_cause, dtlb_fault_cause_wire))))
+  val async_irq_fire = is_async_interrupt && !dtlb_replay_fire && !dtlb_fault_fire && !has_ifault
+  val trap_valid  = async_irq_fire || has_ifault || is_int_trap || is_mem_fault || dtlb_fault_fire
 
   val mem_fault_pc    = Mux(is_mem_fault, r_agu_uop(fault_mem_idx).uop.pc, dtlb_miss_pc_wire)
   val mem_fault_paddr = Mux(is_mem_fault, r_agu_paddr(fault_mem_idx), dtlb_miss_vaddr_wire)
@@ -784,11 +831,13 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   csr.io.flags_to_set := 0.U
 
   csr.io.trap_in.valid := trap_valid
-  csr.io.trap_in.epc   := Mux(is_async_interrupt, int_pc(0),
-                          Mux(is_int_trap, int_pc(sys_lane), mem_fault_pc))
+  csr.io.trap_in.epc   := Mux(async_irq_fire, int_pc(0),
+                          Mux(has_ifault, ifault_pc_out,
+                          Mux(is_int_trap, int_pc(sys_lane), mem_fault_pc)))
   csr.io.trap_in.cause := trap_cause
-  csr.io.trap_in.tval  := Mux(is_async_interrupt, 0.U,
-                          Mux(is_int_trap, Mux(has_ifault, int_pc(ifault_lane), Mux(is_illegal, int_raw(sys_lane), 0.U)), mem_fault_paddr))
+  csr.io.trap_in.tval  := Mux(async_irq_fire, 0.U,
+                          Mux(has_ifault, ifault_pc_out,
+                          Mux(is_int_trap, Mux(is_illegal, int_raw(sys_lane), 0.U), mem_fault_paddr)))
   csr.io.mret_valid    := is_mret && !is_async_interrupt
   csr.io.sret_valid    := is_sret && !is_async_interrupt
 
@@ -860,6 +909,34 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     io.redirect.is_jalr      := false.B
     io.redirect.ftqPtr       := dtlb_miss_ftq_wire
     io.redirect.robIdx       := dtlb_miss_robIdx_wire
+  } .elsewhen(has_ifault) {
+    io.redirect.valid := true.B
+    io.redirect.target := csr.io.trap_target
+    io.redirect.epoch  := ifault_epoch_out
+    io.redirect.is_exception := true.B
+    io.redirect.exc_cause    := ifault_cause
+    io.redirect.snapshotIdx  := ifault_snap_out
+    io.redirect.pc           := ifault_pc_out
+    io.redirect.taken        := false.B
+    io.redirect.is_cfi       := false.B
+    io.redirect.is_jal       := false.B
+    io.redirect.is_jalr      := false.B
+    io.redirect.ftqPtr       := ifault_ftq_out
+    io.redirect.robIdx       := ifault_rob_out
+  } .elsewhen(async_irq_fire) {
+    io.redirect.valid := true.B
+    io.redirect.target := csr.io.trap_target
+    io.redirect.epoch  := int_epoch(0)
+    io.redirect.is_exception := true.B
+    io.redirect.exc_cause    := csr.io.interrupt_cause
+    io.redirect.snapshotIdx  := r0_snap
+    io.redirect.pc           := int_pc(0)
+    io.redirect.taken        := false.B
+    io.redirect.is_cfi       := false.B
+    io.redirect.is_jal       := false.B
+    io.redirect.is_jalr      := false.B
+    io.redirect.ftqPtr       := int_ftq(0)
+    io.redirect.robIdx       := int_rob(0)
   } .elsewhen(r0_valid && r1_valid) {
     io.redirect.valid := true.B
     io.redirect.target := Mux(lane0_is_older, bru(0).io.target, bru(1).io.target)
@@ -1648,7 +1725,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
     val is_amx_multi = if (i == 0) is_amx_multi0 else false.B
     val is_vec_multi = if (i == 0) is_vec_multi0 else false.B
-    val wb_val_int = exe_val_int(i) && !exe_int_is_flushed(i) && !is_div && !is_mul && !is_amx_multi && !is_vec_multi && (if (i == 0) !is_async_interrupt else true.B)
+    val wb_val_int = exe_val_int(i) && (int_exc_type(i) === 0.U) && !exe_int_is_flushed(i) && !is_div && !is_mul && !is_amx_multi && !is_vec_multi && (if (i == 0) !is_async_interrupt else true.B)
 
     io.exuWriteback(i).valid := (if (i == 0) (wb_val_int || (amx.io.done && amx_inflight) || (vlsu.io.done && vec_inflight)) else wb_val_int)
     io.exuWriteback(i).bits.robIdx := (if (i == 0) Mux(vlsu.io.done && vec_inflight, vec_rob_idx, Mux(amx.io.done && amx_inflight, amx_rob_idx, exe_uop_int(i).robIdx)) else exe_uop_int(i).robIdx)
