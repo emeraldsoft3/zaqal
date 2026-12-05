@@ -23,6 +23,8 @@ class ZaqalSoCTop(val hartId: Int = 0)(implicit val p: Parameters) extends Modul
     // UART Console Pins
     val uart_tx_valid = Output(Bool())
     val uart_tx_char  = Output(UInt(8.W))
+    val uart_rx_valid = Input(Bool())
+    val uart_rx_char  = Input(UInt(8.W))
     // SPI Flash / SD Card Pins
     val spi_sck       = Output(Bool())
     val spi_mosi      = Output(Bool())
@@ -109,6 +111,8 @@ class ZaqalSoCTop(val hartId: Int = 0)(implicit val p: Parameters) extends Modul
   uart.io.in <> xbar.io.slaves(1)
   io.uart_tx_valid := uart.io.tx_valid || core.io.uart_tx_valid
   io.uart_tx_char  := Mux(uart.io.tx_valid, uart.io.tx_char, core.io.uart_tx_char)
+  core.io.uart_rx_valid := io.uart_rx_valid
+  core.io.uart_rx_char  := io.uart_rx_char
 
   // 8. Slave 2: SPI Flash & SD Controller
   val spi = Module(new AXI4SPI(xbarSlaveConfig))

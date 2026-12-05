@@ -66,99 +66,118 @@
   `endif // PRINTF_COND
 `endif // not def PRINTF_COND_
 
-module CLINT(	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-  input          clock,	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-                 reset,	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-  input  [63:0]  io_raddr_0,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-                 io_raddr_1,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-  output [127:0] io_rdata_0,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-                 io_rdata_1,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-  output         io_rvalid_0,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-                 io_rvalid_1,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-  input          io_wen,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-  input  [63:0]  io_waddr,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-  input  [127:0] io_wdata,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-  output         io_msip,	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
-                 io_mtip	// backend/src/zaqal/backend/devices/CLINT.scala:36:14
+module CLINT(	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+  input          clock,	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+                 reset,	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+  input  [63:0]  io_raddr_0,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+                 io_raddr_1,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+  output [127:0] io_rdata_0,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+                 io_rdata_1,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+  output         io_rvalid_0,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+                 io_rvalid_1,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+  input          io_wen,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+  input  [63:0]  io_waddr,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+  input  [127:0] io_wdata,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+  input  [15:0]  io_wmask,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+  output         io_msip,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+                 io_mtip,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+  output [63:0]  io_mtime,	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
+  input          io_wfi_active	// backend/src/zaqal/backend/devices/CLINT.scala:37:14
 );
 
-  reg  [31:0] r_msip;	// backend/src/zaqal/backend/devices/CLINT.scala:39:27
-  reg  [63:0] r_mtimecmp;	// backend/src/zaqal/backend/devices/CLINT.scala:40:27
-  reg  [63:0] r_mtime;	// backend/src/zaqal/backend/devices/CLINT.scala:41:27
-  wire        is_clint_write = io_wen & (|(io_waddr[63:25])) & io_waddr < 64'h2010000;	// backend/src/zaqal/backend/devices/CLINT.scala:52:{31,44,73}
-  wire [63:0] w_val64 = io_waddr[3] ? io_wdata[127:64] : io_wdata[63:0];	// backend/src/zaqal/backend/devices/CLINT.scala:54:26, :55:{21,38,57}
-  wire        _GEN = is_clint_write & ~(|(io_waddr[15:0]));	// backend/src/zaqal/backend/devices/CLINT.scala:52:31, :53:26, :58:{19,34}
-  wire        _GEN_0 = (|(io_waddr[15:14])) & io_waddr[15:0] < 16'h4008;	// backend/src/zaqal/backend/devices/CLINT.scala:53:26, :61:{26,39,51}
-  wire        _GEN_1 = io_waddr[15:0] > 16'hBFF7 & io_waddr[15:14] != 2'h3;	// backend/src/zaqal/backend/devices/CLINT.scala:53:26, :61:26, :64:{26,39,51}
-  `ifndef SYNTHESIS	// backend/src/zaqal/backend/devices/CLINT.scala:60:13
-    wire _GEN_2 = is_clint_write & (|(io_waddr[15:0]));	// backend/src/zaqal/backend/devices/CLINT.scala:52:31, :53:26, :58:{19,34}
-    always @(posedge clock) begin	// backend/src/zaqal/backend/devices/CLINT.scala:60:13
-      if ((`PRINTF_COND_) & _GEN & ~reset)	// backend/src/zaqal/backend/devices/CLINT.scala:58:34, :60:13
-        $fwrite(32'h80000002, "[CLINT WRITE] msip := %x\n", w_val64[31:0]);	// backend/src/zaqal/backend/devices/CLINT.scala:55:21, :59:24, :60:13
-      if ((`PRINTF_COND_) & _GEN_2 & _GEN_0 & ~reset)	// backend/src/zaqal/backend/devices/CLINT.scala:58:34, :60:13, :61:39, :63:13
-        $fwrite(32'h80000002, "[CLINT WRITE] mtimecmp := %x (mtime=%x)\n", w_val64,
-                r_mtime);	// backend/src/zaqal/backend/devices/CLINT.scala:41:27, :55:21, :60:13, :63:13
-      if ((`PRINTF_COND_) & _GEN_2 & ~_GEN_0 & _GEN_1 & ~reset)	// backend/src/zaqal/backend/devices/CLINT.scala:58:34, :60:13, :61:{39,65}, :64:39, :66:13
-        $fwrite(32'h80000002, "[CLINT WRITE] mtime := %x\n", w_val64);	// backend/src/zaqal/backend/devices/CLINT.scala:55:21, :60:13, :66:13
-    end // always @(posedge)
-  `endif // not def SYNTHESIS
-  wire [63:0] _GEN_3 = {32'h0, r_msip};	// backend/src/zaqal/backend/devices/CLINT.scala:39:27, :77:15
+  reg  [31:0] r_msip;	// backend/src/zaqal/backend/devices/CLINT.scala:40:27
+  reg  [63:0] r_mtimecmp;	// backend/src/zaqal/backend/devices/CLINT.scala:41:27
+  reg  [63:0] r_mtime;	// backend/src/zaqal/backend/devices/CLINT.scala:42:27
+  wire [63:0] _GEN = {32'h0, r_msip};	// backend/src/zaqal/backend/devices/CLINT.scala:40:27, :87:15
   wire [63:0] r_val64 =
     io_raddr_0[15:0] == 16'h0
-      ? _GEN_3
+      ? _GEN
       : (|(io_raddr_0[15:14])) & io_raddr_0[15:0] < 16'h4008
           ? r_mtimecmp
-          : io_raddr_0[15:0] > 16'hBFF7 & io_raddr_0[15:14] != 2'h3 ? r_mtime : 64'h0;	// backend/src/zaqal/backend/devices/CLINT.scala:40:{27,28}, :41:27, :58:19, :61:51, :64:{26,51}, :73:31, :74:30, :76:{19,34}, :77:15, :78:{26,39,51,65}, :79:15, :80:{26,39,51,65}, :81:15
+          : io_raddr_0[15:0] > 16'hBFF7 & io_raddr_0[15:14] != 2'h3 ? r_mtime : 64'h0;	// backend/src/zaqal/backend/devices/CLINT.scala:41:{27,28}, :42:27, :68:19, :71:51, :74:{26,51}, :83:31, :84:30, :86:{19,34}, :87:15, :88:{26,39,51,65}, :89:15, :90:{26,39,51,65}, :91:15
   wire [63:0] r_val64_1 =
     io_raddr_1[15:0] == 16'h0
-      ? _GEN_3
+      ? _GEN
       : (|(io_raddr_1[15:14])) & io_raddr_1[15:0] < 16'h4008
           ? r_mtimecmp
-          : io_raddr_1[15:0] > 16'hBFF7 & io_raddr_1[15:14] != 2'h3 ? r_mtime : 64'h0;	// backend/src/zaqal/backend/devices/CLINT.scala:40:{27,28}, :41:27, :58:19, :61:51, :64:{26,51}, :73:31, :74:30, :76:{19,34}, :77:15, :78:{26,39,51,65}, :79:15, :80:{26,39,51,65}, :81:15
-  always @(posedge clock) begin	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-    if (reset) begin	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-      r_msip <= 32'h0;	// backend/src/zaqal/backend/devices/CLINT.scala:39:27
-      r_mtimecmp <= 64'hFFFFFFFFFFFFFFFF;	// backend/src/zaqal/backend/devices/CLINT.scala:40:{27,28}
-      r_mtime <= 64'h0;	// backend/src/zaqal/backend/devices/CLINT.scala:40:28, :41:27
+          : io_raddr_1[15:0] > 16'hBFF7 & io_raddr_1[15:14] != 2'h3 ? r_mtime : 64'h0;	// backend/src/zaqal/backend/devices/CLINT.scala:41:{27,28}, :42:27, :68:19, :71:51, :74:{26,51}, :83:31, :84:30, :86:{19,34}, :87:15, :88:{26,39,51,65}, :89:15, :90:{26,39,51,65}, :91:15
+  wire        is_clint_write = io_wen & (|(io_waddr[63:25])) & io_waddr < 64'h2010000;	// backend/src/zaqal/backend/devices/CLINT.scala:57:{31,44,73}
+  wire [63:0] w_val64 = io_waddr[3] ? io_wdata[127:64] : io_wdata[63:0];	// backend/src/zaqal/backend/devices/CLINT.scala:59:26, :60:{21,38,57}
+  wire [7:0]  w_mask64 = io_waddr[3] ? io_wmask[15:8] : io_wmask[7:0];	// backend/src/zaqal/backend/devices/CLINT.scala:59:26, :61:{21,38,55}
+  wire        _GEN_0 = io_waddr[15:0] == 16'h0;	// backend/src/zaqal/backend/devices/CLINT.scala:58:26, :68:19
+  wire        _GEN_1 = (|(io_waddr[15:14])) & io_waddr[15:0] < 16'h4008;	// backend/src/zaqal/backend/devices/CLINT.scala:58:26, :71:{26,39,51}
+  always @(posedge clock) begin	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+    if (reset) begin	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+      r_msip <= 32'h0;	// backend/src/zaqal/backend/devices/CLINT.scala:40:27
+      r_mtimecmp <= 64'hFFFFFFFFFFFFFFFF;	// backend/src/zaqal/backend/devices/CLINT.scala:41:{27,28}
+      r_mtime <= 64'h0;	// backend/src/zaqal/backend/devices/CLINT.scala:41:28, :42:27
     end
-    else begin	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-      if (_GEN)	// backend/src/zaqal/backend/devices/CLINT.scala:58:34
-        r_msip <= w_val64[31:0];	// backend/src/zaqal/backend/devices/CLINT.scala:39:27, :55:21, :59:24
-      if (is_clint_write & (|(io_waddr[15:0])) & _GEN_0)	// backend/src/zaqal/backend/devices/CLINT.scala:40:27, :52:31, :53:26, :57:24, :58:{19,34}, :61:39
-        r_mtimecmp <= w_val64;	// backend/src/zaqal/backend/devices/CLINT.scala:40:27, :55:21
-      if (~is_clint_write | ~(|(io_waddr[15:0])) | _GEN_0 | ~_GEN_1)	// backend/src/zaqal/backend/devices/CLINT.scala:44:11, :52:31, :53:26, :57:24, :58:{19,34}, :61:{39,65}, :64:{39,65}
-        r_mtime <= r_mtime + 64'h1;	// backend/src/zaqal/backend/devices/CLINT.scala:41:27, :44:22
-      else	// backend/src/zaqal/backend/devices/CLINT.scala:44:11, :57:24, :58:34
-        r_mtime <= w_val64;	// backend/src/zaqal/backend/devices/CLINT.scala:41:27, :55:21
+    else begin	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+      if (is_clint_write & _GEN_0)	// backend/src/zaqal/backend/devices/CLINT.scala:40:27, :57:31, :67:24, :68:{19,34}, :69:14
+        r_msip <=
+          {w_mask64[3] ? w_val64[31:24] : r_msip[31:24],
+           w_mask64[2] ? w_val64[23:16] : r_msip[23:16],
+           w_mask64[1] ? w_val64[15:8] : r_msip[15:8],
+           w_mask64[0] ? w_val64[7:0] : r_msip[7:0]};	// backend/src/zaqal/backend/devices/CLINT.scala:40:27, :60:21, :61:21, :64:{41,50,61,87}, :69:72
+      if (~is_clint_write | _GEN_0 | ~_GEN_1) begin	// backend/src/zaqal/backend/devices/CLINT.scala:41:27, :57:31, :67:24, :68:{19,34}, :71:{39,65}
+      end
+      else	// backend/src/zaqal/backend/devices/CLINT.scala:41:27, :67:24, :68:34
+        r_mtimecmp <=
+          {w_mask64[7] ? w_val64[63:56] : r_mtimecmp[63:56],
+           w_mask64[6] ? w_val64[55:48] : r_mtimecmp[55:48],
+           w_mask64[5] ? w_val64[47:40] : r_mtimecmp[47:40],
+           w_mask64[4] ? w_val64[39:32] : r_mtimecmp[39:32],
+           w_mask64[3] ? w_val64[31:24] : r_mtimecmp[31:24],
+           w_mask64[2] ? w_val64[23:16] : r_mtimecmp[23:16],
+           w_mask64[1] ? w_val64[15:8] : r_mtimecmp[15:8],
+           w_mask64[0] ? w_val64[7:0] : r_mtimecmp[7:0]};	// backend/src/zaqal/backend/devices/CLINT.scala:41:27, :60:21, :61:21, :64:{8,41,50,61,87}
+      if (~is_clint_write | _GEN_0 | _GEN_1
+          | ~(io_waddr[15:0] > 16'hBFF7 & io_waddr[15:14] != 2'h3)) begin	// backend/src/zaqal/backend/devices/CLINT.scala:41:27, :45:80, :57:31, :58:26, :67:24, :68:{19,34}, :71:{26,39,65}, :74:{26,39,51,65}
+        if (io_wfi_active & r_mtime < r_mtimecmp & r_mtimecmp != 64'hFFFFFFFFFFFFFFFF)	// backend/src/zaqal/backend/devices/CLINT.scala:41:{27,28}, :42:27, :45:{34,48,63}
+          r_mtime <= r_mtimecmp;	// backend/src/zaqal/backend/devices/CLINT.scala:41:27, :42:27
+        else	// backend/src/zaqal/backend/devices/CLINT.scala:45:48
+          r_mtime <= r_mtime + 64'h1;	// backend/src/zaqal/backend/devices/CLINT.scala:42:27, :48:24
+      end
+      else	// backend/src/zaqal/backend/devices/CLINT.scala:45:80, :67:24, :68:34
+        r_mtime <=
+          {w_mask64[7] ? w_val64[63:56] : r_mtime[63:56],
+           w_mask64[6] ? w_val64[55:48] : r_mtime[55:48],
+           w_mask64[5] ? w_val64[47:40] : r_mtime[47:40],
+           w_mask64[4] ? w_val64[39:32] : r_mtime[39:32],
+           w_mask64[3] ? w_val64[31:24] : r_mtime[31:24],
+           w_mask64[2] ? w_val64[23:16] : r_mtime[23:16],
+           w_mask64[1] ? w_val64[15:8] : r_mtime[15:8],
+           w_mask64[0] ? w_val64[7:0] : r_mtime[7:0]};	// backend/src/zaqal/backend/devices/CLINT.scala:42:27, :60:21, :61:21, :64:{8,41,50,61,87}
     end
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_REG_	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-      `FIRRTL_BEFORE_INITIAL	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
+  `ifdef ENABLE_INITIAL_REG_	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+      `FIRRTL_BEFORE_INITIAL	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM[0:4];	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-    initial begin	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-      `ifdef INIT_RANDOM_PROLOG_	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-        `INIT_RANDOM_PROLOG_	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
+    logic [31:0] _RANDOM[0:4];	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+    initial begin	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+      `ifdef INIT_RANDOM_PROLOG_	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+        `INIT_RANDOM_PROLOG_	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
+      `ifdef RANDOMIZE_REG_INIT	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
         for (logic [2:0] i = 3'h0; i < 3'h5; i += 3'h1) begin
-          _RANDOM[i] = `RANDOM;	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-        end	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-        r_msip = _RANDOM[3'h0];	// backend/src/zaqal/backend/devices/CLINT.scala:35:7, :39:27
-        r_mtimecmp = {_RANDOM[3'h1], _RANDOM[3'h2]};	// backend/src/zaqal/backend/devices/CLINT.scala:35:7, :40:27
-        r_mtime = {_RANDOM[3'h3], _RANDOM[3'h4]};	// backend/src/zaqal/backend/devices/CLINT.scala:35:7, :41:27
+          _RANDOM[i] = `RANDOM;	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+        end	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+        r_msip = _RANDOM[3'h0];	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :40:27
+        r_mtimecmp = {_RANDOM[3'h1], _RANDOM[3'h2]};	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :41:27
+        r_mtime = {_RANDOM[3'h3], _RANDOM[3'h4]};	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :42:27
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
-      `FIRRTL_AFTER_INITIAL	// backend/src/zaqal/backend/devices/CLINT.scala:35:7
+    `ifdef FIRRTL_AFTER_INITIAL	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
+      `FIRRTL_AFTER_INITIAL	// backend/src/zaqal/backend/devices/CLINT.scala:36:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  assign io_rdata_0 = io_raddr_0[3] ? {r_val64, 64'h0} : {64'h0, r_val64};	// backend/src/zaqal/backend/devices/CLINT.scala:35:7, :40:28, :76:34, :77:15, :78:65, :85:29, :86:{23,35,60}
-  assign io_rdata_1 = io_raddr_1[3] ? {r_val64_1, 64'h0} : {64'h0, r_val64_1};	// backend/src/zaqal/backend/devices/CLINT.scala:35:7, :40:28, :76:34, :77:15, :78:65, :85:29, :86:{23,35,60}
-  assign io_rvalid_0 = (|(io_raddr_0[63:25])) & io_raddr_0 < 64'h2010000;	// backend/src/zaqal/backend/devices/CLINT.scala:35:7, :52:73, :72:{37,54,69}
-  assign io_rvalid_1 = (|(io_raddr_1[63:25])) & io_raddr_1 < 64'h2010000;	// backend/src/zaqal/backend/devices/CLINT.scala:35:7, :52:73, :72:{37,54,69}
-  assign io_msip = r_msip[0];	// backend/src/zaqal/backend/devices/CLINT.scala:35:7, :39:27, :48:20
-  assign io_mtip = r_mtime >= r_mtimecmp;	// backend/src/zaqal/backend/devices/CLINT.scala:35:7, :40:27, :41:27, :49:22
+  assign io_rdata_0 = io_raddr_0[3] ? {r_val64, 64'h0} : {64'h0, r_val64};	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :41:28, :86:34, :87:15, :88:65, :95:29, :96:{23,35,60}
+  assign io_rdata_1 = io_raddr_1[3] ? {r_val64_1, 64'h0} : {64'h0, r_val64_1};	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :41:28, :86:34, :87:15, :88:65, :95:29, :96:{23,35,60}
+  assign io_rvalid_0 = (|(io_raddr_0[63:25])) & io_raddr_0 < 64'h2010000;	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :57:73, :82:{37,54,69}
+  assign io_rvalid_1 = (|(io_raddr_1[63:25])) & io_raddr_1 < 64'h2010000;	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :57:73, :82:{37,54,69}
+  assign io_msip = r_msip[0];	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :40:27, :53:20
+  assign io_mtip = r_mtime >= r_mtimecmp;	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :41:27, :42:27, :54:22
+  assign io_mtime = r_mtime;	// backend/src/zaqal/backend/devices/CLINT.scala:36:7, :42:27
 endmodule
 

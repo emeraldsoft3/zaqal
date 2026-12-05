@@ -132,6 +132,9 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
     // UART 16550 Serial Console Ports (Day 14-16)
     val uart_tx_valid = Output(Bool())
     val uart_tx_char  = Output(UInt(8.W))
+    val uart_rx_valid = Input(Bool())
+    val uart_rx_char  = Input(UInt(8.W))
+    val uart_r_en     = Input(Vec(2, Bool()))
 
     // Hardware Interrupt Lines (CLINT & PLIC - Day 17-20)
     val clint_mtip   = Output(Bool())
@@ -174,6 +177,12 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
   val r_uart_lcr = RegInit("h03".U(8.W))
   val r_uart_mcr = RegInit(0.U(8.W))
   val r_uart_scr = RegInit(0.U(8.W))
+
+  val uart_rx_q = Module(new Queue(UInt(8.W), 64))
+  uart_rx_q.io.enq.valid := io.uart_rx_valid
+  uart_rx_q.io.enq.bits  := io.uart_rx_char
+  val uart_rx_pop = WireDefault(false.B)
+  uart_rx_q.io.deq.ready := uart_rx_pop
 
   val is_uart_write = io.wen && (io.addr >= "h10000000".U && io.addr < "h10000100".U)
   val uart_w_offset = io.addr(7, 0)
@@ -219,6 +228,7 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
   dpi.io.store_wdata_hi := io.wdata(127, 64)
   dpi.io.store_wmask := io.wmask
 
+  val uart_r_pops = Wire(Vec(2, Bool()))
   for (p <- 0 until 2) {
     clint.io.raddr(p) := io.raddr(p)
     plic.io.raddr(p)  := io.raddr(p)
@@ -229,13 +239,14 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
     val is_dram_read  = io.raddr(p) >= "h80000000".U
 
     val uart_r_offset = io.raddr(p)(7, 0)
+    uart_r_pops(p) := io.uart_r_en(p) && is_uart_read && (uart_r_offset === 0.U) && !r_uart_lcr(7)
     val uart_r_byte = MuxLookup(uart_r_offset, 0.U(8.W))(Seq(
-      0.U -> 0.U(8.W),     // RBR (empty)
+      0.U -> Mux(r_uart_lcr(7), 0.U(8.W), Mux(uart_rx_q.io.deq.valid, uart_rx_q.io.deq.bits, 0.U(8.W))), // RBR
       1.U -> r_uart_ier,   // IER
-      2.U -> "h01".U(8.W), // IIR (no interrupt)
+      2.U -> Mux(r_uart_ier(0) && uart_rx_q.io.deq.valid, "h04".U(8.W), "h01".U(8.W)), // IIR
       3.U -> r_uart_lcr,   // LCR
       4.U -> r_uart_mcr,   // MCR
-      5.U -> "h60".U(8.W), // LSR (0x60 = TEMT | THRE: Transmitter Empty and Ready)
+      5.U -> Cat("b0110000".U(7.W), uart_rx_q.io.deq.valid), // LSR (TEMT | THRE | DR)
       7.U -> r_uart_scr    // SCR
     ))
     val uart_r_data = (uart_r_byte.pad(128)) << (io.raddr(p)(2, 0) << 3)
@@ -250,6 +261,7 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
                    Mux(is_plic_read,  plic.io.rdata(p),
                    Mux(is_dram_read,  dram_rdata, sram_r_data))))
   }
+  uart_rx_pop := uart_r_pops(0) || uart_r_pops(1)
 
   // Basic address decoding using bits (13, 3) for 2048 doubleword capacity (16KB)
   val index = io.addr(13, 3) 

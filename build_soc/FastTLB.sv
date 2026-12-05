@@ -66,100 +66,583 @@
   `endif // PRINTF_COND
 `endif // not def PRINTF_COND_
 
-module FastTLB(	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-  input         clock,	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-                reset,	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-  input  [63:0] io_vaddr,	// backend/src/zaqal/backend/exu/FastTLB.scala:14:14
-  output [63:0] io_paddr,	// backend/src/zaqal/backend/exu/FastTLB.scala:14:14
-  output        io_hit,	// backend/src/zaqal/backend/exu/FastTLB.scala:14:14
-  input         io_refill_valid,	// backend/src/zaqal/backend/exu/FastTLB.scala:14:14
-  input  [51:0] io_refill_bits_vpn,	// backend/src/zaqal/backend/exu/FastTLB.scala:14:14
-                io_refill_bits_ppn	// backend/src/zaqal/backend/exu/FastTLB.scala:14:14
+module FastTLB(	// common/src/zaqal/common/FastTLB.scala:29:7
+  input         clock,	// common/src/zaqal/common/FastTLB.scala:29:7
+                reset,	// common/src/zaqal/common/FastTLB.scala:29:7
+  input  [63:0] io_vaddr,	// common/src/zaqal/common/FastTLB.scala:30:14
+  input         io_is_write,	// common/src/zaqal/common/FastTLB.scala:30:14
+                io_is_fetch,	// common/src/zaqal/common/FastTLB.scala:30:14
+  input  [1:0]  io_priv_mode,	// common/src/zaqal/common/FastTLB.scala:30:14
+  input         io_sstatus_sum,	// common/src/zaqal/common/FastTLB.scala:30:14
+                io_sstatus_mxr,	// common/src/zaqal/common/FastTLB.scala:30:14
+  output [63:0] io_paddr,	// common/src/zaqal/common/FastTLB.scala:30:14
+  output        io_hit,	// common/src/zaqal/common/FastTLB.scala:30:14
+  input         io_refill_valid,	// common/src/zaqal/common/FastTLB.scala:30:14
+  input  [51:0] io_refill_bits_vpn,	// common/src/zaqal/common/FastTLB.scala:30:14
+                io_refill_bits_ppn,	// common/src/zaqal/common/FastTLB.scala:30:14
+  input  [7:0]  io_refill_bits_pte,	// common/src/zaqal/common/FastTLB.scala:30:14
+  input         io_flush	// common/src/zaqal/common/FastTLB.scala:30:14
 );
 
-  reg  [51:0]      tlb_0_vpn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-  reg  [51:0]      tlb_0_ppn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-  reg  [51:0]      tlb_1_vpn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-  reg  [51:0]      tlb_1_ppn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-  reg  [51:0]      tlb_2_vpn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-  reg  [51:0]      tlb_2_ppn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-  reg  [51:0]      tlb_3_vpn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-  reg  [51:0]      tlb_3_ppn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-  reg  [1:0]       repl_ptr;	// backend/src/zaqal/backend/exu/FastTLB.scala:41:25
-  wire             _hits_T_1 = tlb_1_vpn == io_vaddr[63:12];	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :50:21, :54:44
-  wire             _hits_T_2 = tlb_2_vpn == io_vaddr[63:12];	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :50:21, :54:44
-  wire             _hits_T_3 = tlb_3_vpn == io_vaddr[63:12];	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :50:21, :54:44
-  wire             io_hit_0 =
-    tlb_0_vpn == io_vaddr[63:12] | _hits_T_1 | _hits_T_2 | _hits_T_3;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :50:21, :54:44, :56:27
-  wire [3:0][51:0] _GEN = {{tlb_3_ppn}, {tlb_2_ppn}, {tlb_1_ppn}, {tlb_0_ppn}};	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :59:27
-  always @(posedge clock) begin	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-    if (reset) begin	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-      tlb_0_vpn <= 52'h80000;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :34:22
-      tlb_0_ppn <= 52'h80000;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :34:22
-      tlb_1_vpn <= 52'h1000;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :34:22
-      tlb_1_ppn <= 52'h1000;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :34:22
-      tlb_2_vpn <= 52'h2000;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :34:22
-      tlb_2_ppn <= 52'h2000;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :34:22
-      tlb_3_vpn <= 52'h3000;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :34:22
-      tlb_3_ppn <= 52'h3000;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :34:22
-      repl_ptr <= 2'h1;	// backend/src/zaqal/backend/exu/FastTLB.scala:41:25
+  reg               tlb_0_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_0_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_0_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_0_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_1_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_1_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_1_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_1_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_2_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_2_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_2_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_2_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_3_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_3_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_3_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_3_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_4_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_4_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_4_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_4_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_5_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_5_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_5_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_5_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_6_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_6_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_6_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_6_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_7_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_7_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_7_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_7_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_8_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_8_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_8_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_8_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_9_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_9_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_9_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_9_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_10_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_10_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_10_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_10_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_11_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_11_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_11_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_11_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_12_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_12_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_12_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_12_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_13_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_13_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_13_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_13_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_14_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_14_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_14_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_14_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg               tlb_15_valid;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_15_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [51:0]       tlb_15_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [7:0]        tlb_15_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+  reg  [3:0]        repl_ptr;	// common/src/zaqal/common/FastTLB.scala:59:25
+  wire              hits_1 = tlb_1_valid & tlb_1_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_2 = tlb_2_valid & tlb_2_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_3 = tlb_3_valid & tlb_3_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_4 = tlb_4_valid & tlb_4_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_5 = tlb_5_valid & tlb_5_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_6 = tlb_6_valid & tlb_6_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_7 = tlb_7_valid & tlb_7_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_8 = tlb_8_valid & tlb_8_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_9 = tlb_9_valid & tlb_9_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_10 = tlb_10_valid & tlb_10_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_11 = tlb_11_valid & tlb_11_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_12 = tlb_12_valid & tlb_12_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_13 = tlb_13_valid & tlb_13_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_14 = tlb_14_valid & tlb_14_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire              hits_15 = tlb_15_valid & tlb_15_vpn == io_vaddr[63:12];	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}
+  wire [6:0]        _hit_idx_T_2 =
+    {hits_15, hits_14, hits_13, hits_12, hits_11, hits_10, hits_9}
+    | {hits_7, hits_6, hits_5, hits_4, hits_3, hits_2, hits_1};	// common/src/zaqal/common/FastTLB.scala:85:35, src/main/scala/chisel3/util/OneHot.scala:30:18, :31:18, :32:28
+  wire [2:0]        _hit_idx_T_4 = _hit_idx_T_2[6:4] | _hit_idx_T_2[2:0];	// src/main/scala/chisel3/util/OneHot.scala:30:18, :31:18, :32:28
+  wire [3:0]        hit_idx =
+    {|{hits_15, hits_14, hits_13, hits_12, hits_11, hits_10, hits_9, hits_8},
+     |(_hit_idx_T_2[6:3]),
+     |(_hit_idx_T_4[2:1]),
+     _hit_idx_T_4[2] | _hit_idx_T_4[0]};	// common/src/zaqal/common/FastTLB.scala:85:35, src/main/scala/chisel3/util/OneHot.scala:30:18, :31:18, :32:{10,14,28}
+  wire              raw_hit =
+    tlb_0_valid & tlb_0_vpn == io_vaddr[63:12] | hits_1 | hits_2 | hits_3 | hits_4
+    | hits_5 | hits_6 | hits_7 | hits_8 | hits_9 | hits_10 | hits_11 | hits_12 | hits_13
+    | hits_14 | hits_15;	// common/src/zaqal/common/FastTLB.scala:45:20, :82:21, :85:{35,44}, :87:31
+  wire [15:0][51:0] _GEN =
+    {{tlb_15_ppn},
+     {tlb_14_ppn},
+     {tlb_13_ppn},
+     {tlb_12_ppn},
+     {tlb_11_ppn},
+     {tlb_10_ppn},
+     {tlb_9_ppn},
+     {tlb_8_ppn},
+     {tlb_7_ppn},
+     {tlb_6_ppn},
+     {tlb_5_ppn},
+     {tlb_4_ppn},
+     {tlb_3_ppn},
+     {tlb_2_ppn},
+     {tlb_1_ppn},
+     {tlb_0_ppn}};	// common/src/zaqal/common/FastTLB.scala:45:20, :89:24
+  wire [15:0][7:0]  _GEN_0 =
+    {{tlb_15_pte},
+     {tlb_14_pte},
+     {tlb_13_pte},
+     {tlb_12_pte},
+     {tlb_11_pte},
+     {tlb_10_pte},
+     {tlb_9_pte},
+     {tlb_8_pte},
+     {tlb_7_pte},
+     {tlb_6_pte},
+     {tlb_5_pte},
+     {tlb_4_pte},
+     {tlb_3_pte},
+     {tlb_2_pte},
+     {tlb_1_pte},
+     {tlb_0_pte}};	// common/src/zaqal/common/FastTLB.scala:45:20, :89:24
+  wire              refill_hits_1 = tlb_1_valid & tlb_1_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_2 = tlb_2_valid & tlb_2_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_3 = tlb_3_valid & tlb_3_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_4 = tlb_4_valid & tlb_4_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_5 = tlb_5_valid & tlb_5_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_6 = tlb_6_valid & tlb_6_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_7 = tlb_7_valid & tlb_7_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_8 = tlb_8_valid & tlb_8_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_9 = tlb_9_valid & tlb_9_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_10 = tlb_10_valid & tlb_10_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_11 = tlb_11_valid & tlb_11_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_12 = tlb_12_valid & tlb_12_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_13 = tlb_13_valid & tlb_13_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_14 = tlb_14_valid & tlb_14_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hits_15 = tlb_15_valid & tlb_15_vpn == io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}
+  wire              refill_hit =
+    tlb_0_valid & tlb_0_vpn == io_refill_bits_vpn | refill_hits_1 | refill_hits_2
+    | refill_hits_3 | refill_hits_4 | refill_hits_5 | refill_hits_6 | refill_hits_7
+    | refill_hits_8 | refill_hits_9 | refill_hits_10 | refill_hits_11 | refill_hits_12
+    | refill_hits_13 | refill_hits_14 | refill_hits_15;	// common/src/zaqal/common/FastTLB.scala:45:20, :67:{44,53}, :68:44
+  wire [6:0]        _refill_idx_T_2 =
+    {refill_hits_15,
+     refill_hits_14,
+     refill_hits_13,
+     refill_hits_12,
+     refill_hits_11,
+     refill_hits_10,
+     refill_hits_9}
+    | {refill_hits_7,
+       refill_hits_6,
+       refill_hits_5,
+       refill_hits_4,
+       refill_hits_3,
+       refill_hits_2,
+       refill_hits_1};	// common/src/zaqal/common/FastTLB.scala:67:44, src/main/scala/chisel3/util/OneHot.scala:30:18, :31:18, :32:28
+  wire [2:0]        _refill_idx_T_4 = _refill_idx_T_2[6:4] | _refill_idx_T_2[2:0];	// src/main/scala/chisel3/util/OneHot.scala:30:18, :31:18, :32:28
+  wire [3:0]        refill_idx =
+    {|{refill_hits_15,
+       refill_hits_14,
+       refill_hits_13,
+       refill_hits_12,
+       refill_hits_11,
+       refill_hits_10,
+       refill_hits_9,
+       refill_hits_8},
+     |(_refill_idx_T_2[6:3]),
+     |(_refill_idx_T_4[2:1]),
+     _refill_idx_T_4[2] | _refill_idx_T_4[0]};	// common/src/zaqal/common/FastTLB.scala:67:44, src/main/scala/chisel3/util/OneHot.scala:30:18, :31:18, :32:{10,14,28}
+  wire              _GEN_1 = repl_ptr == 4'h0;	// common/src/zaqal/common/FastTLB.scala:59:25, :74:27
+  wire              _GEN_2 = repl_ptr == 4'h1;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_3 = repl_ptr == 4'h2;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_4 = repl_ptr == 4'h3;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_5 = repl_ptr == 4'h4;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_6 = repl_ptr == 4'h5;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_7 = repl_ptr == 4'h6;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_8 = repl_ptr == 4'h7;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_9 = repl_ptr == 4'h8;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_10 = repl_ptr == 4'h9;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_11 = repl_ptr == 4'hA;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_12 = repl_ptr == 4'hB;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_13 = repl_ptr == 4'hC;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_14 = repl_ptr == 4'hD;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  wire              _GEN_15 = repl_ptr == 4'hE;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :74:27
+  always @(posedge clock) begin	// common/src/zaqal/common/FastTLB.scala:29:7
+    if (reset) begin	// common/src/zaqal/common/FastTLB.scala:29:7
+      tlb_0_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_0_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_0_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_0_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_1_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_1_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_1_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_1_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_2_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_2_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_2_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_2_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_3_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_3_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_3_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_3_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_4_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_4_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_4_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_4_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_5_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_5_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_5_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_5_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_6_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_6_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_6_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_6_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_7_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_7_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_7_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_7_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_8_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_8_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_8_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_8_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_9_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_9_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_9_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_9_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_10_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_10_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_10_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_10_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_11_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_11_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_11_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_11_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_12_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_12_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_12_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_12_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_13_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_13_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_13_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_13_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_14_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_14_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_14_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_14_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      tlb_15_valid <= 1'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :52:17
+      tlb_15_vpn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_15_ppn <= 52'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :53:17
+      tlb_15_pte <= 8'h0;	// common/src/zaqal/common/FastTLB.scala:45:20, :55:17
+      repl_ptr <= 4'h0;	// common/src/zaqal/common/FastTLB.scala:59:25
     end
-    else begin	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-      if (io_refill_valid & repl_ptr == 2'h0) begin	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :41:25, :43:25, :45:25
-        tlb_0_vpn <= io_refill_bits_vpn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-        tlb_0_ppn <= io_refill_bits_ppn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
+    else begin	// common/src/zaqal/common/FastTLB.scala:29:7
+      tlb_0_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_1 | tlb_0_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_1) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
       end
-      if (io_refill_valid & repl_ptr == 2'h1) begin	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :41:25, :43:25, :45:25
-        tlb_1_vpn <= io_refill_bits_vpn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-        tlb_1_ppn <= io_refill_bits_ppn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_0_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h0 : _GEN_1))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :59:25, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
       end
-      if (io_refill_valid & repl_ptr == 2'h2) begin	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :34:27, :41:25, :43:25, :45:25
-        tlb_2_vpn <= io_refill_bits_vpn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-        tlb_2_ppn <= io_refill_bits_ppn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_0_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_0_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
       end
-      if (io_refill_valid & (&repl_ptr)) begin	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20, :41:25, :43:25, :45:25
-        tlb_3_vpn <= io_refill_bits_vpn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
-        tlb_3_ppn <= io_refill_bits_ppn;	// backend/src/zaqal/backend/exu/FastTLB.scala:27:20
+      tlb_1_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_2 | tlb_1_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_2) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
       end
-      if (io_refill_valid) begin	// backend/src/zaqal/backend/exu/FastTLB.scala:14:14
-        if (&repl_ptr)	// backend/src/zaqal/backend/exu/FastTLB.scala:41:25, :47:30
-          repl_ptr <= 2'h1;	// backend/src/zaqal/backend/exu/FastTLB.scala:41:25
-        else	// backend/src/zaqal/backend/exu/FastTLB.scala:47:30
-          repl_ptr <= repl_ptr + 2'h1;	// backend/src/zaqal/backend/exu/FastTLB.scala:41:25, :47:53
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_1_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h1 : _GEN_2))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
       end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_1_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_1_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_2_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_3 | tlb_2_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_3) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_2_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h2 : _GEN_3))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_2_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_2_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_3_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_4 | tlb_3_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_4) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_3_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h3 : _GEN_4))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_3_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_3_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_4_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_5 | tlb_4_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_5) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_4_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h4 : _GEN_5))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_4_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_4_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_5_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_6 | tlb_5_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_6) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_5_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h5 : _GEN_6))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_5_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_5_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_6_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_7 | tlb_6_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_7) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_6_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h6 : _GEN_7))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_6_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_6_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_7_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_8 | tlb_7_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_8) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_7_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h7 : _GEN_8))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_7_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_7_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_8_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_9 | tlb_8_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_9) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_8_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h8 : _GEN_9))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_8_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_8_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_9_valid <= ~io_flush & (io_refill_valid & ~refill_hit & _GEN_10 | tlb_9_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_10) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_9_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'h9 : _GEN_10))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_9_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_9_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_10_valid <=
+        ~io_flush & (io_refill_valid & ~refill_hit & _GEN_11 | tlb_10_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_11) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_10_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'hA : _GEN_11))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_10_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_10_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_11_valid <=
+        ~io_flush & (io_refill_valid & ~refill_hit & _GEN_12 | tlb_11_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_12) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_11_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'hB : _GEN_12))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_11_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_11_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_12_valid <=
+        ~io_flush & (io_refill_valid & ~refill_hit & _GEN_13 | tlb_12_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_13) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_12_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'hC : _GEN_13))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_12_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_12_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_13_valid <=
+        ~io_flush & (io_refill_valid & ~refill_hit & _GEN_14 | tlb_13_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_14) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_13_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'hD : _GEN_14))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_13_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_13_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_14_valid <=
+        ~io_flush & (io_refill_valid & ~refill_hit & _GEN_15 | tlb_14_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~_GEN_15) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_14_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? refill_idx == 4'hE : _GEN_15))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_14_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_14_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      tlb_15_valid <=
+        ~io_flush & (io_refill_valid & ~refill_hit & (&repl_ptr) | tlb_15_valid);	// common/src/zaqal/common/FastTLB.scala:45:20, :59:25, :61:18, :63:20, :66:31, :68:44, :70:22, :74:27
+      if (io_flush | ~io_refill_valid | refill_hit | ~(&repl_ptr)) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :59:25, :61:18, :66:31, :68:44, :70:22, :74:27, :75:27
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_15_vpn <= io_refill_bits_vpn;	// common/src/zaqal/common/FastTLB.scala:45:20
+      if (io_flush
+          | ~(io_refill_valid & (refill_hit ? (&refill_idx) : (&repl_ptr)))) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :59:25, :61:18, :66:31, :68:44, :70:22, :71:27, :74:27, :76:27, src/main/scala/chisel3/util/OneHot.scala:32:10
+      end
+      else begin	// common/src/zaqal/common/FastTLB.scala:45:20, :61:18, :66:31
+        tlb_15_ppn <= io_refill_bits_ppn;	// common/src/zaqal/common/FastTLB.scala:45:20
+        tlb_15_pte <= io_refill_bits_pte;	// common/src/zaqal/common/FastTLB.scala:45:20
+      end
+      if (io_flush)	// common/src/zaqal/common/FastTLB.scala:30:14
+        repl_ptr <= 4'h0;	// common/src/zaqal/common/FastTLB.scala:59:25
+      else if (~io_refill_valid | refill_hit) begin	// common/src/zaqal/common/FastTLB.scala:45:20, :59:25, :66:31, :68:44, :70:22
+      end
+      else	// common/src/zaqal/common/FastTLB.scala:59:25, :66:31, :70:22
+        repl_ptr <= repl_ptr + 4'h1;	// common/src/zaqal/common/FastTLB.scala:59:25, :71:27, :78:28
     end
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_REG_	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-    `ifdef FIRRTL_BEFORE_INITIAL	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-      `FIRRTL_BEFORE_INITIAL	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
+  `ifdef ENABLE_INITIAL_REG_	// common/src/zaqal/common/FastTLB.scala:29:7
+    `ifdef FIRRTL_BEFORE_INITIAL	// common/src/zaqal/common/FastTLB.scala:29:7
+      `FIRRTL_BEFORE_INITIAL	// common/src/zaqal/common/FastTLB.scala:29:7
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM[0:13];	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-    initial begin	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-      `ifdef INIT_RANDOM_PROLOG_	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-        `INIT_RANDOM_PROLOG_	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
+    logic [31:0] _RANDOM[0:56];	// common/src/zaqal/common/FastTLB.scala:29:7
+    initial begin	// common/src/zaqal/common/FastTLB.scala:29:7
+      `ifdef INIT_RANDOM_PROLOG_	// common/src/zaqal/common/FastTLB.scala:29:7
+        `INIT_RANDOM_PROLOG_	// common/src/zaqal/common/FastTLB.scala:29:7
       `endif // INIT_RANDOM_PROLOG_
-      `ifdef RANDOMIZE_REG_INIT	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-        for (logic [3:0] i = 4'h0; i < 4'hE; i += 4'h1) begin
-          _RANDOM[i] = `RANDOM;	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-        end	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-        tlb_0_vpn = {_RANDOM[4'h0][31:1], _RANDOM[4'h1][20:0]};	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :27:20
-        tlb_0_ppn = {_RANDOM[4'h1][31:21], _RANDOM[4'h2], _RANDOM[4'h3][8:0]};	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :27:20
-        tlb_1_vpn = {_RANDOM[4'h3][31:10], _RANDOM[4'h4][29:0]};	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :27:20
-        tlb_1_ppn = {_RANDOM[4'h4][31:30], _RANDOM[4'h5], _RANDOM[4'h6][17:0]};	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :27:20
-        tlb_2_vpn = {_RANDOM[4'h6][31:19], _RANDOM[4'h7], _RANDOM[4'h8][6:0]};	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :27:20
-        tlb_2_ppn = {_RANDOM[4'h8][31:7], _RANDOM[4'h9][26:0]};	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :27:20
-        tlb_3_vpn = {_RANDOM[4'h9][31:28], _RANDOM[4'hA], _RANDOM[4'hB][15:0]};	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :27:20
-        tlb_3_ppn = {_RANDOM[4'hB][31:16], _RANDOM[4'hC], _RANDOM[4'hD][3:0]};	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :27:20
-        repl_ptr = _RANDOM[4'hD][5:4];	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :27:20, :41:25
+      `ifdef RANDOMIZE_REG_INIT	// common/src/zaqal/common/FastTLB.scala:29:7
+        for (logic [5:0] i = 6'h0; i < 6'h39; i += 6'h1) begin
+          _RANDOM[i] = `RANDOM;	// common/src/zaqal/common/FastTLB.scala:29:7
+        end	// common/src/zaqal/common/FastTLB.scala:29:7
+        tlb_0_valid = _RANDOM[6'h0][0];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_0_vpn = {_RANDOM[6'h0][31:1], _RANDOM[6'h1][20:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_0_ppn = {_RANDOM[6'h1][31:21], _RANDOM[6'h2], _RANDOM[6'h3][8:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_0_pte = _RANDOM[6'h3][16:9];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_1_valid = _RANDOM[6'h3][17];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_1_vpn = {_RANDOM[6'h3][31:18], _RANDOM[6'h4], _RANDOM[6'h5][5:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_1_ppn = {_RANDOM[6'h5][31:6], _RANDOM[6'h6][25:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_1_pte = {_RANDOM[6'h6][31:26], _RANDOM[6'h7][1:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_2_valid = _RANDOM[6'h7][2];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_2_vpn = {_RANDOM[6'h7][31:3], _RANDOM[6'h8][22:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_2_ppn = {_RANDOM[6'h8][31:23], _RANDOM[6'h9], _RANDOM[6'hA][10:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_2_pte = _RANDOM[6'hA][18:11];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_3_valid = _RANDOM[6'hA][19];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_3_vpn = {_RANDOM[6'hA][31:20], _RANDOM[6'hB], _RANDOM[6'hC][7:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_3_ppn = {_RANDOM[6'hC][31:8], _RANDOM[6'hD][27:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_3_pte = {_RANDOM[6'hD][31:28], _RANDOM[6'hE][3:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_4_valid = _RANDOM[6'hE][4];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_4_vpn = {_RANDOM[6'hE][31:5], _RANDOM[6'hF][24:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_4_ppn = {_RANDOM[6'hF][31:25], _RANDOM[6'h10], _RANDOM[6'h11][12:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_4_pte = _RANDOM[6'h11][20:13];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_5_valid = _RANDOM[6'h11][21];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_5_vpn = {_RANDOM[6'h11][31:22], _RANDOM[6'h12], _RANDOM[6'h13][9:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_5_ppn = {_RANDOM[6'h13][31:10], _RANDOM[6'h14][29:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_5_pte = {_RANDOM[6'h14][31:30], _RANDOM[6'h15][5:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_6_valid = _RANDOM[6'h15][6];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_6_vpn = {_RANDOM[6'h15][31:7], _RANDOM[6'h16][26:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_6_ppn = {_RANDOM[6'h16][31:27], _RANDOM[6'h17], _RANDOM[6'h18][14:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_6_pte = _RANDOM[6'h18][22:15];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_7_valid = _RANDOM[6'h18][23];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_7_vpn = {_RANDOM[6'h18][31:24], _RANDOM[6'h19], _RANDOM[6'h1A][11:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_7_ppn = {_RANDOM[6'h1A][31:12], _RANDOM[6'h1B]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_7_pte = _RANDOM[6'h1C][7:0];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_8_valid = _RANDOM[6'h1C][8];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_8_vpn = {_RANDOM[6'h1C][31:9], _RANDOM[6'h1D][28:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_8_ppn = {_RANDOM[6'h1D][31:29], _RANDOM[6'h1E], _RANDOM[6'h1F][16:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_8_pte = _RANDOM[6'h1F][24:17];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_9_valid = _RANDOM[6'h1F][25];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_9_vpn = {_RANDOM[6'h1F][31:26], _RANDOM[6'h20], _RANDOM[6'h21][13:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_9_ppn = {_RANDOM[6'h21][31:14], _RANDOM[6'h22], _RANDOM[6'h23][1:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_9_pte = _RANDOM[6'h23][9:2];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_10_valid = _RANDOM[6'h23][10];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_10_vpn = {_RANDOM[6'h23][31:11], _RANDOM[6'h24][30:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_10_ppn = {_RANDOM[6'h24][31], _RANDOM[6'h25], _RANDOM[6'h26][18:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_10_pte = _RANDOM[6'h26][26:19];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_11_valid = _RANDOM[6'h26][27];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_11_vpn = {_RANDOM[6'h26][31:28], _RANDOM[6'h27], _RANDOM[6'h28][15:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_11_ppn = {_RANDOM[6'h28][31:16], _RANDOM[6'h29], _RANDOM[6'h2A][3:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_11_pte = _RANDOM[6'h2A][11:4];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_12_valid = _RANDOM[6'h2A][12];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_12_vpn = {_RANDOM[6'h2A][31:13], _RANDOM[6'h2B], _RANDOM[6'h2C][0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_12_ppn = {_RANDOM[6'h2C][31:1], _RANDOM[6'h2D][20:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_12_pte = _RANDOM[6'h2D][28:21];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_13_valid = _RANDOM[6'h2D][29];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_13_vpn = {_RANDOM[6'h2D][31:30], _RANDOM[6'h2E], _RANDOM[6'h2F][17:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_13_ppn = {_RANDOM[6'h2F][31:18], _RANDOM[6'h30], _RANDOM[6'h31][5:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_13_pte = _RANDOM[6'h31][13:6];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_14_valid = _RANDOM[6'h31][14];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_14_vpn = {_RANDOM[6'h31][31:15], _RANDOM[6'h32], _RANDOM[6'h33][2:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_14_ppn = {_RANDOM[6'h33][31:3], _RANDOM[6'h34][22:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_14_pte = _RANDOM[6'h34][30:23];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_15_valid = _RANDOM[6'h34][31];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_15_vpn = {_RANDOM[6'h35], _RANDOM[6'h36][19:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_15_ppn = {_RANDOM[6'h36][31:20], _RANDOM[6'h37], _RANDOM[6'h38][7:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        tlb_15_pte = _RANDOM[6'h38][15:8];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20
+        repl_ptr = _RANDOM[6'h38][19:16];	// common/src/zaqal/common/FastTLB.scala:29:7, :45:20, :59:25
       `endif // RANDOMIZE_REG_INIT
     end // initial
-    `ifdef FIRRTL_AFTER_INITIAL	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
-      `FIRRTL_AFTER_INITIAL	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7
+    `ifdef FIRRTL_AFTER_INITIAL	// common/src/zaqal/common/FastTLB.scala:29:7
+      `FIRRTL_AFTER_INITIAL	// common/src/zaqal/common/FastTLB.scala:29:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  assign io_paddr =
-    {io_hit_0 ? _GEN[{|{_hits_T_3, _hits_T_2}, _hits_T_3 | _hits_T_1}] : io_vaddr[63:12],
-     io_vaddr[11:0]};	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :50:21, :51:29, :54:44, :56:27, :59:27, :60:18, src/main/scala/chisel3/util/OneHot.scala:30:18, :32:{10,14,28}
-  assign io_hit = io_hit_0;	// backend/src/zaqal/backend/exu/FastTLB.scala:13:7, :56:27
+  assign io_paddr = {raw_hit ? _GEN[hit_idx] : io_vaddr[63:12], io_vaddr[11:0]};	// common/src/zaqal/common/FastTLB.scala:29:7, :82:21, :83:29, :87:31, :89:24, :98:27, :99:18, src/main/scala/chisel3/util/OneHot.scala:32:10
+  assign io_hit =
+    raw_hit
+    & (io_priv_mode == 2'h0
+         ? _GEN_0[hit_idx][4]
+         : (&io_priv_mode) | ~(_GEN_0[hit_idx][4]) | ~io_is_fetch & io_sstatus_sum)
+    & (io_is_fetch
+         ? _GEN_0[hit_idx][3]
+         : io_is_write
+             ? _GEN_0[hit_idx][2] & _GEN_0[hit_idx][7]
+             : _GEN_0[hit_idx][1] | io_sstatus_mxr & _GEN_0[hit_idx][3]);	// common/src/zaqal/common/FastTLB.scala:29:7, :87:31, :89:24, :90:24, :91:24, :92:24, :93:24, :94:{20,34,53,67,84,95,108}, :95:{20,44,64,80,99}, :96:32, src/main/scala/chisel3/util/OneHot.scala:32:{10,14}
 endmodule
 

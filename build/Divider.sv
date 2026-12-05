@@ -106,17 +106,17 @@ module Divider(	// backend/src/zaqal/backend/exu/Divider.scala:9:7
   wire         is_signed =
     io_dec_is_div | io_dec_is_rem | io_dec_is_divw | io_dec_is_remw;	// backend/src/zaqal/backend/exu/Divider.scala:50:74
   wire         sign1 = (is_w ? io_src1[31] : io_src1[63]) & is_signed;	// backend/src/zaqal/backend/exu/Divider.scala:49:72, :50:74, :51:{24,38,51,61}
-  wire         _GEN_0 = state == 2'h1;	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :44:17, :70:18
-  wire [64:0]  _GEN_1 = {1'h0, divisor};	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :29:30, :78:16
-  wire         _res_quo_T = div_reg[127:63] >= _GEN_1;	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :75:29, :78:16
-  wire         _GEN_2 = count == 7'h1;	// backend/src/zaqal/backend/exu/Divider.scala:25:25, :85:18
+  wire         _GEN_0 = state == 2'h1;	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :44:17, :72:18
+  wire [64:0]  _GEN_1 = {1'h0, divisor};	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :29:30, :80:16
+  wire         _res_quo_T = div_reg[127:63] >= _GEN_1;	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :77:29, :80:16
+  wire         _GEN_2 = count == 7'h1;	// backend/src/zaqal/backend/exu/Divider.scala:25:25, :87:18
   wire [63:0]  d1_abs = sign1 ? 64'h0 - io_src1 : io_src1;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :29:30, :51:61, :53:{25,34}
   wire         sign2 = (is_w ? io_src2[31] : io_src2[63]) & is_signed;	// backend/src/zaqal/backend/exu/Divider.scala:49:72, :50:74, :52:{24,38,51,61}
   wire [63:0]  d2_abs = sign2 ? 64'h0 - io_src2 : io_src2;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :29:30, :52:61, :54:{25,34}
-  wire [63:0]  res_rem = _res_quo_T ? div_reg[126:63] - divisor : div_reg[126:63];	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :27:25, :75:29, :78:16, :88:{26,47}
-  wire [63:0]  res_quo = {div_reg[62:0], _res_quo_T};	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :76:29, :78:16, :89:26
-  wire [63:0]  q_signed = dividend_sign ^ divisor_sign ? 64'h0 - res_quo : res_quo;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :29:30, :34:30, :35:30, :89:26, :91:{27,42,59}
-  wire [63:0]  r_signed = dividend_sign ? 64'h0 - res_rem : res_rem;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :29:30, :34:30, :88:26, :92:{27,44}
+  wire [63:0]  res_rem = _res_quo_T ? div_reg[126:63] - divisor : div_reg[126:63];	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :27:25, :77:29, :80:16, :90:{26,47}
+  wire [63:0]  res_quo = {div_reg[62:0], _res_quo_T};	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :78:29, :80:16, :91:26
+  wire [63:0]  q_signed = dividend_sign ^ divisor_sign ? 64'h0 - res_quo : res_quo;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :29:30, :34:30, :35:30, :91:26, :93:{27,42,59}
+  wire [63:0]  r_signed = dividend_sign ? 64'h0 - res_rem : res_rem;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :29:30, :34:30, :90:26, :94:{27,44}
   always @(posedge clock) begin	// backend/src/zaqal/backend/exu/Divider.scala:9:7
     if (reset) begin	// backend/src/zaqal/backend/exu/Divider.scala:9:7
       state <= 2'h0;	// backend/src/zaqal/backend/exu/Divider.scala:23:22
@@ -137,47 +137,53 @@ module Divider(	// backend/src/zaqal/backend/exu/Divider.scala:9:7
         state <= 2'h0;	// backend/src/zaqal/backend/exu/Divider.scala:23:22
       else if (|state) begin	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :40:22
         if (_GEN_0) begin	// backend/src/zaqal/backend/exu/Divider.scala:44:17
-          if (_GEN_2)	// backend/src/zaqal/backend/exu/Divider.scala:85:18
+          if (_GEN_2)	// backend/src/zaqal/backend/exu/Divider.scala:87:18
             state <= 2'h2;	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :41:22
         end
         else if (state == 2'h2)	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :41:22, :44:17
           state <= 2'h0;	// backend/src/zaqal/backend/exu/Divider.scala:23:22
       end
       else if (_GEN)	// backend/src/zaqal/backend/exu/Divider.scala:48:34
-        state <= 2'h1;	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :70:18
+        state <= 2'h1;	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :72:18
       if (|state) begin	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :40:22
         if (_GEN_0) begin	// backend/src/zaqal/backend/exu/Divider.scala:44:17
-          count <= count - 7'h1;	// backend/src/zaqal/backend/exu/Divider.scala:25:25, :84:22
-          if (_res_quo_T)	// backend/src/zaqal/backend/exu/Divider.scala:78:16
-            div_reg <= {div_reg[127:63] - _GEN_1, div_reg[62:0], 1'h1};	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :65:66, :75:29, :76:29, :78:16, :79:{23,28}
-          else	// backend/src/zaqal/backend/exu/Divider.scala:78:16
-            div_reg <= {div_reg[127:0], 1'h0};	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :29:30, :74:{29,37}
+          count <= count - 7'h1;	// backend/src/zaqal/backend/exu/Divider.scala:25:25, :86:22
+          if (_res_quo_T)	// backend/src/zaqal/backend/exu/Divider.scala:80:16
+            div_reg <= {div_reg[127:63] - _GEN_1, div_reg[62:0], 1'h1};	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :67:46, :77:29, :78:29, :80:16, :81:{23,28}
+          else	// backend/src/zaqal/backend/exu/Divider.scala:80:16
+            div_reg <= {div_reg[127:0], 1'h0};	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :29:30, :76:{29,37}
         end
       end
       else if (_GEN) begin	// backend/src/zaqal/backend/exu/Divider.scala:48:34
-        count <= is_w ? 7'h20 : 7'h40;	// backend/src/zaqal/backend/exu/Divider.scala:25:25, :49:72, :69:24
-        div_reg <= {65'h0, is_w ? {32'h0, d1_abs[31:0]} : d1_abs};	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :29:30, :49:72, :53:{25,34}, :55:{22,35}, :68:18, :94:45
+        count <= is_w ? 7'h20 : 7'h40;	// backend/src/zaqal/backend/exu/Divider.scala:25:25, :49:72, :71:24
+        div_reg <= {65'h0, is_w ? {d1_abs[31:0], 32'h0} : d1_abs};	// backend/src/zaqal/backend/exu/Divider.scala:27:25, :29:30, :49:72, :53:{25,34}, :55:{22,32,39}, :70:18
       end
       if (~(|state) & _GEN) begin	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :36:30, :40:22, :44:17, :48:{34,48}, :58:23
-        divisor <= is_w ? {32'h0, d2_abs[31:0]} : d2_abs;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :49:72, :54:25, :56:{22,35}, :94:45
+        divisor <= is_w ? {32'h0, d2_abs[31:0]} : d2_abs;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :49:72, :54:25, :55:32, :56:{22,35}
         is_w_lat <= is_w;	// backend/src/zaqal/backend/exu/Divider.scala:29:30, :49:72
         is_rem_op_lat <=
           io_dec_is_rem | io_dec_is_remu | io_dec_is_remw | io_dec_is_remuw;	// backend/src/zaqal/backend/exu/Divider.scala:31:30, :63:76
-        div_by_zero <= io_src2 == 64'h0;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :32:30, :64:34
-        overflow <= is_signed & ~is_w & io_src1 == 64'h8000000000000000 & (&io_src2);	// backend/src/zaqal/backend/exu/Divider.scala:33:30, :49:72, :50:74, :65:{39,57,66,87,99}
+        div_by_zero <= is_w ? io_src2[31:0] == 32'h0 : io_src2 == 64'h0;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :32:30, :49:72, :55:32, :64:{29,43,51,68}
+        overflow <=
+          is_signed
+          & (is_w
+               ? io_src1[31:0] == 32'h80000000 & (&(io_src2[31:0]))
+               : io_src1 == 64'h8000000000000000 & (&io_src2));	// backend/src/zaqal/backend/exu/Divider.scala:33:30, :49:72, :50:74, :58:70, :64:43, :65:{36,42}, :66:{44,63,82}, :67:{37,46,67,79}
         dividend_sign <= sign1;	// backend/src/zaqal/backend/exu/Divider.scala:34:30, :51:61
         divisor_sign <= sign2;	// backend/src/zaqal/backend/exu/Divider.scala:35:30, :52:61
-        dividend_orig <= io_src1;	// backend/src/zaqal/backend/exu/Divider.scala:36:30
+        dividend_orig <= is_w ? {{32{io_src1[31]}}, io_src1[31:0]} : io_src1;	// backend/src/zaqal/backend/exu/Divider.scala:36:30, :49:72, :51:38, :58:{29,39,44,70}
       end
-      if ((|state) & _GEN_0 & _GEN_2)	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :38:24, :40:22, :44:17, :85:18
+      if ((|state) & _GEN_0 & _GEN_2)	// backend/src/zaqal/backend/exu/Divider.scala:23:22, :38:24, :40:22, :44:17, :87:18
         res_reg <=
           div_by_zero
             ? (is_rem_op_lat ? dividend_orig : 64'hFFFFFFFFFFFFFFFF)
             : overflow
-                ? {~is_rem_op_lat, 63'h0}
+                ? (is_rem_op_lat
+                     ? 64'h0
+                     : is_w_lat ? 64'hFFFFFFFF80000000 : 64'h8000000000000000)
                 : is_rem_op_lat
                     ? (is_w_lat ? {{32{r_signed[31]}}, r_signed[31:0]} : r_signed)
-                    : is_w_lat ? {{32{q_signed[31]}}, q_signed[31:0]} : q_signed;	// backend/src/zaqal/backend/exu/Divider.scala:29:30, :31:30, :32:30, :33:30, :36:30, :38:24, :65:99, :91:27, :92:27, :94:{26,40,45,58,73}, :95:{26,45,58,73}, :97:{23,42}, :98:{23,42}, :99:23
+                    : is_w_lat ? {{32{q_signed[31]}}, q_signed[31:0]} : q_signed;	// backend/src/zaqal/backend/exu/Divider.scala:26:25, :29:30, :31:30, :32:30, :33:30, :36:30, :38:24, :67:{46,79}, :93:27, :94:27, :96:{26,40,45,58,73}, :97:{26,45,58,73}, :99:24, :100:{23,42}, :101:{23,42}, :102:23
     end
   end // always @(posedge)
   `ifdef ENABLE_INITIAL_REG_	// backend/src/zaqal/backend/exu/Divider.scala:9:7

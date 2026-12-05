@@ -8,7 +8,7 @@ TageTable_2.sv
 TageTable_3.sv
 baseTable_128x2.sv
 TagePredictor.sv
-tags_64x8.sv
+mem_64x8.sv
 targets_64x64.sv
 us_64x2.sv
 ITTageTable.sv
@@ -16,7 +16,6 @@ ITTageTable_1.sv
 ITTageTable_2.sv
 ITTagePredictor.sv
 SCPredictor.sv
-RAS.sv
 chooserTable_2048x2.sv
 BPUComposer.sv
 BPU.sv
@@ -29,6 +28,7 @@ UOpCache.sv
 IBUF.sv
 SkidBuffer.sv
 SkidBuffer_2.sv
+FastTLB.sv
 Frontend.sv
 Decoder.sv
 FusionDecoder.sv
@@ -56,9 +56,9 @@ FPDivider.sv
 FPMisc.sv
 CLINT.sv
 PLIC.sv
+Queue64_UInt8.sv
 extern_modules.sv
 DataMem.sv
-FastTLB.sv
 CSRFile.sv
 PMPChecker.sv
 PageTableWalker.sv
@@ -108,7 +108,7 @@ AXI4UART16550.sv
 ram_8x8.sv
 Queue8_UInt8.sv
 AXI4SPI.sv
-mem_2097152x64.sv
+mem_8388608x64.sv
 AXI4RAM.sv
 ZaqalSoCTop.sv
 ./DataMemDpi.v

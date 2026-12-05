@@ -25,6 +25,8 @@ class Core(val hartId: Int = 0)(implicit val p: Parameters) extends Module with 
     // UART Console Port (Day 14-16)
     val uart_tx_valid = Output(Bool())
     val uart_tx_char  = Output(UInt(8.W))
+    val uart_rx_valid = Input(Bool())
+    val uart_rx_char  = Input(UInt(8.W))
 
     // Hardware Interrupt Lines (CLINT & PLIC - Day 17-20)
     val plic_ext_irq  = Input(UInt(32.W))
@@ -95,6 +97,8 @@ class Core(val hartId: Int = 0)(implicit val p: Parameters) extends Module with 
   frontend.io.ptw_resp            := backend.io.itlb_ptw_resp
   io.uart_tx_valid := backend.io.uart_tx_valid
   io.uart_tx_char  := backend.io.uart_tx_char
+  backend.io.uart_rx_valid := io.uart_rx_valid
+  backend.io.uart_rx_char  := io.uart_rx_char
   backend.io.plic_ext_irq := io.plic_ext_irq
   io.clint_mtip    := backend.io.clint_mtip
   io.plic_meip     := backend.io.plic_meip

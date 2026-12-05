@@ -93,6 +93,23 @@ fuzz_br_6:
     addi    x29, x31, 40
     addi    x19, x16, 36
 fuzz_br_7:
+    bgeu    x10, x3, fuzz_br_8
+    addi    x29, x27, 43
+    addi    x26, x19, 19
+fuzz_br_8:
+    sraw    x30, x4, x12
+    sraw    x3, x3, x9
+    bge     x21, x3, fuzz_br_9
+    addi    x18, x26, 8
+fuzz_br_9:
+    addi    x10, x24, 83
+    sra     x13, x6, x30
+    srl     x14, x10, x5
+    sra     x7, x10, x31
+    beq     x18, x23, fuzz_br_10
+    addi    x3, x27, 18
+    addi    x10, x11, 40
+fuzz_br_10:
 
     # 5. End of Random Sequence -> Infinite Loop
 fuzz_done:

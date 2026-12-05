@@ -4,6 +4,8 @@
 #include <cstdint>
 #include <cstring>
 #include <getopt.h>
+#include <unistd.h>
+#include <fcntl.h>
 #include <verilated.h>
 #if VM_TRACE
 #include <verilated_vcd_c.h>
@@ -140,12 +142,22 @@ int main(int argc, char **argv) {
 #endif
   }
   top->reset = 0;
+  int stdin_flags = fcntl(STDIN_FILENO, F_GETFL, 0);
+  if (stdin_flags >= 0) fcntl(STDIN_FILENO, F_SETFL, stdin_flags | O_NONBLOCK);
   std::cout << "[SoC Sim] Reset released. Executing SoC (" << max_cycles << " cycles)...\n";
   std::cout << "---------------------------------------------------------------\n";
   std::cout << "[UART OUTPUT STREAM]:\n";
 
   uint64_t uart_chars = 0;
   for (uint64_t cycle = 0; cycle < max_cycles; cycle++) {
+    top->io_uart_rx_valid = 0;
+    if ((cycle & 1023) == 0) {
+      unsigned char rx_ch = 0;
+      if (read(STDIN_FILENO, &rx_ch, 1) == 1) {
+        top->io_uart_rx_valid = 1;
+        top->io_uart_rx_char = rx_ch;
+      }
+    }
     top->clock = 0;
     top->eval();
 #if VM_TRACE

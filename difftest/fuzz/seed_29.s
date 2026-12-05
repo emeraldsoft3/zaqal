@@ -108,6 +108,19 @@ fuzz_br_13:
     addi    x6, x19, 45
     addi    x7, x19, 2
 fuzz_br_14:
+    xori    x9, x27, -21
+    bge     x17, x15, fuzz_br_15
+    addi    x9, x29, 16
+fuzz_br_15:
+    ori     x13, x19, -17
+    subw    x29, x10, x10
+    sllw    x18, x23, x27
+    and     x31, x29, x27
+    andi    x26, x21, 75
+    sd      x24, 152(s0)
+    beq     x22, x12, fuzz_br_16
+    addi    x7, x15, 44
+fuzz_br_16:
 
     # 5. End of Random Sequence -> Infinite Loop
 fuzz_done:

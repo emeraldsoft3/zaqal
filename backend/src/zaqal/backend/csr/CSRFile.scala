@@ -521,7 +521,10 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val do_write = is_writing && !io.is_illegal
 
   // State-mutating writes that require refetch / pipeline flush
+  val status_perm_changed = ((io.csr_addr === CSRAddr.sstatus) || (io.csr_addr === CSRAddr.mstatus)) &&
+                            ((wdata_eff(18) =/= r_mstatus_sum) || (wdata_eff(19) =/= r_mstatus_mxr))
   val is_flush_csr = (io.csr_addr === CSRAddr.satp) ||
+                     status_perm_changed ||
                      (io.csr_addr === CSRAddr.pmpcfg0) ||
                      (io.csr_addr === CSRAddr.pmpcfg2)
   io.flush_pipe := do_write && is_flush_csr

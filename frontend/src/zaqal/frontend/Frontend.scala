@@ -101,10 +101,16 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
   val itlb = Module(new FastTLB(16))
   val fetch_vaddr = ftq_skid.io.deq.bits.pc
   itlb.io.vaddr := fetch_vaddr
+  itlb.io.is_write    := false.B
+  itlb.io.is_fetch    := true.B
+  itlb.io.priv_mode   := io.priv_mode
+  itlb.io.sstatus_sum := false.B
+  itlb.io.sstatus_mxr := false.B
   itlb.io.flush := io.tlb_flush
   itlb.io.refill.valid    := io.ptw_resp.valid && !io.ptw_resp.bits.page_fault && !io.ptw_resp.bits.access_fault
   itlb.io.refill.bits.vpn := io.ptw_resp.bits.vaddr(xLen - 1, 12)
   itlb.io.refill.bits.ppn := io.ptw_resp.bits.paddr(xLen - 1, 12)
+  itlb.io.refill.bits.pte := io.ptw_resp.bits.pte(7, 0)
 
   val itlb_miss = io.translation_enabled && ftq_skid.io.deq.valid && !uop_hit && !itlb.io.hit
   val fetch_paddr = Mux(io.translation_enabled, itlb.io.paddr, fetch_vaddr)

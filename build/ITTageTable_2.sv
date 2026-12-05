@@ -444,7 +444,7 @@ module ITTageTable_2(	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
       `FIRRTL_AFTER_INITIAL	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  tags_64x8 tags_ext (	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
+  mem_64x8 tags_ext (	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
     .R0_addr (req_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:62:47
     .R0_en   (1'h1),	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
     .R0_clk  (clock),

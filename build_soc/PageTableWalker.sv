@@ -69,15 +69,18 @@
 module PageTableWalker(	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7
   input         clock,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7
                 reset,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7
-                io_req_valid,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
+  output        io_req_ready,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
+  input         io_req_valid,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
   input  [63:0] io_req_bits_vaddr,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
   input  [1:0]  io_req_bits_access_type,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
                 io_req_bits_priv_mode,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
   output        io_resp_valid,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
   output [63:0] io_resp_bits_vaddr,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
                 io_resp_bits_paddr,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
+                io_resp_bits_pte,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
   output        io_resp_bits_page_fault,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
                 io_resp_bits_access_fault,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
+  output [5:0]  io_resp_bits_fault_cause,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
   input  [3:0]  io_satp_mode,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
   input  [43:0] io_satp_ppn,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
   input         io_sstatus_sum,	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14
@@ -195,28 +198,35 @@ module PageTableWalker(	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:3
   reg  [63:0]     pte_reg;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:78:28
   reg             fault_is_page;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:79:32
   reg             fault_is_access;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:80:32
+  reg  [5:0]      fault_cause_reg;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:81:32
   reg  [63:0]     translated_paddr;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:82:32
   wire [3:0][8:0] _GEN =
     {{req_vaddr[20:12]}, {req_vaddr[38:30]}, {req_vaddr[29:21]}, {req_vaddr[20:12]}};	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:71:28, :90:14, :91:14, :92:14, :97:23
   wire [63:0]     pte_addr_wire = {8'h0, curr_ppn, _GEN[curr_level], 3'h0};	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :76:32, :77:28, :97:{17,23}
   wire            io_mem_req_valid_0 = state == 3'h3;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :140:30
+  wire            _op_fault_T = req_access_type == 2'h0;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:72:28, :97:23, :127:22
+  wire            _op_fault_T_2 = req_access_type == 2'h1;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:72:28, :100:29, :128:22
   wire            _ad_fault_T_1 = req_access_type == 2'h2;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:72:28, :76:32, :129:22
   wire            _GEN_0 = io_satp_mode == 4'h8;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :82:32, :178:{25,34}, :180:26
   wire            _GEN_1 = req_vaddr[63:38] != {26{req_vaddr[38]}};	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:71:28, :107:{32,41,49,63}
+  wire            _GEN_2 = _GEN_0 & _GEN_1;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:79:32, :82:32, :107:41, :178:{25,34}, :180:26, :182:33, :184:25
   wire            _unaligned_superpage_T = curr_level == 2'h2;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :240:47
   wire            _unaligned_superpage_T_4 = curr_level == 2'h1;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :100:29, :241:47
+  wire [5:0]      cause_page_fault =
+    _op_fault_T ? 6'hC : _op_fault_T_2 ? 6'hD : {4'h3, _ad_fault_T_1, 1'h1};	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:32:14, :127:22, :128:22, :129:22, src/main/scala/chisel3/util/Mux.scala:126:16
   wire            is_ptr = ~(pte_reg[1]) & ~(pte_reg[2]) & ~(pte_reg[3]) & pte_reg[0];	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:78:28, :110:25, :111:25, :112:25, :113:25, :123:{18,28,38,46}
-  wire            _GEN_2 = ~(|state) & io_req_valid;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :139:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
-  wire            _GEN_3 = state == 3'h1;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
-  wire            _GEN_4 = state == 3'h2;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
-  wire            _GEN_5 = state == 3'h3;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
-  wire            _GEN_6 = state == 3'h4;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
+  wire            _GEN_3 = ~(|state) & io_req_valid;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :139:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
+  wire            _GEN_4 = state == 3'h1;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
+  wire            _GEN_5 = state == 3'h2;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
+  wire            _GEN_6 = state == 3'h3;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
+  wire            _GEN_7 = state == 3'h4;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
+  wire            _GEN_8 = state == 3'h5;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
   wire            malformed_pte =
     ~(pte_reg[0]) | ~(pte_reg[1]) & pte_reg[2] | (|(pte_reg[63:54]));	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:78:28, :110:25, :111:25, :112:25, :120:25, :123:18, :218:{28,47,57,69}
-  wire            _GEN_7 = curr_level == 2'h0;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :97:23, :226:25
-  wire            _GEN_8 = state != 3'h5;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :162:17
-  wire            _GEN_9 = _GEN_4 | _GEN_5 | _GEN_6;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :162:17
-  wire            _GEN_10 = _GEN_3 | _GEN_9 | _GEN_8 | malformed_pte | ~is_ptr | _GEN_7;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :123:46, :162:17, :218:57, :224:26, :226:{25,34}
+  wire            _GEN_9 = curr_level == 2'h0;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :97:23, :226:25
+  wire            _GEN_10 = _GEN_6 | _GEN_7;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :162:17
+  wire            _GEN_11 = _GEN_5 | _GEN_10;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :162:17
+  wire            _GEN_12 = _GEN_4 | _GEN_11 | ~_GEN_8 | malformed_pte | ~is_ptr | _GEN_9;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :123:46, :162:17, :218:57, :220:27, :224:26, :226:{25,34}
   wire            is_leaf = (pte_reg[1] | pte_reg[3]) & pte_reg[0];	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:78:28, :110:25, :111:25, :113:25, :122:{24,34}
   wire            has_page_fault =
     _unaligned_superpage_T & (|(pte_reg[27:10])) | _unaligned_superpage_T_4
@@ -224,18 +234,18 @@ module PageTableWalker(	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:3
     | (req_priv_mode == 2'h0
          ? ~(pte_reg[4])
          : req_priv_mode != 2'h3 & pte_reg[4] & ~io_sstatus_sum)
-    | (req_access_type == 2'h0
+    | (_op_fault_T
          ? ~(pte_reg[3])
-         : req_access_type == 2'h1
+         : _op_fault_T_2
              ? ~(pte_reg[1] | io_sstatus_mxr & pte_reg[3])
              : _ad_fault_T_1 & ~(pte_reg[2])) | ~(pte_reg[6]) | _ad_fault_T_1
-    & ~(pte_reg[7]);	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:72:28, :73:28, :78:28, :97:23, :100:29, :111:25, :112:25, :113:25, :114:25, :116:25, :117:25, :119:25, :123:{28,38}, :127:22, :128:22, :129:22, :240:{47,55,66,74}, :241:{47,55,66,74}, :244:{29,44}, :245:11, :246:{14,29,63}, :252:{56,64,83}, :257:{24,75,78}, :259:76, src/main/scala/chisel3/util/Mux.scala:126:16
-  wire [7:0][2:0] _GEN_11 =
+    & ~(pte_reg[7]);	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:73:28, :78:28, :97:23, :111:25, :112:25, :113:25, :114:25, :116:25, :117:25, :119:25, :123:{28,38}, :127:22, :128:22, :129:22, :240:{47,55,66,74}, :241:{47,55,66,74}, :244:{29,44}, :245:11, :246:{14,29,63}, :252:{56,64,83}, :257:{24,75,78}, :259:76, src/main/scala/chisel3/util/Mux.scala:126:16
+  wire [7:0][2:0] _GEN_13 =
     {{3'h0},
      {3'h0},
      {malformed_pte
         ? 3'h7
-        : is_ptr ? (_GEN_7 ? 3'h7 : 3'h2) : is_leaf ? {2'h3, has_page_fault} : 3'h7},
+        : is_ptr ? (_GEN_9 ? 3'h7 : 3'h2) : is_leaf ? {2'h3, has_page_fault} : 3'h7},
      {io_mem_resp_valid ? 3'h5 : state},
      {io_mem_req_valid_0 ? 3'h4 : state},
      {{_pmpChecker_io_fault, 2'h3}},
@@ -247,6 +257,7 @@ module PageTableWalker(	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:3
       curr_level <= 2'h2;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32
       fault_is_page <= 1'h0;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:79:32
       fault_is_access <= 1'h0;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:79:32, :80:32
+      fault_cause_reg <= 6'h0;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:81:32
       translated_paddr <= 64'h0;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:82:32
     end
     else begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7
@@ -255,65 +266,81 @@ module PageTableWalker(	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:3
         curr_level <= 2'h2;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32
       end
       else if (|state) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :139:30
-        state <= _GEN_11[state];	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :162:17, :178:34, :193:33, :204:29, :210:31, :220:27, :290:13, :294:13
-        if (_GEN_10) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :162:17
+        state <= _GEN_13[state];	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :162:17, :178:34, :193:33, :204:29, :210:31, :220:27, :290:13, :294:13
+        if (_GEN_12) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :162:17
         end
         else	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :162:17
           curr_level <= curr_level - 2'h1;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :233:36
       end
-      else if (_GEN_2) begin	// src/main/scala/chisel3/util/Decoupled.scala:51:35
+      else if (_GEN_3) begin	// src/main/scala/chisel3/util/Decoupled.scala:51:35
         state <= 3'h1;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22
         curr_level <= 2'h2;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32
       end
       fault_is_page <=
         ~io_flush
         & ((|state)
-             ? (_GEN_3
-                  ? _GEN_0 & _GEN_1 | fault_is_page
-                  : _GEN_9 | _GEN_8
+             ? (_GEN_4
+                  ? _GEN_2 | fault_is_page
+                  : _GEN_11 | ~_GEN_8
                       ? fault_is_page
                       : malformed_pte
                         | (is_ptr
-                             ? _GEN_7 | fault_is_page
+                             ? _GEN_9 | fault_is_page
                              : ~is_leaf | has_page_fault | fault_is_page))
-             : ~_GEN_2 & fault_is_page);	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :76:32, :79:32, :82:32, :107:41, :122:34, :123:46, :139:30, :162:17, :164:25, :170:25, :178:{25,34}, :180:26, :182:33, :184:25, :218:57, :220:27, :221:25, :224:26, :226:{25,34}, :228:27, :237:27, :259:76, :261:30, :283:25, :299:18, :302:21, src/main/scala/chisel3/util/Decoupled.scala:51:35
+             : ~_GEN_3 & fault_is_page);	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :76:32, :79:32, :82:32, :122:34, :123:46, :139:30, :162:17, :164:25, :170:25, :178:{25,34}, :182:33, :184:25, :218:57, :220:27, :221:25, :224:26, :226:{25,34}, :228:27, :237:27, :259:76, :261:30, :283:25, :299:18, :302:21, src/main/scala/chisel3/util/Decoupled.scala:51:35
       fault_is_access <=
         ~io_flush
         & ((|state)
-             ? ~_GEN_3 & _GEN_4 & _pmpChecker_io_fault | fault_is_access
-             : ~_GEN_2 & fault_is_access);	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :79:32, :80:32, :85:26, :139:30, :162:17, :164:25, :170:25, :171:25, :299:18, :302:21, :303:21, src/main/scala/chisel3/util/Decoupled.scala:51:35
+             ? ~_GEN_4 & _GEN_5 & _pmpChecker_io_fault | fault_is_access
+             : ~_GEN_3 & fault_is_access);	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :79:32, :80:32, :85:26, :139:30, :162:17, :164:25, :170:25, :171:25, :299:18, :302:21, :303:21, src/main/scala/chisel3/util/Decoupled.scala:51:35
       if (|state) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :139:30
-        if (_GEN_3) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:162:17
+        if (_GEN_4) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:162:17
+          if (_GEN_2)	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:79:32, :178:{25,34}, :182:33, :184:25
+            fault_cause_reg <= cause_page_fault;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:81:32, src/main/scala/chisel3/util/Mux.scala:126:16
           if (~_GEN_0)	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:82:32, :178:{25,34}, :180:26
             translated_paddr <= req_vaddr;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:71:28, :82:32
         end
-        else if (_GEN_9 | _GEN_8 | malformed_pte | is_ptr | ~is_leaf
-                 | has_page_fault) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :82:32, :122:34, :123:46, :162:17, :218:57, :237:27, :259:76, :261:30
+        else begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:162:17
+          if (_GEN_5) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:162:17
+            if (_pmpChecker_io_fault)	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:85:26
+              fault_cause_reg <=
+                _op_fault_T ? 6'h1 : _op_fault_T_2 ? 6'h5 : {4'h1, _ad_fault_T_1, 1'h1};	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :32:14, :81:32, :127:22, :128:22, :129:22, src/main/scala/chisel3/util/Mux.scala:126:16
+          end
+          else if (_GEN_10
+                   | ~(_GEN_8
+                       & (malformed_pte
+                          | (is_ptr ? _GEN_9 : ~is_leaf | has_page_fault)))) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :81:32, :82:32, :122:34, :123:46, :162:17, :218:57, :220:27, :222:25, :224:26, :226:{25,34}, :229:27, :237:27, :259:76, :261:30, :284:25
+          end
+          else	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:81:32, :162:17
+            fault_cause_reg <= cause_page_fault;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:81:32, src/main/scala/chisel3/util/Mux.scala:126:16
+          if (_GEN_11 | ~_GEN_8 | malformed_pte | is_ptr | ~is_leaf
+              | has_page_fault) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :82:32, :122:34, :123:46, :162:17, :218:57, :220:27, :237:27, :259:76, :261:30
+          end
+          else	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:82:32, :162:17
+            translated_paddr <=
+              {8'h0,
+               _unaligned_superpage_T
+                 ? {pte_reg[53:28], req_vaddr[29:0]}
+                 : _unaligned_superpage_T_4
+                     ? {pte_reg[53:19], req_vaddr[20:0]}
+                     : {pte_reg[53:10], req_vaddr[11:0]}};	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:71:28, :78:28, :82:32, :97:17, :119:25, :240:47, :241:47, :268:36, :270:{23,37,56}, :271:42, :273:{23,37,55}, :276:{23,55}
         end
-        else	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:82:32, :162:17
-          translated_paddr <=
-            {8'h0,
-             _unaligned_superpage_T
-               ? {pte_reg[53:28], req_vaddr[29:0]}
-               : _unaligned_superpage_T_4
-                   ? {pte_reg[53:19], req_vaddr[20:0]}
-                   : {pte_reg[53:10], req_vaddr[11:0]}};	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:71:28, :78:28, :82:32, :97:17, :119:25, :240:47, :241:47, :268:36, :270:{23,37,56}, :271:42, :273:{23,37,55}, :276:{23,55}
       end
     end
-    if (~(|state) & _GEN_2) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :71:28, :139:30, :162:17, :164:25, :165:25, src/main/scala/chisel3/util/Decoupled.scala:51:35
+    if (~(|state) & _GEN_3) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :71:28, :139:30, :162:17, :164:25, :165:25, src/main/scala/chisel3/util/Decoupled.scala:51:35
       req_vaddr <= io_req_bits_vaddr;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:71:28
       req_access_type <= io_req_bits_access_type;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:72:28
       req_priv_mode <= io_req_bits_priv_mode;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:73:28
     end
     if (|state) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :139:30
-      if (_GEN_10) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :77:28, :162:17
+      if (_GEN_12) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:76:32, :77:28, :162:17
       end
       else	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:77:28, :162:17
         curr_ppn <= pte_reg[53:10];	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:77:28, :78:28, :119:25
     end
-    else if (_GEN_2)	// src/main/scala/chisel3/util/Decoupled.scala:51:35
+    else if (_GEN_3)	// src/main/scala/chisel3/util/Decoupled.scala:51:35
       curr_ppn <= io_satp_ppn;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:77:28
-    if (~(|state) | _GEN_3 | _GEN_4 | _GEN_5 | ~(_GEN_6 & io_mem_resp_valid)) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :78:28, :139:30, :162:17, :210:31, :211:17
+    if (~(|state) | _GEN_4 | _GEN_5 | _GEN_6 | ~(_GEN_7 & io_mem_resp_valid)) begin	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:68:22, :78:28, :139:30, :162:17, :210:31, :211:17
     end
     else	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:78:28, :162:17
       pte_reg <= io_mem_resp_bits;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:78:28
@@ -340,6 +367,7 @@ module PageTableWalker(	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:3
         pte_reg = {_RANDOM[3'h3][31:21], _RANDOM[3'h4], _RANDOM[3'h5][20:0]};	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :77:28, :78:28
         fault_is_page = _RANDOM[3'h5][21];	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :78:28, :79:32
         fault_is_access = _RANDOM[3'h5][22];	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :78:28, :80:32
+        fault_cause_reg = _RANDOM[3'h5][28:23];	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :78:28, :81:32
         translated_paddr = {_RANDOM[3'h5][31:29], _RANDOM[3'h6], _RANDOM[3'h7][28:0]};	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :78:28, :82:32
       `endif // RANDOMIZE_REG_INIT
     end // initial
@@ -449,11 +477,14 @@ module PageTableWalker(	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:3
     .io_pmpaddr_15  (io_pmpaddr_15),
     .io_fault       (_pmpChecker_io_fault)
   );
+  assign io_req_ready = ~(|state);	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :139:30
   assign io_resp_valid = state == 3'h6 | (&state);	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :68:22, :143:{39,53,63}
   assign io_resp_bits_vaddr = req_vaddr;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :71:28
   assign io_resp_bits_paddr = translated_paddr;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :82:32
+  assign io_resp_bits_pte = pte_reg;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :78:28
   assign io_resp_bits_page_fault = fault_is_page;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :79:32
   assign io_resp_bits_access_fault = fault_is_access;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :80:32
+  assign io_resp_bits_fault_cause = fault_cause_reg;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :81:32
   assign io_mem_req_valid = io_mem_req_valid_0;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :140:30
   assign io_mem_req_bits = pte_addr_wire;	// backend/src/zaqal/backend/mmu/PageTableWalker.scala:31:7, :97:17
 endmodule

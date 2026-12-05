@@ -61,6 +61,8 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     // UART Console Ports (Day 14-16)
     val uart_tx_valid = Output(Bool())
     val uart_tx_char  = Output(UInt(8.W))
+    val uart_rx_valid = Input(Bool())
+    val uart_rx_char  = Input(UInt(8.W))
 
     // Hardware Interrupt Lines (CLINT & PLIC - Day 17-20)
     val plic_ext_irq  = Input(UInt(32.W))
@@ -1200,7 +1202,13 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     fsrc_mem_2(i) := r_fp_rdata(12 + i)
 
     val agu_vaddr = Mux(exe_uop_mem(i).decode.is_atomic, src_mem_1(i), (src_mem_1(i).asSInt + exe_uop_mem(i).decode.imm).asUInt)
-    tlb(i).io.vaddr := agu_vaddr
+    val agu_is_write = exe_uop_mem(i).decode.is_store || exe_uop_mem(i).decode.is_fstore || exe_uop_mem(i).decode.is_amo_w || exe_uop_mem(i).decode.is_amo_d || exe_uop_mem(i).decode.is_sc
+    tlb(i).io.vaddr       := agu_vaddr
+    tlb(i).io.is_write    := agu_is_write
+    tlb(i).io.is_fetch    := false.B
+    tlb(i).io.priv_mode   := csr.io.priv_mode
+    tlb(i).io.sstatus_sum := csr.io.mstatus_val(18)
+    tlb(i).io.sstatus_mxr := csr.io.mstatus_val(19)
 
     val next_r_val = exe_val_mem(i)
     when(io.redirect.valid && is_younger_than_redirect(exe_uop_mem(i).robIdx)) {
@@ -1402,7 +1410,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
       older_miss_snap     := r_agu_uop(oldest_miss_lane).snapshotIdx
       older_miss_ftq      := r_agu_uop(oldest_miss_lane).uop.ftqPtr
     }
-    when(ptw.io.resp.valid && ptw_client === 1.U) {
+    when(ptw.io.resp.valid && ptw_client === 1.U && dtlb_req_sent && (ptw.io.resp.bits.vaddr(xLen - 1, 12) === dtlb_miss_vaddr(xLen - 1, 12))) {
       when(older_miss_valid && !older_flushed) {
         dtlb_miss_vaddr    := older_miss_vaddr
         dtlb_miss_is_store := older_miss_is_store
@@ -1437,6 +1445,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     tlb(i).io.refill.valid    := ptw.io.resp.valid && (ptw_client === 1.U) && !ptw_flush_cond && !ptw.io.resp.bits.page_fault && !ptw.io.resp.bits.access_fault
     tlb(i).io.refill.bits.vpn := ptw.io.resp.bits.vaddr(xLen - 1, 12)
     tlb(i).io.refill.bits.ppn := ptw.io.resp.bits.paddr(xLen - 1, 12)
+    tlb(i).io.refill.bits.pte := ptw.io.resp.bits.pte(7, 0)
     tlb(i).io.flush           := tlb_flush_signal
   }
 
@@ -1552,6 +1561,10 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
   io.uart_tx_valid := dmem.io.uart_tx_valid
   io.uart_tx_char  := dmem.io.uart_tx_char
+  dmem.io.uart_rx_valid := io.uart_rx_valid
+  dmem.io.uart_rx_char  := io.uart_rx_char
+  dmem.io.uart_r_en(0)  := is_load_agu(0) && !load_pmp_fault(0) && !(io.redirect.valid && is_younger_than_redirect(r_agu_uop(0).robIdx))
+  dmem.io.uart_r_en(1)  := is_load_agu(1) && !load_pmp_fault(1) && !(io.redirect.valid && is_younger_than_redirect(r_agu_uop(1).robIdx))
 
   // CLINT & PLIC Interrupt Notification Wiring (Day 17-20)
   val wfi_stalled   = RegInit(false.B)

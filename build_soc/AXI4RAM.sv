@@ -184,12 +184,12 @@ module AXI4RAM(	// common/src/zaqal/common/AXI4RAM.scala:14:7
       `FIRRTL_AFTER_INITIAL	// common/src/zaqal/common/AXI4RAM.scala:14:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  mem_2097152x64 mem_ext (	// common/src/zaqal/common/AXI4RAM.scala:27:16
-    .R0_addr (r_addr[23:3]),	// common/src/zaqal/common/AXI4RAM.scala:35:27, :39:{28,46}
+  mem_8388608x64 mem_ext (	// common/src/zaqal/common/AXI4RAM.scala:27:16
+    .R0_addr (r_addr[25:3]),	// common/src/zaqal/common/AXI4RAM.scala:35:27, :39:{28,46}
     .R0_en   (1'h1),	// common/src/zaqal/common/AXI4RAM.scala:14:7
     .R0_clk  (clock),
     .R0_data (io_in_r_bits_data),
-    .W0_addr (w_addr[23:3]),	// common/src/zaqal/common/AXI4RAM.scala:74:27, :89:{28,46}
+    .W0_addr (w_addr[25:3]),	// common/src/zaqal/common/AXI4RAM.scala:74:27, :89:{28,46}
     .W0_en   (mem_MPORT_en),	// src/main/scala/chisel3/util/Decoupled.scala:51:35
     .W0_clk  (clock),
     .W0_data (64'h0),	// common/src/zaqal/common/AXI4RAM.scala:18:14, :27:16

@@ -76,7 +76,8 @@ module Arbiter2_DecodedMicroOp(	// src/main/scala/chisel3/util/Arbiter.scala:133
   input         io_in_0_bits_uop_is_predicted_taken,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
   input  [63:0] io_in_0_bits_uop_predicted_target,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
   input         io_in_0_bits_uop_epoch,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
-                io_in_0_bits_decode_rs2_use,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
+  input  [1:0]  io_in_0_bits_uop_exception_type,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
+  input         io_in_0_bits_decode_rs2_use,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_0_bits_decode_is_addi,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_0_bits_decode_is_add,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_0_bits_decode_is_mul,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
@@ -175,6 +176,7 @@ module Arbiter2_DecodedMicroOp(	// src/main/scala/chisel3/util/Arbiter.scala:133
                 io_in_0_bits_decode_is_ebreak,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_0_bits_decode_is_mret,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_0_bits_decode_is_sret,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
+                io_in_0_bits_decode_is_wfi,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_0_bits_decode_is_sfence_vma,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
   input  [4:0]  io_in_0_bits_decode_rd,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_0_bits_decode_rs1,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
@@ -229,7 +231,8 @@ module Arbiter2_DecodedMicroOp(	// src/main/scala/chisel3/util/Arbiter.scala:133
   input         io_in_1_bits_uop_is_predicted_taken,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
   input  [63:0] io_in_1_bits_uop_predicted_target,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
   input         io_in_1_bits_uop_epoch,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
-                io_in_1_bits_decode_rs2_use,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
+  input  [1:0]  io_in_1_bits_uop_exception_type,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
+  input         io_in_1_bits_decode_rs2_use,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_1_bits_decode_is_addi,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_1_bits_decode_is_add,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_1_bits_decode_is_mul,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
@@ -328,6 +331,7 @@ module Arbiter2_DecodedMicroOp(	// src/main/scala/chisel3/util/Arbiter.scala:133
                 io_in_1_bits_decode_is_ebreak,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_1_bits_decode_is_mret,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_1_bits_decode_is_sret,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
+                io_in_1_bits_decode_is_wfi,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_1_bits_decode_is_sfence_vma,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
   input  [4:0]  io_in_1_bits_decode_rd,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_in_1_bits_decode_rs1,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
@@ -382,7 +386,8 @@ module Arbiter2_DecodedMicroOp(	// src/main/scala/chisel3/util/Arbiter.scala:133
   output        io_out_bits_uop_is_predicted_taken,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
   output [63:0] io_out_bits_uop_predicted_target,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
   output        io_out_bits_uop_epoch,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
-                io_out_bits_decode_rs2_use,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
+  output [1:0]  io_out_bits_uop_exception_type,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
+  output        io_out_bits_decode_rs2_use,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_out_bits_decode_is_addi,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_out_bits_decode_is_add,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_out_bits_decode_is_mul,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
@@ -481,6 +486,7 @@ module Arbiter2_DecodedMicroOp(	// src/main/scala/chisel3/util/Arbiter.scala:133
                 io_out_bits_decode_is_ebreak,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_out_bits_decode_is_mret,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_out_bits_decode_is_sret,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
+                io_out_bits_decode_is_wfi,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_out_bits_decode_is_sfence_vma,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
   output [4:0]  io_out_bits_decode_rd,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
                 io_out_bits_decode_rs1,	// src/main/scala/chisel3/util/Arbiter.scala:140:14
@@ -546,6 +552,8 @@ module Arbiter2_DecodedMicroOp(	// src/main/scala/chisel3/util/Arbiter.scala:133
     io_in_0_valid ? io_in_0_bits_uop_predicted_target : io_in_1_bits_uop_predicted_target;	// src/main/scala/chisel3/util/Arbiter.scala:133:7, :143:15, :145:26, :147:19
   assign io_out_bits_uop_epoch =
     io_in_0_valid ? io_in_0_bits_uop_epoch : io_in_1_bits_uop_epoch;	// src/main/scala/chisel3/util/Arbiter.scala:133:7, :143:15, :145:26, :147:19
+  assign io_out_bits_uop_exception_type =
+    io_in_0_valid ? io_in_0_bits_uop_exception_type : io_in_1_bits_uop_exception_type;	// src/main/scala/chisel3/util/Arbiter.scala:133:7, :143:15, :145:26, :147:19
   assign io_out_bits_decode_rs2_use =
     io_in_0_valid ? io_in_0_bits_decode_rs2_use : io_in_1_bits_decode_rs2_use;	// src/main/scala/chisel3/util/Arbiter.scala:133:7, :143:15, :145:26, :147:19
   assign io_out_bits_decode_is_addi =
@@ -744,6 +752,8 @@ module Arbiter2_DecodedMicroOp(	// src/main/scala/chisel3/util/Arbiter.scala:133
     io_in_0_valid ? io_in_0_bits_decode_is_mret : io_in_1_bits_decode_is_mret;	// src/main/scala/chisel3/util/Arbiter.scala:133:7, :143:15, :145:26, :147:19
   assign io_out_bits_decode_is_sret =
     io_in_0_valid ? io_in_0_bits_decode_is_sret : io_in_1_bits_decode_is_sret;	// src/main/scala/chisel3/util/Arbiter.scala:133:7, :143:15, :145:26, :147:19
+  assign io_out_bits_decode_is_wfi =
+    io_in_0_valid ? io_in_0_bits_decode_is_wfi : io_in_1_bits_decode_is_wfi;	// src/main/scala/chisel3/util/Arbiter.scala:133:7, :143:15, :145:26, :147:19
   assign io_out_bits_decode_is_sfence_vma =
     io_in_0_valid ? io_in_0_bits_decode_is_sfence_vma : io_in_1_bits_decode_is_sfence_vma;	// src/main/scala/chisel3/util/Arbiter.scala:133:7, :143:15, :145:26, :147:19
   assign io_out_bits_decode_rd =

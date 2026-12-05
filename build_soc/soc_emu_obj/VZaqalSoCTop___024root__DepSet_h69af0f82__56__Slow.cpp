@@ -10,24 +10,6 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___ctor_var_reset_1(VZaqalSoCTop___024ro
     VZaqalSoCTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_7_is_rvc = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_7_is_cfi = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_7_is_call = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_7_is_ret = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_7_expanded_inst = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_8_is_rvc = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_8_is_cfi = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_8_is_call = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_8_is_ret = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_8_expanded_inst = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_9_is_rvc = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_9_is_cfi = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_9_is_call = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_9_is_ret = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_9_expanded_inst = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_10_is_rvc = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_10_is_cfi = 0;
-    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_10_is_call = 0;
     vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_10_is_ret = 0;
     vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_10_expanded_inst = 0;
     vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_1_50_pre_decoded_11_is_rvc = 0;
@@ -20011,4 +19993,22 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___ctor_var_reset_1(VZaqalSoCTop___024ro
     vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_7_is_ret = 0;
     vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_7_expanded_inst = 0;
     vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_8_is_rvc = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_8_is_cfi = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_8_is_call = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_8_is_ret = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_8_expanded_inst = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_9_is_rvc = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_9_is_cfi = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_9_is_call = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_9_is_ret = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_9_expanded_inst = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_10_is_rvc = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_10_is_cfi = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_10_is_call = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_10_is_ret = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_10_expanded_inst = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_11_is_rvc = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_11_is_cfi = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_11_is_call = 0;
+    vlSelf->ZaqalSoCTop__DOT__core__DOT__frontend__DOT__uopCache__DOT__data_4_13_pre_decoded_11_is_ret = 0;
 }

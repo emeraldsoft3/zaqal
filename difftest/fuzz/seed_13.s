@@ -85,6 +85,18 @@ fuzz_br_2:
     addi    x20, x15, 20
     addi    x6, x20, 20
 fuzz_br_3:
+    srli    x3, x1, 1
+    andi    x30, x4, 89
+    slli    x27, x3, 12
+    srliw   x18, x15, 9
+    sd      x20, 224(s0)
+    andi    x10, x10, 85
+    slliw   x16, x11, 29
+    sraiw   x9, x27, 30
+    beq     x21, x31, fuzz_br_4
+    addi    x18, x29, 33
+fuzz_br_4:
+    sll     x1, x21, x12
 
     # 5. End of Random Sequence -> Infinite Loop
 fuzz_done:

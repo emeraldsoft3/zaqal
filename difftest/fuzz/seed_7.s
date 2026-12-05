@@ -81,6 +81,18 @@ fuzz_br_1:
     sb      x14, 112(s0)
     lb      x11, 8(s0)
     andi    x17, x28, 58
+    srl     x10, x18, x13
+    or      x18, x23, x28
+    lbu     x25, 56(s0)
+    lb      x28, 240(s0)
+    lhu     x15, 40(s0)
+    sll     x26, x7, x6
+    slliw   x28, x23, 30
+    sw      x1, 176(s0)
+    sll     x19, x26, x16
+    bne     x29, x30, fuzz_br_2
+    addi    x1, x11, 14
+fuzz_br_2:
 
     # 5. End of Random Sequence -> Infinite Loop
 fuzz_done:
