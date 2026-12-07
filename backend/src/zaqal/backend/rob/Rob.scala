@@ -15,6 +15,7 @@ class Rob(val numWb: Int = 14)(implicit val p: Parameters) extends Module with H
     val robDeqPtr = Output(UInt(log2Up(128).W))
     val allocPtrs = Output(Vec(decodeWidth, UInt(log2Up(128).W)))
     val bpu_redirect = Input(new BPURedirect)
+    val csr_commit_only = Input(Bool())
     val flushOut = Output(Valid(new BPURedirect))
     val robFull = Output(Bool())
     val headNotReady = Output(Bool())
@@ -189,7 +190,7 @@ class Rob(val numWb: Int = 14)(implicit val p: Parameters) extends Module with H
   for (i <- 0 until decodeWidth) {
     val entry = robEntries(walkDeqPtrs(i))
     val dist_commit = robDist(walkDeqPtrs(i))
-    val commit_is_killed_by_redirect = io.bpu_redirect.valid && (io.bpu_redirect.is_exception || (dist_commit > dist_branch))
+    val commit_is_killed_by_redirect = (io.bpu_redirect.valid && (io.bpu_redirect.is_exception || (dist_commit > dist_branch))) || (io.csr_commit_only && (i.U > 0.U))
     val isReadyToCommit = entry.valid && entry.stdWritebacked && (entry.exceptionVec === 0.U) && !commit_is_killed_by_redirect
     
     // An instruction is blocked if an older instruction in the bundle couldn't commit, or if the head had an exception

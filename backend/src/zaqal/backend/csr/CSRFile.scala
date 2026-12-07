@@ -95,6 +95,7 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     val csr_rdata    = Output(UInt(xLen.W))
     val is_illegal   = Output(Bool())
     val flush_pipe   = Output(Bool()) // Asserted on state-mutating writes
+    val tlb_flush    = Output(Bool()) // Asserted on satp/pmpcfg writes
 
     // Trap & Privilege Control Interface
     val trap_in      = Input(new Bundle {
@@ -523,11 +524,12 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   // State-mutating writes that require refetch / pipeline flush
   val status_perm_changed = ((io.csr_addr === CSRAddr.sstatus) || (io.csr_addr === CSRAddr.mstatus)) &&
                             ((wdata_eff(18) =/= r_mstatus_sum) || (wdata_eff(19) =/= r_mstatus_mxr))
-  val is_flush_csr = (io.csr_addr === CSRAddr.satp) ||
-                     status_perm_changed ||
-                     (io.csr_addr === CSRAddr.pmpcfg0) ||
-                     (io.csr_addr === CSRAddr.pmpcfg2)
+  val is_tlb_flush_csr = (io.csr_addr === CSRAddr.satp) ||
+                         (io.csr_addr === CSRAddr.pmpcfg0) ||
+                         (io.csr_addr === CSRAddr.pmpcfg2)
+  val is_flush_csr = is_tlb_flush_csr || status_perm_changed
   io.flush_pipe := do_write && is_flush_csr
+  io.tlb_flush  := do_write && is_tlb_flush_csr
 
   // =========================================================================
   // State Transitions: Trap Entry, xRET, and CSR Writes
@@ -594,7 +596,12 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
       is(CSRAddr.scause)   { r_scause := wdata_eff }
       is(CSRAddr.stval)    { r_stval := wdata_eff }
       is(CSRAddr.sip)      { r_mip := (r_mip & ~r_mideleg) | (wdata_eff & r_mideleg) }
-      is(CSRAddr.satp)     { r_satp := wdata_eff }
+      is(CSRAddr.satp)     {
+        // Sv39 WARL: only Bare (0) and Sv39 (8) are supported; ignore unsupported MODE writes
+        when(wdata_eff(63, 60) === 0.U || wdata_eff(63, 60) === 8.U) {
+          r_satp := wdata_eff
+        }
+      }
       is(CSRAddr.scounteren){ r_scounteren := wdata_eff(31, 0) }
 
       // Machine CSRs

@@ -35,7 +35,7 @@ extern "C" void difftest_InstrCommit (
   g_commit_count++;
 
   #if defined(DEBUG_DIFF)
-  if ((g_commit_count % 20000 == 0) || 
+  if ((g_commit_count % 20000 == 0) ||
       (pc == 0x80017ee2) || // sbi_init
       (pc == 0x80021430) || // fw_platform_init
       (pc == 0x800101c6) || // return from fw_platform_init

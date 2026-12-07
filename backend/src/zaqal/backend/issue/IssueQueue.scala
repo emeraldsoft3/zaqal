@@ -239,7 +239,7 @@ class IssueQueue(val numEntries: Int, val numEnq: Int, val numDeq: Int, val numW
 
   when (io.redirect_valid) {
     for (i <- 0 until numEntries) {
-      val entry_is_younger = robDist(entries(i).uop.robIdx) > robDist(io.redirect_robIdx)
+      val entry_is_younger = io.redirect_is_exception || (robDist(entries(i).uop.robIdx) > robDist(io.redirect_robIdx))
       when (entry_is_younger) {
         entries(i).valid := false.B
       }

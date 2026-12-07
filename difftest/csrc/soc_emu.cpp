@@ -170,7 +170,6 @@ int main(int argc, char **argv) {
     if (tfp && cycle >= 18310 && cycle <= 18360) tfp->dump(sim_time++);
 #endif
 
-
     if (top->io_uart_tx_valid) {
       char ch = (char)(top->io_uart_tx_char & 0xFF);
       static uint64_t null_cnt = 0;

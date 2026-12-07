@@ -79,6 +79,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     val translation_enabled = Output(Bool())
     val priv_mode           = Output(UInt(2.W))
     val tlb_flush           = Output(Bool())
+    val csr_commit_only     = Output(Bool())
     val itlb_ptw_req        = Flipped(Decoupled(new PTWReqBundle))
     val itlb_ptw_resp       = Valid(new PTWRespBundle)
   })
@@ -270,9 +271,10 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   }
 
   // ---------------- READ-TO-EXECUTE PIPELINE REGISTERS ----------------
+  val is_csr_flush_redirect = WireDefault(false.B)
   def is_younger_than_redirect(robIdx: UInt): Bool = {
     def robDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + 128.U - io.robDeqPtr)
-    robDist(robIdx) > robDist(io.redirect.robIdx)
+    is_csr_flush_redirect || (robDist(robIdx) > robDist(io.redirect.robIdx))
   }
 
   val exe_val_int = RegInit(VecInit(Seq.fill(4)(false.B)))
@@ -401,7 +403,16 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   // Asynchronous Hardware Interrupt Detection (Day 17-20)
   val has_mret_early = VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_mret)).asUInt.orR
   val has_sret_early = VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_sret)).asUInt.orR
-  val is_async_interrupt = csr.io.interrupt_pending && exe_val_int(0) && (exe_uop_int(0).robIdx === io.robDeqPtr) && !has_mret_early && !has_sret_early
+  val csr_flush_stage1 = RegInit(false.B)
+  val csr_flush_stage2 = RegInit(false.B)
+  is_csr_flush_redirect := csr_flush_stage2
+  val csr_flush_target = RegInit(0.U(xLen.W))
+  val csr_flush_epoch  = RegInit(false.B)
+  val csr_flush_pc     = RegInit(0.U(xLen.W))
+  val csr_flush_ftq    = RegInit(0.U.asTypeOf(chiselTypeOf(io.redirect.ftqPtr)))
+  val csr_flush_rob    = RegInit(0.U(log2Up(128).W))
+
+  val is_async_interrupt = csr.io.interrupt_pending && exe_val_int(0) && (exe_uop_int(0).robIdx === io.robDeqPtr) && !has_mret_early && !has_sret_early && !csr_flush_stage1 && !csr_flush_stage2
 
   // Combinational ALU writeback signals
   val wb_alu_val  = Wire(Vec(4, Bool()))
@@ -828,11 +839,11 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   csr.io.csr_addr  := int_csr_addr(csr_lane)
   csr.io.csr_cmd   := Mux(has_csr, int_csr_cmd(csr_lane), 0.U)
   csr.io.csr_wdata := Mux(int_csr_imm(csr_lane), int_imm(csr_lane), src_int_1(csr_lane))
-  csr.io.csr_wen   := has_csr && !is_async_interrupt
+  csr.io.csr_wen   := has_csr && !is_async_interrupt && !csr_flush_stage1 && !csr_flush_stage2
   csr.io.set_flags := false.B
   csr.io.flags_to_set := 0.U
 
-  csr.io.trap_in.valid := trap_valid
+  csr.io.trap_in.valid := trap_valid && !csr_flush_stage1 && !csr_flush_stage2
   csr.io.trap_in.epc   := Mux(async_irq_fire, int_pc(0),
                           Mux(has_ifault, ifault_pc_out,
                           Mux(is_int_trap, int_pc(sys_lane), mem_fault_pc)))
@@ -840,8 +851,8 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   csr.io.trap_in.tval  := Mux(async_irq_fire, 0.U,
                           Mux(has_ifault, ifault_pc_out,
                           Mux(is_int_trap, Mux(is_illegal, int_raw(sys_lane), 0.U), mem_fault_paddr)))
-  csr.io.mret_valid    := is_mret && !is_async_interrupt
-  csr.io.sret_valid    := is_sret && !is_async_interrupt
+  csr.io.mret_valid    := is_mret && !is_async_interrupt && !csr_flush_stage1 && !csr_flush_stage2
+  csr.io.sret_valid    := is_sret && !is_async_interrupt && !csr_flush_stage1 && !csr_flush_stage2
 
   // BRUs on Lane 0 and Lane 1
   for (i <- 0 until 2) {
@@ -883,7 +894,21 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val r0_valid = exe_val_int(0) && (bru(0).io.exc_valid || (bru(0).io.mispredict && io.snptValids(r0_snap)))
   val r1_valid = exe_val_int(1) && (bru(1).io.exc_valid || (bru(1).io.mispredict && io.snptValids(r1_snap)))
 
-  when(dtlb_replay_fire) {
+  when(csr_flush_stage2) {
+    io.redirect.valid := true.B
+    io.redirect.target := csr_flush_target
+    io.redirect.epoch  := csr_flush_epoch
+    io.redirect.is_exception := true.B
+    io.redirect.exc_cause    := 0.U
+    io.redirect.snapshotIdx  := 0.U
+    io.redirect.pc           := csr_flush_pc
+    io.redirect.taken        := false.B
+    io.redirect.is_cfi       := false.B
+    io.redirect.is_jal       := false.B
+    io.redirect.is_jalr      := false.B
+    io.redirect.ftqPtr       := csr_flush_ftq
+    io.redirect.robIdx       := csr_flush_rob
+  } .elsewhen(dtlb_replay_fire) {
     io.redirect.valid := true.B
     io.redirect.target := dtlb_miss_pc_wire
     io.redirect.epoch  := dtlb_miss_epoch_wire
@@ -999,20 +1024,6 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     io.memPredUpdate.valid   := true.B
     io.memPredUpdate.ldpc    := lq.io.violation.loadPC
     io.memPredUpdate.stpc    := lq.io.violation.storePC
-  } .elsewhen(csr.io.flush_pipe) {
-    io.redirect.valid := true.B
-    io.redirect.target := int_pc(csr_lane) + Mux(int_rvc(csr_lane), 2.U, 4.U)
-    io.redirect.epoch  := int_epoch(csr_lane)
-    io.redirect.is_exception := true.B
-    io.redirect.exc_cause    := 0.U
-    io.redirect.snapshotIdx  := 0.U
-    io.redirect.pc           := int_pc(csr_lane)
-    io.redirect.taken        := false.B
-    io.redirect.is_cfi       := false.B
-    io.redirect.is_jal       := false.B
-    io.redirect.is_jalr      := false.B
-    io.redirect.ftqPtr       := int_ftq(csr_lane)
-    io.redirect.robIdx       := int_rob(csr_lane)
   } .elsewhen(trap_valid) {
     io.redirect.valid := true.B
     io.redirect.target := csr.io.trap_target
@@ -1076,7 +1087,19 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     io.redirect.robIdx       := exe_uop_int(0).robIdx
   }
 
-  val tlb_flush_signal = is_sfence_vma || csr.io.flush_pipe
+  csr_flush_stage2 := csr_flush_stage1
+  csr_flush_stage1 := false.B
+  when(csr.io.flush_pipe) {
+    csr_flush_stage1 := true.B
+    csr_flush_target := int_pc(csr_lane) + Mux(int_rvc(csr_lane), 2.U, 4.U)
+    csr_flush_epoch  := int_epoch(csr_lane)
+    csr_flush_pc     := int_pc(csr_lane)
+    csr_flush_ftq    := int_ftq(csr_lane)
+    csr_flush_rob    := int_rob(csr_lane)
+  }
+  io.csr_commit_only := csr_flush_stage1
+
+  val tlb_flush_signal = is_sfence_vma || csr.io.tlb_flush
   io.tlb_flush := tlb_flush_signal
 
   // Non-Flushing BPU Update

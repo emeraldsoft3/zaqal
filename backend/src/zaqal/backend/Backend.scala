@@ -313,6 +313,7 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   fpIq.io.robDeqPtr  := rob.io.robDeqPtr
   io.commits := rob.io.commits
   rob.io.bpu_redirect := exec.io.redirect
+  rob.io.csr_commit_only := exec.io.csr_commit_only
   for (i <- 0 until 14) {
     rob.io.exuWriteback(i) <> exec.io.exuWriteback(i)
   }
