@@ -24,7 +24,7 @@ The final milestone: integrating Zaqal into an industry-grade SoC, proving full-
 
 ## Day 10-12: Bootloader, Benchmarks & Linux Bring-up
 - [x] Write Zero-Stage Bootloader (ZSBL) and integrate OpenSBI.
-- [ ] Run CoreMark and SPECint performance benchmarks.
+- [x] Run CoreMark benchmark (2.936 CoreMark/MHz, ~0.99 IPC, 10 iterations CRC-validated); SPECint pending.
 - [x] Boot BusyBox Linux into an interactive shell.
 - **Detailed Plan**: We will load OpenSBI and U-Boot, booting a customized RISC-V Linux kernel (Buildroot/BusyBox) in simulation and on FPGA. We will measure architectural IPC across CoreMark and SPECint benchmarks.
 
