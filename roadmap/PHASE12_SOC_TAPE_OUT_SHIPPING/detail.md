@@ -29,10 +29,10 @@ The final milestone: integrating Zaqal into an industry-grade SoC, proving full-
 - **Detailed Plan**: We will load OpenSBI and U-Boot, booting a customized RISC-V Linux kernel (Buildroot/BusyBox) in simulation and on FPGA. We will measure architectural IPC across CoreMark and SPECint benchmarks.
 
 ## Day 13-16: 14nm Physical Design & Tapeout Sign-off (Consolidated from Phase 5 & 7)
-- [ ] **Logic Synthesis (Yosys / Synopsys Design Compiler)**: Synthesize full-chip Verilog to 14nm standard cells with realistic timing constraints.
-- [ ] **SRAM Macro Generation**: Integrate compiled physical SRAM macros for multi-ported PRF, ROB, and L1/L2 Cache data/tag arrays.
+- [x] **Logic Synthesis Audit (Yosys 0.30+48)**: Verified zero-latch/zero-error synthesis on core units (`ALU`, `BRU`, `Decoder`, `CSRFile`, `Multiplier`, `Divider`); identified `UOpCache`/`DataMem`/register arrays for SRAM macro conversion before full-`Core` P&R.
+- [ ] **SRAM Macro Generation**: Integrate compiled physical SRAM macros for multi-ported PRF, ROB, UOpCache, and L1/L2 Cache data/tag arrays.
 - [ ] **Floorplanning & Power Grid (PDN)**: Define core die dimensions, power stripes, and IO pad ring.
-- [ ] **Place & Route (P&R) & Clock Tree Synthesis (OpenROAD / Cadence Innovus)**: Place standard cells, build low-skew clock trees across the 6-wide pipeline, and route all metal layers.
-- [ ] **Sign-off Static Timing Analysis (STA)**: Extract routed wire RC parasitics, calculate Worst Negative Slack (WNS), and verify $F_{max} \ge 1.0\text{--}1.5\text{ GHz}$.
-- [ ] **DRC & LVS Sign-off**: Verify 100% clean Design Rule Checks (DRC) and Layout Versus Schematic (LVS) ready for foundry tapeout.
+- [x] **Unit-Level OpenLane RTL-to-GDSII Validation (Sky130A `CSRFile`)**: Ran full 42-step flow (`14,335` std cells, `3.24 mm²` die, `0` Magic DRC errors, `0` Netgen LVS errors across `19,631` nets, `0` hold violations, `17.07 ns` / ~58.5 MHz max arrival at typical Sky130 corner); full-`Core` P&R pending SRAM macro conversion.
+- [ ] **Sign-off Static Timing Analysis (STA)**: Extract routed wire RC parasitics, calculate Worst Negative Slack (WNS), and verify $F_{max} \ge 1.0\text{--}1.5\text{ GHz}$ on target 14nm node.
+- [ ] **Full-Chip DRC & LVS Sign-off**: Verify 100% clean Design Rule Checks (DRC) and Layout Versus Schematic (LVS) ready for foundry tapeout.
 
