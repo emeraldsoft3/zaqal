@@ -118,6 +118,11 @@ VM_CLASSES_FAST += \
   VZaqalSoCTop___024root__DepSet_h69af0f82__87 \
   VZaqalSoCTop___024root__DepSet_h69af0f82__88 \
   VZaqalSoCTop___024root__DepSet_h69af0f82__89 \
+  VZaqalSoCTop___024root__DepSet_h69af0f82__90 \
+  VZaqalSoCTop___024root__DepSet_h69af0f82__91 \
+  VZaqalSoCTop___024root__DepSet_h69af0f82__92 \
+  VZaqalSoCTop___024root__DepSet_h69af0f82__93 \
+  VZaqalSoCTop___024root__DepSet_h69af0f82__94 \
   VZaqalSoCTop___024unit__DepSet_hf12383c8__0 \
 
 # Generated module classes, non-fast-path, compile with low/medium optimization

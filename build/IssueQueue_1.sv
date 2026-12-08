@@ -674,6 +674,7 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
   input  [7:0]  io_wakeup_13_pdest,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   input         io_redirect_valid,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   input  [7:0]  io_redirect_deq_ptr,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
+  input         io_redirect_is_exception,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   input  [6:0]  io_redirect_robIdx,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
   input         io_rs1_ready_in_0,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
                 io_rs1_ready_in_1,	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14
@@ -4993,66 +4994,66 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
   wire        _entry_is_younger_T = entries_0_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
   wire [7:0]  _entry_is_younger_T_3 = {1'h0, entries_0_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire        _has_older_sys_T_5078 = entries_1_valid & is_sys_1;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_16 = entries_1_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_19 = {1'h0, entries_1_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_17 = entries_1_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_20 = {1'h0, entries_1_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_736 = {1'h0, io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :83:91
   wire [7:0]  _GEN_737 = {1'h0, entries_1_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire [7:0]  _GEN_738 = {1'h0, entries_0_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5099 = entries_2_valid & is_sys_2;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_32 = entries_2_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_35 = {1'h0, entries_2_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_34 = entries_2_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_37 = {1'h0, entries_2_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_739 = {1'h0, entries_2_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5120 = entries_3_valid & is_sys_3;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_48 = entries_3_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_51 = {1'h0, entries_3_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_51 = entries_3_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_54 = {1'h0, entries_3_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_740 = {1'h0, entries_3_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5141 = entries_4_valid & is_sys_4;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_64 = entries_4_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_67 = {1'h0, entries_4_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_68 = entries_4_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_71 = {1'h0, entries_4_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_741 = {1'h0, entries_4_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5162 = entries_5_valid & is_sys_5;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_80 = entries_5_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_83 = {1'h0, entries_5_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_85 = entries_5_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_88 = {1'h0, entries_5_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_742 = {1'h0, entries_5_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5183 = entries_6_valid & is_sys_6;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_96 = entries_6_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_99 = {1'h0, entries_6_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_102 = entries_6_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_105 = {1'h0, entries_6_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_743 = {1'h0, entries_6_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5204 = entries_7_valid & is_sys_7;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_112 = entries_7_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_115 = {1'h0, entries_7_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_119 = entries_7_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_122 = {1'h0, entries_7_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_744 = {1'h0, entries_7_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5225 = entries_8_valid & is_sys_8;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_128 = entries_8_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_131 = {1'h0, entries_8_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_136 = entries_8_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_139 = {1'h0, entries_8_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_745 = {1'h0, entries_8_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5246 = entries_9_valid & is_sys_9;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_144 = entries_9_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_147 = {1'h0, entries_9_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_153 = entries_9_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_156 = {1'h0, entries_9_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_746 = {1'h0, entries_9_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5267 = entries_10_valid & is_sys_10;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_160 = entries_10_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_163 = {1'h0, entries_10_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_170 = entries_10_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_173 = {1'h0, entries_10_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_747 = {1'h0, entries_10_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5288 = entries_11_valid & is_sys_11;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_176 = entries_11_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_179 = {1'h0, entries_11_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_187 = entries_11_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_190 = {1'h0, entries_11_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_748 = {1'h0, entries_11_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5309 = entries_12_valid & is_sys_12;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_192 = entries_12_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_195 = {1'h0, entries_12_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_204 = entries_12_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_207 = {1'h0, entries_12_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_749 = {1'h0, entries_12_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5330 = entries_13_valid & is_sys_13;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_208 = entries_13_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_211 = {1'h0, entries_13_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_221 = entries_13_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_224 = {1'h0, entries_13_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_750 = {1'h0, entries_13_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5351 = entries_14_valid & is_sys_14;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_224 = entries_14_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_227 = {1'h0, entries_14_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_238 = entries_14_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_241 = {1'h0, entries_14_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_751 = {1'h0, entries_14_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _has_older_sys_T_5370 = entries_15_valid & is_sys_15;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
-  wire        _entry_is_younger_T_240 = entries_15_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
-  wire [7:0]  _entry_is_younger_T_243 = {1'h0, entries_15_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
+  wire        _entry_is_younger_T_255 = entries_15_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
+  wire [7:0]  _entry_is_younger_T_258 = {1'h0, entries_15_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83
   wire [7:0]  _GEN_752 = {1'h0, entries_15_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}
   wire        _GEN_753 =
     ~entries_0_uop_loadWaitBit
@@ -5164,107 +5165,107 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3843 - _GEN_719)}))
     & (~is_sys_0 | entries_0_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
+              : _entry_is_younger_T_258
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
+              : _entry_is_younger_T_241
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
+              : _entry_is_younger_T_224
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
+              : _entry_is_younger_T_207
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
+              : _entry_is_younger_T_190
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
+              : _entry_is_younger_T_173
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
+              : _entry_is_younger_T_156
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
+              : _entry_is_younger_T_139
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
+              : _entry_is_younger_T_122
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
+              : _entry_is_younger_T_105
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
+              : _entry_is_younger_T_88
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
+              : _entry_is_younger_T_71
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
+              : _entry_is_younger_T_54
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
+              : _entry_is_younger_T_37
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
+              : _entry_is_younger_T_20
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
                                  : _entry_is_younger_T_3 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
@@ -5378,110 +5379,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3859 - _GEN_719)}))
     & (~is_sys_1 | entries_1_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_16
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736),
+                                 : _entry_is_younger_T_20 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_16
+                - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_19 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_20 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_755 =
     ~entries_2_uop_loadWaitBit
     & ~((_cfi_mask_T_4 | entries_2_uop_decode_is_jalr)
@@ -5592,110 +5593,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3875 - _GEN_719)}))
     & (~is_sys_2 | entries_2_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_32
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736),
+                                 : _entry_is_younger_T_37 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_32
+                - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_35 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_37 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_756 =
     ~entries_3_uop_loadWaitBit
     & ~((_cfi_mask_T_6 | entries_3_uop_decode_is_jalr)
@@ -5806,110 +5807,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3891 - _GEN_719)}))
     & (~is_sys_3 | entries_3_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_48
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736),
+                                 : _entry_is_younger_T_54 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_48
+                - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_51 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_54 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_757 =
     ~entries_4_uop_loadWaitBit
     & ~((_cfi_mask_T_8 | entries_4_uop_decode_is_jalr)
@@ -6020,110 +6021,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3907 - _GEN_719)}))
     & (~is_sys_4 | entries_4_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_64
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736),
+                                 : _entry_is_younger_T_71 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_64
+                - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_67 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_71 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_758 =
     ~entries_5_uop_loadWaitBit
     & ~((_cfi_mask_T_10 | entries_5_uop_decode_is_jalr)
@@ -6234,110 +6235,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3923 - _GEN_719)}))
     & (~is_sys_5 | entries_5_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_80
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736),
+                                 : _entry_is_younger_T_88 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_80
+                - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_83 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_88 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_759 =
     ~entries_6_uop_loadWaitBit
     & ~((_cfi_mask_T_12 | entries_6_uop_decode_is_jalr)
@@ -6448,110 +6449,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3939 - _GEN_719)}))
     & (~is_sys_6 | entries_6_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_96
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736),
+                                 : _entry_is_younger_T_105 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_96
+                - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_99 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_105 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_760 =
     ~entries_7_uop_loadWaitBit
     & ~((_cfi_mask_T_14 | entries_7_uop_decode_is_jalr)
@@ -6662,110 +6663,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3955 - _GEN_719)}))
     & (~is_sys_7 | entries_7_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_112
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736),
+                                 : _entry_is_younger_T_122 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_112
+                - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_115 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_122 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_761 =
     ~entries_8_uop_loadWaitBit
     & ~((_cfi_mask_T_16 | entries_8_uop_decode_is_jalr)
@@ -6876,110 +6877,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3971 - _GEN_719)}))
     & (~is_sys_8 | entries_8_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_128
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736),
+                                 : _entry_is_younger_T_139 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_128
+                - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_131 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_139 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_762 =
     ~entries_9_uop_loadWaitBit
     & ~((_cfi_mask_T_18 | entries_9_uop_decode_is_jalr)
@@ -7090,110 +7091,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_3987 - _GEN_719)}))
     & (~is_sys_9 | entries_9_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_144
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736),
+                                 : _entry_is_younger_T_156 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_144
+                - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_147 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_156 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_763 =
     ~entries_10_uop_loadWaitBit
     & ~((_cfi_mask_T_20 | entries_10_uop_decode_is_jalr)
@@ -7304,110 +7305,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_4003 - _GEN_719)}))
     & (~is_sys_10 | entries_10_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_160
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736),
+                                 : _entry_is_younger_T_173 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_160
+                - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_163 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_173 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_764 =
     ~entries_11_uop_loadWaitBit
     & ~((_cfi_mask_T_22 | entries_11_uop_decode_is_jalr)
@@ -7518,110 +7519,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_4019 - _GEN_719)}))
     & (~is_sys_11 | entries_11_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_176
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736),
+                                 : _entry_is_younger_T_190 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_176
+                - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_179 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_190 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_765 =
     ~entries_12_uop_loadWaitBit
     & ~((_cfi_mask_T_24 | entries_12_uop_decode_is_jalr)
@@ -7732,110 +7733,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_4035 - _GEN_719)}))
     & (~is_sys_12 | entries_12_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_192
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736),
+                                 : _entry_is_younger_T_207 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_192
+                - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_195 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_207 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_766 =
     ~entries_13_uop_loadWaitBit
     & ~((_cfi_mask_T_26 | entries_13_uop_decode_is_jalr)
@@ -7946,110 +7947,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_4051 - _GEN_719)}))
     & (~is_sys_13 | entries_13_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_208
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736),
+                                 : _entry_is_younger_T_224 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_208
+                - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_211 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_224 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_767 =
     ~entries_14_uop_loadWaitBit
     & ~((_cfi_mask_T_28 | entries_14_uop_decode_is_jalr)
@@ -8160,110 +8161,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_4067 - _GEN_719)}))
     & (~is_sys_14 | entries_14_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5370
-         & (_entry_is_younger_T_240
+         & (_entry_is_younger_T_255
               ? _GEN_752
-              : _entry_is_younger_T_243
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_258
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_224
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736),
+                                 : _entry_is_younger_T_241 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_227 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_241 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_768 =
     ~entries_15_uop_loadWaitBit
     & ~((_cfi_mask_T_30 | entries_15_uop_decode_is_jalr)
@@ -8374,110 +8375,110 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                        : _has_older_cfi_j_is_older_T_4091 - _GEN_719)}))
     & (~is_sys_15 | entries_15_uop_robIdx == io_robDeqPtr)
     & {_has_older_sys_T_5351
-         & (_entry_is_younger_T_224
+         & (_entry_is_younger_T_238
               ? _GEN_751
-              : _entry_is_younger_T_227
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_241
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5330
-         & (_entry_is_younger_T_208
+         & (_entry_is_younger_T_221
               ? _GEN_750
-              : _entry_is_younger_T_211
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_224
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5309
-         & (_entry_is_younger_T_192
+         & (_entry_is_younger_T_204
               ? _GEN_749
-              : _entry_is_younger_T_195
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_207
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5288
-         & (_entry_is_younger_T_176
+         & (_entry_is_younger_T_187
               ? _GEN_748
-              : _entry_is_younger_T_179
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_190
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5267
-         & (_entry_is_younger_T_160
+         & (_entry_is_younger_T_170
               ? _GEN_747
-              : _entry_is_younger_T_163
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_173
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5246
-         & (_entry_is_younger_T_144
+         & (_entry_is_younger_T_153
               ? _GEN_746
-              : _entry_is_younger_T_147
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_156
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5225
-         & (_entry_is_younger_T_128
+         & (_entry_is_younger_T_136
               ? _GEN_745
-              : _entry_is_younger_T_131
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_139
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5204
-         & (_entry_is_younger_T_112
+         & (_entry_is_younger_T_119
               ? _GEN_744
-              : _entry_is_younger_T_115
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_122
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5183
-         & (_entry_is_younger_T_96
+         & (_entry_is_younger_T_102
               ? _GEN_743
-              : _entry_is_younger_T_99
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_105
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5162
-         & (_entry_is_younger_T_80
+         & (_entry_is_younger_T_85
               ? _GEN_742
-              : _entry_is_younger_T_83
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_88
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5141
-         & (_entry_is_younger_T_64
+         & (_entry_is_younger_T_68
               ? _GEN_741
-              : _entry_is_younger_T_67
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_71
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5120
-         & (_entry_is_younger_T_48
+         & (_entry_is_younger_T_51
               ? _GEN_740
-              : _entry_is_younger_T_51
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_54
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5099
-         & (_entry_is_younger_T_32
+         & (_entry_is_younger_T_34
               ? _GEN_739
-              : _entry_is_younger_T_35
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_37
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5078
-         & (_entry_is_younger_T_16
+         & (_entry_is_younger_T_17
               ? _GEN_737
-              : _entry_is_younger_T_19
-                - _GEN_736) < (_entry_is_younger_T_240
+              : _entry_is_younger_T_20
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736),
+                                 : _entry_is_younger_T_258 - _GEN_736),
        _has_older_sys_T_5057
          & (_entry_is_younger_T
               ? _GEN_738
               : _entry_is_younger_T_3
-                - _GEN_736) < (_entry_is_younger_T_240
+                - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_243 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_258 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire [15:0] load_mask =
     {entries_15_uop_decode_is_load | entries_15_uop_decode_is_fload
        | entries_15_uop_decode_is_atomic,
@@ -10182,8 +10183,8 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
   wire        _GEN_1181 = _GEN_812 & (&alloc_idx_3);	// backend/src/zaqal/backend/issue/IssueQueue.scala:193:27, :213:{48,64}, src/main/scala/chisel3/util/Mux.scala:50:70
   wire        _GEN_1182 = _GEN_831 & (&alloc_idx_4);	// backend/src/zaqal/backend/issue/IssueQueue.scala:193:27, :213:{48,64}, src/main/scala/chisel3/util/Mux.scala:50:70
   wire        _GEN_1183 = _GEN_835 & (&alloc_idx_5);	// backend/src/zaqal/backend/issue/IssueQueue.scala:193:27, :213:{48,64}, src/main/scala/chisel3/util/Mux.scala:50:70
-  wire        _entry_is_younger_T_248 = io_redirect_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:83:42
-  wire [7:0]  _entry_is_younger_T_251 = {1'h0, io_redirect_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :83:83
+  wire        _entry_is_younger_T_263 = io_redirect_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:83:42
+  wire [7:0]  _entry_is_younger_T_266 = {1'h0, io_redirect_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :83:83
   wire [7:0]  _GEN_1184 = {1'h0, io_redirect_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :83:{37,63}
   always @(posedge clock) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
     if (reset) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
@@ -11359,16 +11360,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
     else begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
       entries_0_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T
-               ? _GEN_738
-               : _entry_is_younger_T_3
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T
+                  ? _GEN_738
+                  : _entry_is_younger_T_3
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1051 | _GEN_1008 | _GEN_965 | _GEN_922 | _GEN_879 | _GEN_836
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[0]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[0]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[0]) & entries_0_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[0]) & entries_0_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1051) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_0_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_0_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -11844,16 +11846,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_0_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_1_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_16
-               ? _GEN_737
-               : _entry_is_younger_T_19
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_17
+                  ? _GEN_737
+                  : _entry_is_younger_T_20
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1099 | _GEN_1098 | _GEN_1097 | _GEN_1096 | _GEN_1095 | _GEN_1094
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[1]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[1]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[1]) & entries_1_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[1]) & entries_1_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1099) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_1_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_1_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -12309,9 +12312,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_1_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_1_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_1_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_16
+                  - _GEN_736) >= (_entry_is_younger_T_17
                                     ? _GEN_737
-                                    : _entry_is_younger_T_19 - _GEN_736)
+                                    : _entry_is_younger_T_20 - _GEN_736)
              | io_store_resolved_valid
              & entries_1_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1099
@@ -12329,16 +12332,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_1_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_2_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_32
-               ? _GEN_739
-               : _entry_is_younger_T_35
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_34
+                  ? _GEN_739
+                  : _entry_is_younger_T_37
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1105 | _GEN_1104 | _GEN_1103 | _GEN_1102 | _GEN_1101 | _GEN_1100
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[2]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[2]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[2]) & entries_2_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[2]) & entries_2_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1105) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_2_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_2_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -12794,9 +12798,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_2_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_2_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_2_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_32
+                  - _GEN_736) >= (_entry_is_younger_T_34
                                     ? _GEN_739
-                                    : _entry_is_younger_T_35 - _GEN_736)
+                                    : _entry_is_younger_T_37 - _GEN_736)
              | io_store_resolved_valid
              & entries_2_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1105
@@ -12814,16 +12818,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_2_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_3_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_48
-               ? _GEN_740
-               : _entry_is_younger_T_51
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_51
+                  ? _GEN_740
+                  : _entry_is_younger_T_54
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1111 | _GEN_1110 | _GEN_1109 | _GEN_1108 | _GEN_1107 | _GEN_1106
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[3]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[3]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[3]) & entries_3_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[3]) & entries_3_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1111) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_3_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_3_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -13279,9 +13284,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_3_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_3_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_3_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_48
+                  - _GEN_736) >= (_entry_is_younger_T_51
                                     ? _GEN_740
-                                    : _entry_is_younger_T_51 - _GEN_736)
+                                    : _entry_is_younger_T_54 - _GEN_736)
              | io_store_resolved_valid
              & entries_3_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1111
@@ -13299,16 +13304,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_3_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_4_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_64
-               ? _GEN_741
-               : _entry_is_younger_T_67
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_68
+                  ? _GEN_741
+                  : _entry_is_younger_T_71
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1117 | _GEN_1116 | _GEN_1115 | _GEN_1114 | _GEN_1113 | _GEN_1112
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[4]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[4]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[4]) & entries_4_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[4]) & entries_4_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1117) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_4_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_4_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -13764,9 +13770,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_4_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_4_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_4_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_64
+                  - _GEN_736) >= (_entry_is_younger_T_68
                                     ? _GEN_741
-                                    : _entry_is_younger_T_67 - _GEN_736)
+                                    : _entry_is_younger_T_71 - _GEN_736)
              | io_store_resolved_valid
              & entries_4_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1117
@@ -13784,16 +13790,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_4_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_5_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_80
-               ? _GEN_742
-               : _entry_is_younger_T_83
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_85
+                  ? _GEN_742
+                  : _entry_is_younger_T_88
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1123 | _GEN_1122 | _GEN_1121 | _GEN_1120 | _GEN_1119 | _GEN_1118
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[5]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[5]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[5]) & entries_5_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[5]) & entries_5_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1123) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_5_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_5_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -14249,9 +14256,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_5_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_5_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_5_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_80
+                  - _GEN_736) >= (_entry_is_younger_T_85
                                     ? _GEN_742
-                                    : _entry_is_younger_T_83 - _GEN_736)
+                                    : _entry_is_younger_T_88 - _GEN_736)
              | io_store_resolved_valid
              & entries_5_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1123
@@ -14269,16 +14276,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_5_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_6_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_96
-               ? _GEN_743
-               : _entry_is_younger_T_99
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_102
+                  ? _GEN_743
+                  : _entry_is_younger_T_105
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1129 | _GEN_1128 | _GEN_1127 | _GEN_1126 | _GEN_1125 | _GEN_1124
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[6]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[6]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[6]) & entries_6_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[6]) & entries_6_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1129) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_6_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_6_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -14734,9 +14742,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_6_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_6_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_6_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_96
+                  - _GEN_736) >= (_entry_is_younger_T_102
                                     ? _GEN_743
-                                    : _entry_is_younger_T_99 - _GEN_736)
+                                    : _entry_is_younger_T_105 - _GEN_736)
              | io_store_resolved_valid
              & entries_6_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1129
@@ -14754,16 +14762,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_6_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_7_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_112
-               ? _GEN_744
-               : _entry_is_younger_T_115
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_119
+                  ? _GEN_744
+                  : _entry_is_younger_T_122
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1135 | _GEN_1134 | _GEN_1133 | _GEN_1132 | _GEN_1131 | _GEN_1130
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[7]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[7]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[7]) & entries_7_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[7]) & entries_7_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1135) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_7_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_7_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -15219,9 +15228,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_7_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_7_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_7_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_112
+                  - _GEN_736) >= (_entry_is_younger_T_119
                                     ? _GEN_744
-                                    : _entry_is_younger_T_115 - _GEN_736)
+                                    : _entry_is_younger_T_122 - _GEN_736)
              | io_store_resolved_valid
              & entries_7_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1135
@@ -15239,16 +15248,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_7_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_8_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_128
-               ? _GEN_745
-               : _entry_is_younger_T_131
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_136
+                  ? _GEN_745
+                  : _entry_is_younger_T_139
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1141 | _GEN_1140 | _GEN_1139 | _GEN_1138 | _GEN_1137 | _GEN_1136
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[8]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[8]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[8]) & entries_8_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[8]) & entries_8_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1141) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_8_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_8_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -15704,9 +15714,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_8_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_8_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_8_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_128
+                  - _GEN_736) >= (_entry_is_younger_T_136
                                     ? _GEN_745
-                                    : _entry_is_younger_T_131 - _GEN_736)
+                                    : _entry_is_younger_T_139 - _GEN_736)
              | io_store_resolved_valid
              & entries_8_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1141
@@ -15724,16 +15734,17 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_8_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_9_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_144
-               ? _GEN_746
-               : _entry_is_younger_T_147
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_153
+                  ? _GEN_746
+                  : _entry_is_younger_T_156
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1147 | _GEN_1146 | _GEN_1145 | _GEN_1144 | _GEN_1143 | _GEN_1142
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[9]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[9]
-               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[9]) & entries_9_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[9]) & entries_9_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1147) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_9_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_9_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -16189,9 +16200,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_9_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_9_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_9_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_144
+                  - _GEN_736) >= (_entry_is_younger_T_153
                                     ? _GEN_746
-                                    : _entry_is_younger_T_147 - _GEN_736)
+                                    : _entry_is_younger_T_156 - _GEN_736)
              | io_store_resolved_valid
              & entries_9_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1147
@@ -16209,17 +16220,18 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_9_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_10_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_160
-               ? _GEN_747
-               : _entry_is_younger_T_163
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_170
+                  ? _GEN_747
+                  : _entry_is_younger_T_173
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1153 | _GEN_1152 | _GEN_1151 | _GEN_1150 | _GEN_1149 | _GEN_1148
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[10]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[10]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[10])
-           & entries_10_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_10_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1153) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_10_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_10_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -16675,9 +16687,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_10_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_10_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_10_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_160
+                  - _GEN_736) >= (_entry_is_younger_T_170
                                     ? _GEN_747
-                                    : _entry_is_younger_T_163 - _GEN_736)
+                                    : _entry_is_younger_T_173 - _GEN_736)
              | io_store_resolved_valid
              & entries_10_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1153
@@ -16695,17 +16707,18 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_10_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_11_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_176
-               ? _GEN_748
-               : _entry_is_younger_T_179
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_187
+                  ? _GEN_748
+                  : _entry_is_younger_T_190
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1159 | _GEN_1158 | _GEN_1157 | _GEN_1156 | _GEN_1155 | _GEN_1154
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[11]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[11]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[11])
-           & entries_11_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_11_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1159) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_11_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_11_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -17161,9 +17174,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_11_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_11_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_11_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_176
+                  - _GEN_736) >= (_entry_is_younger_T_187
                                     ? _GEN_748
-                                    : _entry_is_younger_T_179 - _GEN_736)
+                                    : _entry_is_younger_T_190 - _GEN_736)
              | io_store_resolved_valid
              & entries_11_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1159
@@ -17181,17 +17194,18 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_11_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_12_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_192
-               ? _GEN_749
-               : _entry_is_younger_T_195
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_204
+                  ? _GEN_749
+                  : _entry_is_younger_T_207
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1165 | _GEN_1164 | _GEN_1163 | _GEN_1162 | _GEN_1161 | _GEN_1160
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[12]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[12]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[12])
-           & entries_12_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_12_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1165) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_12_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_12_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -17647,9 +17661,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_12_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_12_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_12_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_192
+                  - _GEN_736) >= (_entry_is_younger_T_204
                                     ? _GEN_749
-                                    : _entry_is_younger_T_195 - _GEN_736)
+                                    : _entry_is_younger_T_207 - _GEN_736)
              | io_store_resolved_valid
              & entries_12_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1165
@@ -17667,17 +17681,18 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_12_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_13_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_208
-               ? _GEN_750
-               : _entry_is_younger_T_211
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_221
+                  ? _GEN_750
+                  : _entry_is_younger_T_224
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1171 | _GEN_1170 | _GEN_1169 | _GEN_1168 | _GEN_1167 | _GEN_1166
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[13]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[13]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[13])
-           & entries_13_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_13_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1171) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_13_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_13_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -18133,9 +18148,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_13_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_13_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_13_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_208
+                  - _GEN_736) >= (_entry_is_younger_T_221
                                     ? _GEN_750
-                                    : _entry_is_younger_T_211 - _GEN_736)
+                                    : _entry_is_younger_T_224 - _GEN_736)
              | io_store_resolved_valid
              & entries_13_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1171
@@ -18153,17 +18168,18 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_13_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_14_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_224
-               ? _GEN_751
-               : _entry_is_younger_T_227
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_238
+                  ? _GEN_751
+                  : _entry_is_younger_T_241
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1177 | _GEN_1176 | _GEN_1175 | _GEN_1174 | _GEN_1173 | _GEN_1172
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[14]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[14]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[14])
-           & entries_14_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_14_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1177) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_14_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_14_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -18619,9 +18635,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_14_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_14_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_14_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_224
+                  - _GEN_736) >= (_entry_is_younger_T_238
                                     ? _GEN_751
-                                    : _entry_is_younger_T_227 - _GEN_736)
+                                    : _entry_is_younger_T_241 - _GEN_736)
              | io_store_resolved_valid
              & entries_14_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1177
@@ -18639,17 +18655,18 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                                  : entries_14_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,86,114,147,178}, :236:34
       entries_15_valid <=
         ~(io_redirect_valid
-          & (_entry_is_younger_T_240
-               ? _GEN_752
-               : _entry_is_younger_T_243
-                 - _GEN_736) > (_entry_is_younger_T_248
-                                  ? _GEN_1184
-                                  : _entry_is_younger_T_251 - _GEN_736))
+          & (io_redirect_is_exception
+             | (_entry_is_younger_T_255
+                  ? _GEN_752
+                  : _entry_is_younger_T_258
+                    - _GEN_736) > (_entry_is_younger_T_263
+                                     ? _GEN_1184
+                                     : _entry_is_younger_T_266 - _GEN_736)))
         & (_GEN_1183 | _GEN_1182 | _GEN_1181 | _GEN_1180 | _GEN_1179 | _GEN_1178
            | ~((|_ageDetector_io_out_0) & _ageDetector_io_out_0[15]
                | (|_ageDetector_io_out_1) & _ageDetector_io_out_1[15]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[15])
-           & entries_15_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:61, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_15_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1183) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_15_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_15_uop_uop_ftqPtr <= io_enq_5_bits_uop_ftqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -19105,9 +19122,9 @@ module IssueQueue_1(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
           & ((entries_15_uop_waitForRobIdx >= io_robDeqPtr
                 ? {1'h0, entries_15_uop_waitForRobIdx - io_robDeqPtr}
                 : {1'h0, entries_15_uop_waitForRobIdx} - 8'h80
-                  - _GEN_736) >= (_entry_is_younger_T_240
+                  - _GEN_736) >= (_entry_is_younger_T_255
                                     ? _GEN_752
-                                    : _entry_is_younger_T_243 - _GEN_736)
+                                    : _entry_is_younger_T_258 - _GEN_736)
              | io_store_resolved_valid
              & entries_15_uop_waitForRobIdx == io_store_resolved_bits))
         & (_GEN_1183

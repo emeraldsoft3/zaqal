@@ -187,6 +187,152 @@ fuzz_br_24:
     srl     x14, x5, x10
     srlw    x29, x21, x18
     addiw   x19, x24, -125
+    bltu    x26, x21, fuzz_br_25
+    addi    x16, x20, 24
+    addi    x29, x5, 9
+fuzz_br_25:
+    beq     x27, x16, fuzz_br_26
+    addi    x23, x28, 28
+fuzz_br_26:
+    srliw   x18, x6, 31
+    sraw    x11, x26, x26
+    addiw   x25, x30, -119
+    beq     x22, x17, fuzz_br_27
+    addi    x15, x29, 37
+fuzz_br_27:
+    lb      x25, 160(s0)
+    bne     x13, x13, fuzz_br_28
+    addi    x5, x19, 27
+fuzz_br_28:
+    slli    x14, x21, 39
+    addi    x26, x6, 114
+    blt     x25, x9, fuzz_br_29
+    addi    x21, x17, 2
+    addi    x26, x20, 20
+fuzz_br_29:
+    bne     x18, x20, fuzz_br_30
+    addi    x6, x22, 49
+fuzz_br_30:
+    bltu    x13, x31, fuzz_br_31
+    addi    x20, x28, 9
+    addi    x9, x22, 30
+fuzz_br_31:
+    subw    x17, x25, x26
+    bge     x23, x3, fuzz_br_32
+    addi    x22, x5, 14
+    addi    x6, x28, 10
+fuzz_br_32:
+    bne     x13, x6, fuzz_br_33
+    addi    x4, x5, 42
+fuzz_br_33:
+    ld      x31, 240(s0)
+    lw      x9, 104(s0)
+    xor     x22, x15, x18
+    sh      x3, 184(s0)
+    add     x24, x20, x29
+    sub     x1, x5, x21
+    srliw   x10, x20, 15
+    and     x3, x15, x15
+    addiw   x5, x12, 42
+    srli    x13, x15, 18
+    bltu    x7, x20, fuzz_br_34
+    addi    x29, x31, 18
+fuzz_br_34:
+    sltiu   x25, x14, -36
+    bltu    x26, x31, fuzz_br_35
+    addi    x17, x18, 15
+fuzz_br_35:
+    lb      x30, 208(s0)
+    lb      x4, 32(s0)
+    addiw   x5, x16, -69
+    lh      x31, 120(s0)
+    slli    x30, x10, 41
+    bge     x5, x3, fuzz_br_36
+    addi    x6, x30, 30
+fuzz_br_36:
+    subw    x1, x24, x13
+    sh      x22, 104(s0)
+    sw      x25, 8(s0)
+    bne     x16, x4, fuzz_br_37
+    addi    x11, x26, 4
+    addi    x6, x13, 47
+fuzz_br_37:
+    srlw    x13, x29, x21
+    blt     x4, x23, fuzz_br_38
+    addi    x14, x27, 19
+fuzz_br_38:
+    xor     x5, x15, x13
+    sb      x7, 0(s0)
+    subw    x22, x29, x11
+    sra     x28, x10, x25
+    sll     x11, x13, x26
+    lbu     x19, 56(s0)
+    lw      x19, 192(s0)
+    xor     x6, x11, x23
+    add     x7, x17, x14
+    addi    x25, x16, 77
+    sd      x16, 40(s0)
+    sra     x31, x14, x26
+    sraw    x18, x31, x28
+    ori     x6, x3, -50
+    bge     x26, x14, fuzz_br_39
+    addi    x24, x19, 25
+    addi    x21, x15, 41
+fuzz_br_39:
+    srliw   x27, x29, 16
+    lb      x20, 160(s0)
+    srliw   x7, x5, 15
+    blt     x11, x3, fuzz_br_40
+    addi    x12, x1, 31
+    addi    x24, x6, 44
+fuzz_br_40:
+    bgeu    x10, x23, fuzz_br_41
+    addi    x29, x22, 27
+    addi    x12, x31, 49
+fuzz_br_41:
+    srliw   x9, x29, 7
+    srl     x26, x16, x21
+    ori     x7, x31, 2
+    sh      x17, 192(s0)
+    srai    x5, x26, 49
+    srliw   x7, x13, 1
+    bne     x23, x24, fuzz_br_42
+    addi    x30, x3, 49
+fuzz_br_42:
+    bgeu    x1, x22, fuzz_br_43
+    addi    x30, x19, 9
+fuzz_br_43:
+    bge     x13, x29, fuzz_br_44
+    addi    x15, x29, 14
+    addi    x24, x29, 24
+fuzz_br_44:
+    bne     x30, x13, fuzz_br_45
+    addi    x3, x23, 12
+    addi    x17, x10, 17
+fuzz_br_45:
+    addi    x4, x31, 5
+    sraiw   x19, x27, 3
+    slli    x15, x28, 1
+    slli    x29, x10, 11
+    or      x9, x11, x12
+    srliw   x28, x7, 28
+    beq     x18, x15, fuzz_br_46
+    addi    x29, x29, 5
+    addi    x13, x7, 13
+fuzz_br_46:
+    or      x22, x12, x15
+    sw      x26, 40(s0)
+    lb      x3, 240(s0)
+    xori    x25, x29, -59
+    subw    x25, x27, x9
+    bge     x4, x13, fuzz_br_47
+    addi    x1, x4, 48
+    addi    x1, x12, 29
+fuzz_br_47:
+    lw      x20, 56(s0)
+    sb      x19, 208(s0)
+    lhu     x14, 200(s0)
+    sra     x29, x26, x25
 
     # 5. End of Random Sequence -> Infinite Loop
 fuzz_done:

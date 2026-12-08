@@ -589,332 +589,332 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
                  io_itlb_ptw_resp_bits_access_fault	// backend/src/zaqal/backend/Backend.scala:15:14
 );
 
-  wire        io_dispatch_5_ready_0;	// backend/src/zaqal/backend/Backend.scala:545:84
-  wire        io_dispatch_4_ready_0;	// backend/src/zaqal/backend/Backend.scala:545:84
-  wire        io_dispatch_3_ready_0;	// backend/src/zaqal/backend/Backend.scala:545:84
-  wire        io_dispatch_2_ready_0;	// backend/src/zaqal/backend/Backend.scala:545:84
-  wire        io_dispatch_1_ready_0;	// backend/src/zaqal/backend/Backend.scala:545:84
-  wire        io_dispatch_0_ready_0;	// backend/src/zaqal/backend/Backend.scala:545:65
+  wire        io_dispatch_5_ready_0;	// backend/src/zaqal/backend/Backend.scala:546:84
+  wire        io_dispatch_4_ready_0;	// backend/src/zaqal/backend/Backend.scala:546:84
+  wire        io_dispatch_3_ready_0;	// backend/src/zaqal/backend/Backend.scala:546:84
+  wire        io_dispatch_2_ready_0;	// backend/src/zaqal/backend/Backend.scala:546:84
+  wire        io_dispatch_1_ready_0;	// backend/src/zaqal/backend/Backend.scala:546:84
+  wire        io_dispatch_0_ready_0;	// backend/src/zaqal/backend/Backend.scala:546:65
   wire [5:0]  _has_branch_T;	// backend/src/zaqal/backend/Backend.scala:151:32
-  wire        _dcache_io_req_ready;	// backend/src/zaqal/backend/Backend.scala:581:22
-  wire        _dcache_io_snoop_probe_valid;	// backend/src/zaqal/backend/Backend.scala:581:22
-  wire [63:0] _dcache_io_snoop_probe_addr;	// backend/src/zaqal/backend/Backend.scala:581:22
-  wire        _int0_arb_io_in_0_ready;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_in_1_ready;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_valid;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [63:0] _int0_arb_io_out_bits_uop_pc;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [31:0] _int0_arb_io_out_bits_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [5:0]  _int0_arb_io_out_bits_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [63:0] _int0_arb_io_out_bits_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_uop_epoch;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [1:0]  _int0_arb_io_out_bits_uop_exception_type;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_rs2_use;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_addi;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_add;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_mul;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_mulh;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_mulhsu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_mulhu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_mulw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_div;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_divu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_rem;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_remu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_divw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_divuw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_remw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_remuw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_beq;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bne;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_blt;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bge;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bltu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bgeu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_and;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_or;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_xor;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_andi;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_ori;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_xori;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sll;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_srl;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sra;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sllw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_srlw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sraw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_slli;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_srli;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_srai;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_slliw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_srliw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sraiw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_slt;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sltu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_slti;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sltiu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sub;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_addw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_subw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_addiw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_lui;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_auipc;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_branch;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_jal;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_jalr;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sh1add;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sh2add;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sh3add;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sh1add_uw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sh2add_uw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sh3add_uw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_andn;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_orn;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_xorn;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_rol;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_ror;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_rori;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_rolw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_rorw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_roriw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_clz;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_ctz;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_cpop;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_clzw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_ctzw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_cpopw;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_rev8;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_orc_b;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sextb;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sexth;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_zexth;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_min;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_max;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_minu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_maxu;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bset;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bseti;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bclr;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bclri;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_binv;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_binvi;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bext;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_bexti;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_csr;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_csr_imm;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [2:0]  _int0_arb_io_out_bits_decode_csr_cmd;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [11:0] _int0_arb_io_out_bits_decode_csr_addr;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_ecall;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_ebreak;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_mret;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sret;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_wfi;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_sfence_vma;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [4:0]  _int0_arb_io_out_bits_decode_rd;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [4:0]  _int0_arb_io_out_bits_decode_rs1;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [63:0] _int0_arb_io_out_bits_decode_imm;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_fused_lui_addi;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [4:0]  _int0_arb_io_out_bits_decode_fused_type;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_rs1_is_vec;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_rs2_is_vec;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_rs3_is_vec;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_rd_is_vec;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_amx;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_tcfg;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_tzero;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_tld;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_tst;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_tmma_i8;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_tmma_bf16;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_tmma_fp32;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [2:0]  _int0_arb_io_out_bits_decode_amx_tdest;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [2:0]  _int0_arb_io_out_bits_decode_amx_tsrc1;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [2:0]  _int0_arb_io_out_bits_decode_amx_tsrc2;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_vsetivli;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_vsetvl;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_vset;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [4:0]  _int0_arb_io_out_bits_decode_vec_vs1;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [4:0]  _int0_arb_io_out_bits_decode_vec_vs2;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [4:0]  _int0_arb_io_out_bits_decode_vec_vd;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_vec_vm;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [10:0] _int0_arb_io_out_bits_decode_vec_zimm;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_vec_arith;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_vec_load;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_vec_store;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_vec_mem;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _int0_arb_io_out_bits_decode_is_vec_strided;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [2:0]  _int0_arb_io_out_bits_decode_vec_funct3;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [5:0]  _int0_arb_io_out_bits_decode_vec_funct6;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [4:0]  _int0_arb_io_out_bits_decode_vec_simm5;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [7:0]  _int0_arb_io_out_bits_psrs1;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [7:0]  _int0_arb_io_out_bits_psrs2;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [7:0]  _int0_arb_io_out_bits_psrs3;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [7:0]  _int0_arb_io_out_bits_pdest;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [7:0]  _int0_arb_io_out_bits_old_pdest;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [7:0]  _int0_arb_io_out_bits_snapshotIdx;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire [6:0]  _int0_arb_io_out_bits_robIdx;	// backend/src/zaqal/backend/Backend.scala:522:24
-  wire        _vecDispatchQueue_io_enq_0_ready;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_enq_1_ready;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_enq_2_ready;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_enq_3_ready;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_enq_4_ready;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_enq_5_ready;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_valid;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [63:0] _vecDispatchQueue_io_deq_bits_uop_pc;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [31:0] _vecDispatchQueue_io_deq_bits_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [5:0]  _vecDispatchQueue_io_deq_bits_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [63:0] _vecDispatchQueue_io_deq_bits_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_uop_epoch;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [1:0]  _vecDispatchQueue_io_deq_bits_uop_exception_type;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_rs2_use;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_addi;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_add;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_mul;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_mulh;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_mulhsu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_mulhu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_mulw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_div;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_divu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_rem;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_remu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_divw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_divuw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_remw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_remuw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_beq;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bne;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_blt;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bge;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bltu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bgeu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_and;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_or;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_xor;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_andi;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_ori;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_xori;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sll;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_srl;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sra;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sllw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_srlw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sraw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_slli;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_srli;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_srai;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_slliw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_srliw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sraiw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_slt;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sltu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_slti;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sltiu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sub;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_addw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_subw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_addiw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_lui;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_auipc;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_branch;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_jal;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_jalr;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh1add;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh2add;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh3add;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh1add_uw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh2add_uw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh3add_uw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_andn;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_orn;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_xorn;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_rol;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_ror;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_rori;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_rolw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_rorw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_roriw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_clz;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_ctz;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_cpop;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_clzw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_ctzw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_cpopw;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_rev8;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_orc_b;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sextb;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sexth;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_zexth;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_min;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_max;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_minu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_maxu;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bset;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bseti;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bclr;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bclri;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_binv;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_binvi;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bext;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_bexti;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_csr;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_csr_imm;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_csr_cmd;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [11:0] _vecDispatchQueue_io_deq_bits_decode_csr_addr;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_ecall;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_ebreak;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_mret;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sret;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_wfi;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_sfence_vma;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_rd;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_rs1;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [63:0] _vecDispatchQueue_io_deq_bits_decode_imm;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_fused_lui_addi;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_fused_type;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_rs1_is_vec;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_rs2_is_vec;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_rs3_is_vec;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_rd_is_vec;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_amx;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_tcfg;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_tzero;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_tld;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_tst;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_tmma_i8;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_tmma_bf16;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_tmma_fp32;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_amx_tdest;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_amx_tsrc1;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_amx_tsrc2;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_vsetivli;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_vsetvl;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_vset;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_vec_vs1;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_vec_vs2;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_vec_vd;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_vec_vm;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [10:0] _vecDispatchQueue_io_deq_bits_decode_vec_zimm;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_arith;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_load;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_store;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_mem;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_strided;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_vec_funct3;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [5:0]  _vecDispatchQueue_io_deq_bits_decode_vec_funct6;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_vec_simm5;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [7:0]  _vecDispatchQueue_io_deq_bits_psrs1;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [7:0]  _vecDispatchQueue_io_deq_bits_psrs2;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [7:0]  _vecDispatchQueue_io_deq_bits_psrs3;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [7:0]  _vecDispatchQueue_io_deq_bits_pdest;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [7:0]  _vecDispatchQueue_io_deq_bits_old_pdest;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [7:0]  _vecDispatchQueue_io_deq_bits_snapshotIdx;	// backend/src/zaqal/backend/Backend.scala:499:32
-  wire [6:0]  _vecDispatchQueue_io_deq_bits_robIdx;	// backend/src/zaqal/backend/Backend.scala:499:32
+  wire        _dcache_io_req_ready;	// backend/src/zaqal/backend/Backend.scala:582:22
+  wire        _dcache_io_snoop_probe_valid;	// backend/src/zaqal/backend/Backend.scala:582:22
+  wire [63:0] _dcache_io_snoop_probe_addr;	// backend/src/zaqal/backend/Backend.scala:582:22
+  wire        _int0_arb_io_in_0_ready;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_in_1_ready;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_valid;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [63:0] _int0_arb_io_out_bits_uop_pc;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [31:0] _int0_arb_io_out_bits_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [5:0]  _int0_arb_io_out_bits_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [63:0] _int0_arb_io_out_bits_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_uop_epoch;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [1:0]  _int0_arb_io_out_bits_uop_exception_type;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_rs2_use;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_addi;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_add;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_mul;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_mulh;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_mulhsu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_mulhu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_mulw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_div;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_divu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_rem;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_remu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_divw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_divuw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_remw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_remuw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_beq;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bne;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_blt;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bge;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bltu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bgeu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_and;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_or;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_xor;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_andi;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_ori;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_xori;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sll;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_srl;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sra;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sllw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_srlw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sraw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_slli;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_srli;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_srai;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_slliw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_srliw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sraiw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_slt;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sltu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_slti;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sltiu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sub;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_addw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_subw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_addiw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_lui;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_auipc;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_branch;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_jal;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_jalr;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sh1add;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sh2add;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sh3add;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sh1add_uw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sh2add_uw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sh3add_uw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_andn;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_orn;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_xorn;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_rol;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_ror;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_rori;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_rolw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_rorw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_roriw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_clz;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_ctz;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_cpop;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_clzw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_ctzw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_cpopw;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_rev8;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_orc_b;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sextb;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sexth;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_zexth;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_min;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_max;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_minu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_maxu;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bset;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bseti;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bclr;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bclri;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_binv;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_binvi;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bext;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_bexti;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_csr;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_csr_imm;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [2:0]  _int0_arb_io_out_bits_decode_csr_cmd;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [11:0] _int0_arb_io_out_bits_decode_csr_addr;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_ecall;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_ebreak;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_mret;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sret;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_wfi;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_sfence_vma;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [4:0]  _int0_arb_io_out_bits_decode_rd;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [4:0]  _int0_arb_io_out_bits_decode_rs1;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [63:0] _int0_arb_io_out_bits_decode_imm;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_fused_lui_addi;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [4:0]  _int0_arb_io_out_bits_decode_fused_type;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_rs1_is_vec;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_rs2_is_vec;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_rs3_is_vec;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_rd_is_vec;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_amx;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_tcfg;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_tzero;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_tld;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_tst;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_tmma_i8;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_tmma_bf16;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_tmma_fp32;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [2:0]  _int0_arb_io_out_bits_decode_amx_tdest;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [2:0]  _int0_arb_io_out_bits_decode_amx_tsrc1;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [2:0]  _int0_arb_io_out_bits_decode_amx_tsrc2;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_vsetivli;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_vsetvl;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_vset;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [4:0]  _int0_arb_io_out_bits_decode_vec_vs1;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [4:0]  _int0_arb_io_out_bits_decode_vec_vs2;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [4:0]  _int0_arb_io_out_bits_decode_vec_vd;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_vec_vm;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [10:0] _int0_arb_io_out_bits_decode_vec_zimm;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_vec_arith;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_vec_load;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_vec_store;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_vec_mem;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _int0_arb_io_out_bits_decode_is_vec_strided;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [2:0]  _int0_arb_io_out_bits_decode_vec_funct3;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [5:0]  _int0_arb_io_out_bits_decode_vec_funct6;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [4:0]  _int0_arb_io_out_bits_decode_vec_simm5;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [7:0]  _int0_arb_io_out_bits_psrs1;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [7:0]  _int0_arb_io_out_bits_psrs2;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [7:0]  _int0_arb_io_out_bits_psrs3;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [7:0]  _int0_arb_io_out_bits_pdest;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [7:0]  _int0_arb_io_out_bits_old_pdest;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [7:0]  _int0_arb_io_out_bits_snapshotIdx;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire [6:0]  _int0_arb_io_out_bits_robIdx;	// backend/src/zaqal/backend/Backend.scala:523:24
+  wire        _vecDispatchQueue_io_enq_0_ready;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_enq_1_ready;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_enq_2_ready;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_enq_3_ready;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_enq_4_ready;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_enq_5_ready;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_valid;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [63:0] _vecDispatchQueue_io_deq_bits_uop_pc;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [31:0] _vecDispatchQueue_io_deq_bits_uop_inst_raw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_uop_pre_is_rvc;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [5:0]  _vecDispatchQueue_io_deq_bits_uop_ftqPtr;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_uop_is_predicted_taken;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [63:0] _vecDispatchQueue_io_deq_bits_uop_predicted_target;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_uop_epoch;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [1:0]  _vecDispatchQueue_io_deq_bits_uop_exception_type;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_rs2_use;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_addi;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_add;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_mul;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_mulh;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_mulhsu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_mulhu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_mulw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_div;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_divu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_rem;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_remu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_divw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_divuw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_remw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_remuw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_beq;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bne;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_blt;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bge;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bltu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bgeu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_and;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_or;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_xor;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_andi;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_ori;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_xori;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sll;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_srl;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sra;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sllw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_srlw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sraw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_slli;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_srli;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_srai;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_slliw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_srliw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sraiw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_slt;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sltu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_slti;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sltiu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sub;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_addw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_subw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_addiw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_lui;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_auipc;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_branch;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_jal;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_jalr;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh1add;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh2add;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh3add;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh1add_uw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh2add_uw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sh3add_uw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_andn;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_orn;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_xorn;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_rol;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_ror;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_rori;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_rolw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_rorw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_roriw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_clz;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_ctz;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_cpop;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_clzw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_ctzw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_cpopw;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_rev8;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_orc_b;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sextb;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sexth;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_zexth;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_min;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_max;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_minu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_maxu;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bset;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bseti;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bclr;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bclri;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_binv;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_binvi;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bext;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_bexti;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_csr;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_csr_imm;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_csr_cmd;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [11:0] _vecDispatchQueue_io_deq_bits_decode_csr_addr;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_ecall;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_ebreak;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_mret;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sret;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_wfi;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_sfence_vma;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_rd;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_rs1;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [63:0] _vecDispatchQueue_io_deq_bits_decode_imm;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_fused_lui_addi;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_fused_type;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_rs1_is_vec;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_rs2_is_vec;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_rs3_is_vec;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_rd_is_vec;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_amx;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_tcfg;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_tzero;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_tld;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_tst;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_tmma_i8;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_tmma_bf16;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_tmma_fp32;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_amx_tdest;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_amx_tsrc1;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_amx_tsrc2;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_vsetivli;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_vsetvl;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_vset;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_vec_vs1;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_vec_vs2;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_vec_vd;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_vec_vm;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [10:0] _vecDispatchQueue_io_deq_bits_decode_vec_zimm;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_arith;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_load;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_store;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_mem;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire        _vecDispatchQueue_io_deq_bits_decode_is_vec_strided;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [2:0]  _vecDispatchQueue_io_deq_bits_decode_vec_funct3;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [5:0]  _vecDispatchQueue_io_deq_bits_decode_vec_funct6;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [4:0]  _vecDispatchQueue_io_deq_bits_decode_vec_simm5;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [7:0]  _vecDispatchQueue_io_deq_bits_psrs1;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [7:0]  _vecDispatchQueue_io_deq_bits_psrs2;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [7:0]  _vecDispatchQueue_io_deq_bits_psrs3;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [7:0]  _vecDispatchQueue_io_deq_bits_pdest;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [7:0]  _vecDispatchQueue_io_deq_bits_old_pdest;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [7:0]  _vecDispatchQueue_io_deq_bits_snapshotIdx;	// backend/src/zaqal/backend/Backend.scala:500:32
+  wire [6:0]  _vecDispatchQueue_io_deq_bits_robIdx;	// backend/src/zaqal/backend/Backend.scala:500:32
   wire        _dispatch_in_buffered_5_buf_io_enq_ready;	// utility/src/zaqal/utility/Utility.scala:63:21
   wire        _dispatch_in_buffered_5_buf_io_deq_valid;	// utility/src/zaqal/utility/Utility.scala:63:21
   wire [63:0] _dispatch_in_buffered_5_buf_io_deq_bits_uop_pc;	// utility/src/zaqal/utility/Utility.scala:63:21
@@ -8092,6 +8092,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire        _exec_io_lq_enq_5_ready;	// backend/src/zaqal/backend/Backend.scala:294:20
   wire        _exec_io_store_resolved_valid;	// backend/src/zaqal/backend/Backend.scala:294:20
   wire [6:0]  _exec_io_store_resolved_bits;	// backend/src/zaqal/backend/Backend.scala:294:20
+  wire        _exec_io_csr_commit_only;	// backend/src/zaqal/backend/Backend.scala:294:20
   wire        _fpBusyTable_io_readPorts_0_0_ready;	// backend/src/zaqal/backend/Backend.scala:124:28
   wire        _fpBusyTable_io_readPorts_0_1_ready;	// backend/src/zaqal/backend/Backend.scala:124:28
   wire        _fpBusyTable_io_readPorts_0_2_ready;	// backend/src/zaqal/backend/Backend.scala:124:28
@@ -10956,22 +10957,22 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
   wire        has_older_cfi_3 = has_older_cfi_2 | cfi_mask_2;	// backend/src/zaqal/backend/Backend.scala:139:41, :144:89
   wire        has_older_cfi_4 = has_older_cfi_2 | cfi_mask_2 | cfi_mask_3;	// backend/src/zaqal/backend/Backend.scala:139:41, :144:89
   wire        has_older_cfi_5 = has_older_cfi_2 | cfi_mask_2 | cfi_mask_3 | cfi_mask_4;	// backend/src/zaqal/backend/Backend.scala:139:41, :144:89
-  wire        _io_disp0_valid_T = io_dispatch_0_ready_0 & io_dispatch_0_valid;	// backend/src/zaqal/backend/Backend.scala:545:65, src/main/scala/chisel3/util/Decoupled.scala:51:35
+  wire        _io_disp0_valid_T = io_dispatch_0_ready_0 & io_dispatch_0_valid;	// backend/src/zaqal/backend/Backend.scala:546:65, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        branch_mask_0 = cfi_mask_0 & _io_disp0_valid_T;	// backend/src/zaqal/backend/Backend.scala:139:41, :149:35, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        _fpBusyTable_io_allocPorts_1_valid_T =
-    io_dispatch_1_ready_0 & io_dispatch_1_valid;	// backend/src/zaqal/backend/Backend.scala:545:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
+    io_dispatch_1_ready_0 & io_dispatch_1_valid;	// backend/src/zaqal/backend/Backend.scala:546:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        branch_mask_1 = cfi_mask_1 & _fpBusyTable_io_allocPorts_1_valid_T;	// backend/src/zaqal/backend/Backend.scala:139:41, :149:35, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        _fpBusyTable_io_allocPorts_2_valid_T =
-    io_dispatch_2_ready_0 & io_dispatch_2_valid;	// backend/src/zaqal/backend/Backend.scala:545:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
+    io_dispatch_2_ready_0 & io_dispatch_2_valid;	// backend/src/zaqal/backend/Backend.scala:546:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        branch_mask_2 = cfi_mask_2 & _fpBusyTable_io_allocPorts_2_valid_T;	// backend/src/zaqal/backend/Backend.scala:139:41, :149:35, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        _fpBusyTable_io_allocPorts_3_valid_T =
-    io_dispatch_3_ready_0 & io_dispatch_3_valid;	// backend/src/zaqal/backend/Backend.scala:545:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
+    io_dispatch_3_ready_0 & io_dispatch_3_valid;	// backend/src/zaqal/backend/Backend.scala:546:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        branch_mask_3 = cfi_mask_3 & _fpBusyTable_io_allocPorts_3_valid_T;	// backend/src/zaqal/backend/Backend.scala:139:41, :149:35, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        _fpBusyTable_io_allocPorts_4_valid_T =
-    io_dispatch_4_ready_0 & io_dispatch_4_valid;	// backend/src/zaqal/backend/Backend.scala:545:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
+    io_dispatch_4_ready_0 & io_dispatch_4_valid;	// backend/src/zaqal/backend/Backend.scala:546:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        branch_mask_4 = cfi_mask_4 & _fpBusyTable_io_allocPorts_4_valid_T;	// backend/src/zaqal/backend/Backend.scala:139:41, :149:35, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire        _fpBusyTable_io_allocPorts_5_valid_T =
-    io_dispatch_5_ready_0 & io_dispatch_5_valid;	// backend/src/zaqal/backend/Backend.scala:545:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
+    io_dispatch_5_ready_0 & io_dispatch_5_valid;	// backend/src/zaqal/backend/Backend.scala:546:84, src/main/scala/chisel3/util/Decoupled.scala:51:35
   assign _has_branch_T =
     {cfi_mask_5 & _fpBusyTable_io_allocPorts_5_valid_T,
      branch_mask_4,
@@ -12952,100 +12953,100 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
       | _dispatch_in_buffered_5_buf_io_deq_valid)
     & _dispatch_in_buffered_0_buf_io_enq_ready & _dispatch_in_buffered_1_buf_io_enq_ready
     & _dispatch_in_buffered_2_buf_io_enq_ready & _dispatch_in_buffered_3_buf_io_enq_ready
-    & _dispatch_in_buffered_4_buf_io_enq_ready & _dispatch_in_buffered_5_buf_io_enq_ready;	// backend/src/zaqal/backend/Backend.scala:341:{25,69,75}, utility/src/zaqal/utility/Utility.scala:63:21
+    & _dispatch_in_buffered_4_buf_io_enq_ready & _dispatch_in_buffered_5_buf_io_enq_ready;	// backend/src/zaqal/backend/Backend.scala:342:{25,69,75}, utility/src/zaqal/utility/Utility.scala:63:21
   wire        rename_out_0_valid =
-    io_dispatch_0_valid & all_skids_ready & can_allocate_all & ~_exec_io_redirect_valid;	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :303:69, :341:75, :349:88
-  wire [7:0]  _GEN_3 = {1'h0, _rob_io_robDeqPtr};	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :302:19, :344:101
-  wire        _skid_flush_T_98 = _exec_io_redirect_robIdx >= _rob_io_robDeqPtr;	// backend/src/zaqal/backend/Backend.scala:294:20, :302:19, :344:44
-  wire [7:0]  _skid_flush_T_101 = {1'h0, _exec_io_redirect_robIdx} - 8'h80;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :344:93
-  wire [7:0]  _GEN_4 = {1'h0, _exec_io_redirect_robIdx - _rob_io_robDeqPtr};	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :344:{39,69}
+    io_dispatch_0_valid & all_skids_ready & can_allocate_all & ~_exec_io_redirect_valid;	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :303:69, :342:75, :350:88
+  wire [7:0]  _GEN_3 = {1'h0, _rob_io_robDeqPtr};	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :302:19, :345:101
+  wire        _skid_flush_T_98 = _exec_io_redirect_robIdx >= _rob_io_robDeqPtr;	// backend/src/zaqal/backend/Backend.scala:294:20, :302:19, :345:44
+  wire [7:0]  _skid_flush_T_101 = {1'h0, _exec_io_redirect_robIdx} - 8'h80;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :345:93
+  wire [7:0]  _GEN_4 = {1'h0, _exec_io_redirect_robIdx - _rob_io_robDeqPtr};	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :345:{39,69}
   wire        rename_out_1_valid =
     io_dispatch_1_valid & all_skids_ready & can_allocate_all & ~_exec_io_redirect_valid
-    & ~cfi_mask_0;	// backend/src/zaqal/backend/Backend.scala:139:41, :249:{72,91}, :294:20, :303:69, :341:75, :349:107
+    & ~cfi_mask_0;	// backend/src/zaqal/backend/Backend.scala:139:41, :249:{72,91}, :294:20, :303:69, :342:75, :350:107
   wire        rename_out_2_valid =
     io_dispatch_2_valid & all_skids_ready & can_allocate_all & ~_exec_io_redirect_valid
-    & ~has_older_cfi_2;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :303:69, :341:75, :349:107
+    & ~has_older_cfi_2;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :303:69, :342:75, :350:107
   wire        rename_out_3_valid =
     io_dispatch_3_valid & all_skids_ready & can_allocate_all & ~_exec_io_redirect_valid
-    & ~has_older_cfi_3;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :303:69, :341:75, :349:107
+    & ~has_older_cfi_3;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :303:69, :342:75, :350:107
   wire        rename_out_4_valid =
     io_dispatch_4_valid & all_skids_ready & can_allocate_all & ~_exec_io_redirect_valid
-    & ~has_older_cfi_4;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :303:69, :341:75, :349:107
+    & ~has_older_cfi_4;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :303:69, :342:75, :350:107
   wire        rename_out_5_valid =
     io_dispatch_5_valid & all_skids_ready & can_allocate_all & ~_exec_io_redirect_valid
-    & ~has_older_cfi_5;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :303:69, :341:75, :349:107
+    & ~has_older_cfi_5;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :303:69, :342:75, :350:107
   wire        _fpIq_io_rs1_ready_in_0_T =
     _dispatch_in_buffered_0_buf_io_deq_bits_decode_rs1_is_fp
       ? _fpBusyTable_io_readPorts_0_0_ready
-      : _intBusyTable_io_readPorts_0_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :384:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_0_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs2_ready_in_0_T =
     _dispatch_in_buffered_0_buf_io_deq_bits_decode_rs2_is_fp
       ? _fpBusyTable_io_readPorts_0_1_ready
-      : _intBusyTable_io_readPorts_0_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_0_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs3_ready_in_0_T =
     _dispatch_in_buffered_0_buf_io_deq_bits_decode_rs3_is_fp
       ? _fpBusyTable_io_readPorts_0_2_ready
-      : _intBusyTable_io_readPorts_0_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_0_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :387:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs1_ready_in_1_T =
     _dispatch_in_buffered_1_buf_io_deq_bits_decode_rs1_is_fp
       ? _fpBusyTable_io_readPorts_1_0_ready
-      : _intBusyTable_io_readPorts_1_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :384:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_1_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs2_ready_in_1_T =
     _dispatch_in_buffered_1_buf_io_deq_bits_decode_rs2_is_fp
       ? _fpBusyTable_io_readPorts_1_1_ready
-      : _intBusyTable_io_readPorts_1_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_1_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs3_ready_in_1_T =
     _dispatch_in_buffered_1_buf_io_deq_bits_decode_rs3_is_fp
       ? _fpBusyTable_io_readPorts_1_2_ready
-      : _intBusyTable_io_readPorts_1_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_1_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :387:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs1_ready_in_2_T =
     _dispatch_in_buffered_2_buf_io_deq_bits_decode_rs1_is_fp
       ? _fpBusyTable_io_readPorts_2_0_ready
-      : _intBusyTable_io_readPorts_2_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :384:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_2_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs2_ready_in_2_T =
     _dispatch_in_buffered_2_buf_io_deq_bits_decode_rs2_is_fp
       ? _fpBusyTable_io_readPorts_2_1_ready
-      : _intBusyTable_io_readPorts_2_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_2_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs3_ready_in_2_T =
     _dispatch_in_buffered_2_buf_io_deq_bits_decode_rs3_is_fp
       ? _fpBusyTable_io_readPorts_2_2_ready
-      : _intBusyTable_io_readPorts_2_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_2_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :387:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs1_ready_in_3_T =
     _dispatch_in_buffered_3_buf_io_deq_bits_decode_rs1_is_fp
       ? _fpBusyTable_io_readPorts_3_0_ready
-      : _intBusyTable_io_readPorts_3_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :384:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_3_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs2_ready_in_3_T =
     _dispatch_in_buffered_3_buf_io_deq_bits_decode_rs2_is_fp
       ? _fpBusyTable_io_readPorts_3_1_ready
-      : _intBusyTable_io_readPorts_3_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_3_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs3_ready_in_3_T =
     _dispatch_in_buffered_3_buf_io_deq_bits_decode_rs3_is_fp
       ? _fpBusyTable_io_readPorts_3_2_ready
-      : _intBusyTable_io_readPorts_3_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_3_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :387:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs1_ready_in_4_T =
     _dispatch_in_buffered_4_buf_io_deq_bits_decode_rs1_is_fp
       ? _fpBusyTable_io_readPorts_4_0_ready
-      : _intBusyTable_io_readPorts_4_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :384:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_4_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs2_ready_in_4_T =
     _dispatch_in_buffered_4_buf_io_deq_bits_decode_rs2_is_fp
       ? _fpBusyTable_io_readPorts_4_1_ready
-      : _intBusyTable_io_readPorts_4_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_4_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs3_ready_in_4_T =
     _dispatch_in_buffered_4_buf_io_deq_bits_decode_rs3_is_fp
       ? _fpBusyTable_io_readPorts_4_2_ready
-      : _intBusyTable_io_readPorts_4_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_4_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :387:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs1_ready_in_5_T =
     _dispatch_in_buffered_5_buf_io_deq_bits_decode_rs1_is_fp
       ? _fpBusyTable_io_readPorts_5_0_ready
-      : _intBusyTable_io_readPorts_5_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :384:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_5_0_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs2_ready_in_5_T =
     _dispatch_in_buffered_5_buf_io_deq_bits_decode_rs2_is_fp
       ? _fpBusyTable_io_readPorts_5_1_ready
-      : _intBusyTable_io_readPorts_5_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :385:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_5_1_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire        _fpIq_io_rs3_ready_in_5_T =
     _dispatch_in_buffered_5_buf_io_deq_bits_decode_rs3_is_fp
       ? _fpBusyTable_io_readPorts_5_2_ready
-      : _intBusyTable_io_readPorts_5_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :386:36, utility/src/zaqal/utility/Utility.scala:63:21
+      : _intBusyTable_io_readPorts_5_2_ready;	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :387:36, utility/src/zaqal/utility/Utility.scala:63:21
   wire [2:0]  num_cfi_commit =
     {1'h0,
      {1'h0, _rob_io_commits_commitValid_0 & _rob_io_commits_info_0_is_cfi}
@@ -13054,85 +13055,85 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     + {1'h0,
        {1'h0, _rob_io_commits_commitValid_3 & _rob_io_commits_info_3_is_cfi}
          + {1'h0, _rob_io_commits_commitValid_4 & _rob_io_commits_info_4_is_cfi}
-         + {1'h0, _rob_io_commits_commitValid_5 & _rob_io_commits_info_5_is_cfi}};	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :302:19, :413:{32,94}
+         + {1'h0, _rob_io_commits_commitValid_5 & _rob_io_commits_info_5_is_cfi}};	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :302:19, :414:{32,94}
   wire        is_amo =
     _dispatch_io_memOut_0_bits_decode_is_amo_w
-    | _dispatch_io_memOut_0_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63
+    | _dispatch_io_memOut_0_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63
   wire        _is_store_T_12 =
     _dispatch_io_memOut_0_bits_decode_is_store
-    | _dispatch_io_memOut_0_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :459:63
+    | _dispatch_io_memOut_0_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:63
   wire        is_store =
-    _is_store_T_12 | is_amo | _dispatch_io_memOut_0_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63, :459:{63,120}
+    _is_store_T_12 | is_amo | _dispatch_io_memOut_0_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63, :460:{63,120}
   wire        is_load =
     _dispatch_io_memOut_0_bits_decode_is_load
-    | _dispatch_io_memOut_0_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:62
+    | _dispatch_io_memOut_0_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :461:62
   wire        is_amo_1 =
     _dispatch_io_memOut_1_bits_decode_is_amo_w
-    | _dispatch_io_memOut_1_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63
+    | _dispatch_io_memOut_1_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63
   wire        _is_store_T_14 =
     _dispatch_io_memOut_1_bits_decode_is_store
-    | _dispatch_io_memOut_1_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :459:63
+    | _dispatch_io_memOut_1_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:63
   wire        is_store_1 =
-    _is_store_T_14 | is_amo_1 | _dispatch_io_memOut_1_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63, :459:{63,120}
+    _is_store_T_14 | is_amo_1 | _dispatch_io_memOut_1_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63, :460:{63,120}
   wire        is_load_1 =
     _dispatch_io_memOut_1_bits_decode_is_load
-    | _dispatch_io_memOut_1_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:62
+    | _dispatch_io_memOut_1_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :461:62
   wire        is_amo_2 =
     _dispatch_io_memOut_2_bits_decode_is_amo_w
-    | _dispatch_io_memOut_2_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63
+    | _dispatch_io_memOut_2_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63
   wire        _is_store_T_16 =
     _dispatch_io_memOut_2_bits_decode_is_store
-    | _dispatch_io_memOut_2_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :459:63
+    | _dispatch_io_memOut_2_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:63
   wire        is_store_2 =
-    _is_store_T_16 | is_amo_2 | _dispatch_io_memOut_2_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63, :459:{63,120}
+    _is_store_T_16 | is_amo_2 | _dispatch_io_memOut_2_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63, :460:{63,120}
   wire        is_load_2 =
     _dispatch_io_memOut_2_bits_decode_is_load
-    | _dispatch_io_memOut_2_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:62
+    | _dispatch_io_memOut_2_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :461:62
   wire        is_amo_3 =
     _dispatch_io_memOut_3_bits_decode_is_amo_w
-    | _dispatch_io_memOut_3_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63
+    | _dispatch_io_memOut_3_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63
   wire        _is_store_T_18 =
     _dispatch_io_memOut_3_bits_decode_is_store
-    | _dispatch_io_memOut_3_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :459:63
+    | _dispatch_io_memOut_3_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:63
   wire        is_store_3 =
-    _is_store_T_18 | is_amo_3 | _dispatch_io_memOut_3_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63, :459:{63,120}
+    _is_store_T_18 | is_amo_3 | _dispatch_io_memOut_3_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63, :460:{63,120}
   wire        is_load_3 =
     _dispatch_io_memOut_3_bits_decode_is_load
-    | _dispatch_io_memOut_3_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:62
+    | _dispatch_io_memOut_3_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :461:62
   wire        is_amo_4 =
     _dispatch_io_memOut_4_bits_decode_is_amo_w
-    | _dispatch_io_memOut_4_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63
+    | _dispatch_io_memOut_4_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63
   wire        _is_store_T_20 =
     _dispatch_io_memOut_4_bits_decode_is_store
-    | _dispatch_io_memOut_4_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :459:63
+    | _dispatch_io_memOut_4_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:63
   wire        is_store_4 =
-    _is_store_T_20 | is_amo_4 | _dispatch_io_memOut_4_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63, :459:{63,120}
+    _is_store_T_20 | is_amo_4 | _dispatch_io_memOut_4_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63, :460:{63,120}
   wire        is_load_4 =
     _dispatch_io_memOut_4_bits_decode_is_load
-    | _dispatch_io_memOut_4_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:62
+    | _dispatch_io_memOut_4_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :461:62
   wire        is_amo_5 =
     _dispatch_io_memOut_5_bits_decode_is_amo_w
-    | _dispatch_io_memOut_5_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63
+    | _dispatch_io_memOut_5_bits_decode_is_amo_d;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63
   wire        _is_store_T_22 =
     _dispatch_io_memOut_5_bits_decode_is_store
-    | _dispatch_io_memOut_5_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :459:63
+    | _dispatch_io_memOut_5_bits_decode_is_fstore;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:63
   wire        is_store_5 =
-    _is_store_T_22 | is_amo_5 | _dispatch_io_memOut_5_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :457:63, :459:{63,120}
+    _is_store_T_22 | is_amo_5 | _dispatch_io_memOut_5_bits_decode_is_sc;	// backend/src/zaqal/backend/Backend.scala:296:24, :458:63, :460:{63,120}
   wire        is_load_5 =
     _dispatch_io_memOut_5_bits_decode_is_load
-    | _dispatch_io_memOut_5_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :460:62
-  wire        _io_dispatch_5_ready_T = all_skids_ready & can_allocate_all;	// backend/src/zaqal/backend/Backend.scala:303:69, :341:75, :545:45
-  assign io_dispatch_0_ready_0 = _io_dispatch_5_ready_T & ~_exec_io_redirect_valid;	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :545:{45,65}
+    | _dispatch_io_memOut_5_bits_decode_is_fload;	// backend/src/zaqal/backend/Backend.scala:296:24, :461:62
+  wire        _io_dispatch_5_ready_T = all_skids_ready & can_allocate_all;	// backend/src/zaqal/backend/Backend.scala:303:69, :342:75, :546:45
+  assign io_dispatch_0_ready_0 = _io_dispatch_5_ready_T & ~_exec_io_redirect_valid;	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :546:{45,65}
   assign io_dispatch_1_ready_0 =
-    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~cfi_mask_0;	// backend/src/zaqal/backend/Backend.scala:139:41, :249:{72,91}, :294:20, :545:{45,84}
+    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~cfi_mask_0;	// backend/src/zaqal/backend/Backend.scala:139:41, :249:{72,91}, :294:20, :546:{45,84}
   assign io_dispatch_2_ready_0 =
-    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~has_older_cfi_2;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :545:{45,84}
+    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~has_older_cfi_2;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :546:{45,84}
   assign io_dispatch_3_ready_0 =
-    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~has_older_cfi_3;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :545:{45,84}
+    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~has_older_cfi_3;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :546:{45,84}
   assign io_dispatch_4_ready_0 =
-    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~has_older_cfi_4;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :545:{45,84}
+    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~has_older_cfi_4;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :546:{45,84}
   assign io_dispatch_5_ready_0 =
-    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~has_older_cfi_5;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :545:{45,84}
+    _io_dispatch_5_ready_T & ~_exec_io_redirect_valid & ~has_older_cfi_5;	// backend/src/zaqal/backend/Backend.scala:144:89, :249:{72,91}, :294:20, :546:{45,84}
   Decoder decoders_0 (	// backend/src/zaqal/backend/Backend.scala:61:46
     .io_inst               (io_dispatch_0_bits_pre_expanded_inst),
     .io_out_rs1_use        (_decoders_0_io_out_rs1_use),
@@ -17038,27 +17039,27 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_renamePorts_5_addr (_fusionDecoder_io_out_5_decode_rd),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_renamePorts_5_data (decoded_uops_5_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_commitPorts_0_wen
-      (_rob_io_commits_commitValid_0 & _rob_io_commits_info_0_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :325:64
+      (_rob_io_commits_commitValid_0 & _rob_io_commits_info_0_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :326:64
     .io_commitPorts_0_addr (_rob_io_commits_info_0_rd),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_0_data (_rob_io_commits_info_0_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_1_wen
-      (_rob_io_commits_commitValid_1 & _rob_io_commits_info_1_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :325:64
+      (_rob_io_commits_commitValid_1 & _rob_io_commits_info_1_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :326:64
     .io_commitPorts_1_addr (_rob_io_commits_info_1_rd),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_1_data (_rob_io_commits_info_1_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_2_wen
-      (_rob_io_commits_commitValid_2 & _rob_io_commits_info_2_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :325:64
+      (_rob_io_commits_commitValid_2 & _rob_io_commits_info_2_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :326:64
     .io_commitPorts_2_addr (_rob_io_commits_info_2_rd),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_2_data (_rob_io_commits_info_2_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_3_wen
-      (_rob_io_commits_commitValid_3 & _rob_io_commits_info_3_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :325:64
+      (_rob_io_commits_commitValid_3 & _rob_io_commits_info_3_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :326:64
     .io_commitPorts_3_addr (_rob_io_commits_info_3_rd),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_3_data (_rob_io_commits_info_3_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_4_wen
-      (_rob_io_commits_commitValid_4 & _rob_io_commits_info_4_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :325:64
+      (_rob_io_commits_commitValid_4 & _rob_io_commits_info_4_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :326:64
     .io_commitPorts_4_addr (_rob_io_commits_info_4_rd),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_4_data (_rob_io_commits_info_4_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_5_wen
-      (_rob_io_commits_commitValid_5 & _rob_io_commits_info_5_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :325:64
+      (_rob_io_commits_commitValid_5 & _rob_io_commits_info_5_commit_w),	// backend/src/zaqal/backend/Backend.scala:302:19, :326:64
     .io_commitPorts_5_addr (_rob_io_commits_info_5_rd),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commitPorts_5_data (_rob_io_commits_info_5_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_commit_is_rf_0     (_rob_io_commits_info_0_rfWen),	// backend/src/zaqal/backend/Backend.scala:302:19
@@ -17104,10 +17105,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_old_pdest_3        (_rat_io_old_pdest_3),
     .io_old_pdest_4        (_rat_io_old_pdest_4),
     .io_old_pdest_5        (_rat_io_old_pdest_5),
-    .io_useSnapshot        (~_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20, :411:19
+    .io_useSnapshot        (~_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20, :412:19
     .io_snptEnq            (|_has_branch_T),	// backend/src/zaqal/backend/Backend.scala:151:{32,39}
     .io_snptEnqIdx         (_vecFreeList_io_snptEnqIdx_T),	// backend/src/zaqal/backend/Backend.scala:158:36
-    .io_snptDeqCount       (num_cfi_commit),	// backend/src/zaqal/backend/Backend.scala:413:32
+    .io_snptDeqCount       (num_cfi_commit),	// backend/src/zaqal/backend/Backend.scala:414:32
     .io_snptFlushVec_0     (flush),	// backend/src/zaqal/backend/Backend.scala:212:46
     .io_snptFlushVec_1     (flush_1),	// backend/src/zaqal/backend/Backend.scala:212:46
     .io_snptFlushVec_2     (flush_2),	// backend/src/zaqal/backend/Backend.scala:212:46
@@ -17650,22 +17651,22 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_doAllocate       (bundle_fired),	// backend/src/zaqal/backend/Backend.scala:288:55
     .io_freeReq_0
       (_rob_io_commits_commitValid_0 & _rob_io_commits_info_0_rfWen
-       & (|_rob_io_commits_info_0_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:{96,133}
+       & (|_rob_io_commits_info_0_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:{96,133}
     .io_freeReq_1
       (_rob_io_commits_commitValid_1 & _rob_io_commits_info_1_rfWen
-       & (|_rob_io_commits_info_1_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:{96,133}
+       & (|_rob_io_commits_info_1_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:{96,133}
     .io_freeReq_2
       (_rob_io_commits_commitValid_2 & _rob_io_commits_info_2_rfWen
-       & (|_rob_io_commits_info_2_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:{96,133}
+       & (|_rob_io_commits_info_2_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:{96,133}
     .io_freeReq_3
       (_rob_io_commits_commitValid_3 & _rob_io_commits_info_3_rfWen
-       & (|_rob_io_commits_info_3_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:{96,133}
+       & (|_rob_io_commits_info_3_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:{96,133}
     .io_freeReq_4
       (_rob_io_commits_commitValid_4 & _rob_io_commits_info_4_rfWen
-       & (|_rob_io_commits_info_4_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:{96,133}
+       & (|_rob_io_commits_info_4_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:{96,133}
     .io_freeReq_5
       (_rob_io_commits_commitValid_5 & _rob_io_commits_info_5_rfWen
-       & (|_rob_io_commits_info_5_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:{96,133}
+       & (|_rob_io_commits_info_5_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:{96,133}
     .io_freePhyReg_0     (_rob_io_commits_info_0_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_freePhyReg_1     (_rob_io_commits_info_1_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_freePhyReg_2     (_rob_io_commits_info_2_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
@@ -17673,10 +17674,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_freePhyReg_4     (_rob_io_commits_info_4_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_freePhyReg_5     (_rob_io_commits_info_5_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_redirect         (_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_useSnapshot      (~_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20, :411:19
+    .io_useSnapshot      (~_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20, :412:19
     .io_snptEnq          (|_has_branch_T),	// backend/src/zaqal/backend/Backend.scala:151:{32,39}
     .io_snptEnqIdx       (_vecFreeList_io_snptEnqIdx_T),	// backend/src/zaqal/backend/Backend.scala:158:36
-    .io_snptDeqCount     (num_cfi_commit),	// backend/src/zaqal/backend/Backend.scala:413:32
+    .io_snptDeqCount     (num_cfi_commit),	// backend/src/zaqal/backend/Backend.scala:414:32
     .io_snptFlushVec_0   (flush),	// backend/src/zaqal/backend/Backend.scala:212:46
     .io_snptFlushVec_1   (flush_1),	// backend/src/zaqal/backend/Backend.scala:212:46
     .io_snptFlushVec_2   (flush_2),	// backend/src/zaqal/backend/Backend.scala:212:46
@@ -17960,22 +17961,22 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_doAllocate       (bundle_fired),	// backend/src/zaqal/backend/Backend.scala:288:55
     .io_freeReq_0
       (_rob_io_commits_commitValid_0 & _rob_io_commits_info_0_fpWen
-       & (|_rob_io_commits_info_0_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :334:95
+       & (|_rob_io_commits_info_0_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :335:95
     .io_freeReq_1
       (_rob_io_commits_commitValid_1 & _rob_io_commits_info_1_fpWen
-       & (|_rob_io_commits_info_1_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :334:95
+       & (|_rob_io_commits_info_1_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :335:95
     .io_freeReq_2
       (_rob_io_commits_commitValid_2 & _rob_io_commits_info_2_fpWen
-       & (|_rob_io_commits_info_2_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :334:95
+       & (|_rob_io_commits_info_2_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :335:95
     .io_freeReq_3
       (_rob_io_commits_commitValid_3 & _rob_io_commits_info_3_fpWen
-       & (|_rob_io_commits_info_3_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :334:95
+       & (|_rob_io_commits_info_3_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :335:95
     .io_freeReq_4
       (_rob_io_commits_commitValid_4 & _rob_io_commits_info_4_fpWen
-       & (|_rob_io_commits_info_4_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :334:95
+       & (|_rob_io_commits_info_4_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :335:95
     .io_freeReq_5
       (_rob_io_commits_commitValid_5 & _rob_io_commits_info_5_fpWen
-       & (|_rob_io_commits_info_5_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :334:95
+       & (|_rob_io_commits_info_5_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :335:95
     .io_freePhyReg_0     (_rob_io_commits_info_0_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_freePhyReg_1     (_rob_io_commits_info_1_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_freePhyReg_2     (_rob_io_commits_info_2_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
@@ -17983,10 +17984,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_freePhyReg_4     (_rob_io_commits_info_4_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_freePhyReg_5     (_rob_io_commits_info_5_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_redirect         (_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_useSnapshot      (~_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20, :411:19
+    .io_useSnapshot      (~_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20, :412:19
     .io_snptEnq          (|_has_branch_T),	// backend/src/zaqal/backend/Backend.scala:151:{32,39}
     .io_snptEnqIdx       (_vecFreeList_io_snptEnqIdx_T),	// backend/src/zaqal/backend/Backend.scala:158:36
-    .io_snptDeqCount     (num_cfi_commit),	// backend/src/zaqal/backend/Backend.scala:413:32
+    .io_snptDeqCount     (num_cfi_commit),	// backend/src/zaqal/backend/Backend.scala:414:32
     .io_snptFlushVec_0   (flush),	// backend/src/zaqal/backend/Backend.scala:212:46
     .io_snptFlushVec_1   (flush_1),	// backend/src/zaqal/backend/Backend.scala:212:46
     .io_snptFlushVec_2   (flush_2),	// backend/src/zaqal/backend/Backend.scala:212:46
@@ -18270,22 +18271,22 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_doAllocate       (bundle_fired),	// backend/src/zaqal/backend/Backend.scala:288:55
     .io_freeReq_0
       (_rob_io_commits_commitValid_0 & _rob_io_commits_info_0_vecWen
-       & (|_rob_io_commits_info_0_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :336:97
+       & (|_rob_io_commits_info_0_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :337:97
     .io_freeReq_1
       (_rob_io_commits_commitValid_1 & _rob_io_commits_info_1_vecWen
-       & (|_rob_io_commits_info_1_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :336:97
+       & (|_rob_io_commits_info_1_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :337:97
     .io_freeReq_2
       (_rob_io_commits_commitValid_2 & _rob_io_commits_info_2_vecWen
-       & (|_rob_io_commits_info_2_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :336:97
+       & (|_rob_io_commits_info_2_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :337:97
     .io_freeReq_3
       (_rob_io_commits_commitValid_3 & _rob_io_commits_info_3_vecWen
-       & (|_rob_io_commits_info_3_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :336:97
+       & (|_rob_io_commits_info_3_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :337:97
     .io_freeReq_4
       (_rob_io_commits_commitValid_4 & _rob_io_commits_info_4_vecWen
-       & (|_rob_io_commits_info_4_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :336:97
+       & (|_rob_io_commits_info_4_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :337:97
     .io_freeReq_5
       (_rob_io_commits_commitValid_5 & _rob_io_commits_info_5_vecWen
-       & (|_rob_io_commits_info_5_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :332:133, :336:97
+       & (|_rob_io_commits_info_5_old_pdest)),	// backend/src/zaqal/backend/Backend.scala:302:19, :333:133, :337:97
     .io_freePhyReg_0     (_rob_io_commits_info_0_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_freePhyReg_1     (_rob_io_commits_info_1_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_freePhyReg_2     (_rob_io_commits_info_2_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
@@ -18293,10 +18294,10 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_freePhyReg_4     (_rob_io_commits_info_4_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_freePhyReg_5     (_rob_io_commits_info_5_old_pdest),	// backend/src/zaqal/backend/Backend.scala:302:19
     .io_redirect         (_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_useSnapshot      (~_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20, :411:19
+    .io_useSnapshot      (~_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20, :412:19
     .io_snptEnq          (|_has_branch_T),	// backend/src/zaqal/backend/Backend.scala:151:{32,39}
     .io_snptEnqIdx       (_vecFreeList_io_snptEnqIdx_T),	// backend/src/zaqal/backend/Backend.scala:158:36
-    .io_snptDeqCount     (num_cfi_commit),	// backend/src/zaqal/backend/Backend.scala:413:32
+    .io_snptDeqCount     (num_cfi_commit),	// backend/src/zaqal/backend/Backend.scala:414:32
     .io_snptFlushVec_0   (flush),	// backend/src/zaqal/backend/Backend.scala:212:46
     .io_snptFlushVec_1   (flush_1),	// backend/src/zaqal/backend/Backend.scala:212:46
     .io_snptFlushVec_2   (flush_2),	// backend/src/zaqal/backend/Backend.scala:212:46
@@ -18594,22 +18595,22 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_readPorts_5_1_ready    (_intBusyTable_io_readPorts_5_1_ready),
     .io_readPorts_5_2_addr     (_dispatch_in_buffered_5_buf_io_deq_bits_psrs3),	// utility/src/zaqal/utility/Utility.scala:63:21
     .io_readPorts_5_2_ready    (_intBusyTable_io_readPorts_5_2_ready),
-    .io_allocPorts_0_valid     (_io_disp0_valid_T & _intFreeList_io_allocateReq_0_T_4),	// backend/src/zaqal/backend/Backend.scala:249:69, :366:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
+    .io_allocPorts_0_valid     (_io_disp0_valid_T & _intFreeList_io_allocateReq_0_T_4),	// backend/src/zaqal/backend/Backend.scala:249:69, :367:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_0_bits      (decoded_uops_0_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_1_valid
-      (_fpBusyTable_io_allocPorts_1_valid_T & _intFreeList_io_allocateReq_1_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :366:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_1_valid_T & _intFreeList_io_allocateReq_1_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :367:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_1_bits      (decoded_uops_1_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_2_valid
-      (_fpBusyTable_io_allocPorts_2_valid_T & _intFreeList_io_allocateReq_2_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :366:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_2_valid_T & _intFreeList_io_allocateReq_2_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :367:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_2_bits      (decoded_uops_2_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_3_valid
-      (_fpBusyTable_io_allocPorts_3_valid_T & _intFreeList_io_allocateReq_3_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :366:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_3_valid_T & _intFreeList_io_allocateReq_3_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :367:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_3_bits      (decoded_uops_3_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_4_valid
-      (_fpBusyTable_io_allocPorts_4_valid_T & _intFreeList_io_allocateReq_4_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :366:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_4_valid_T & _intFreeList_io_allocateReq_4_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :367:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_4_bits      (decoded_uops_4_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_5_valid
-      (_fpBusyTable_io_allocPorts_5_valid_T & _intFreeList_io_allocateReq_5_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :366:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_5_valid_T & _intFreeList_io_allocateReq_5_T_4),	// backend/src/zaqal/backend/Backend.scala:249:88, :367:64, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_5_bits      (decoded_uops_5_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_wakeupPorts_0_valid    (_exec_io_wakeup_0_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_0_bits     (_exec_io_wakeup_0_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
@@ -18619,9 +18620,9 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_wakeupPorts_2_bits     (_exec_io_wakeup_2_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_3_valid    (_exec_io_wakeup_3_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_3_bits     (_exec_io_wakeup_3_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_wakeupPorts_4_valid    (~_exec_io_wakeup_4_is_fp & _exec_io_wakeup_4_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :399:{45,55}
+    .io_wakeupPorts_4_valid    (~_exec_io_wakeup_4_is_fp & _exec_io_wakeup_4_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :400:{45,55}
     .io_wakeupPorts_4_bits     (_exec_io_wakeup_4_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_wakeupPorts_5_valid    (~_exec_io_wakeup_5_is_fp & _exec_io_wakeup_5_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :399:{45,55}
+    .io_wakeupPorts_5_valid    (~_exec_io_wakeup_5_is_fp & _exec_io_wakeup_5_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :400:{45,55}
     .io_wakeupPorts_5_bits     (_exec_io_wakeup_5_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_6_valid    (_exec_io_wakeup_6_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_6_bits     (_exec_io_wakeup_6_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
@@ -18631,7 +18632,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_wakeupPorts_8_bits     (_exec_io_wakeup_8_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_9_valid    (1'h0),	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28
     .io_wakeupPorts_9_bits     (_exec_io_wakeup_9_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_wakeupPorts_10_valid   (~_exec_io_wakeup_10_is_fp & _exec_io_wakeup_10_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :399:{45,55}
+    .io_wakeupPorts_10_valid   (~_exec_io_wakeup_10_is_fp & _exec_io_wakeup_10_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :400:{45,55}
     .io_wakeupPorts_10_bits    (_exec_io_wakeup_10_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_11_valid   (_exec_io_wakeup_11_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_11_bits    (_exec_io_wakeup_11_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
@@ -18936,22 +18937,22 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_readPorts_5_1_ready    (_fpBusyTable_io_readPorts_5_1_ready),
     .io_readPorts_5_2_addr     (_dispatch_in_buffered_5_buf_io_deq_bits_psrs3),	// utility/src/zaqal/utility/Utility.scala:63:21
     .io_readPorts_5_2_ready    (_fpBusyTable_io_readPorts_5_2_ready),
-    .io_allocPorts_0_valid     (_io_disp0_valid_T & _fpFreeList_io_allocateReq_0_T_4),	// backend/src/zaqal/backend/Backend.scala:251:69, :369:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
+    .io_allocPorts_0_valid     (_io_disp0_valid_T & _fpFreeList_io_allocateReq_0_T_4),	// backend/src/zaqal/backend/Backend.scala:251:69, :370:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_0_bits      (decoded_uops_0_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_1_valid
-      (_fpBusyTable_io_allocPorts_1_valid_T & _fpFreeList_io_allocateReq_1_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :369:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_1_valid_T & _fpFreeList_io_allocateReq_1_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :370:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_1_bits      (decoded_uops_1_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_2_valid
-      (_fpBusyTable_io_allocPorts_2_valid_T & _fpFreeList_io_allocateReq_2_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :369:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_2_valid_T & _fpFreeList_io_allocateReq_2_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :370:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_2_bits      (decoded_uops_2_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_3_valid
-      (_fpBusyTable_io_allocPorts_3_valid_T & _fpFreeList_io_allocateReq_3_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :369:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_3_valid_T & _fpFreeList_io_allocateReq_3_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :370:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_3_bits      (decoded_uops_3_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_4_valid
-      (_fpBusyTable_io_allocPorts_4_valid_T & _fpFreeList_io_allocateReq_4_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :369:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_4_valid_T & _fpFreeList_io_allocateReq_4_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :370:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_4_bits      (decoded_uops_4_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_allocPorts_5_valid
-      (_fpBusyTable_io_allocPorts_5_valid_T & _fpFreeList_io_allocateReq_5_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :369:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      (_fpBusyTable_io_allocPorts_5_valid_T & _fpFreeList_io_allocateReq_5_T_4),	// backend/src/zaqal/backend/Backend.scala:251:88, :370:63, src/main/scala/chisel3/util/Decoupled.scala:51:35
     .io_allocPorts_5_bits      (decoded_uops_5_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_wakeupPorts_0_valid    (1'h0),	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28
     .io_wakeupPorts_0_bits     (_exec_io_wakeup_0_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
@@ -18961,9 +18962,9 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_wakeupPorts_2_bits     (_exec_io_wakeup_2_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_3_valid    (1'h0),	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28
     .io_wakeupPorts_3_bits     (_exec_io_wakeup_3_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_wakeupPorts_4_valid    (_exec_io_wakeup_4_is_fp & _exec_io_wakeup_4_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :401:54
+    .io_wakeupPorts_4_valid    (_exec_io_wakeup_4_is_fp & _exec_io_wakeup_4_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :402:54
     .io_wakeupPorts_4_bits     (_exec_io_wakeup_4_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_wakeupPorts_5_valid    (_exec_io_wakeup_5_is_fp & _exec_io_wakeup_5_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :401:54
+    .io_wakeupPorts_5_valid    (_exec_io_wakeup_5_is_fp & _exec_io_wakeup_5_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :402:54
     .io_wakeupPorts_5_bits     (_exec_io_wakeup_5_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_6_valid    (1'h0),	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28
     .io_wakeupPorts_6_bits     (_exec_io_wakeup_6_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
@@ -18973,7 +18974,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_wakeupPorts_8_bits     (_exec_io_wakeup_8_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_9_valid    (_exec_io_wakeup_9_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_9_bits     (_exec_io_wakeup_9_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_wakeupPorts_10_valid   (_exec_io_wakeup_10_is_fp & _exec_io_wakeup_10_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :401:54
+    .io_wakeupPorts_10_valid   (_exec_io_wakeup_10_is_fp & _exec_io_wakeup_10_valid),	// backend/src/zaqal/backend/Backend.scala:294:20, :402:54
     .io_wakeupPorts_10_bits    (_exec_io_wakeup_10_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_wakeupPorts_11_valid   (1'h0),	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28
     .io_wakeupPorts_11_bits    (_exec_io_wakeup_11_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
@@ -19243,172 +19244,172 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .clock                                     (clock),
     .reset                                     (reset),
     .io_int_in_0_ready                         (_exec_io_int_in_0_ready),
-    .io_int_in_0_valid                         (_int0_arb_io_out_valid),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_uop_pc                   (_int0_arb_io_out_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_uop_inst_raw             (_int0_arb_io_out_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_uop_pre_is_rvc           (_int0_arb_io_out_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_uop_ftqPtr               (_int0_arb_io_out_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:522:24
+    .io_int_in_0_valid                         (_int0_arb_io_out_valid),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_uop_pc                   (_int0_arb_io_out_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_uop_inst_raw             (_int0_arb_io_out_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_uop_pre_is_rvc           (_int0_arb_io_out_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_uop_ftqPtr               (_int0_arb_io_out_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_uop_is_predicted_taken
-      (_int0_arb_io_out_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_uop_predicted_target
-      (_int0_arb_io_out_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_uop_epoch                (_int0_arb_io_out_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_uop_exception_type       (_int0_arb_io_out_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_rs2_use           (_int0_arb_io_out_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_addi           (_int0_arb_io_out_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_add            (_int0_arb_io_out_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_mul            (_int0_arb_io_out_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_mulh           (_int0_arb_io_out_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_mulhsu         (_int0_arb_io_out_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_mulhu          (_int0_arb_io_out_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_mulw           (_int0_arb_io_out_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_div            (_int0_arb_io_out_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_divu           (_int0_arb_io_out_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_rem            (_int0_arb_io_out_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_remu           (_int0_arb_io_out_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_divw           (_int0_arb_io_out_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_divuw          (_int0_arb_io_out_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_remw           (_int0_arb_io_out_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_remuw          (_int0_arb_io_out_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_beq            (_int0_arb_io_out_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bne            (_int0_arb_io_out_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_blt            (_int0_arb_io_out_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bge            (_int0_arb_io_out_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bltu           (_int0_arb_io_out_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bgeu           (_int0_arb_io_out_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_and            (_int0_arb_io_out_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_or             (_int0_arb_io_out_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_xor            (_int0_arb_io_out_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_andi           (_int0_arb_io_out_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_ori            (_int0_arb_io_out_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_xori           (_int0_arb_io_out_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sll            (_int0_arb_io_out_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_srl            (_int0_arb_io_out_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sra            (_int0_arb_io_out_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sllw           (_int0_arb_io_out_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_srlw           (_int0_arb_io_out_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sraw           (_int0_arb_io_out_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_slli           (_int0_arb_io_out_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_srli           (_int0_arb_io_out_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_srai           (_int0_arb_io_out_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_slliw          (_int0_arb_io_out_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_srliw          (_int0_arb_io_out_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sraiw          (_int0_arb_io_out_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_slt            (_int0_arb_io_out_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sltu           (_int0_arb_io_out_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_slti           (_int0_arb_io_out_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sltiu          (_int0_arb_io_out_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sub            (_int0_arb_io_out_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_addw           (_int0_arb_io_out_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_subw           (_int0_arb_io_out_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_addiw          (_int0_arb_io_out_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_lui            (_int0_arb_io_out_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_auipc          (_int0_arb_io_out_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_branch         (_int0_arb_io_out_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_jal            (_int0_arb_io_out_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_jalr           (_int0_arb_io_out_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sh1add         (_int0_arb_io_out_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sh2add         (_int0_arb_io_out_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sh3add         (_int0_arb_io_out_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_uop_epoch                (_int0_arb_io_out_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_uop_exception_type       (_int0_arb_io_out_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_rs2_use           (_int0_arb_io_out_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_addi           (_int0_arb_io_out_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_add            (_int0_arb_io_out_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_mul            (_int0_arb_io_out_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_mulh           (_int0_arb_io_out_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_mulhsu         (_int0_arb_io_out_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_mulhu          (_int0_arb_io_out_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_mulw           (_int0_arb_io_out_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_div            (_int0_arb_io_out_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_divu           (_int0_arb_io_out_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_rem            (_int0_arb_io_out_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_remu           (_int0_arb_io_out_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_divw           (_int0_arb_io_out_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_divuw          (_int0_arb_io_out_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_remw           (_int0_arb_io_out_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_remuw          (_int0_arb_io_out_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_beq            (_int0_arb_io_out_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bne            (_int0_arb_io_out_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_blt            (_int0_arb_io_out_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bge            (_int0_arb_io_out_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bltu           (_int0_arb_io_out_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bgeu           (_int0_arb_io_out_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_and            (_int0_arb_io_out_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_or             (_int0_arb_io_out_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_xor            (_int0_arb_io_out_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_andi           (_int0_arb_io_out_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_ori            (_int0_arb_io_out_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_xori           (_int0_arb_io_out_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sll            (_int0_arb_io_out_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_srl            (_int0_arb_io_out_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sra            (_int0_arb_io_out_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sllw           (_int0_arb_io_out_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_srlw           (_int0_arb_io_out_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sraw           (_int0_arb_io_out_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_slli           (_int0_arb_io_out_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_srli           (_int0_arb_io_out_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_srai           (_int0_arb_io_out_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_slliw          (_int0_arb_io_out_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_srliw          (_int0_arb_io_out_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sraiw          (_int0_arb_io_out_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_slt            (_int0_arb_io_out_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sltu           (_int0_arb_io_out_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_slti           (_int0_arb_io_out_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sltiu          (_int0_arb_io_out_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sub            (_int0_arb_io_out_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_addw           (_int0_arb_io_out_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_subw           (_int0_arb_io_out_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_addiw          (_int0_arb_io_out_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_lui            (_int0_arb_io_out_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_auipc          (_int0_arb_io_out_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_branch         (_int0_arb_io_out_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_jal            (_int0_arb_io_out_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_jalr           (_int0_arb_io_out_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sh1add         (_int0_arb_io_out_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sh2add         (_int0_arb_io_out_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sh3add         (_int0_arb_io_out_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_sh1add_uw
-      (_int0_arb_io_out_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_sh2add_uw
-      (_int0_arb_io_out_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_sh3add_uw
-      (_int0_arb_io_out_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_andn           (_int0_arb_io_out_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_orn            (_int0_arb_io_out_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_xorn           (_int0_arb_io_out_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_rol            (_int0_arb_io_out_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_ror            (_int0_arb_io_out_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_rori           (_int0_arb_io_out_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_rolw           (_int0_arb_io_out_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_rorw           (_int0_arb_io_out_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_roriw          (_int0_arb_io_out_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_clz            (_int0_arb_io_out_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_ctz            (_int0_arb_io_out_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_cpop           (_int0_arb_io_out_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_clzw           (_int0_arb_io_out_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_ctzw           (_int0_arb_io_out_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_cpopw          (_int0_arb_io_out_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_rev8           (_int0_arb_io_out_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_orc_b          (_int0_arb_io_out_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sextb          (_int0_arb_io_out_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sexth          (_int0_arb_io_out_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_zexth          (_int0_arb_io_out_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_min            (_int0_arb_io_out_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_max            (_int0_arb_io_out_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_minu           (_int0_arb_io_out_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_maxu           (_int0_arb_io_out_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bset           (_int0_arb_io_out_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bseti          (_int0_arb_io_out_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bclr           (_int0_arb_io_out_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bclri          (_int0_arb_io_out_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_binv           (_int0_arb_io_out_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_binvi          (_int0_arb_io_out_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bext           (_int0_arb_io_out_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_bexti          (_int0_arb_io_out_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_csr            (_int0_arb_io_out_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_csr_imm        (_int0_arb_io_out_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_csr_cmd           (_int0_arb_io_out_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_csr_addr          (_int0_arb_io_out_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_ecall          (_int0_arb_io_out_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_ebreak         (_int0_arb_io_out_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_mret           (_int0_arb_io_out_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_sret           (_int0_arb_io_out_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_wfi            (_int0_arb_io_out_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_andn           (_int0_arb_io_out_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_orn            (_int0_arb_io_out_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_xorn           (_int0_arb_io_out_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_rol            (_int0_arb_io_out_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_ror            (_int0_arb_io_out_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_rori           (_int0_arb_io_out_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_rolw           (_int0_arb_io_out_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_rorw           (_int0_arb_io_out_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_roriw          (_int0_arb_io_out_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_clz            (_int0_arb_io_out_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_ctz            (_int0_arb_io_out_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_cpop           (_int0_arb_io_out_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_clzw           (_int0_arb_io_out_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_ctzw           (_int0_arb_io_out_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_cpopw          (_int0_arb_io_out_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_rev8           (_int0_arb_io_out_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_orc_b          (_int0_arb_io_out_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sextb          (_int0_arb_io_out_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sexth          (_int0_arb_io_out_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_zexth          (_int0_arb_io_out_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_min            (_int0_arb_io_out_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_max            (_int0_arb_io_out_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_minu           (_int0_arb_io_out_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_maxu           (_int0_arb_io_out_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bset           (_int0_arb_io_out_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bseti          (_int0_arb_io_out_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bclr           (_int0_arb_io_out_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bclri          (_int0_arb_io_out_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_binv           (_int0_arb_io_out_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_binvi          (_int0_arb_io_out_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bext           (_int0_arb_io_out_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_bexti          (_int0_arb_io_out_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_csr            (_int0_arb_io_out_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_csr_imm        (_int0_arb_io_out_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_csr_cmd           (_int0_arb_io_out_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_csr_addr          (_int0_arb_io_out_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_ecall          (_int0_arb_io_out_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_ebreak         (_int0_arb_io_out_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_mret           (_int0_arb_io_out_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_sret           (_int0_arb_io_out_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_wfi            (_int0_arb_io_out_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_sfence_vma
-      (_int0_arb_io_out_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_rd                (_int0_arb_io_out_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_rs1               (_int0_arb_io_out_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_imm               (_int0_arb_io_out_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_rd                (_int0_arb_io_out_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_rs1               (_int0_arb_io_out_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_imm               (_int0_arb_io_out_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_fused_lui_addi
-      (_int0_arb_io_out_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_fused_type        (_int0_arb_io_out_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_rd_is_fp          (_int0_arb_io_out_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_rs1_is_vec        (_int0_arb_io_out_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_rs2_is_vec        (_int0_arb_io_out_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_rs3_is_vec        (_int0_arb_io_out_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_rd_is_vec         (_int0_arb_io_out_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_amx            (_int0_arb_io_out_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_tcfg           (_int0_arb_io_out_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_tzero          (_int0_arb_io_out_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_tld            (_int0_arb_io_out_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_tst            (_int0_arb_io_out_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_tmma_i8        (_int0_arb_io_out_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_fused_type        (_int0_arb_io_out_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_rd_is_fp          (_int0_arb_io_out_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_rs1_is_vec        (_int0_arb_io_out_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_rs2_is_vec        (_int0_arb_io_out_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_rs3_is_vec        (_int0_arb_io_out_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_rd_is_vec         (_int0_arb_io_out_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_amx            (_int0_arb_io_out_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_tcfg           (_int0_arb_io_out_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_tzero          (_int0_arb_io_out_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_tld            (_int0_arb_io_out_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_tst            (_int0_arb_io_out_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_tmma_i8        (_int0_arb_io_out_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_tmma_bf16
-      (_int0_arb_io_out_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_tmma_fp32
-      (_int0_arb_io_out_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_amx_tdest         (_int0_arb_io_out_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_amx_tsrc1         (_int0_arb_io_out_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_amx_tsrc2         (_int0_arb_io_out_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_vsetivli       (_int0_arb_io_out_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_vsetvl         (_int0_arb_io_out_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_vset           (_int0_arb_io_out_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_vec_vs1           (_int0_arb_io_out_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_vec_vs2           (_int0_arb_io_out_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_vec_vd            (_int0_arb_io_out_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_vec_vm            (_int0_arb_io_out_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_vec_zimm          (_int0_arb_io_out_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_amx_tdest         (_int0_arb_io_out_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_amx_tsrc1         (_int0_arb_io_out_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_amx_tsrc2         (_int0_arb_io_out_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_vsetivli       (_int0_arb_io_out_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_vsetvl         (_int0_arb_io_out_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_vset           (_int0_arb_io_out_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_vec_vs1           (_int0_arb_io_out_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_vec_vs2           (_int0_arb_io_out_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_vec_vd            (_int0_arb_io_out_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_vec_vm            (_int0_arb_io_out_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_vec_zimm          (_int0_arb_io_out_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_vec_arith
-      (_int0_arb_io_out_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_vec_load       (_int0_arb_io_out_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_vec_load       (_int0_arb_io_out_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_vec_store
-      (_int0_arb_io_out_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_is_vec_mem        (_int0_arb_io_out_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_is_vec_mem        (_int0_arb_io_out_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_0_bits_decode_is_vec_strided
-      (_int0_arb_io_out_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_vec_funct3        (_int0_arb_io_out_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_vec_funct6        (_int0_arb_io_out_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_decode_vec_simm5         (_int0_arb_io_out_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_psrs1                    (_int0_arb_io_out_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_psrs2                    (_int0_arb_io_out_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_psrs3                    (_int0_arb_io_out_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_pdest                    (_int0_arb_io_out_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_old_pdest                (_int0_arb_io_out_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_snapshotIdx              (_int0_arb_io_out_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:522:24
-    .io_int_in_0_bits_robIdx                   (_int0_arb_io_out_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:522:24
+      (_int0_arb_io_out_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_vec_funct3        (_int0_arb_io_out_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_vec_funct6        (_int0_arb_io_out_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_decode_vec_simm5         (_int0_arb_io_out_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_psrs1                    (_int0_arb_io_out_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_psrs2                    (_int0_arb_io_out_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_psrs3                    (_int0_arb_io_out_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_pdest                    (_int0_arb_io_out_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_old_pdest                (_int0_arb_io_out_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_snapshotIdx              (_int0_arb_io_out_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:523:24
+    .io_int_in_0_bits_robIdx                   (_int0_arb_io_out_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_int_in_1_ready                         (_exec_io_int_in_1_ready),
     .io_int_in_1_valid                         (_intIq_io_deq_1_valid),	// backend/src/zaqal/backend/Backend.scala:299:21
     .io_int_in_1_bits_uop_pc                   (_intIq_io_deq_1_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:299:21
@@ -20722,13 +20723,13 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_snptValids_254                         (_rat_io_snptValids_254),	// backend/src/zaqal/backend/Backend.scala:116:19
     .io_snptValids_255                         (_rat_io_snptValids_255),	// backend/src/zaqal/backend/Backend.scala:116:19
     .io_snptDeqPtr                             (_rat_io_snptDeqPtr),	// backend/src/zaqal/backend/Backend.scala:116:19
-    .io_dcache_req_ready                       (_dcache_io_req_ready),	// backend/src/zaqal/backend/Backend.scala:581:22
+    .io_dcache_req_ready                       (_dcache_io_req_ready),	// backend/src/zaqal/backend/Backend.scala:582:22
     .io_dcache_req_valid                       (_exec_io_dcache_req_valid),
     .io_dcache_req_bits_addr                   (_exec_io_dcache_req_bits_addr),
     .io_dcache_req_bits_data                   (_exec_io_dcache_req_bits_data),
     .io_dcache_req_bits_is_write               (_exec_io_dcache_req_bits_is_write),
-    .io_snoop_probe_valid                      (_dcache_io_snoop_probe_valid),	// backend/src/zaqal/backend/Backend.scala:581:22
-    .io_snoop_probe_addr                       (_dcache_io_snoop_probe_addr),	// backend/src/zaqal/backend/Backend.scala:581:22
+    .io_snoop_probe_valid                      (_dcache_io_snoop_probe_valid),	// backend/src/zaqal/backend/Backend.scala:582:22
+    .io_snoop_probe_addr                       (_dcache_io_snoop_probe_addr),	// backend/src/zaqal/backend/Backend.scala:582:22
     .io_pf_train_valid                         (_exec_io_pf_train_valid),
     .io_pf_train_bits_pc                       (_exec_io_pf_train_bits_pc),
     .io_pf_train_bits_addr                     (_exec_io_pf_train_bits_addr),
@@ -20748,72 +20749,72 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_sq_enq_0_ready                         (_exec_io_sq_enq_0_ready),
     .io_sq_enq_0_valid
       (_dispatch_io_memOut_0_valid & is_store & _memIq_io_enq_0_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :459:120, :468:97
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:120, :469:97
     .io_sq_enq_0_bits_robIdx                   (_dispatch_io_memOut_0_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_sq_enq_1_ready                         (_exec_io_sq_enq_1_ready),
     .io_sq_enq_1_valid
       (_dispatch_io_memOut_1_valid & is_store_1 & _memIq_io_enq_1_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :459:120, :468:97
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:120, :469:97
     .io_sq_enq_1_bits_robIdx                   (_dispatch_io_memOut_1_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_sq_enq_2_ready                         (_exec_io_sq_enq_2_ready),
     .io_sq_enq_2_valid
       (_dispatch_io_memOut_2_valid & is_store_2 & _memIq_io_enq_2_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :459:120, :468:97
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:120, :469:97
     .io_sq_enq_2_bits_robIdx                   (_dispatch_io_memOut_2_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_sq_enq_3_ready                         (_exec_io_sq_enq_3_ready),
     .io_sq_enq_3_valid
       (_dispatch_io_memOut_3_valid & is_store_3 & _memIq_io_enq_3_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :459:120, :468:97
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:120, :469:97
     .io_sq_enq_3_bits_robIdx                   (_dispatch_io_memOut_3_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_sq_enq_4_ready                         (_exec_io_sq_enq_4_ready),
     .io_sq_enq_4_valid
       (_dispatch_io_memOut_4_valid & is_store_4 & _memIq_io_enq_4_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :459:120, :468:97
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:120, :469:97
     .io_sq_enq_4_bits_robIdx                   (_dispatch_io_memOut_4_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_sq_enq_5_ready                         (_exec_io_sq_enq_5_ready),
     .io_sq_enq_5_valid
       (_dispatch_io_memOut_5_valid & is_store_5 & _memIq_io_enq_5_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :459:120, :468:97
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:120, :469:97
     .io_sq_enq_5_bits_robIdx                   (_dispatch_io_memOut_5_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_0_ready                         (_exec_io_lq_enq_0_ready),
     .io_lq_enq_0_valid
       (_dispatch_io_memOut_0_valid & is_load & _memIq_io_enq_0_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:62, :472:96
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :461:62, :473:96
     .io_lq_enq_0_bits_robIdx                   (_dispatch_io_memOut_0_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_0_bits_snapshotIdx              (_dispatch_io_memOut_0_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_0_bits_pc                       (_dispatch_io_memOut_0_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_1_ready                         (_exec_io_lq_enq_1_ready),
     .io_lq_enq_1_valid
       (_dispatch_io_memOut_1_valid & is_load_1 & _memIq_io_enq_1_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:62, :472:96
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :461:62, :473:96
     .io_lq_enq_1_bits_robIdx                   (_dispatch_io_memOut_1_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_1_bits_snapshotIdx              (_dispatch_io_memOut_1_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_1_bits_pc                       (_dispatch_io_memOut_1_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_2_ready                         (_exec_io_lq_enq_2_ready),
     .io_lq_enq_2_valid
       (_dispatch_io_memOut_2_valid & is_load_2 & _memIq_io_enq_2_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:62, :472:96
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :461:62, :473:96
     .io_lq_enq_2_bits_robIdx                   (_dispatch_io_memOut_2_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_2_bits_snapshotIdx              (_dispatch_io_memOut_2_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_2_bits_pc                       (_dispatch_io_memOut_2_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_3_ready                         (_exec_io_lq_enq_3_ready),
     .io_lq_enq_3_valid
       (_dispatch_io_memOut_3_valid & is_load_3 & _memIq_io_enq_3_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:62, :472:96
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :461:62, :473:96
     .io_lq_enq_3_bits_robIdx                   (_dispatch_io_memOut_3_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_3_bits_snapshotIdx              (_dispatch_io_memOut_3_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_3_bits_pc                       (_dispatch_io_memOut_3_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_4_ready                         (_exec_io_lq_enq_4_ready),
     .io_lq_enq_4_valid
       (_dispatch_io_memOut_4_valid & is_load_4 & _memIq_io_enq_4_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:62, :472:96
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :461:62, :473:96
     .io_lq_enq_4_bits_robIdx                   (_dispatch_io_memOut_4_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_4_bits_snapshotIdx              (_dispatch_io_memOut_4_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_4_bits_pc                       (_dispatch_io_memOut_4_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_5_ready                         (_exec_io_lq_enq_5_ready),
     .io_lq_enq_5_valid
       (_dispatch_io_memOut_5_valid & is_load_5 & _memIq_io_enq_5_ready
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :460:62, :472:96
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :461:62, :473:96
     .io_lq_enq_5_bits_robIdx                   (_dispatch_io_memOut_5_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_5_bits_snapshotIdx              (_dispatch_io_memOut_5_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_lq_enq_5_bits_pc                       (_dispatch_io_memOut_5_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -20829,6 +20830,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_translation_enabled                    (io_translation_enabled),
     .io_priv_mode                              (io_priv_mode),
     .io_tlb_flush                              (io_tlb_flush),
+    .io_csr_commit_only                        (_exec_io_csr_commit_only),
     .io_itlb_ptw_req_ready                     (io_itlb_ptw_req_ready),
     .io_itlb_ptw_req_valid                     (io_itlb_ptw_req_valid),
     .io_itlb_ptw_req_bits_vaddr                (io_itlb_ptw_req_bits_vaddr),
@@ -31396,77 +31398,77 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_vecOut_5_bits_snapshotIdx              (_dispatch_io_vecOut_5_bits_snapshotIdx),
     .io_vecOut_5_bits_robIdx                   (_dispatch_io_vecOut_5_bits_robIdx),
     .io_aluReady_0
-      (_intIq_io_enq_0_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :516:54
+      (_intIq_io_enq_0_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
     .io_aluReady_1
-      (_intIq_io_enq_1_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :516:54
+      (_intIq_io_enq_1_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
     .io_aluReady_2
-      (_intIq_io_enq_2_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :516:54
+      (_intIq_io_enq_2_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
     .io_aluReady_3
-      (_intIq_io_enq_3_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :516:54
+      (_intIq_io_enq_3_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
     .io_aluReady_4
-      (_intIq_io_enq_4_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :516:54
+      (_intIq_io_enq_4_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
     .io_aluReady_5
-      (_intIq_io_enq_5_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :516:54
+      (_intIq_io_enq_5_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
     .io_memReady_0
       (_memIq_io_enq_0_ready
        & (_is_store_T_12 | is_amo | _dispatch_io_memOut_0_bits_decode_is_sc
             ? _exec_io_sq_enq_0_ready
-            : ~is_load | _exec_io_lq_enq_0_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :457:63, :459:63, :460:62, :479:48, :512:120, :514:{24,63}, :518:67
+            : ~is_load | _exec_io_lq_enq_0_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :458:63, :460:63, :461:62, :480:48, :513:120, :515:{24,63}, :519:67
     .io_memReady_1
       (_memIq_io_enq_1_ready
        & (_is_store_T_14 | is_amo_1 | _dispatch_io_memOut_1_bits_decode_is_sc
             ? _exec_io_sq_enq_1_ready
-            : ~is_load_1 | _exec_io_lq_enq_1_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :457:63, :459:63, :460:62, :479:48, :512:120, :514:{24,63}, :518:67
+            : ~is_load_1 | _exec_io_lq_enq_1_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :458:63, :460:63, :461:62, :480:48, :513:120, :515:{24,63}, :519:67
     .io_memReady_2
       (_memIq_io_enq_2_ready
        & (_is_store_T_16 | is_amo_2 | _dispatch_io_memOut_2_bits_decode_is_sc
             ? _exec_io_sq_enq_2_ready
-            : ~is_load_2 | _exec_io_lq_enq_2_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :457:63, :459:63, :460:62, :479:48, :512:120, :514:{24,63}, :518:67
+            : ~is_load_2 | _exec_io_lq_enq_2_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :458:63, :460:63, :461:62, :480:48, :513:120, :515:{24,63}, :519:67
     .io_memReady_3
       (_memIq_io_enq_3_ready
        & (_is_store_T_18 | is_amo_3 | _dispatch_io_memOut_3_bits_decode_is_sc
             ? _exec_io_sq_enq_3_ready
-            : ~is_load_3 | _exec_io_lq_enq_3_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :457:63, :459:63, :460:62, :479:48, :512:120, :514:{24,63}, :518:67
+            : ~is_load_3 | _exec_io_lq_enq_3_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :458:63, :460:63, :461:62, :480:48, :513:120, :515:{24,63}, :519:67
     .io_memReady_4
       (_memIq_io_enq_4_ready
        & (_is_store_T_20 | is_amo_4 | _dispatch_io_memOut_4_bits_decode_is_sc
             ? _exec_io_sq_enq_4_ready
-            : ~is_load_4 | _exec_io_lq_enq_4_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :457:63, :459:63, :460:62, :479:48, :512:120, :514:{24,63}, :518:67
+            : ~is_load_4 | _exec_io_lq_enq_4_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :458:63, :460:63, :461:62, :480:48, :513:120, :515:{24,63}, :519:67
     .io_memReady_5
       (_memIq_io_enq_5_ready
        & (_is_store_T_22 | is_amo_5 | _dispatch_io_memOut_5_bits_decode_is_sc
             ? _exec_io_sq_enq_5_ready
-            : ~is_load_5 | _exec_io_lq_enq_5_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :457:63, :459:63, :460:62, :479:48, :512:120, :514:{24,63}, :518:67
+            : ~is_load_5 | _exec_io_lq_enq_5_ready) & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :300:21, :458:63, :460:63, :461:62, :480:48, :513:120, :515:{24,63}, :519:67
     .io_bruReady_0
-      (_intIq_io_enq_0_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
+      (_intIq_io_enq_0_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :518:54
     .io_bruReady_1
-      (_intIq_io_enq_1_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
+      (_intIq_io_enq_1_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :518:54
     .io_bruReady_2
-      (_intIq_io_enq_2_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
+      (_intIq_io_enq_2_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :518:54
     .io_bruReady_3
-      (_intIq_io_enq_3_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
+      (_intIq_io_enq_3_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :518:54
     .io_bruReady_4
-      (_intIq_io_enq_4_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
+      (_intIq_io_enq_4_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :518:54
     .io_bruReady_5
-      (_intIq_io_enq_5_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :517:54
+      (_intIq_io_enq_5_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :299:21, :518:54
     .io_fpuReady_0
-      (_fpIq_io_enq_0_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :519:53
+      (_fpIq_io_enq_0_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :520:53
     .io_fpuReady_1
-      (_fpIq_io_enq_1_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :519:53
+      (_fpIq_io_enq_1_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :520:53
     .io_fpuReady_2
-      (_fpIq_io_enq_2_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :519:53
+      (_fpIq_io_enq_2_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :520:53
     .io_fpuReady_3
-      (_fpIq_io_enq_3_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :519:53
+      (_fpIq_io_enq_3_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :520:53
     .io_fpuReady_4
-      (_fpIq_io_enq_4_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :519:53
+      (_fpIq_io_enq_4_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :520:53
     .io_fpuReady_5
-      (_fpIq_io_enq_5_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :519:53
-    .io_vecReady_0                             (_vecDispatchQueue_io_enq_0_ready),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_vecReady_1                             (_vecDispatchQueue_io_enq_1_ready),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_vecReady_2                             (_vecDispatchQueue_io_enq_2_ready),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_vecReady_3                             (_vecDispatchQueue_io_enq_3_ready),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_vecReady_4                             (_vecDispatchQueue_io_enq_4_ready),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_vecReady_5                             (_vecDispatchQueue_io_enq_5_ready)	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_fpIq_io_enq_5_ready & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :301:20, :520:53
+    .io_vecReady_0                             (_vecDispatchQueue_io_enq_0_ready),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_vecReady_1                             (_vecDispatchQueue_io_enq_1_ready),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_vecReady_2                             (_vecDispatchQueue_io_enq_2_ready),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_vecReady_3                             (_vecDispatchQueue_io_enq_3_ready),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_vecReady_4                             (_vecDispatchQueue_io_enq_4_ready),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_vecReady_5                             (_vecDispatchQueue_io_enq_5_ready)	// backend/src/zaqal/backend/Backend.scala:500:32
   );
   IssueQueue intIq (	// backend/src/zaqal/backend/Backend.scala:299:21
     .clock                                  (clock),
@@ -31474,4420 +31476,4420 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_0_ready                         (_intIq_io_enq_0_ready),
     .io_enq_0_valid
       ((_dispatch_io_aluOut_0_valid | _dispatch_io_bruOut_0_valid)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :452:{59,91}
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :453:{59,91}
     .io_enq_0_bits_uop_pc
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_uop_pc
-         : _dispatch_io_bruOut_0_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_uop_inst_raw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_uop_inst_raw
-         : _dispatch_io_bruOut_0_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_uop_pre_is_rvc
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_uop_pre_is_rvc
-         : _dispatch_io_bruOut_0_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_uop_ftqPtr
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_uop_ftqPtr
-         : _dispatch_io_bruOut_0_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_uop_is_predicted_taken
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_uop_is_predicted_taken
-         : _dispatch_io_bruOut_0_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_uop_predicted_target
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_uop_predicted_target
-         : _dispatch_io_bruOut_0_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_uop_epoch
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_uop_epoch
-         : _dispatch_io_bruOut_0_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_uop_exception_type
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_uop_exception_type
-         : _dispatch_io_bruOut_0_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rs2_use
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rs2_use
-         : _dispatch_io_bruOut_0_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_addi
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_addi
-         : _dispatch_io_bruOut_0_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_add
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_add
-         : _dispatch_io_bruOut_0_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_mul
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_mul
-         : _dispatch_io_bruOut_0_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_mulh
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_mulh
-         : _dispatch_io_bruOut_0_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_mulhsu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_mulhsu
-         : _dispatch_io_bruOut_0_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_mulhu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_mulhu
-         : _dispatch_io_bruOut_0_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_mulw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_mulw
-         : _dispatch_io_bruOut_0_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_div
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_div
-         : _dispatch_io_bruOut_0_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_divu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_divu
-         : _dispatch_io_bruOut_0_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_rem
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_rem
-         : _dispatch_io_bruOut_0_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_remu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_remu
-         : _dispatch_io_bruOut_0_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_divw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_divw
-         : _dispatch_io_bruOut_0_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_divuw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_divuw
-         : _dispatch_io_bruOut_0_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_remw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_remw
-         : _dispatch_io_bruOut_0_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_remuw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_remuw
-         : _dispatch_io_bruOut_0_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_beq
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_beq
-         : _dispatch_io_bruOut_0_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bne
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bne
-         : _dispatch_io_bruOut_0_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_blt
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_blt
-         : _dispatch_io_bruOut_0_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bge
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bge
-         : _dispatch_io_bruOut_0_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bltu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bltu
-         : _dispatch_io_bruOut_0_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bgeu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bgeu
-         : _dispatch_io_bruOut_0_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_and
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_and
-         : _dispatch_io_bruOut_0_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_or
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_or
-         : _dispatch_io_bruOut_0_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_xor
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_xor
-         : _dispatch_io_bruOut_0_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_andi
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_andi
-         : _dispatch_io_bruOut_0_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_ori
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_ori
-         : _dispatch_io_bruOut_0_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_xori
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_xori
-         : _dispatch_io_bruOut_0_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sll
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sll
-         : _dispatch_io_bruOut_0_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_srl
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_srl
-         : _dispatch_io_bruOut_0_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sra
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sra
-         : _dispatch_io_bruOut_0_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sllw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sllw
-         : _dispatch_io_bruOut_0_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_srlw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_srlw
-         : _dispatch_io_bruOut_0_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sraw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sraw
-         : _dispatch_io_bruOut_0_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_slli
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_slli
-         : _dispatch_io_bruOut_0_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_srli
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_srli
-         : _dispatch_io_bruOut_0_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_srai
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_srai
-         : _dispatch_io_bruOut_0_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_slliw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_slliw
-         : _dispatch_io_bruOut_0_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_srliw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_srliw
-         : _dispatch_io_bruOut_0_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sraiw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sraiw
-         : _dispatch_io_bruOut_0_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_slt
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_slt
-         : _dispatch_io_bruOut_0_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sltu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sltu
-         : _dispatch_io_bruOut_0_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_slti
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_slti
-         : _dispatch_io_bruOut_0_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sltiu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sltiu
-         : _dispatch_io_bruOut_0_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sub
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sub
-         : _dispatch_io_bruOut_0_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_addw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_addw
-         : _dispatch_io_bruOut_0_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_subw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_subw
-         : _dispatch_io_bruOut_0_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_addiw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_addiw
-         : _dispatch_io_bruOut_0_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_lui
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_lui
-         : _dispatch_io_bruOut_0_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_auipc
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_auipc
-         : _dispatch_io_bruOut_0_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_branch
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_branch
-         : _dispatch_io_bruOut_0_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_jal
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_jal
-         : _dispatch_io_bruOut_0_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_jalr
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_jalr
-         : _dispatch_io_bruOut_0_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sh1add
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sh1add
-         : _dispatch_io_bruOut_0_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sh2add
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sh2add
-         : _dispatch_io_bruOut_0_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sh3add
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sh3add
-         : _dispatch_io_bruOut_0_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sh1add_uw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sh1add_uw
-         : _dispatch_io_bruOut_0_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sh2add_uw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sh2add_uw
-         : _dispatch_io_bruOut_0_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sh3add_uw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sh3add_uw
-         : _dispatch_io_bruOut_0_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_andn
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_andn
-         : _dispatch_io_bruOut_0_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_orn
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_orn
-         : _dispatch_io_bruOut_0_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_xorn
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_xorn
-         : _dispatch_io_bruOut_0_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_rol
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_rol
-         : _dispatch_io_bruOut_0_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_ror
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_ror
-         : _dispatch_io_bruOut_0_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_rori
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_rori
-         : _dispatch_io_bruOut_0_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_rolw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_rolw
-         : _dispatch_io_bruOut_0_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_rorw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_rorw
-         : _dispatch_io_bruOut_0_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_roriw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_roriw
-         : _dispatch_io_bruOut_0_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_clz
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_clz
-         : _dispatch_io_bruOut_0_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_ctz
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_ctz
-         : _dispatch_io_bruOut_0_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_cpop
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_cpop
-         : _dispatch_io_bruOut_0_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_clzw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_clzw
-         : _dispatch_io_bruOut_0_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_ctzw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_ctzw
-         : _dispatch_io_bruOut_0_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_cpopw
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_cpopw
-         : _dispatch_io_bruOut_0_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_rev8
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_rev8
-         : _dispatch_io_bruOut_0_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_orc_b
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_orc_b
-         : _dispatch_io_bruOut_0_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sextb
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sextb
-         : _dispatch_io_bruOut_0_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sexth
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sexth
-         : _dispatch_io_bruOut_0_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_zexth
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_zexth
-         : _dispatch_io_bruOut_0_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_min
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_min
-         : _dispatch_io_bruOut_0_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_max
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_max
-         : _dispatch_io_bruOut_0_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_minu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_minu
-         : _dispatch_io_bruOut_0_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_maxu
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_maxu
-         : _dispatch_io_bruOut_0_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bset
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bset
-         : _dispatch_io_bruOut_0_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bseti
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bseti
-         : _dispatch_io_bruOut_0_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bclr
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bclr
-         : _dispatch_io_bruOut_0_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bclri
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bclri
-         : _dispatch_io_bruOut_0_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_binv
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_binv
-         : _dispatch_io_bruOut_0_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_binvi
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_binvi
-         : _dispatch_io_bruOut_0_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bext
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bext
-         : _dispatch_io_bruOut_0_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_bexti
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_bexti
-         : _dispatch_io_bruOut_0_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_atomic
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_atomic
-         : _dispatch_io_bruOut_0_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fmadd
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fmadd
-         : _dispatch_io_bruOut_0_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fmsub
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fmsub
-         : _dispatch_io_bruOut_0_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fnmsub
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fnmsub
-         : _dispatch_io_bruOut_0_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fnmadd
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fnmadd
-         : _dispatch_io_bruOut_0_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fadd
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fadd
-         : _dispatch_io_bruOut_0_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fsub
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fsub
-         : _dispatch_io_bruOut_0_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fmul
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fmul
-         : _dispatch_io_bruOut_0_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fdiv
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fdiv
-         : _dispatch_io_bruOut_0_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fsqrt
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fsqrt
-         : _dispatch_io_bruOut_0_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fsgnj
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fsgnj
-         : _dispatch_io_bruOut_0_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fminmax
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fminmax
-         : _dispatch_io_bruOut_0_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fcvt_f2i
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fcvt_f2i
-         : _dispatch_io_bruOut_0_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fcvt_i2f
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fcvt_i2f
-         : _dispatch_io_bruOut_0_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fmv_w_x
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fmv_w_x
-         : _dispatch_io_bruOut_0_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fmv_x_w
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fmv_x_w
-         : _dispatch_io_bruOut_0_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fmv_d_x
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fmv_d_x
-         : _dispatch_io_bruOut_0_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fmv_x_d
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fmv_x_d
-         : _dispatch_io_bruOut_0_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fcvt_s_d
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fcvt_s_d
-         : _dispatch_io_bruOut_0_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fcvt_d_s
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fcvt_d_s
-         : _dispatch_io_bruOut_0_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fp_double
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fp_double
-         : _dispatch_io_bruOut_0_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_feq
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_feq
-         : _dispatch_io_bruOut_0_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_flt
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_flt
-         : _dispatch_io_bruOut_0_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fle
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fle
-         : _dispatch_io_bruOut_0_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fclass
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fclass
-         : _dispatch_io_bruOut_0_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_csr
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_csr
-         : _dispatch_io_bruOut_0_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_csr_imm
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_csr_imm
-         : _dispatch_io_bruOut_0_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_csr_cmd
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_csr_cmd
-         : _dispatch_io_bruOut_0_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_csr_addr
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_csr_addr
-         : _dispatch_io_bruOut_0_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_ecall
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_ecall
-         : _dispatch_io_bruOut_0_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_ebreak
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_ebreak
-         : _dispatch_io_bruOut_0_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_mret
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_mret
-         : _dispatch_io_bruOut_0_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sret
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sret
-         : _dispatch_io_bruOut_0_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_wfi
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_wfi
-         : _dispatch_io_bruOut_0_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_sfence_vma
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_sfence_vma
-         : _dispatch_io_bruOut_0_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rd
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rd
-         : _dispatch_io_bruOut_0_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rs1
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rs1
-         : _dispatch_io_bruOut_0_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_imm
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_imm
-         : _dispatch_io_bruOut_0_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_fused_lui_addi
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_fused_lui_addi
-         : _dispatch_io_bruOut_0_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_fused_type
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_fused_type
-         : _dispatch_io_bruOut_0_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rs1_is_fp
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rs1_is_fp
-         : _dispatch_io_bruOut_0_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rs2_is_fp
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rs2_is_fp
-         : _dispatch_io_bruOut_0_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rs3_is_fp
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rs3_is_fp
-         : _dispatch_io_bruOut_0_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rd_is_fp
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rd_is_fp
-         : _dispatch_io_bruOut_0_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rs1_is_vec
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rs1_is_vec
-         : _dispatch_io_bruOut_0_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rs2_is_vec
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rs2_is_vec
-         : _dispatch_io_bruOut_0_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rs3_is_vec
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rs3_is_vec
-         : _dispatch_io_bruOut_0_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_rd_is_vec
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_rd_is_vec
-         : _dispatch_io_bruOut_0_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_amx
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_amx
-         : _dispatch_io_bruOut_0_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_tcfg
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_tcfg
-         : _dispatch_io_bruOut_0_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_tzero
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_tzero
-         : _dispatch_io_bruOut_0_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_tld
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_tld
-         : _dispatch_io_bruOut_0_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_tst
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_tst
-         : _dispatch_io_bruOut_0_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_tmma_i8
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_tmma_i8
-         : _dispatch_io_bruOut_0_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_tmma_bf16
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_tmma_bf16
-         : _dispatch_io_bruOut_0_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_tmma_fp32
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_tmma_fp32
-         : _dispatch_io_bruOut_0_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_amx_tdest
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_amx_tdest
-         : _dispatch_io_bruOut_0_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_amx_tsrc1
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_amx_tsrc1
-         : _dispatch_io_bruOut_0_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_amx_tsrc2
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_amx_tsrc2
-         : _dispatch_io_bruOut_0_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_vsetivli
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_vsetivli
-         : _dispatch_io_bruOut_0_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_vsetvl
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_vsetvl
-         : _dispatch_io_bruOut_0_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_vset
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_vset
-         : _dispatch_io_bruOut_0_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_vec_vs1
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_vec_vs1
-         : _dispatch_io_bruOut_0_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_vec_vs2
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_vec_vs2
-         : _dispatch_io_bruOut_0_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_vec_vd
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_vec_vd
-         : _dispatch_io_bruOut_0_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_vec_vm
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_vec_vm
-         : _dispatch_io_bruOut_0_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_vec_zimm
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_vec_zimm
-         : _dispatch_io_bruOut_0_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_vec_arith
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_vec_arith
-         : _dispatch_io_bruOut_0_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_vec_load
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_vec_load
-         : _dispatch_io_bruOut_0_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_vec_store
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_vec_store
-         : _dispatch_io_bruOut_0_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_vec_mem
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_vec_mem
-         : _dispatch_io_bruOut_0_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_is_vec_strided
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_is_vec_strided
-         : _dispatch_io_bruOut_0_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_vec_funct3
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_vec_funct3
-         : _dispatch_io_bruOut_0_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_vec_funct6
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_vec_funct6
-         : _dispatch_io_bruOut_0_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_decode_vec_simm5
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_decode_vec_simm5
-         : _dispatch_io_bruOut_0_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_psrs1
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_psrs1
-         : _dispatch_io_bruOut_0_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_psrs2
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_psrs2
-         : _dispatch_io_bruOut_0_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_psrs3
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_psrs3
-         : _dispatch_io_bruOut_0_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_pdest
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_pdest
-         : _dispatch_io_bruOut_0_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_old_pdest
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_old_pdest
-         : _dispatch_io_bruOut_0_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_snapshotIdx
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_snapshotIdx
-         : _dispatch_io_bruOut_0_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_robIdx
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_robIdx
-         : _dispatch_io_bruOut_0_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_loadWaitBit
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_loadWaitBit
-         : _dispatch_io_bruOut_0_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_0_bits_waitForRobIdx
       (_dispatch_io_aluOut_0_valid
          ? _dispatch_io_aluOut_0_bits_waitForRobIdx
-         : _dispatch_io_bruOut_0_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_0_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_ready                         (_intIq_io_enq_1_ready),
     .io_enq_1_valid
       ((_dispatch_io_aluOut_1_valid | _dispatch_io_bruOut_1_valid)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :452:{59,91}
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :453:{59,91}
     .io_enq_1_bits_uop_pc
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_uop_pc
-         : _dispatch_io_bruOut_1_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_uop_inst_raw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_uop_inst_raw
-         : _dispatch_io_bruOut_1_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_uop_pre_is_rvc
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_uop_pre_is_rvc
-         : _dispatch_io_bruOut_1_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_uop_ftqPtr
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_uop_ftqPtr
-         : _dispatch_io_bruOut_1_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_uop_is_predicted_taken
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_uop_is_predicted_taken
-         : _dispatch_io_bruOut_1_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_uop_predicted_target
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_uop_predicted_target
-         : _dispatch_io_bruOut_1_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_uop_epoch
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_uop_epoch
-         : _dispatch_io_bruOut_1_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_uop_exception_type
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_uop_exception_type
-         : _dispatch_io_bruOut_1_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rs2_use
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rs2_use
-         : _dispatch_io_bruOut_1_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_addi
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_addi
-         : _dispatch_io_bruOut_1_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_add
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_add
-         : _dispatch_io_bruOut_1_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_mul
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_mul
-         : _dispatch_io_bruOut_1_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_mulh
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_mulh
-         : _dispatch_io_bruOut_1_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_mulhsu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_mulhsu
-         : _dispatch_io_bruOut_1_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_mulhu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_mulhu
-         : _dispatch_io_bruOut_1_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_mulw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_mulw
-         : _dispatch_io_bruOut_1_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_div
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_div
-         : _dispatch_io_bruOut_1_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_divu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_divu
-         : _dispatch_io_bruOut_1_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_rem
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_rem
-         : _dispatch_io_bruOut_1_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_remu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_remu
-         : _dispatch_io_bruOut_1_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_divw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_divw
-         : _dispatch_io_bruOut_1_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_divuw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_divuw
-         : _dispatch_io_bruOut_1_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_remw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_remw
-         : _dispatch_io_bruOut_1_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_remuw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_remuw
-         : _dispatch_io_bruOut_1_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_beq
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_beq
-         : _dispatch_io_bruOut_1_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bne
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bne
-         : _dispatch_io_bruOut_1_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_blt
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_blt
-         : _dispatch_io_bruOut_1_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bge
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bge
-         : _dispatch_io_bruOut_1_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bltu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bltu
-         : _dispatch_io_bruOut_1_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bgeu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bgeu
-         : _dispatch_io_bruOut_1_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_and
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_and
-         : _dispatch_io_bruOut_1_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_or
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_or
-         : _dispatch_io_bruOut_1_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_xor
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_xor
-         : _dispatch_io_bruOut_1_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_andi
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_andi
-         : _dispatch_io_bruOut_1_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_ori
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_ori
-         : _dispatch_io_bruOut_1_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_xori
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_xori
-         : _dispatch_io_bruOut_1_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sll
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sll
-         : _dispatch_io_bruOut_1_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_srl
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_srl
-         : _dispatch_io_bruOut_1_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sra
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sra
-         : _dispatch_io_bruOut_1_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sllw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sllw
-         : _dispatch_io_bruOut_1_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_srlw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_srlw
-         : _dispatch_io_bruOut_1_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sraw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sraw
-         : _dispatch_io_bruOut_1_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_slli
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_slli
-         : _dispatch_io_bruOut_1_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_srli
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_srli
-         : _dispatch_io_bruOut_1_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_srai
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_srai
-         : _dispatch_io_bruOut_1_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_slliw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_slliw
-         : _dispatch_io_bruOut_1_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_srliw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_srliw
-         : _dispatch_io_bruOut_1_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sraiw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sraiw
-         : _dispatch_io_bruOut_1_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_slt
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_slt
-         : _dispatch_io_bruOut_1_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sltu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sltu
-         : _dispatch_io_bruOut_1_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_slti
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_slti
-         : _dispatch_io_bruOut_1_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sltiu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sltiu
-         : _dispatch_io_bruOut_1_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sub
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sub
-         : _dispatch_io_bruOut_1_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_addw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_addw
-         : _dispatch_io_bruOut_1_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_subw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_subw
-         : _dispatch_io_bruOut_1_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_addiw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_addiw
-         : _dispatch_io_bruOut_1_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_lui
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_lui
-         : _dispatch_io_bruOut_1_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_auipc
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_auipc
-         : _dispatch_io_bruOut_1_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_branch
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_branch
-         : _dispatch_io_bruOut_1_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_jal
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_jal
-         : _dispatch_io_bruOut_1_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_jalr
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_jalr
-         : _dispatch_io_bruOut_1_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sh1add
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sh1add
-         : _dispatch_io_bruOut_1_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sh2add
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sh2add
-         : _dispatch_io_bruOut_1_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sh3add
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sh3add
-         : _dispatch_io_bruOut_1_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sh1add_uw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sh1add_uw
-         : _dispatch_io_bruOut_1_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sh2add_uw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sh2add_uw
-         : _dispatch_io_bruOut_1_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sh3add_uw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sh3add_uw
-         : _dispatch_io_bruOut_1_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_andn
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_andn
-         : _dispatch_io_bruOut_1_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_orn
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_orn
-         : _dispatch_io_bruOut_1_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_xorn
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_xorn
-         : _dispatch_io_bruOut_1_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_rol
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_rol
-         : _dispatch_io_bruOut_1_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_ror
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_ror
-         : _dispatch_io_bruOut_1_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_rori
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_rori
-         : _dispatch_io_bruOut_1_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_rolw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_rolw
-         : _dispatch_io_bruOut_1_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_rorw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_rorw
-         : _dispatch_io_bruOut_1_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_roriw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_roriw
-         : _dispatch_io_bruOut_1_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_clz
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_clz
-         : _dispatch_io_bruOut_1_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_ctz
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_ctz
-         : _dispatch_io_bruOut_1_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_cpop
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_cpop
-         : _dispatch_io_bruOut_1_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_clzw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_clzw
-         : _dispatch_io_bruOut_1_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_ctzw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_ctzw
-         : _dispatch_io_bruOut_1_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_cpopw
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_cpopw
-         : _dispatch_io_bruOut_1_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_rev8
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_rev8
-         : _dispatch_io_bruOut_1_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_orc_b
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_orc_b
-         : _dispatch_io_bruOut_1_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sextb
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sextb
-         : _dispatch_io_bruOut_1_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sexth
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sexth
-         : _dispatch_io_bruOut_1_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_zexth
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_zexth
-         : _dispatch_io_bruOut_1_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_min
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_min
-         : _dispatch_io_bruOut_1_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_max
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_max
-         : _dispatch_io_bruOut_1_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_minu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_minu
-         : _dispatch_io_bruOut_1_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_maxu
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_maxu
-         : _dispatch_io_bruOut_1_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bset
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bset
-         : _dispatch_io_bruOut_1_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bseti
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bseti
-         : _dispatch_io_bruOut_1_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bclr
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bclr
-         : _dispatch_io_bruOut_1_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bclri
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bclri
-         : _dispatch_io_bruOut_1_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_binv
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_binv
-         : _dispatch_io_bruOut_1_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_binvi
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_binvi
-         : _dispatch_io_bruOut_1_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bext
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bext
-         : _dispatch_io_bruOut_1_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_bexti
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_bexti
-         : _dispatch_io_bruOut_1_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_atomic
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_atomic
-         : _dispatch_io_bruOut_1_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fmadd
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fmadd
-         : _dispatch_io_bruOut_1_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fmsub
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fmsub
-         : _dispatch_io_bruOut_1_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fnmsub
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fnmsub
-         : _dispatch_io_bruOut_1_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fnmadd
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fnmadd
-         : _dispatch_io_bruOut_1_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fadd
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fadd
-         : _dispatch_io_bruOut_1_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fsub
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fsub
-         : _dispatch_io_bruOut_1_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fmul
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fmul
-         : _dispatch_io_bruOut_1_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fdiv
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fdiv
-         : _dispatch_io_bruOut_1_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fsqrt
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fsqrt
-         : _dispatch_io_bruOut_1_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fsgnj
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fsgnj
-         : _dispatch_io_bruOut_1_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fminmax
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fminmax
-         : _dispatch_io_bruOut_1_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fcvt_f2i
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fcvt_f2i
-         : _dispatch_io_bruOut_1_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fcvt_i2f
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fcvt_i2f
-         : _dispatch_io_bruOut_1_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fmv_w_x
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fmv_w_x
-         : _dispatch_io_bruOut_1_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fmv_x_w
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fmv_x_w
-         : _dispatch_io_bruOut_1_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fmv_d_x
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fmv_d_x
-         : _dispatch_io_bruOut_1_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fmv_x_d
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fmv_x_d
-         : _dispatch_io_bruOut_1_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fcvt_s_d
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fcvt_s_d
-         : _dispatch_io_bruOut_1_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fcvt_d_s
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fcvt_d_s
-         : _dispatch_io_bruOut_1_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fp_double
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fp_double
-         : _dispatch_io_bruOut_1_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_feq
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_feq
-         : _dispatch_io_bruOut_1_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_flt
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_flt
-         : _dispatch_io_bruOut_1_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fle
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fle
-         : _dispatch_io_bruOut_1_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fclass
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fclass
-         : _dispatch_io_bruOut_1_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_csr
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_csr
-         : _dispatch_io_bruOut_1_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_csr_imm
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_csr_imm
-         : _dispatch_io_bruOut_1_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_csr_cmd
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_csr_cmd
-         : _dispatch_io_bruOut_1_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_csr_addr
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_csr_addr
-         : _dispatch_io_bruOut_1_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_ecall
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_ecall
-         : _dispatch_io_bruOut_1_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_ebreak
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_ebreak
-         : _dispatch_io_bruOut_1_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_mret
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_mret
-         : _dispatch_io_bruOut_1_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sret
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sret
-         : _dispatch_io_bruOut_1_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_wfi
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_wfi
-         : _dispatch_io_bruOut_1_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_sfence_vma
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_sfence_vma
-         : _dispatch_io_bruOut_1_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rd
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rd
-         : _dispatch_io_bruOut_1_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rs1
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rs1
-         : _dispatch_io_bruOut_1_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_imm
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_imm
-         : _dispatch_io_bruOut_1_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_fused_lui_addi
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_fused_lui_addi
-         : _dispatch_io_bruOut_1_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_fused_type
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_fused_type
-         : _dispatch_io_bruOut_1_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rs1_is_fp
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rs1_is_fp
-         : _dispatch_io_bruOut_1_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rs2_is_fp
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rs2_is_fp
-         : _dispatch_io_bruOut_1_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rs3_is_fp
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rs3_is_fp
-         : _dispatch_io_bruOut_1_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rd_is_fp
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rd_is_fp
-         : _dispatch_io_bruOut_1_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rs1_is_vec
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rs1_is_vec
-         : _dispatch_io_bruOut_1_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rs2_is_vec
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rs2_is_vec
-         : _dispatch_io_bruOut_1_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rs3_is_vec
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rs3_is_vec
-         : _dispatch_io_bruOut_1_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_rd_is_vec
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_rd_is_vec
-         : _dispatch_io_bruOut_1_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_amx
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_amx
-         : _dispatch_io_bruOut_1_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_tcfg
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_tcfg
-         : _dispatch_io_bruOut_1_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_tzero
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_tzero
-         : _dispatch_io_bruOut_1_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_tld
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_tld
-         : _dispatch_io_bruOut_1_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_tst
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_tst
-         : _dispatch_io_bruOut_1_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_tmma_i8
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_tmma_i8
-         : _dispatch_io_bruOut_1_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_tmma_bf16
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_tmma_bf16
-         : _dispatch_io_bruOut_1_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_tmma_fp32
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_tmma_fp32
-         : _dispatch_io_bruOut_1_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_amx_tdest
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_amx_tdest
-         : _dispatch_io_bruOut_1_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_amx_tsrc1
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_amx_tsrc1
-         : _dispatch_io_bruOut_1_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_amx_tsrc2
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_amx_tsrc2
-         : _dispatch_io_bruOut_1_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_vsetivli
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_vsetivli
-         : _dispatch_io_bruOut_1_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_vsetvl
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_vsetvl
-         : _dispatch_io_bruOut_1_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_vset
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_vset
-         : _dispatch_io_bruOut_1_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_vec_vs1
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_vec_vs1
-         : _dispatch_io_bruOut_1_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_vec_vs2
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_vec_vs2
-         : _dispatch_io_bruOut_1_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_vec_vd
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_vec_vd
-         : _dispatch_io_bruOut_1_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_vec_vm
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_vec_vm
-         : _dispatch_io_bruOut_1_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_vec_zimm
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_vec_zimm
-         : _dispatch_io_bruOut_1_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_vec_arith
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_vec_arith
-         : _dispatch_io_bruOut_1_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_vec_load
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_vec_load
-         : _dispatch_io_bruOut_1_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_vec_store
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_vec_store
-         : _dispatch_io_bruOut_1_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_vec_mem
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_vec_mem
-         : _dispatch_io_bruOut_1_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_is_vec_strided
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_is_vec_strided
-         : _dispatch_io_bruOut_1_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_vec_funct3
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_vec_funct3
-         : _dispatch_io_bruOut_1_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_vec_funct6
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_vec_funct6
-         : _dispatch_io_bruOut_1_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_decode_vec_simm5
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_decode_vec_simm5
-         : _dispatch_io_bruOut_1_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_psrs1
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_psrs1
-         : _dispatch_io_bruOut_1_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_psrs2
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_psrs2
-         : _dispatch_io_bruOut_1_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_psrs3
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_psrs3
-         : _dispatch_io_bruOut_1_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_pdest
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_pdest
-         : _dispatch_io_bruOut_1_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_old_pdest
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_old_pdest
-         : _dispatch_io_bruOut_1_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_snapshotIdx
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_snapshotIdx
-         : _dispatch_io_bruOut_1_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_robIdx
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_robIdx
-         : _dispatch_io_bruOut_1_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_loadWaitBit
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_loadWaitBit
-         : _dispatch_io_bruOut_1_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_1_bits_waitForRobIdx
       (_dispatch_io_aluOut_1_valid
          ? _dispatch_io_aluOut_1_bits_waitForRobIdx
-         : _dispatch_io_bruOut_1_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_1_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_ready                         (_intIq_io_enq_2_ready),
     .io_enq_2_valid
       ((_dispatch_io_aluOut_2_valid | _dispatch_io_bruOut_2_valid)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :452:{59,91}
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :453:{59,91}
     .io_enq_2_bits_uop_pc
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_uop_pc
-         : _dispatch_io_bruOut_2_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_uop_inst_raw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_uop_inst_raw
-         : _dispatch_io_bruOut_2_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_uop_pre_is_rvc
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_uop_pre_is_rvc
-         : _dispatch_io_bruOut_2_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_uop_ftqPtr
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_uop_ftqPtr
-         : _dispatch_io_bruOut_2_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_uop_is_predicted_taken
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_uop_is_predicted_taken
-         : _dispatch_io_bruOut_2_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_uop_predicted_target
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_uop_predicted_target
-         : _dispatch_io_bruOut_2_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_uop_epoch
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_uop_epoch
-         : _dispatch_io_bruOut_2_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_uop_exception_type
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_uop_exception_type
-         : _dispatch_io_bruOut_2_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rs2_use
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rs2_use
-         : _dispatch_io_bruOut_2_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_addi
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_addi
-         : _dispatch_io_bruOut_2_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_add
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_add
-         : _dispatch_io_bruOut_2_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_mul
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_mul
-         : _dispatch_io_bruOut_2_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_mulh
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_mulh
-         : _dispatch_io_bruOut_2_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_mulhsu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_mulhsu
-         : _dispatch_io_bruOut_2_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_mulhu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_mulhu
-         : _dispatch_io_bruOut_2_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_mulw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_mulw
-         : _dispatch_io_bruOut_2_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_div
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_div
-         : _dispatch_io_bruOut_2_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_divu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_divu
-         : _dispatch_io_bruOut_2_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_rem
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_rem
-         : _dispatch_io_bruOut_2_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_remu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_remu
-         : _dispatch_io_bruOut_2_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_divw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_divw
-         : _dispatch_io_bruOut_2_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_divuw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_divuw
-         : _dispatch_io_bruOut_2_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_remw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_remw
-         : _dispatch_io_bruOut_2_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_remuw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_remuw
-         : _dispatch_io_bruOut_2_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_beq
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_beq
-         : _dispatch_io_bruOut_2_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bne
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bne
-         : _dispatch_io_bruOut_2_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_blt
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_blt
-         : _dispatch_io_bruOut_2_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bge
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bge
-         : _dispatch_io_bruOut_2_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bltu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bltu
-         : _dispatch_io_bruOut_2_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bgeu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bgeu
-         : _dispatch_io_bruOut_2_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_and
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_and
-         : _dispatch_io_bruOut_2_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_or
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_or
-         : _dispatch_io_bruOut_2_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_xor
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_xor
-         : _dispatch_io_bruOut_2_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_andi
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_andi
-         : _dispatch_io_bruOut_2_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_ori
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_ori
-         : _dispatch_io_bruOut_2_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_xori
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_xori
-         : _dispatch_io_bruOut_2_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sll
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sll
-         : _dispatch_io_bruOut_2_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_srl
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_srl
-         : _dispatch_io_bruOut_2_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sra
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sra
-         : _dispatch_io_bruOut_2_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sllw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sllw
-         : _dispatch_io_bruOut_2_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_srlw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_srlw
-         : _dispatch_io_bruOut_2_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sraw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sraw
-         : _dispatch_io_bruOut_2_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_slli
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_slli
-         : _dispatch_io_bruOut_2_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_srli
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_srli
-         : _dispatch_io_bruOut_2_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_srai
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_srai
-         : _dispatch_io_bruOut_2_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_slliw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_slliw
-         : _dispatch_io_bruOut_2_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_srliw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_srliw
-         : _dispatch_io_bruOut_2_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sraiw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sraiw
-         : _dispatch_io_bruOut_2_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_slt
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_slt
-         : _dispatch_io_bruOut_2_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sltu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sltu
-         : _dispatch_io_bruOut_2_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_slti
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_slti
-         : _dispatch_io_bruOut_2_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sltiu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sltiu
-         : _dispatch_io_bruOut_2_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sub
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sub
-         : _dispatch_io_bruOut_2_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_addw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_addw
-         : _dispatch_io_bruOut_2_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_subw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_subw
-         : _dispatch_io_bruOut_2_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_addiw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_addiw
-         : _dispatch_io_bruOut_2_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_lui
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_lui
-         : _dispatch_io_bruOut_2_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_auipc
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_auipc
-         : _dispatch_io_bruOut_2_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_branch
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_branch
-         : _dispatch_io_bruOut_2_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_jal
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_jal
-         : _dispatch_io_bruOut_2_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_jalr
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_jalr
-         : _dispatch_io_bruOut_2_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sh1add
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sh1add
-         : _dispatch_io_bruOut_2_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sh2add
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sh2add
-         : _dispatch_io_bruOut_2_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sh3add
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sh3add
-         : _dispatch_io_bruOut_2_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sh1add_uw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sh1add_uw
-         : _dispatch_io_bruOut_2_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sh2add_uw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sh2add_uw
-         : _dispatch_io_bruOut_2_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sh3add_uw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sh3add_uw
-         : _dispatch_io_bruOut_2_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_andn
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_andn
-         : _dispatch_io_bruOut_2_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_orn
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_orn
-         : _dispatch_io_bruOut_2_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_xorn
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_xorn
-         : _dispatch_io_bruOut_2_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_rol
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_rol
-         : _dispatch_io_bruOut_2_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_ror
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_ror
-         : _dispatch_io_bruOut_2_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_rori
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_rori
-         : _dispatch_io_bruOut_2_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_rolw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_rolw
-         : _dispatch_io_bruOut_2_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_rorw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_rorw
-         : _dispatch_io_bruOut_2_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_roriw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_roriw
-         : _dispatch_io_bruOut_2_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_clz
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_clz
-         : _dispatch_io_bruOut_2_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_ctz
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_ctz
-         : _dispatch_io_bruOut_2_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_cpop
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_cpop
-         : _dispatch_io_bruOut_2_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_clzw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_clzw
-         : _dispatch_io_bruOut_2_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_ctzw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_ctzw
-         : _dispatch_io_bruOut_2_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_cpopw
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_cpopw
-         : _dispatch_io_bruOut_2_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_rev8
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_rev8
-         : _dispatch_io_bruOut_2_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_orc_b
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_orc_b
-         : _dispatch_io_bruOut_2_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sextb
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sextb
-         : _dispatch_io_bruOut_2_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sexth
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sexth
-         : _dispatch_io_bruOut_2_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_zexth
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_zexth
-         : _dispatch_io_bruOut_2_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_min
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_min
-         : _dispatch_io_bruOut_2_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_max
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_max
-         : _dispatch_io_bruOut_2_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_minu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_minu
-         : _dispatch_io_bruOut_2_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_maxu
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_maxu
-         : _dispatch_io_bruOut_2_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bset
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bset
-         : _dispatch_io_bruOut_2_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bseti
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bseti
-         : _dispatch_io_bruOut_2_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bclr
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bclr
-         : _dispatch_io_bruOut_2_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bclri
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bclri
-         : _dispatch_io_bruOut_2_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_binv
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_binv
-         : _dispatch_io_bruOut_2_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_binvi
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_binvi
-         : _dispatch_io_bruOut_2_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bext
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bext
-         : _dispatch_io_bruOut_2_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_bexti
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_bexti
-         : _dispatch_io_bruOut_2_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_atomic
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_atomic
-         : _dispatch_io_bruOut_2_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fmadd
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fmadd
-         : _dispatch_io_bruOut_2_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fmsub
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fmsub
-         : _dispatch_io_bruOut_2_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fnmsub
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fnmsub
-         : _dispatch_io_bruOut_2_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fnmadd
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fnmadd
-         : _dispatch_io_bruOut_2_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fadd
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fadd
-         : _dispatch_io_bruOut_2_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fsub
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fsub
-         : _dispatch_io_bruOut_2_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fmul
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fmul
-         : _dispatch_io_bruOut_2_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fdiv
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fdiv
-         : _dispatch_io_bruOut_2_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fsqrt
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fsqrt
-         : _dispatch_io_bruOut_2_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fsgnj
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fsgnj
-         : _dispatch_io_bruOut_2_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fminmax
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fminmax
-         : _dispatch_io_bruOut_2_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fcvt_f2i
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fcvt_f2i
-         : _dispatch_io_bruOut_2_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fcvt_i2f
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fcvt_i2f
-         : _dispatch_io_bruOut_2_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fmv_w_x
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fmv_w_x
-         : _dispatch_io_bruOut_2_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fmv_x_w
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fmv_x_w
-         : _dispatch_io_bruOut_2_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fmv_d_x
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fmv_d_x
-         : _dispatch_io_bruOut_2_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fmv_x_d
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fmv_x_d
-         : _dispatch_io_bruOut_2_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fcvt_s_d
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fcvt_s_d
-         : _dispatch_io_bruOut_2_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fcvt_d_s
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fcvt_d_s
-         : _dispatch_io_bruOut_2_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fp_double
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fp_double
-         : _dispatch_io_bruOut_2_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_feq
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_feq
-         : _dispatch_io_bruOut_2_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_flt
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_flt
-         : _dispatch_io_bruOut_2_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fle
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fle
-         : _dispatch_io_bruOut_2_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fclass
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fclass
-         : _dispatch_io_bruOut_2_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_csr
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_csr
-         : _dispatch_io_bruOut_2_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_csr_imm
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_csr_imm
-         : _dispatch_io_bruOut_2_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_csr_cmd
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_csr_cmd
-         : _dispatch_io_bruOut_2_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_csr_addr
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_csr_addr
-         : _dispatch_io_bruOut_2_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_ecall
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_ecall
-         : _dispatch_io_bruOut_2_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_ebreak
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_ebreak
-         : _dispatch_io_bruOut_2_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_mret
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_mret
-         : _dispatch_io_bruOut_2_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sret
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sret
-         : _dispatch_io_bruOut_2_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_wfi
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_wfi
-         : _dispatch_io_bruOut_2_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_sfence_vma
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_sfence_vma
-         : _dispatch_io_bruOut_2_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rd
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rd
-         : _dispatch_io_bruOut_2_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rs1
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rs1
-         : _dispatch_io_bruOut_2_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_imm
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_imm
-         : _dispatch_io_bruOut_2_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_fused_lui_addi
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_fused_lui_addi
-         : _dispatch_io_bruOut_2_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_fused_type
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_fused_type
-         : _dispatch_io_bruOut_2_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rs1_is_fp
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rs1_is_fp
-         : _dispatch_io_bruOut_2_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rs2_is_fp
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rs2_is_fp
-         : _dispatch_io_bruOut_2_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rs3_is_fp
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rs3_is_fp
-         : _dispatch_io_bruOut_2_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rd_is_fp
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rd_is_fp
-         : _dispatch_io_bruOut_2_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rs1_is_vec
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rs1_is_vec
-         : _dispatch_io_bruOut_2_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rs2_is_vec
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rs2_is_vec
-         : _dispatch_io_bruOut_2_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rs3_is_vec
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rs3_is_vec
-         : _dispatch_io_bruOut_2_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_rd_is_vec
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_rd_is_vec
-         : _dispatch_io_bruOut_2_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_amx
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_amx
-         : _dispatch_io_bruOut_2_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_tcfg
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_tcfg
-         : _dispatch_io_bruOut_2_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_tzero
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_tzero
-         : _dispatch_io_bruOut_2_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_tld
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_tld
-         : _dispatch_io_bruOut_2_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_tst
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_tst
-         : _dispatch_io_bruOut_2_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_tmma_i8
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_tmma_i8
-         : _dispatch_io_bruOut_2_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_tmma_bf16
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_tmma_bf16
-         : _dispatch_io_bruOut_2_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_tmma_fp32
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_tmma_fp32
-         : _dispatch_io_bruOut_2_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_amx_tdest
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_amx_tdest
-         : _dispatch_io_bruOut_2_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_amx_tsrc1
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_amx_tsrc1
-         : _dispatch_io_bruOut_2_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_amx_tsrc2
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_amx_tsrc2
-         : _dispatch_io_bruOut_2_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_vsetivli
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_vsetivli
-         : _dispatch_io_bruOut_2_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_vsetvl
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_vsetvl
-         : _dispatch_io_bruOut_2_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_vset
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_vset
-         : _dispatch_io_bruOut_2_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_vec_vs1
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_vec_vs1
-         : _dispatch_io_bruOut_2_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_vec_vs2
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_vec_vs2
-         : _dispatch_io_bruOut_2_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_vec_vd
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_vec_vd
-         : _dispatch_io_bruOut_2_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_vec_vm
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_vec_vm
-         : _dispatch_io_bruOut_2_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_vec_zimm
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_vec_zimm
-         : _dispatch_io_bruOut_2_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_vec_arith
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_vec_arith
-         : _dispatch_io_bruOut_2_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_vec_load
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_vec_load
-         : _dispatch_io_bruOut_2_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_vec_store
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_vec_store
-         : _dispatch_io_bruOut_2_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_vec_mem
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_vec_mem
-         : _dispatch_io_bruOut_2_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_is_vec_strided
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_is_vec_strided
-         : _dispatch_io_bruOut_2_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_vec_funct3
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_vec_funct3
-         : _dispatch_io_bruOut_2_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_vec_funct6
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_vec_funct6
-         : _dispatch_io_bruOut_2_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_decode_vec_simm5
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_decode_vec_simm5
-         : _dispatch_io_bruOut_2_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_psrs1
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_psrs1
-         : _dispatch_io_bruOut_2_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_psrs2
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_psrs2
-         : _dispatch_io_bruOut_2_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_psrs3
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_psrs3
-         : _dispatch_io_bruOut_2_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_pdest
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_pdest
-         : _dispatch_io_bruOut_2_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_old_pdest
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_old_pdest
-         : _dispatch_io_bruOut_2_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_snapshotIdx
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_snapshotIdx
-         : _dispatch_io_bruOut_2_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_robIdx
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_robIdx
-         : _dispatch_io_bruOut_2_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_loadWaitBit
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_loadWaitBit
-         : _dispatch_io_bruOut_2_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_2_bits_waitForRobIdx
       (_dispatch_io_aluOut_2_valid
          ? _dispatch_io_aluOut_2_bits_waitForRobIdx
-         : _dispatch_io_bruOut_2_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_2_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_ready                         (_intIq_io_enq_3_ready),
     .io_enq_3_valid
       ((_dispatch_io_aluOut_3_valid | _dispatch_io_bruOut_3_valid)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :452:{59,91}
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :453:{59,91}
     .io_enq_3_bits_uop_pc
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_uop_pc
-         : _dispatch_io_bruOut_3_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_uop_inst_raw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_uop_inst_raw
-         : _dispatch_io_bruOut_3_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_uop_pre_is_rvc
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_uop_pre_is_rvc
-         : _dispatch_io_bruOut_3_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_uop_ftqPtr
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_uop_ftqPtr
-         : _dispatch_io_bruOut_3_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_uop_is_predicted_taken
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_uop_is_predicted_taken
-         : _dispatch_io_bruOut_3_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_uop_predicted_target
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_uop_predicted_target
-         : _dispatch_io_bruOut_3_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_uop_epoch
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_uop_epoch
-         : _dispatch_io_bruOut_3_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_uop_exception_type
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_uop_exception_type
-         : _dispatch_io_bruOut_3_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rs2_use
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rs2_use
-         : _dispatch_io_bruOut_3_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_addi
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_addi
-         : _dispatch_io_bruOut_3_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_add
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_add
-         : _dispatch_io_bruOut_3_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_mul
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_mul
-         : _dispatch_io_bruOut_3_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_mulh
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_mulh
-         : _dispatch_io_bruOut_3_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_mulhsu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_mulhsu
-         : _dispatch_io_bruOut_3_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_mulhu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_mulhu
-         : _dispatch_io_bruOut_3_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_mulw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_mulw
-         : _dispatch_io_bruOut_3_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_div
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_div
-         : _dispatch_io_bruOut_3_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_divu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_divu
-         : _dispatch_io_bruOut_3_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_rem
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_rem
-         : _dispatch_io_bruOut_3_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_remu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_remu
-         : _dispatch_io_bruOut_3_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_divw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_divw
-         : _dispatch_io_bruOut_3_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_divuw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_divuw
-         : _dispatch_io_bruOut_3_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_remw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_remw
-         : _dispatch_io_bruOut_3_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_remuw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_remuw
-         : _dispatch_io_bruOut_3_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_beq
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_beq
-         : _dispatch_io_bruOut_3_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bne
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bne
-         : _dispatch_io_bruOut_3_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_blt
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_blt
-         : _dispatch_io_bruOut_3_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bge
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bge
-         : _dispatch_io_bruOut_3_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bltu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bltu
-         : _dispatch_io_bruOut_3_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bgeu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bgeu
-         : _dispatch_io_bruOut_3_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_and
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_and
-         : _dispatch_io_bruOut_3_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_or
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_or
-         : _dispatch_io_bruOut_3_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_xor
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_xor
-         : _dispatch_io_bruOut_3_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_andi
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_andi
-         : _dispatch_io_bruOut_3_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_ori
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_ori
-         : _dispatch_io_bruOut_3_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_xori
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_xori
-         : _dispatch_io_bruOut_3_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sll
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sll
-         : _dispatch_io_bruOut_3_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_srl
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_srl
-         : _dispatch_io_bruOut_3_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sra
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sra
-         : _dispatch_io_bruOut_3_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sllw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sllw
-         : _dispatch_io_bruOut_3_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_srlw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_srlw
-         : _dispatch_io_bruOut_3_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sraw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sraw
-         : _dispatch_io_bruOut_3_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_slli
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_slli
-         : _dispatch_io_bruOut_3_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_srli
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_srli
-         : _dispatch_io_bruOut_3_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_srai
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_srai
-         : _dispatch_io_bruOut_3_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_slliw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_slliw
-         : _dispatch_io_bruOut_3_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_srliw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_srliw
-         : _dispatch_io_bruOut_3_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sraiw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sraiw
-         : _dispatch_io_bruOut_3_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_slt
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_slt
-         : _dispatch_io_bruOut_3_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sltu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sltu
-         : _dispatch_io_bruOut_3_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_slti
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_slti
-         : _dispatch_io_bruOut_3_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sltiu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sltiu
-         : _dispatch_io_bruOut_3_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sub
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sub
-         : _dispatch_io_bruOut_3_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_addw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_addw
-         : _dispatch_io_bruOut_3_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_subw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_subw
-         : _dispatch_io_bruOut_3_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_addiw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_addiw
-         : _dispatch_io_bruOut_3_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_lui
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_lui
-         : _dispatch_io_bruOut_3_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_auipc
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_auipc
-         : _dispatch_io_bruOut_3_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_branch
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_branch
-         : _dispatch_io_bruOut_3_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_jal
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_jal
-         : _dispatch_io_bruOut_3_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_jalr
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_jalr
-         : _dispatch_io_bruOut_3_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sh1add
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sh1add
-         : _dispatch_io_bruOut_3_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sh2add
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sh2add
-         : _dispatch_io_bruOut_3_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sh3add
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sh3add
-         : _dispatch_io_bruOut_3_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sh1add_uw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sh1add_uw
-         : _dispatch_io_bruOut_3_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sh2add_uw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sh2add_uw
-         : _dispatch_io_bruOut_3_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sh3add_uw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sh3add_uw
-         : _dispatch_io_bruOut_3_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_andn
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_andn
-         : _dispatch_io_bruOut_3_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_orn
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_orn
-         : _dispatch_io_bruOut_3_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_xorn
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_xorn
-         : _dispatch_io_bruOut_3_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_rol
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_rol
-         : _dispatch_io_bruOut_3_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_ror
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_ror
-         : _dispatch_io_bruOut_3_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_rori
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_rori
-         : _dispatch_io_bruOut_3_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_rolw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_rolw
-         : _dispatch_io_bruOut_3_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_rorw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_rorw
-         : _dispatch_io_bruOut_3_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_roriw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_roriw
-         : _dispatch_io_bruOut_3_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_clz
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_clz
-         : _dispatch_io_bruOut_3_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_ctz
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_ctz
-         : _dispatch_io_bruOut_3_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_cpop
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_cpop
-         : _dispatch_io_bruOut_3_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_clzw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_clzw
-         : _dispatch_io_bruOut_3_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_ctzw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_ctzw
-         : _dispatch_io_bruOut_3_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_cpopw
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_cpopw
-         : _dispatch_io_bruOut_3_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_rev8
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_rev8
-         : _dispatch_io_bruOut_3_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_orc_b
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_orc_b
-         : _dispatch_io_bruOut_3_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sextb
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sextb
-         : _dispatch_io_bruOut_3_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sexth
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sexth
-         : _dispatch_io_bruOut_3_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_zexth
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_zexth
-         : _dispatch_io_bruOut_3_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_min
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_min
-         : _dispatch_io_bruOut_3_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_max
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_max
-         : _dispatch_io_bruOut_3_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_minu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_minu
-         : _dispatch_io_bruOut_3_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_maxu
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_maxu
-         : _dispatch_io_bruOut_3_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bset
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bset
-         : _dispatch_io_bruOut_3_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bseti
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bseti
-         : _dispatch_io_bruOut_3_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bclr
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bclr
-         : _dispatch_io_bruOut_3_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bclri
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bclri
-         : _dispatch_io_bruOut_3_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_binv
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_binv
-         : _dispatch_io_bruOut_3_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_binvi
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_binvi
-         : _dispatch_io_bruOut_3_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bext
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bext
-         : _dispatch_io_bruOut_3_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_bexti
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_bexti
-         : _dispatch_io_bruOut_3_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_atomic
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_atomic
-         : _dispatch_io_bruOut_3_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fmadd
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fmadd
-         : _dispatch_io_bruOut_3_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fmsub
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fmsub
-         : _dispatch_io_bruOut_3_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fnmsub
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fnmsub
-         : _dispatch_io_bruOut_3_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fnmadd
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fnmadd
-         : _dispatch_io_bruOut_3_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fadd
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fadd
-         : _dispatch_io_bruOut_3_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fsub
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fsub
-         : _dispatch_io_bruOut_3_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fmul
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fmul
-         : _dispatch_io_bruOut_3_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fdiv
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fdiv
-         : _dispatch_io_bruOut_3_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fsqrt
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fsqrt
-         : _dispatch_io_bruOut_3_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fsgnj
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fsgnj
-         : _dispatch_io_bruOut_3_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fminmax
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fminmax
-         : _dispatch_io_bruOut_3_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fcvt_f2i
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fcvt_f2i
-         : _dispatch_io_bruOut_3_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fcvt_i2f
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fcvt_i2f
-         : _dispatch_io_bruOut_3_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fmv_w_x
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fmv_w_x
-         : _dispatch_io_bruOut_3_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fmv_x_w
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fmv_x_w
-         : _dispatch_io_bruOut_3_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fmv_d_x
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fmv_d_x
-         : _dispatch_io_bruOut_3_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fmv_x_d
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fmv_x_d
-         : _dispatch_io_bruOut_3_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fcvt_s_d
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fcvt_s_d
-         : _dispatch_io_bruOut_3_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fcvt_d_s
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fcvt_d_s
-         : _dispatch_io_bruOut_3_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fp_double
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fp_double
-         : _dispatch_io_bruOut_3_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_feq
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_feq
-         : _dispatch_io_bruOut_3_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_flt
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_flt
-         : _dispatch_io_bruOut_3_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fle
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fle
-         : _dispatch_io_bruOut_3_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fclass
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fclass
-         : _dispatch_io_bruOut_3_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_csr
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_csr
-         : _dispatch_io_bruOut_3_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_csr_imm
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_csr_imm
-         : _dispatch_io_bruOut_3_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_csr_cmd
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_csr_cmd
-         : _dispatch_io_bruOut_3_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_csr_addr
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_csr_addr
-         : _dispatch_io_bruOut_3_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_ecall
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_ecall
-         : _dispatch_io_bruOut_3_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_ebreak
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_ebreak
-         : _dispatch_io_bruOut_3_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_mret
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_mret
-         : _dispatch_io_bruOut_3_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sret
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sret
-         : _dispatch_io_bruOut_3_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_wfi
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_wfi
-         : _dispatch_io_bruOut_3_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_sfence_vma
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_sfence_vma
-         : _dispatch_io_bruOut_3_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rd
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rd
-         : _dispatch_io_bruOut_3_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rs1
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rs1
-         : _dispatch_io_bruOut_3_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_imm
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_imm
-         : _dispatch_io_bruOut_3_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_fused_lui_addi
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_fused_lui_addi
-         : _dispatch_io_bruOut_3_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_fused_type
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_fused_type
-         : _dispatch_io_bruOut_3_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rs1_is_fp
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rs1_is_fp
-         : _dispatch_io_bruOut_3_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rs2_is_fp
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rs2_is_fp
-         : _dispatch_io_bruOut_3_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rs3_is_fp
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rs3_is_fp
-         : _dispatch_io_bruOut_3_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rd_is_fp
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rd_is_fp
-         : _dispatch_io_bruOut_3_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rs1_is_vec
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rs1_is_vec
-         : _dispatch_io_bruOut_3_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rs2_is_vec
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rs2_is_vec
-         : _dispatch_io_bruOut_3_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rs3_is_vec
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rs3_is_vec
-         : _dispatch_io_bruOut_3_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_rd_is_vec
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_rd_is_vec
-         : _dispatch_io_bruOut_3_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_amx
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_amx
-         : _dispatch_io_bruOut_3_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_tcfg
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_tcfg
-         : _dispatch_io_bruOut_3_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_tzero
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_tzero
-         : _dispatch_io_bruOut_3_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_tld
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_tld
-         : _dispatch_io_bruOut_3_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_tst
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_tst
-         : _dispatch_io_bruOut_3_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_tmma_i8
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_tmma_i8
-         : _dispatch_io_bruOut_3_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_tmma_bf16
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_tmma_bf16
-         : _dispatch_io_bruOut_3_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_tmma_fp32
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_tmma_fp32
-         : _dispatch_io_bruOut_3_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_amx_tdest
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_amx_tdest
-         : _dispatch_io_bruOut_3_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_amx_tsrc1
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_amx_tsrc1
-         : _dispatch_io_bruOut_3_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_amx_tsrc2
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_amx_tsrc2
-         : _dispatch_io_bruOut_3_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_vsetivli
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_vsetivli
-         : _dispatch_io_bruOut_3_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_vsetvl
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_vsetvl
-         : _dispatch_io_bruOut_3_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_vset
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_vset
-         : _dispatch_io_bruOut_3_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_vec_vs1
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_vec_vs1
-         : _dispatch_io_bruOut_3_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_vec_vs2
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_vec_vs2
-         : _dispatch_io_bruOut_3_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_vec_vd
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_vec_vd
-         : _dispatch_io_bruOut_3_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_vec_vm
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_vec_vm
-         : _dispatch_io_bruOut_3_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_vec_zimm
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_vec_zimm
-         : _dispatch_io_bruOut_3_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_vec_arith
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_vec_arith
-         : _dispatch_io_bruOut_3_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_vec_load
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_vec_load
-         : _dispatch_io_bruOut_3_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_vec_store
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_vec_store
-         : _dispatch_io_bruOut_3_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_vec_mem
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_vec_mem
-         : _dispatch_io_bruOut_3_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_is_vec_strided
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_is_vec_strided
-         : _dispatch_io_bruOut_3_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_vec_funct3
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_vec_funct3
-         : _dispatch_io_bruOut_3_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_vec_funct6
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_vec_funct6
-         : _dispatch_io_bruOut_3_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_decode_vec_simm5
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_decode_vec_simm5
-         : _dispatch_io_bruOut_3_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_psrs1
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_psrs1
-         : _dispatch_io_bruOut_3_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_psrs2
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_psrs2
-         : _dispatch_io_bruOut_3_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_psrs3
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_psrs3
-         : _dispatch_io_bruOut_3_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_pdest
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_pdest
-         : _dispatch_io_bruOut_3_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_old_pdest
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_old_pdest
-         : _dispatch_io_bruOut_3_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_snapshotIdx
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_snapshotIdx
-         : _dispatch_io_bruOut_3_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_robIdx
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_robIdx
-         : _dispatch_io_bruOut_3_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_loadWaitBit
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_loadWaitBit
-         : _dispatch_io_bruOut_3_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_3_bits_waitForRobIdx
       (_dispatch_io_aluOut_3_valid
          ? _dispatch_io_aluOut_3_bits_waitForRobIdx
-         : _dispatch_io_bruOut_3_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_3_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_ready                         (_intIq_io_enq_4_ready),
     .io_enq_4_valid
       ((_dispatch_io_aluOut_4_valid | _dispatch_io_bruOut_4_valid)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :452:{59,91}
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :453:{59,91}
     .io_enq_4_bits_uop_pc
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_uop_pc
-         : _dispatch_io_bruOut_4_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_uop_inst_raw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_uop_inst_raw
-         : _dispatch_io_bruOut_4_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_uop_pre_is_rvc
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_uop_pre_is_rvc
-         : _dispatch_io_bruOut_4_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_uop_ftqPtr
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_uop_ftqPtr
-         : _dispatch_io_bruOut_4_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_uop_is_predicted_taken
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_uop_is_predicted_taken
-         : _dispatch_io_bruOut_4_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_uop_predicted_target
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_uop_predicted_target
-         : _dispatch_io_bruOut_4_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_uop_epoch
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_uop_epoch
-         : _dispatch_io_bruOut_4_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_uop_exception_type
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_uop_exception_type
-         : _dispatch_io_bruOut_4_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rs2_use
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rs2_use
-         : _dispatch_io_bruOut_4_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_addi
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_addi
-         : _dispatch_io_bruOut_4_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_add
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_add
-         : _dispatch_io_bruOut_4_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_mul
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_mul
-         : _dispatch_io_bruOut_4_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_mulh
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_mulh
-         : _dispatch_io_bruOut_4_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_mulhsu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_mulhsu
-         : _dispatch_io_bruOut_4_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_mulhu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_mulhu
-         : _dispatch_io_bruOut_4_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_mulw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_mulw
-         : _dispatch_io_bruOut_4_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_div
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_div
-         : _dispatch_io_bruOut_4_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_divu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_divu
-         : _dispatch_io_bruOut_4_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_rem
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_rem
-         : _dispatch_io_bruOut_4_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_remu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_remu
-         : _dispatch_io_bruOut_4_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_divw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_divw
-         : _dispatch_io_bruOut_4_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_divuw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_divuw
-         : _dispatch_io_bruOut_4_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_remw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_remw
-         : _dispatch_io_bruOut_4_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_remuw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_remuw
-         : _dispatch_io_bruOut_4_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_beq
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_beq
-         : _dispatch_io_bruOut_4_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bne
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bne
-         : _dispatch_io_bruOut_4_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_blt
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_blt
-         : _dispatch_io_bruOut_4_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bge
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bge
-         : _dispatch_io_bruOut_4_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bltu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bltu
-         : _dispatch_io_bruOut_4_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bgeu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bgeu
-         : _dispatch_io_bruOut_4_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_and
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_and
-         : _dispatch_io_bruOut_4_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_or
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_or
-         : _dispatch_io_bruOut_4_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_xor
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_xor
-         : _dispatch_io_bruOut_4_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_andi
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_andi
-         : _dispatch_io_bruOut_4_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_ori
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_ori
-         : _dispatch_io_bruOut_4_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_xori
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_xori
-         : _dispatch_io_bruOut_4_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sll
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sll
-         : _dispatch_io_bruOut_4_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_srl
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_srl
-         : _dispatch_io_bruOut_4_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sra
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sra
-         : _dispatch_io_bruOut_4_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sllw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sllw
-         : _dispatch_io_bruOut_4_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_srlw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_srlw
-         : _dispatch_io_bruOut_4_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sraw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sraw
-         : _dispatch_io_bruOut_4_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_slli
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_slli
-         : _dispatch_io_bruOut_4_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_srli
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_srli
-         : _dispatch_io_bruOut_4_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_srai
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_srai
-         : _dispatch_io_bruOut_4_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_slliw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_slliw
-         : _dispatch_io_bruOut_4_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_srliw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_srliw
-         : _dispatch_io_bruOut_4_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sraiw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sraiw
-         : _dispatch_io_bruOut_4_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_slt
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_slt
-         : _dispatch_io_bruOut_4_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sltu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sltu
-         : _dispatch_io_bruOut_4_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_slti
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_slti
-         : _dispatch_io_bruOut_4_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sltiu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sltiu
-         : _dispatch_io_bruOut_4_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sub
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sub
-         : _dispatch_io_bruOut_4_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_addw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_addw
-         : _dispatch_io_bruOut_4_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_subw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_subw
-         : _dispatch_io_bruOut_4_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_addiw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_addiw
-         : _dispatch_io_bruOut_4_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_lui
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_lui
-         : _dispatch_io_bruOut_4_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_auipc
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_auipc
-         : _dispatch_io_bruOut_4_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_branch
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_branch
-         : _dispatch_io_bruOut_4_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_jal
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_jal
-         : _dispatch_io_bruOut_4_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_jalr
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_jalr
-         : _dispatch_io_bruOut_4_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sh1add
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sh1add
-         : _dispatch_io_bruOut_4_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sh2add
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sh2add
-         : _dispatch_io_bruOut_4_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sh3add
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sh3add
-         : _dispatch_io_bruOut_4_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sh1add_uw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sh1add_uw
-         : _dispatch_io_bruOut_4_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sh2add_uw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sh2add_uw
-         : _dispatch_io_bruOut_4_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sh3add_uw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sh3add_uw
-         : _dispatch_io_bruOut_4_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_andn
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_andn
-         : _dispatch_io_bruOut_4_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_orn
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_orn
-         : _dispatch_io_bruOut_4_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_xorn
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_xorn
-         : _dispatch_io_bruOut_4_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_rol
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_rol
-         : _dispatch_io_bruOut_4_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_ror
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_ror
-         : _dispatch_io_bruOut_4_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_rori
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_rori
-         : _dispatch_io_bruOut_4_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_rolw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_rolw
-         : _dispatch_io_bruOut_4_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_rorw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_rorw
-         : _dispatch_io_bruOut_4_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_roriw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_roriw
-         : _dispatch_io_bruOut_4_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_clz
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_clz
-         : _dispatch_io_bruOut_4_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_ctz
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_ctz
-         : _dispatch_io_bruOut_4_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_cpop
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_cpop
-         : _dispatch_io_bruOut_4_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_clzw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_clzw
-         : _dispatch_io_bruOut_4_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_ctzw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_ctzw
-         : _dispatch_io_bruOut_4_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_cpopw
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_cpopw
-         : _dispatch_io_bruOut_4_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_rev8
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_rev8
-         : _dispatch_io_bruOut_4_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_orc_b
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_orc_b
-         : _dispatch_io_bruOut_4_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sextb
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sextb
-         : _dispatch_io_bruOut_4_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sexth
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sexth
-         : _dispatch_io_bruOut_4_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_zexth
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_zexth
-         : _dispatch_io_bruOut_4_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_min
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_min
-         : _dispatch_io_bruOut_4_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_max
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_max
-         : _dispatch_io_bruOut_4_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_minu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_minu
-         : _dispatch_io_bruOut_4_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_maxu
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_maxu
-         : _dispatch_io_bruOut_4_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bset
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bset
-         : _dispatch_io_bruOut_4_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bseti
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bseti
-         : _dispatch_io_bruOut_4_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bclr
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bclr
-         : _dispatch_io_bruOut_4_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bclri
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bclri
-         : _dispatch_io_bruOut_4_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_binv
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_binv
-         : _dispatch_io_bruOut_4_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_binvi
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_binvi
-         : _dispatch_io_bruOut_4_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bext
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bext
-         : _dispatch_io_bruOut_4_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_bexti
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_bexti
-         : _dispatch_io_bruOut_4_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_atomic
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_atomic
-         : _dispatch_io_bruOut_4_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fmadd
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fmadd
-         : _dispatch_io_bruOut_4_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fmsub
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fmsub
-         : _dispatch_io_bruOut_4_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fnmsub
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fnmsub
-         : _dispatch_io_bruOut_4_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fnmadd
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fnmadd
-         : _dispatch_io_bruOut_4_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fadd
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fadd
-         : _dispatch_io_bruOut_4_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fsub
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fsub
-         : _dispatch_io_bruOut_4_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fmul
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fmul
-         : _dispatch_io_bruOut_4_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fdiv
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fdiv
-         : _dispatch_io_bruOut_4_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fsqrt
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fsqrt
-         : _dispatch_io_bruOut_4_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fsgnj
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fsgnj
-         : _dispatch_io_bruOut_4_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fminmax
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fminmax
-         : _dispatch_io_bruOut_4_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fcvt_f2i
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fcvt_f2i
-         : _dispatch_io_bruOut_4_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fcvt_i2f
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fcvt_i2f
-         : _dispatch_io_bruOut_4_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fmv_w_x
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fmv_w_x
-         : _dispatch_io_bruOut_4_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fmv_x_w
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fmv_x_w
-         : _dispatch_io_bruOut_4_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fmv_d_x
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fmv_d_x
-         : _dispatch_io_bruOut_4_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fmv_x_d
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fmv_x_d
-         : _dispatch_io_bruOut_4_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fcvt_s_d
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fcvt_s_d
-         : _dispatch_io_bruOut_4_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fcvt_d_s
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fcvt_d_s
-         : _dispatch_io_bruOut_4_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fp_double
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fp_double
-         : _dispatch_io_bruOut_4_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_feq
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_feq
-         : _dispatch_io_bruOut_4_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_flt
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_flt
-         : _dispatch_io_bruOut_4_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fle
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fle
-         : _dispatch_io_bruOut_4_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fclass
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fclass
-         : _dispatch_io_bruOut_4_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_csr
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_csr
-         : _dispatch_io_bruOut_4_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_csr_imm
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_csr_imm
-         : _dispatch_io_bruOut_4_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_csr_cmd
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_csr_cmd
-         : _dispatch_io_bruOut_4_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_csr_addr
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_csr_addr
-         : _dispatch_io_bruOut_4_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_ecall
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_ecall
-         : _dispatch_io_bruOut_4_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_ebreak
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_ebreak
-         : _dispatch_io_bruOut_4_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_mret
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_mret
-         : _dispatch_io_bruOut_4_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sret
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sret
-         : _dispatch_io_bruOut_4_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_wfi
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_wfi
-         : _dispatch_io_bruOut_4_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_sfence_vma
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_sfence_vma
-         : _dispatch_io_bruOut_4_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rd
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rd
-         : _dispatch_io_bruOut_4_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rs1
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rs1
-         : _dispatch_io_bruOut_4_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_imm
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_imm
-         : _dispatch_io_bruOut_4_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_fused_lui_addi
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_fused_lui_addi
-         : _dispatch_io_bruOut_4_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_fused_type
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_fused_type
-         : _dispatch_io_bruOut_4_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rs1_is_fp
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rs1_is_fp
-         : _dispatch_io_bruOut_4_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rs2_is_fp
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rs2_is_fp
-         : _dispatch_io_bruOut_4_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rs3_is_fp
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rs3_is_fp
-         : _dispatch_io_bruOut_4_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rd_is_fp
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rd_is_fp
-         : _dispatch_io_bruOut_4_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rs1_is_vec
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rs1_is_vec
-         : _dispatch_io_bruOut_4_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rs2_is_vec
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rs2_is_vec
-         : _dispatch_io_bruOut_4_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rs3_is_vec
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rs3_is_vec
-         : _dispatch_io_bruOut_4_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_rd_is_vec
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_rd_is_vec
-         : _dispatch_io_bruOut_4_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_amx
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_amx
-         : _dispatch_io_bruOut_4_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_tcfg
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_tcfg
-         : _dispatch_io_bruOut_4_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_tzero
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_tzero
-         : _dispatch_io_bruOut_4_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_tld
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_tld
-         : _dispatch_io_bruOut_4_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_tst
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_tst
-         : _dispatch_io_bruOut_4_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_tmma_i8
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_tmma_i8
-         : _dispatch_io_bruOut_4_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_tmma_bf16
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_tmma_bf16
-         : _dispatch_io_bruOut_4_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_tmma_fp32
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_tmma_fp32
-         : _dispatch_io_bruOut_4_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_amx_tdest
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_amx_tdest
-         : _dispatch_io_bruOut_4_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_amx_tsrc1
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_amx_tsrc1
-         : _dispatch_io_bruOut_4_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_amx_tsrc2
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_amx_tsrc2
-         : _dispatch_io_bruOut_4_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_vsetivli
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_vsetivli
-         : _dispatch_io_bruOut_4_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_vsetvl
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_vsetvl
-         : _dispatch_io_bruOut_4_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_vset
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_vset
-         : _dispatch_io_bruOut_4_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_vec_vs1
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_vec_vs1
-         : _dispatch_io_bruOut_4_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_vec_vs2
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_vec_vs2
-         : _dispatch_io_bruOut_4_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_vec_vd
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_vec_vd
-         : _dispatch_io_bruOut_4_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_vec_vm
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_vec_vm
-         : _dispatch_io_bruOut_4_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_vec_zimm
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_vec_zimm
-         : _dispatch_io_bruOut_4_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_vec_arith
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_vec_arith
-         : _dispatch_io_bruOut_4_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_vec_load
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_vec_load
-         : _dispatch_io_bruOut_4_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_vec_store
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_vec_store
-         : _dispatch_io_bruOut_4_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_vec_mem
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_vec_mem
-         : _dispatch_io_bruOut_4_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_is_vec_strided
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_is_vec_strided
-         : _dispatch_io_bruOut_4_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_vec_funct3
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_vec_funct3
-         : _dispatch_io_bruOut_4_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_vec_funct6
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_vec_funct6
-         : _dispatch_io_bruOut_4_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_decode_vec_simm5
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_decode_vec_simm5
-         : _dispatch_io_bruOut_4_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_psrs1
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_psrs1
-         : _dispatch_io_bruOut_4_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_psrs2
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_psrs2
-         : _dispatch_io_bruOut_4_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_psrs3
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_psrs3
-         : _dispatch_io_bruOut_4_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_pdest
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_pdest
-         : _dispatch_io_bruOut_4_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_old_pdest
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_old_pdest
-         : _dispatch_io_bruOut_4_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_snapshotIdx
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_snapshotIdx
-         : _dispatch_io_bruOut_4_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_robIdx
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_robIdx
-         : _dispatch_io_bruOut_4_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_loadWaitBit
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_loadWaitBit
-         : _dispatch_io_bruOut_4_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_4_bits_waitForRobIdx
       (_dispatch_io_aluOut_4_valid
          ? _dispatch_io_aluOut_4_bits_waitForRobIdx
-         : _dispatch_io_bruOut_4_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_4_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_ready                         (_intIq_io_enq_5_ready),
     .io_enq_5_valid
       ((_dispatch_io_aluOut_5_valid | _dispatch_io_bruOut_5_valid)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :452:{59,91}
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :453:{59,91}
     .io_enq_5_bits_uop_pc
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_uop_pc
-         : _dispatch_io_bruOut_5_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_uop_inst_raw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_uop_inst_raw
-         : _dispatch_io_bruOut_5_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_uop_pre_is_rvc
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_uop_pre_is_rvc
-         : _dispatch_io_bruOut_5_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_uop_ftqPtr
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_uop_ftqPtr
-         : _dispatch_io_bruOut_5_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_uop_is_predicted_taken
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_uop_is_predicted_taken
-         : _dispatch_io_bruOut_5_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_uop_predicted_target
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_uop_predicted_target
-         : _dispatch_io_bruOut_5_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_uop_epoch
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_uop_epoch
-         : _dispatch_io_bruOut_5_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_uop_exception_type
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_uop_exception_type
-         : _dispatch_io_bruOut_5_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rs2_use
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rs2_use
-         : _dispatch_io_bruOut_5_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_addi
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_addi
-         : _dispatch_io_bruOut_5_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_add
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_add
-         : _dispatch_io_bruOut_5_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_mul
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_mul
-         : _dispatch_io_bruOut_5_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_mulh
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_mulh
-         : _dispatch_io_bruOut_5_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_mulhsu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_mulhsu
-         : _dispatch_io_bruOut_5_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_mulhu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_mulhu
-         : _dispatch_io_bruOut_5_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_mulw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_mulw
-         : _dispatch_io_bruOut_5_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_div
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_div
-         : _dispatch_io_bruOut_5_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_divu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_divu
-         : _dispatch_io_bruOut_5_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_rem
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_rem
-         : _dispatch_io_bruOut_5_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_remu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_remu
-         : _dispatch_io_bruOut_5_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_divw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_divw
-         : _dispatch_io_bruOut_5_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_divuw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_divuw
-         : _dispatch_io_bruOut_5_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_remw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_remw
-         : _dispatch_io_bruOut_5_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_remuw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_remuw
-         : _dispatch_io_bruOut_5_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_beq
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_beq
-         : _dispatch_io_bruOut_5_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bne
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bne
-         : _dispatch_io_bruOut_5_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_blt
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_blt
-         : _dispatch_io_bruOut_5_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bge
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bge
-         : _dispatch_io_bruOut_5_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bltu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bltu
-         : _dispatch_io_bruOut_5_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bgeu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bgeu
-         : _dispatch_io_bruOut_5_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_and
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_and
-         : _dispatch_io_bruOut_5_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_or
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_or
-         : _dispatch_io_bruOut_5_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_xor
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_xor
-         : _dispatch_io_bruOut_5_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_andi
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_andi
-         : _dispatch_io_bruOut_5_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_ori
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_ori
-         : _dispatch_io_bruOut_5_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_xori
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_xori
-         : _dispatch_io_bruOut_5_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sll
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sll
-         : _dispatch_io_bruOut_5_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_srl
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_srl
-         : _dispatch_io_bruOut_5_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sra
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sra
-         : _dispatch_io_bruOut_5_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sllw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sllw
-         : _dispatch_io_bruOut_5_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_srlw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_srlw
-         : _dispatch_io_bruOut_5_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sraw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sraw
-         : _dispatch_io_bruOut_5_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_slli
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_slli
-         : _dispatch_io_bruOut_5_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_srli
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_srli
-         : _dispatch_io_bruOut_5_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_srai
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_srai
-         : _dispatch_io_bruOut_5_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_slliw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_slliw
-         : _dispatch_io_bruOut_5_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_srliw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_srliw
-         : _dispatch_io_bruOut_5_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sraiw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sraiw
-         : _dispatch_io_bruOut_5_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_slt
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_slt
-         : _dispatch_io_bruOut_5_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sltu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sltu
-         : _dispatch_io_bruOut_5_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_slti
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_slti
-         : _dispatch_io_bruOut_5_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sltiu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sltiu
-         : _dispatch_io_bruOut_5_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sub
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sub
-         : _dispatch_io_bruOut_5_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_addw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_addw
-         : _dispatch_io_bruOut_5_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_subw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_subw
-         : _dispatch_io_bruOut_5_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_addiw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_addiw
-         : _dispatch_io_bruOut_5_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_lui
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_lui
-         : _dispatch_io_bruOut_5_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_auipc
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_auipc
-         : _dispatch_io_bruOut_5_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_branch
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_branch
-         : _dispatch_io_bruOut_5_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_jal
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_jal
-         : _dispatch_io_bruOut_5_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_jalr
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_jalr
-         : _dispatch_io_bruOut_5_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sh1add
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sh1add
-         : _dispatch_io_bruOut_5_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sh2add
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sh2add
-         : _dispatch_io_bruOut_5_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sh3add
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sh3add
-         : _dispatch_io_bruOut_5_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sh1add_uw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sh1add_uw
-         : _dispatch_io_bruOut_5_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sh2add_uw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sh2add_uw
-         : _dispatch_io_bruOut_5_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sh3add_uw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sh3add_uw
-         : _dispatch_io_bruOut_5_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_andn
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_andn
-         : _dispatch_io_bruOut_5_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_orn
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_orn
-         : _dispatch_io_bruOut_5_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_xorn
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_xorn
-         : _dispatch_io_bruOut_5_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_rol
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_rol
-         : _dispatch_io_bruOut_5_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_ror
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_ror
-         : _dispatch_io_bruOut_5_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_rori
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_rori
-         : _dispatch_io_bruOut_5_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_rolw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_rolw
-         : _dispatch_io_bruOut_5_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_rorw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_rorw
-         : _dispatch_io_bruOut_5_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_roriw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_roriw
-         : _dispatch_io_bruOut_5_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_clz
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_clz
-         : _dispatch_io_bruOut_5_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_ctz
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_ctz
-         : _dispatch_io_bruOut_5_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_cpop
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_cpop
-         : _dispatch_io_bruOut_5_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_clzw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_clzw
-         : _dispatch_io_bruOut_5_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_ctzw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_ctzw
-         : _dispatch_io_bruOut_5_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_cpopw
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_cpopw
-         : _dispatch_io_bruOut_5_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_rev8
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_rev8
-         : _dispatch_io_bruOut_5_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_orc_b
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_orc_b
-         : _dispatch_io_bruOut_5_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sextb
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sextb
-         : _dispatch_io_bruOut_5_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sexth
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sexth
-         : _dispatch_io_bruOut_5_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_zexth
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_zexth
-         : _dispatch_io_bruOut_5_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_min
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_min
-         : _dispatch_io_bruOut_5_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_max
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_max
-         : _dispatch_io_bruOut_5_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_minu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_minu
-         : _dispatch_io_bruOut_5_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_maxu
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_maxu
-         : _dispatch_io_bruOut_5_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bset
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bset
-         : _dispatch_io_bruOut_5_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bseti
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bseti
-         : _dispatch_io_bruOut_5_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bclr
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bclr
-         : _dispatch_io_bruOut_5_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bclri
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bclri
-         : _dispatch_io_bruOut_5_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_binv
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_binv
-         : _dispatch_io_bruOut_5_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_binvi
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_binvi
-         : _dispatch_io_bruOut_5_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bext
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bext
-         : _dispatch_io_bruOut_5_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_bexti
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_bexti
-         : _dispatch_io_bruOut_5_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_atomic
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_atomic
-         : _dispatch_io_bruOut_5_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_atomic),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fmadd
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fmadd
-         : _dispatch_io_bruOut_5_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fmsub
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fmsub
-         : _dispatch_io_bruOut_5_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fnmsub
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fnmsub
-         : _dispatch_io_bruOut_5_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fnmsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fnmadd
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fnmadd
-         : _dispatch_io_bruOut_5_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fnmadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fadd
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fadd
-         : _dispatch_io_bruOut_5_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fadd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fsub
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fsub
-         : _dispatch_io_bruOut_5_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fsub),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fmul
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fmul
-         : _dispatch_io_bruOut_5_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fmul),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fdiv
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fdiv
-         : _dispatch_io_bruOut_5_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fdiv),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fsqrt
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fsqrt
-         : _dispatch_io_bruOut_5_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fsqrt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fsgnj
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fsgnj
-         : _dispatch_io_bruOut_5_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fsgnj),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fminmax
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fminmax
-         : _dispatch_io_bruOut_5_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fminmax),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fcvt_f2i
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fcvt_f2i
-         : _dispatch_io_bruOut_5_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fcvt_f2i),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fcvt_i2f
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fcvt_i2f
-         : _dispatch_io_bruOut_5_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fcvt_i2f),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fmv_w_x
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fmv_w_x
-         : _dispatch_io_bruOut_5_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fmv_w_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fmv_x_w
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fmv_x_w
-         : _dispatch_io_bruOut_5_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fmv_x_w),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fmv_d_x
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fmv_d_x
-         : _dispatch_io_bruOut_5_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fmv_d_x),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fmv_x_d
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fmv_x_d
-         : _dispatch_io_bruOut_5_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fmv_x_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fcvt_s_d
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fcvt_s_d
-         : _dispatch_io_bruOut_5_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fcvt_s_d),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fcvt_d_s
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fcvt_d_s
-         : _dispatch_io_bruOut_5_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fcvt_d_s),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fp_double
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fp_double
-         : _dispatch_io_bruOut_5_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fp_double),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_feq
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_feq
-         : _dispatch_io_bruOut_5_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_feq),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_flt
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_flt
-         : _dispatch_io_bruOut_5_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_flt),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fle
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fle
-         : _dispatch_io_bruOut_5_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fle),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fclass
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fclass
-         : _dispatch_io_bruOut_5_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fclass),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_csr
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_csr
-         : _dispatch_io_bruOut_5_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_csr_imm
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_csr_imm
-         : _dispatch_io_bruOut_5_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_csr_cmd
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_csr_cmd
-         : _dispatch_io_bruOut_5_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_csr_addr
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_csr_addr
-         : _dispatch_io_bruOut_5_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_ecall
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_ecall
-         : _dispatch_io_bruOut_5_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_ebreak
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_ebreak
-         : _dispatch_io_bruOut_5_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_mret
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_mret
-         : _dispatch_io_bruOut_5_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sret
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sret
-         : _dispatch_io_bruOut_5_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_wfi
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_wfi
-         : _dispatch_io_bruOut_5_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_sfence_vma
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_sfence_vma
-         : _dispatch_io_bruOut_5_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rd
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rd
-         : _dispatch_io_bruOut_5_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rs1
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rs1
-         : _dispatch_io_bruOut_5_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_imm
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_imm
-         : _dispatch_io_bruOut_5_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_fused_lui_addi
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_fused_lui_addi
-         : _dispatch_io_bruOut_5_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_fused_type
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_fused_type
-         : _dispatch_io_bruOut_5_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rs1_is_fp
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rs1_is_fp
-         : _dispatch_io_bruOut_5_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rs1_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rs2_is_fp
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rs2_is_fp
-         : _dispatch_io_bruOut_5_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rs2_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rs3_is_fp
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rs3_is_fp
-         : _dispatch_io_bruOut_5_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rs3_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rd_is_fp
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rd_is_fp
-         : _dispatch_io_bruOut_5_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rs1_is_vec
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rs1_is_vec
-         : _dispatch_io_bruOut_5_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rs2_is_vec
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rs2_is_vec
-         : _dispatch_io_bruOut_5_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rs3_is_vec
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rs3_is_vec
-         : _dispatch_io_bruOut_5_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_rd_is_vec
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_rd_is_vec
-         : _dispatch_io_bruOut_5_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_amx
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_amx
-         : _dispatch_io_bruOut_5_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_tcfg
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_tcfg
-         : _dispatch_io_bruOut_5_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_tzero
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_tzero
-         : _dispatch_io_bruOut_5_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_tld
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_tld
-         : _dispatch_io_bruOut_5_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_tst
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_tst
-         : _dispatch_io_bruOut_5_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_tmma_i8
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_tmma_i8
-         : _dispatch_io_bruOut_5_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_tmma_bf16
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_tmma_bf16
-         : _dispatch_io_bruOut_5_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_tmma_fp32
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_tmma_fp32
-         : _dispatch_io_bruOut_5_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_amx_tdest
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_amx_tdest
-         : _dispatch_io_bruOut_5_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_amx_tsrc1
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_amx_tsrc1
-         : _dispatch_io_bruOut_5_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_amx_tsrc2
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_amx_tsrc2
-         : _dispatch_io_bruOut_5_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_vsetivli
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_vsetivli
-         : _dispatch_io_bruOut_5_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_vsetvl
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_vsetvl
-         : _dispatch_io_bruOut_5_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_vset
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_vset
-         : _dispatch_io_bruOut_5_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_vec_vs1
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_vec_vs1
-         : _dispatch_io_bruOut_5_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_vec_vs2
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_vec_vs2
-         : _dispatch_io_bruOut_5_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_vec_vd
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_vec_vd
-         : _dispatch_io_bruOut_5_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_vec_vm
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_vec_vm
-         : _dispatch_io_bruOut_5_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_vec_zimm
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_vec_zimm
-         : _dispatch_io_bruOut_5_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_vec_arith
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_vec_arith
-         : _dispatch_io_bruOut_5_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_vec_load
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_vec_load
-         : _dispatch_io_bruOut_5_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_vec_store
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_vec_store
-         : _dispatch_io_bruOut_5_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_vec_mem
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_vec_mem
-         : _dispatch_io_bruOut_5_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_is_vec_strided
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_is_vec_strided
-         : _dispatch_io_bruOut_5_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_vec_funct3
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_vec_funct3
-         : _dispatch_io_bruOut_5_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_vec_funct6
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_vec_funct6
-         : _dispatch_io_bruOut_5_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_decode_vec_simm5
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_decode_vec_simm5
-         : _dispatch_io_bruOut_5_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_psrs1
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_psrs1
-         : _dispatch_io_bruOut_5_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_psrs2
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_psrs2
-         : _dispatch_io_bruOut_5_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_psrs3
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_psrs3
-         : _dispatch_io_bruOut_5_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_pdest
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_pdest
-         : _dispatch_io_bruOut_5_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_old_pdest
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_old_pdest
-         : _dispatch_io_bruOut_5_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_snapshotIdx
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_snapshotIdx
-         : _dispatch_io_bruOut_5_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_robIdx
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_robIdx
-         : _dispatch_io_bruOut_5_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_loadWaitBit
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_loadWaitBit
-         : _dispatch_io_bruOut_5_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
+         : _dispatch_io_bruOut_5_bits_loadWaitBit),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
     .io_enq_5_bits_waitForRobIdx
       (_dispatch_io_aluOut_5_valid
          ? _dispatch_io_aluOut_5_bits_waitForRobIdx
-         : _dispatch_io_bruOut_5_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :453:32
-    .io_deq_0_ready                         (_int0_arb_io_in_1_ready),	// backend/src/zaqal/backend/Backend.scala:522:24
+         : _dispatch_io_bruOut_5_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24, :454:32
+    .io_deq_0_ready                         (_int0_arb_io_in_1_ready),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_deq_0_valid                         (_intIq_io_deq_0_valid),
     .io_deq_0_bits_uop_pc                   (_intIq_io_deq_0_bits_uop_pc),
     .io_deq_0_bits_uop_inst_raw             (_intIq_io_deq_0_bits_uop_inst_raw),
@@ -36480,25 +36482,26 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_wakeup_13_pdest                     (_exec_io_wakeup_13_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_valid                      (_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_deq_ptr                    (_rat_io_snptDeqPtr),	// backend/src/zaqal/backend/Backend.scala:116:19
+    .io_redirect_is_exception               (_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_robIdx                     (_exec_io_redirect_robIdx),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_rs1_ready_in_0                      (_fpIq_io_rs1_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_1                      (_fpIq_io_rs1_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_2                      (_fpIq_io_rs1_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_3                      (_fpIq_io_rs1_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_4                      (_fpIq_io_rs1_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_5                      (_fpIq_io_rs1_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs2_ready_in_0                      (_fpIq_io_rs2_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_1                      (_fpIq_io_rs2_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_2                      (_fpIq_io_rs2_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_3                      (_fpIq_io_rs2_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_4                      (_fpIq_io_rs2_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_5                      (_fpIq_io_rs2_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs3_ready_in_0                      (_fpIq_io_rs3_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_1                      (_fpIq_io_rs3_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_2                      (_fpIq_io_rs3_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_3                      (_fpIq_io_rs3_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_4                      (_fpIq_io_rs3_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_5                      (_fpIq_io_rs3_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs1_ready_in_0                      (_fpIq_io_rs1_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_1                      (_fpIq_io_rs1_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_2                      (_fpIq_io_rs1_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_3                      (_fpIq_io_rs1_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_4                      (_fpIq_io_rs1_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_5                      (_fpIq_io_rs1_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs2_ready_in_0                      (_fpIq_io_rs2_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_1                      (_fpIq_io_rs2_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_2                      (_fpIq_io_rs2_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_3                      (_fpIq_io_rs2_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_4                      (_fpIq_io_rs2_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_5                      (_fpIq_io_rs2_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs3_ready_in_0                      (_fpIq_io_rs3_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_1                      (_fpIq_io_rs3_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_2                      (_fpIq_io_rs3_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_3                      (_fpIq_io_rs3_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_4                      (_fpIq_io_rs3_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_5                      (_fpIq_io_rs3_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:387:36
     .io_robDeqPtr                           (_rob_io_robDeqPtr)	// backend/src/zaqal/backend/Backend.scala:302:19
   );
   IssueQueue_1 memIq (	// backend/src/zaqal/backend/Backend.scala:300:21
@@ -36508,7 +36511,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_0_valid
       (_dispatch_io_memOut_0_valid
        & (is_store ? _exec_io_sq_enq_0_ready : ~is_load | _exec_io_lq_enq_0_ready)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :459:120, :460:62, :479:{24,48}, :490:71
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :460:120, :461:62, :480:{24,48}, :491:71
     .io_enq_0_bits_uop_pc                   (_dispatch_io_memOut_0_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_0_bits_uop_ftqPtr               (_dispatch_io_memOut_0_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_0_bits_uop_epoch                (_dispatch_io_memOut_0_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -36590,7 +36593,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_1_valid
       (_dispatch_io_memOut_1_valid
        & (is_store_1 ? _exec_io_sq_enq_1_ready : ~is_load_1 | _exec_io_lq_enq_1_ready)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :459:120, :460:62, :479:{24,48}, :490:71
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :460:120, :461:62, :480:{24,48}, :491:71
     .io_enq_1_bits_uop_pc                   (_dispatch_io_memOut_1_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_1_bits_uop_ftqPtr               (_dispatch_io_memOut_1_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_1_bits_uop_epoch                (_dispatch_io_memOut_1_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -36672,7 +36675,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_2_valid
       (_dispatch_io_memOut_2_valid
        & (is_store_2 ? _exec_io_sq_enq_2_ready : ~is_load_2 | _exec_io_lq_enq_2_ready)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :459:120, :460:62, :479:{24,48}, :490:71
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :460:120, :461:62, :480:{24,48}, :491:71
     .io_enq_2_bits_uop_pc                   (_dispatch_io_memOut_2_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_2_bits_uop_ftqPtr               (_dispatch_io_memOut_2_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_2_bits_uop_epoch                (_dispatch_io_memOut_2_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -36754,7 +36757,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_3_valid
       (_dispatch_io_memOut_3_valid
        & (is_store_3 ? _exec_io_sq_enq_3_ready : ~is_load_3 | _exec_io_lq_enq_3_ready)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :459:120, :460:62, :479:{24,48}, :490:71
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :460:120, :461:62, :480:{24,48}, :491:71
     .io_enq_3_bits_uop_pc                   (_dispatch_io_memOut_3_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_3_bits_uop_ftqPtr               (_dispatch_io_memOut_3_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_3_bits_uop_epoch                (_dispatch_io_memOut_3_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -36836,7 +36839,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_4_valid
       (_dispatch_io_memOut_4_valid
        & (is_store_4 ? _exec_io_sq_enq_4_ready : ~is_load_4 | _exec_io_lq_enq_4_ready)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :459:120, :460:62, :479:{24,48}, :490:71
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :460:120, :461:62, :480:{24,48}, :491:71
     .io_enq_4_bits_uop_pc                   (_dispatch_io_memOut_4_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_4_bits_uop_ftqPtr               (_dispatch_io_memOut_4_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_4_bits_uop_epoch                (_dispatch_io_memOut_4_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -36918,7 +36921,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_5_valid
       (_dispatch_io_memOut_5_valid
        & (is_store_5 ? _exec_io_sq_enq_5_ready : ~is_load_5 | _exec_io_lq_enq_5_ready)
-       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :459:120, :460:62, :479:{24,48}, :490:71
+       & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :460:120, :461:62, :480:{24,48}, :491:71
     .io_enq_5_bits_uop_pc                   (_dispatch_io_memOut_5_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_5_bits_uop_ftqPtr               (_dispatch_io_memOut_5_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_5_bits_uop_epoch                (_dispatch_io_memOut_5_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -37177,25 +37180,26 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_wakeup_13_pdest                     (_exec_io_wakeup_13_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_valid                      (_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_deq_ptr                    (_rat_io_snptDeqPtr),	// backend/src/zaqal/backend/Backend.scala:116:19
+    .io_redirect_is_exception               (_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_robIdx                     (_exec_io_redirect_robIdx),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_rs1_ready_in_0                      (_fpIq_io_rs1_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_1                      (_fpIq_io_rs1_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_2                      (_fpIq_io_rs1_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_3                      (_fpIq_io_rs1_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_4                      (_fpIq_io_rs1_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_5                      (_fpIq_io_rs1_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs2_ready_in_0                      (_fpIq_io_rs2_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_1                      (_fpIq_io_rs2_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_2                      (_fpIq_io_rs2_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_3                      (_fpIq_io_rs2_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_4                      (_fpIq_io_rs2_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_5                      (_fpIq_io_rs2_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs3_ready_in_0                      (_fpIq_io_rs3_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_1                      (_fpIq_io_rs3_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_2                      (_fpIq_io_rs3_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_3                      (_fpIq_io_rs3_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_4                      (_fpIq_io_rs3_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_5                      (_fpIq_io_rs3_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs1_ready_in_0                      (_fpIq_io_rs1_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_1                      (_fpIq_io_rs1_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_2                      (_fpIq_io_rs1_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_3                      (_fpIq_io_rs1_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_4                      (_fpIq_io_rs1_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_5                      (_fpIq_io_rs1_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs2_ready_in_0                      (_fpIq_io_rs2_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_1                      (_fpIq_io_rs2_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_2                      (_fpIq_io_rs2_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_3                      (_fpIq_io_rs2_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_4                      (_fpIq_io_rs2_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_5                      (_fpIq_io_rs2_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs3_ready_in_0                      (_fpIq_io_rs3_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_1                      (_fpIq_io_rs3_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_2                      (_fpIq_io_rs3_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_3                      (_fpIq_io_rs3_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_4                      (_fpIq_io_rs3_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_5                      (_fpIq_io_rs3_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:387:36
     .io_store_resolved_valid                (_exec_io_store_resolved_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_store_resolved_bits                 (_exec_io_store_resolved_bits),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_robDeqPtr                           (_rob_io_robDeqPtr)	// backend/src/zaqal/backend/Backend.scala:302:19
@@ -37205,7 +37209,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .reset                                  (reset),
     .io_enq_0_ready                         (_fpIq_io_enq_0_ready),
     .io_enq_0_valid
-      (_dispatch_io_fpuOut_0_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :494:57
+      (_dispatch_io_fpuOut_0_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :495:57
     .io_enq_0_bits_uop_pc                   (_dispatch_io_fpuOut_0_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_0_bits_uop_inst_raw             (_dispatch_io_fpuOut_0_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_0_bits_uop_pre_is_rvc           (_dispatch_io_fpuOut_0_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -37425,7 +37429,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_0_bits_waitForRobIdx            (_dispatch_io_fpuOut_0_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_1_ready                         (_fpIq_io_enq_1_ready),
     .io_enq_1_valid
-      (_dispatch_io_fpuOut_1_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :494:57
+      (_dispatch_io_fpuOut_1_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :495:57
     .io_enq_1_bits_uop_pc                   (_dispatch_io_fpuOut_1_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_1_bits_uop_inst_raw             (_dispatch_io_fpuOut_1_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_1_bits_uop_pre_is_rvc           (_dispatch_io_fpuOut_1_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -37645,7 +37649,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_1_bits_waitForRobIdx            (_dispatch_io_fpuOut_1_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_2_ready                         (_fpIq_io_enq_2_ready),
     .io_enq_2_valid
-      (_dispatch_io_fpuOut_2_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :494:57
+      (_dispatch_io_fpuOut_2_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :495:57
     .io_enq_2_bits_uop_pc                   (_dispatch_io_fpuOut_2_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_2_bits_uop_inst_raw             (_dispatch_io_fpuOut_2_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_2_bits_uop_pre_is_rvc           (_dispatch_io_fpuOut_2_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -37865,7 +37869,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_2_bits_waitForRobIdx            (_dispatch_io_fpuOut_2_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_3_ready                         (_fpIq_io_enq_3_ready),
     .io_enq_3_valid
-      (_dispatch_io_fpuOut_3_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :494:57
+      (_dispatch_io_fpuOut_3_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :495:57
     .io_enq_3_bits_uop_pc                   (_dispatch_io_fpuOut_3_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_3_bits_uop_inst_raw             (_dispatch_io_fpuOut_3_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_3_bits_uop_pre_is_rvc           (_dispatch_io_fpuOut_3_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -38085,7 +38089,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_3_bits_waitForRobIdx            (_dispatch_io_fpuOut_3_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_4_ready                         (_fpIq_io_enq_4_ready),
     .io_enq_4_valid
-      (_dispatch_io_fpuOut_4_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :494:57
+      (_dispatch_io_fpuOut_4_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :495:57
     .io_enq_4_bits_uop_pc                   (_dispatch_io_fpuOut_4_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_4_bits_uop_inst_raw             (_dispatch_io_fpuOut_4_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_4_bits_uop_pre_is_rvc           (_dispatch_io_fpuOut_4_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -38305,7 +38309,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_4_bits_waitForRobIdx            (_dispatch_io_fpuOut_4_bits_waitForRobIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_5_ready                         (_fpIq_io_enq_5_ready),
     .io_enq_5_valid
-      (_dispatch_io_fpuOut_5_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :494:57
+      (_dispatch_io_fpuOut_5_valid & ~_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:249:72, :294:20, :296:24, :495:57
     .io_enq_5_bits_uop_pc                   (_dispatch_io_fpuOut_5_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_5_bits_uop_inst_raw             (_dispatch_io_fpuOut_5_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_5_bits_uop_pre_is_rvc           (_dispatch_io_fpuOut_5_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:296:24
@@ -39112,31 +39116,32 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_wakeup_13_pdest                     (_exec_io_wakeup_13_pdest),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_valid                      (_exec_io_redirect_valid),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_deq_ptr                    (_rat_io_snptDeqPtr),	// backend/src/zaqal/backend/Backend.scala:116:19
+    .io_redirect_is_exception               (_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_robIdx                     (_exec_io_redirect_robIdx),	// backend/src/zaqal/backend/Backend.scala:294:20
-    .io_rs1_ready_in_0                      (_fpIq_io_rs1_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_1                      (_fpIq_io_rs1_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_2                      (_fpIq_io_rs1_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_3                      (_fpIq_io_rs1_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_4                      (_fpIq_io_rs1_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs1_ready_in_5                      (_fpIq_io_rs1_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:384:36
-    .io_rs2_ready_in_0                      (_fpIq_io_rs2_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_1                      (_fpIq_io_rs2_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_2                      (_fpIq_io_rs2_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_3                      (_fpIq_io_rs2_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_4                      (_fpIq_io_rs2_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs2_ready_in_5                      (_fpIq_io_rs2_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:385:36
-    .io_rs3_ready_in_0                      (_fpIq_io_rs3_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_1                      (_fpIq_io_rs3_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_2                      (_fpIq_io_rs3_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_3                      (_fpIq_io_rs3_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_4                      (_fpIq_io_rs3_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:386:36
-    .io_rs3_ready_in_5                      (_fpIq_io_rs3_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs1_ready_in_0                      (_fpIq_io_rs1_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_1                      (_fpIq_io_rs1_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_2                      (_fpIq_io_rs1_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_3                      (_fpIq_io_rs1_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_4                      (_fpIq_io_rs1_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs1_ready_in_5                      (_fpIq_io_rs1_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:385:36
+    .io_rs2_ready_in_0                      (_fpIq_io_rs2_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_1                      (_fpIq_io_rs2_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_2                      (_fpIq_io_rs2_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_3                      (_fpIq_io_rs2_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_4                      (_fpIq_io_rs2_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs2_ready_in_5                      (_fpIq_io_rs2_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:386:36
+    .io_rs3_ready_in_0                      (_fpIq_io_rs3_ready_in_0_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_1                      (_fpIq_io_rs3_ready_in_1_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_2                      (_fpIq_io_rs3_ready_in_2_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_3                      (_fpIq_io_rs3_ready_in_3_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_4                      (_fpIq_io_rs3_ready_in_4_T),	// backend/src/zaqal/backend/Backend.scala:387:36
+    .io_rs3_ready_in_5                      (_fpIq_io_rs3_ready_in_5_T),	// backend/src/zaqal/backend/Backend.scala:387:36
     .io_robDeqPtr                           (_rob_io_robDeqPtr)	// backend/src/zaqal/backend/Backend.scala:302:19
   );
   Rob rob (	// backend/src/zaqal/backend/Backend.scala:302:19
     .clock                               (clock),
     .reset                               (reset),
-    .io_enq_0_valid                      (rename_out_0_valid),	// backend/src/zaqal/backend/Backend.scala:349:88
+    .io_enq_0_valid                      (rename_out_0_valid),	// backend/src/zaqal/backend/Backend.scala:350:88
     .io_enq_0_bits_uop_pc                (_fusionDecoder_io_out_0_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_0_bits_uop_inst_raw          (_fusionDecoder_io_out_0_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_0_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_0_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -39150,7 +39155,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_0_bits_decode_rd_is_vec      (_fusionDecoder_io_out_0_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_0_bits_pdest                 (decoded_uops_0_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_enq_0_bits_old_pdest             (_rat_io_old_pdest_0),	// backend/src/zaqal/backend/Backend.scala:116:19
-    .io_enq_1_valid                      (rename_out_1_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_1_valid                      (rename_out_1_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_1_bits_uop_pc                (_fusionDecoder_io_out_1_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_1_bits_uop_inst_raw          (_fusionDecoder_io_out_1_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_1_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_1_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -39164,7 +39169,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_1_bits_decode_rd_is_vec      (_fusionDecoder_io_out_1_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_1_bits_pdest                 (decoded_uops_1_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_enq_1_bits_old_pdest             (_rat_io_old_pdest_1),	// backend/src/zaqal/backend/Backend.scala:116:19
-    .io_enq_2_valid                      (rename_out_2_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_2_valid                      (rename_out_2_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_2_bits_uop_pc                (_fusionDecoder_io_out_2_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_2_bits_uop_inst_raw          (_fusionDecoder_io_out_2_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_2_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_2_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -39178,7 +39183,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_2_bits_decode_rd_is_vec      (_fusionDecoder_io_out_2_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_2_bits_pdest                 (decoded_uops_2_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_enq_2_bits_old_pdest             (_rat_io_old_pdest_2),	// backend/src/zaqal/backend/Backend.scala:116:19
-    .io_enq_3_valid                      (rename_out_3_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_3_valid                      (rename_out_3_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_3_bits_uop_pc                (_fusionDecoder_io_out_3_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_3_bits_uop_inst_raw          (_fusionDecoder_io_out_3_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_3_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_3_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -39192,7 +39197,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_3_bits_decode_rd_is_vec      (_fusionDecoder_io_out_3_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_3_bits_pdest                 (decoded_uops_3_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_enq_3_bits_old_pdest             (_rat_io_old_pdest_3),	// backend/src/zaqal/backend/Backend.scala:116:19
-    .io_enq_4_valid                      (rename_out_4_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_4_valid                      (rename_out_4_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_4_bits_uop_pc                (_fusionDecoder_io_out_4_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_4_bits_uop_inst_raw          (_fusionDecoder_io_out_4_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_4_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_4_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -39206,7 +39211,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_4_bits_decode_rd_is_vec      (_fusionDecoder_io_out_4_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_4_bits_pdest                 (decoded_uops_4_pdest),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_enq_4_bits_old_pdest             (_rat_io_old_pdest_4),	// backend/src/zaqal/backend/Backend.scala:116:19
-    .io_enq_5_valid                      (rename_out_5_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_5_valid                      (rename_out_5_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_5_bits_uop_pc                (_fusionDecoder_io_out_5_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_5_bits_uop_inst_raw          (_fusionDecoder_io_out_5_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_5_bits_uop_pre_is_rvc        (_fusionDecoder_io_out_5_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -39332,6 +39337,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_bpu_redirect_is_exception        (_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_bpu_redirect_is_cfi              (_exec_io_redirect_is_cfi),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_bpu_redirect_robIdx              (_exec_io_redirect_robIdx),	// backend/src/zaqal/backend/Backend.scala:294:20
+    .io_csr_commit_only                  (_exec_io_csr_commit_only),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_robFull                          (_rob_io_robFull),
     .io_flushed_pdest_0_valid            (_rob_io_flushed_pdest_0_valid),
     .io_flushed_pdest_0_bits             (_rob_io_flushed_pdest_0_bits),
@@ -39594,7 +39600,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .clock                                (clock),
     .reset                                (reset),
     .io_enq_ready                         (_dispatch_in_buffered_0_buf_io_enq_ready),
-    .io_enq_valid                         (rename_out_0_valid),	// backend/src/zaqal/backend/Backend.scala:349:88
+    .io_enq_valid                         (rename_out_0_valid),	// backend/src/zaqal/backend/Backend.scala:350:88
     .io_enq_bits_uop_pc                   (_fusionDecoder_io_out_0_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_inst_raw             (_fusionDecoder_io_out_0_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_pre_is_rvc           (_fusionDecoder_io_out_0_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -40262,13 +40268,13 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
                ? {1'h0,
                   _dispatch_in_buffered_0_buf_io_deq_bits_robIdx - _rob_io_robDeqPtr}
                : {1'h0, _dispatch_in_buffered_0_buf_io_deq_bits_robIdx} - 8'h80
-                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :344:{39,44,69,93,101}, :345:21, :353:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
+                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :345:{39,44,69,93,101}, :346:21, :354:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
   );
   SkidBuffer_3 dispatch_in_buffered_1_buf (	// utility/src/zaqal/utility/Utility.scala:63:21
     .clock                                (clock),
     .reset                                (reset),
     .io_enq_ready                         (_dispatch_in_buffered_1_buf_io_enq_ready),
-    .io_enq_valid                         (rename_out_1_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_valid                         (rename_out_1_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_bits_uop_pc                   (_fusionDecoder_io_out_1_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_inst_raw             (_fusionDecoder_io_out_1_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_pre_is_rvc           (_fusionDecoder_io_out_1_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -40936,13 +40942,13 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
                ? {1'h0,
                   _dispatch_in_buffered_1_buf_io_deq_bits_robIdx - _rob_io_robDeqPtr}
                : {1'h0, _dispatch_in_buffered_1_buf_io_deq_bits_robIdx} - 8'h80
-                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :344:{39,44,69,93,101}, :345:21, :353:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
+                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :345:{39,44,69,93,101}, :346:21, :354:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
   );
   SkidBuffer_3 dispatch_in_buffered_2_buf (	// utility/src/zaqal/utility/Utility.scala:63:21
     .clock                                (clock),
     .reset                                (reset),
     .io_enq_ready                         (_dispatch_in_buffered_2_buf_io_enq_ready),
-    .io_enq_valid                         (rename_out_2_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_valid                         (rename_out_2_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_bits_uop_pc                   (_fusionDecoder_io_out_2_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_inst_raw             (_fusionDecoder_io_out_2_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_pre_is_rvc           (_fusionDecoder_io_out_2_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -41610,13 +41616,13 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
                ? {1'h0,
                   _dispatch_in_buffered_2_buf_io_deq_bits_robIdx - _rob_io_robDeqPtr}
                : {1'h0, _dispatch_in_buffered_2_buf_io_deq_bits_robIdx} - 8'h80
-                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :344:{39,44,69,93,101}, :345:21, :353:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
+                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :345:{39,44,69,93,101}, :346:21, :354:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
   );
   SkidBuffer_3 dispatch_in_buffered_3_buf (	// utility/src/zaqal/utility/Utility.scala:63:21
     .clock                                (clock),
     .reset                                (reset),
     .io_enq_ready                         (_dispatch_in_buffered_3_buf_io_enq_ready),
-    .io_enq_valid                         (rename_out_3_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_valid                         (rename_out_3_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_bits_uop_pc                   (_fusionDecoder_io_out_3_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_inst_raw             (_fusionDecoder_io_out_3_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_pre_is_rvc           (_fusionDecoder_io_out_3_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -42284,13 +42290,13 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
                ? {1'h0,
                   _dispatch_in_buffered_3_buf_io_deq_bits_robIdx - _rob_io_robDeqPtr}
                : {1'h0, _dispatch_in_buffered_3_buf_io_deq_bits_robIdx} - 8'h80
-                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :344:{39,44,69,93,101}, :345:21, :353:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
+                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :345:{39,44,69,93,101}, :346:21, :354:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
   );
   SkidBuffer_3 dispatch_in_buffered_4_buf (	// utility/src/zaqal/utility/Utility.scala:63:21
     .clock                                (clock),
     .reset                                (reset),
     .io_enq_ready                         (_dispatch_in_buffered_4_buf_io_enq_ready),
-    .io_enq_valid                         (rename_out_4_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_valid                         (rename_out_4_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_bits_uop_pc                   (_fusionDecoder_io_out_4_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_inst_raw             (_fusionDecoder_io_out_4_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_pre_is_rvc           (_fusionDecoder_io_out_4_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -42958,13 +42964,13 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
                ? {1'h0,
                   _dispatch_in_buffered_4_buf_io_deq_bits_robIdx - _rob_io_robDeqPtr}
                : {1'h0, _dispatch_in_buffered_4_buf_io_deq_bits_robIdx} - 8'h80
-                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :344:{39,44,69,93,101}, :345:21, :353:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
+                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :345:{39,44,69,93,101}, :346:21, :354:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
   );
   SkidBuffer_3 dispatch_in_buffered_5_buf (	// utility/src/zaqal/utility/Utility.scala:63:21
     .clock                                (clock),
     .reset                                (reset),
     .io_enq_ready                         (_dispatch_in_buffered_5_buf_io_enq_ready),
-    .io_enq_valid                         (rename_out_5_valid),	// backend/src/zaqal/backend/Backend.scala:349:107
+    .io_enq_valid                         (rename_out_5_valid),	// backend/src/zaqal/backend/Backend.scala:350:107
     .io_enq_bits_uop_pc                   (_fusionDecoder_io_out_5_uop_pc),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_inst_raw             (_fusionDecoder_io_out_5_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:99:29
     .io_enq_bits_uop_pre_is_rvc           (_fusionDecoder_io_out_5_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:99:29
@@ -43632,9 +43638,9 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
                ? {1'h0,
                   _dispatch_in_buffered_5_buf_io_deq_bits_robIdx - _rob_io_robDeqPtr}
                : {1'h0, _dispatch_in_buffered_5_buf_io_deq_bits_robIdx} - 8'h80
-                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :344:{39,44,69,93,101}, :345:21, :353:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
+                 - _GEN_3) > (_skid_flush_T_98 ? _GEN_4 : _skid_flush_T_101 - _GEN_3)))	// backend/src/zaqal/backend/Backend.scala:123:28, :124:28, :294:20, :302:19, :345:{39,44,69,93,101}, :346:21, :354:{45,79}, utility/src/zaqal/utility/Utility.scala:63:21
   );
-  VectorDispatchQueue vecDispatchQueue (	// backend/src/zaqal/backend/Backend.scala:499:32
+  VectorDispatchQueue vecDispatchQueue (	// backend/src/zaqal/backend/Backend.scala:500:32
     .clock                                  (clock),
     .reset                                  (reset),
     .io_enq_0_ready                         (_vecDispatchQueue_io_enq_0_ready),
@@ -44711,7 +44717,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_enq_5_bits_old_pdest                (_dispatch_io_vecOut_5_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_5_bits_snapshotIdx              (_dispatch_io_vecOut_5_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
     .io_enq_5_bits_robIdx                   (_dispatch_io_vecOut_5_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:296:24
-    .io_deq_ready                           (_int0_arb_io_in_0_ready),	// backend/src/zaqal/backend/Backend.scala:522:24
+    .io_deq_ready                           (_int0_arb_io_in_0_ready),	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_deq_valid                           (_vecDispatchQueue_io_deq_valid),
     .io_deq_bits_uop_pc                     (_vecDispatchQueue_io_deq_bits_uop_pc),
     .io_deq_bits_uop_inst_raw               (_vecDispatchQueue_io_deq_bits_uop_inst_raw),
@@ -44976,222 +44982,222 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_redirect_is_exception               (_exec_io_redirect_is_exception),	// backend/src/zaqal/backend/Backend.scala:294:20
     .io_redirect_robIdx                     (_exec_io_redirect_robIdx)	// backend/src/zaqal/backend/Backend.scala:294:20
   );
-  Arbiter2_DecodedMicroOp int0_arb (	// backend/src/zaqal/backend/Backend.scala:522:24
+  Arbiter2_DecodedMicroOp int0_arb (	// backend/src/zaqal/backend/Backend.scala:523:24
     .io_in_0_ready                         (_int0_arb_io_in_0_ready),
-    .io_in_0_valid                         (_vecDispatchQueue_io_deq_valid),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_uop_pc                   (_vecDispatchQueue_io_deq_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_uop_inst_raw             (_vecDispatchQueue_io_deq_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_uop_pre_is_rvc           (_vecDispatchQueue_io_deq_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_uop_ftqPtr               (_vecDispatchQueue_io_deq_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:499:32
+    .io_in_0_valid                         (_vecDispatchQueue_io_deq_valid),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_uop_pc                   (_vecDispatchQueue_io_deq_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_uop_inst_raw             (_vecDispatchQueue_io_deq_bits_uop_inst_raw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_uop_pre_is_rvc           (_vecDispatchQueue_io_deq_bits_uop_pre_is_rvc),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_uop_ftqPtr               (_vecDispatchQueue_io_deq_bits_uop_ftqPtr),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_uop_is_predicted_taken
-      (_vecDispatchQueue_io_deq_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_uop_is_predicted_taken),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_uop_predicted_target
-      (_vecDispatchQueue_io_deq_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_uop_epoch                (_vecDispatchQueue_io_deq_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_uop_predicted_target),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_uop_epoch                (_vecDispatchQueue_io_deq_bits_uop_epoch),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_uop_exception_type
-      (_vecDispatchQueue_io_deq_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_rs2_use           (_vecDispatchQueue_io_deq_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_addi           (_vecDispatchQueue_io_deq_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_add            (_vecDispatchQueue_io_deq_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_mul            (_vecDispatchQueue_io_deq_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_mulh           (_vecDispatchQueue_io_deq_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_uop_exception_type),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_rs2_use           (_vecDispatchQueue_io_deq_bits_decode_rs2_use),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_addi           (_vecDispatchQueue_io_deq_bits_decode_is_addi),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_add            (_vecDispatchQueue_io_deq_bits_decode_is_add),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_mul            (_vecDispatchQueue_io_deq_bits_decode_is_mul),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_mulh           (_vecDispatchQueue_io_deq_bits_decode_is_mulh),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_mulhsu
-      (_vecDispatchQueue_io_deq_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_mulhsu),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_mulhu
-      (_vecDispatchQueue_io_deq_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_mulw           (_vecDispatchQueue_io_deq_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_div            (_vecDispatchQueue_io_deq_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_divu           (_vecDispatchQueue_io_deq_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_rem            (_vecDispatchQueue_io_deq_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_remu           (_vecDispatchQueue_io_deq_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_divw           (_vecDispatchQueue_io_deq_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_mulhu),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_mulw           (_vecDispatchQueue_io_deq_bits_decode_is_mulw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_div            (_vecDispatchQueue_io_deq_bits_decode_is_div),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_divu           (_vecDispatchQueue_io_deq_bits_decode_is_divu),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_rem            (_vecDispatchQueue_io_deq_bits_decode_is_rem),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_remu           (_vecDispatchQueue_io_deq_bits_decode_is_remu),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_divw           (_vecDispatchQueue_io_deq_bits_decode_is_divw),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_divuw
-      (_vecDispatchQueue_io_deq_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_remw           (_vecDispatchQueue_io_deq_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_divuw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_remw           (_vecDispatchQueue_io_deq_bits_decode_is_remw),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_remuw
-      (_vecDispatchQueue_io_deq_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_beq            (_vecDispatchQueue_io_deq_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_bne            (_vecDispatchQueue_io_deq_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_blt            (_vecDispatchQueue_io_deq_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_bge            (_vecDispatchQueue_io_deq_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_bltu           (_vecDispatchQueue_io_deq_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_bgeu           (_vecDispatchQueue_io_deq_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_and            (_vecDispatchQueue_io_deq_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_or             (_vecDispatchQueue_io_deq_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_xor            (_vecDispatchQueue_io_deq_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_andi           (_vecDispatchQueue_io_deq_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_ori            (_vecDispatchQueue_io_deq_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_xori           (_vecDispatchQueue_io_deq_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_sll            (_vecDispatchQueue_io_deq_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_srl            (_vecDispatchQueue_io_deq_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_sra            (_vecDispatchQueue_io_deq_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_sllw           (_vecDispatchQueue_io_deq_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_srlw           (_vecDispatchQueue_io_deq_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_sraw           (_vecDispatchQueue_io_deq_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_slli           (_vecDispatchQueue_io_deq_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_srli           (_vecDispatchQueue_io_deq_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_srai           (_vecDispatchQueue_io_deq_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_remuw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_beq            (_vecDispatchQueue_io_deq_bits_decode_is_beq),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_bne            (_vecDispatchQueue_io_deq_bits_decode_is_bne),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_blt            (_vecDispatchQueue_io_deq_bits_decode_is_blt),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_bge            (_vecDispatchQueue_io_deq_bits_decode_is_bge),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_bltu           (_vecDispatchQueue_io_deq_bits_decode_is_bltu),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_bgeu           (_vecDispatchQueue_io_deq_bits_decode_is_bgeu),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_and            (_vecDispatchQueue_io_deq_bits_decode_is_and),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_or             (_vecDispatchQueue_io_deq_bits_decode_is_or),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_xor            (_vecDispatchQueue_io_deq_bits_decode_is_xor),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_andi           (_vecDispatchQueue_io_deq_bits_decode_is_andi),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_ori            (_vecDispatchQueue_io_deq_bits_decode_is_ori),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_xori           (_vecDispatchQueue_io_deq_bits_decode_is_xori),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_sll            (_vecDispatchQueue_io_deq_bits_decode_is_sll),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_srl            (_vecDispatchQueue_io_deq_bits_decode_is_srl),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_sra            (_vecDispatchQueue_io_deq_bits_decode_is_sra),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_sllw           (_vecDispatchQueue_io_deq_bits_decode_is_sllw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_srlw           (_vecDispatchQueue_io_deq_bits_decode_is_srlw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_sraw           (_vecDispatchQueue_io_deq_bits_decode_is_sraw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_slli           (_vecDispatchQueue_io_deq_bits_decode_is_slli),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_srli           (_vecDispatchQueue_io_deq_bits_decode_is_srli),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_srai           (_vecDispatchQueue_io_deq_bits_decode_is_srai),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_slliw
-      (_vecDispatchQueue_io_deq_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_slliw),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_srliw
-      (_vecDispatchQueue_io_deq_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_srliw),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sraiw
-      (_vecDispatchQueue_io_deq_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_slt            (_vecDispatchQueue_io_deq_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_sltu           (_vecDispatchQueue_io_deq_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_slti           (_vecDispatchQueue_io_deq_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sraiw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_slt            (_vecDispatchQueue_io_deq_bits_decode_is_slt),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_sltu           (_vecDispatchQueue_io_deq_bits_decode_is_sltu),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_slti           (_vecDispatchQueue_io_deq_bits_decode_is_slti),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sltiu
-      (_vecDispatchQueue_io_deq_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_sub            (_vecDispatchQueue_io_deq_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_addw           (_vecDispatchQueue_io_deq_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_subw           (_vecDispatchQueue_io_deq_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sltiu),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_sub            (_vecDispatchQueue_io_deq_bits_decode_is_sub),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_addw           (_vecDispatchQueue_io_deq_bits_decode_is_addw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_subw           (_vecDispatchQueue_io_deq_bits_decode_is_subw),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_addiw
-      (_vecDispatchQueue_io_deq_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_lui            (_vecDispatchQueue_io_deq_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_addiw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_lui            (_vecDispatchQueue_io_deq_bits_decode_is_lui),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_auipc
-      (_vecDispatchQueue_io_deq_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_auipc),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_branch
-      (_vecDispatchQueue_io_deq_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_jal            (_vecDispatchQueue_io_deq_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_jalr           (_vecDispatchQueue_io_deq_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_branch),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_jal            (_vecDispatchQueue_io_deq_bits_decode_is_jal),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_jalr           (_vecDispatchQueue_io_deq_bits_decode_is_jalr),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sh1add
-      (_vecDispatchQueue_io_deq_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sh1add),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sh2add
-      (_vecDispatchQueue_io_deq_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sh2add),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sh3add
-      (_vecDispatchQueue_io_deq_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sh3add),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sh1add_uw
-      (_vecDispatchQueue_io_deq_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sh1add_uw),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sh2add_uw
-      (_vecDispatchQueue_io_deq_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sh2add_uw),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sh3add_uw
-      (_vecDispatchQueue_io_deq_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_andn           (_vecDispatchQueue_io_deq_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_orn            (_vecDispatchQueue_io_deq_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_xorn           (_vecDispatchQueue_io_deq_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_rol            (_vecDispatchQueue_io_deq_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_ror            (_vecDispatchQueue_io_deq_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_rori           (_vecDispatchQueue_io_deq_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_rolw           (_vecDispatchQueue_io_deq_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_rorw           (_vecDispatchQueue_io_deq_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sh3add_uw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_andn           (_vecDispatchQueue_io_deq_bits_decode_is_andn),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_orn            (_vecDispatchQueue_io_deq_bits_decode_is_orn),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_xorn           (_vecDispatchQueue_io_deq_bits_decode_is_xorn),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_rol            (_vecDispatchQueue_io_deq_bits_decode_is_rol),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_ror            (_vecDispatchQueue_io_deq_bits_decode_is_ror),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_rori           (_vecDispatchQueue_io_deq_bits_decode_is_rori),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_rolw           (_vecDispatchQueue_io_deq_bits_decode_is_rolw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_rorw           (_vecDispatchQueue_io_deq_bits_decode_is_rorw),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_roriw
-      (_vecDispatchQueue_io_deq_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_clz            (_vecDispatchQueue_io_deq_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_ctz            (_vecDispatchQueue_io_deq_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_cpop           (_vecDispatchQueue_io_deq_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_clzw           (_vecDispatchQueue_io_deq_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_ctzw           (_vecDispatchQueue_io_deq_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_roriw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_clz            (_vecDispatchQueue_io_deq_bits_decode_is_clz),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_ctz            (_vecDispatchQueue_io_deq_bits_decode_is_ctz),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_cpop           (_vecDispatchQueue_io_deq_bits_decode_is_cpop),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_clzw           (_vecDispatchQueue_io_deq_bits_decode_is_clzw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_ctzw           (_vecDispatchQueue_io_deq_bits_decode_is_ctzw),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_cpopw
-      (_vecDispatchQueue_io_deq_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_rev8           (_vecDispatchQueue_io_deq_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_cpopw),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_rev8           (_vecDispatchQueue_io_deq_bits_decode_is_rev8),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_orc_b
-      (_vecDispatchQueue_io_deq_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_orc_b),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sextb
-      (_vecDispatchQueue_io_deq_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sextb),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sexth
-      (_vecDispatchQueue_io_deq_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sexth),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_zexth
-      (_vecDispatchQueue_io_deq_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_min            (_vecDispatchQueue_io_deq_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_max            (_vecDispatchQueue_io_deq_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_minu           (_vecDispatchQueue_io_deq_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_maxu           (_vecDispatchQueue_io_deq_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_bset           (_vecDispatchQueue_io_deq_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_zexth),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_min            (_vecDispatchQueue_io_deq_bits_decode_is_min),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_max            (_vecDispatchQueue_io_deq_bits_decode_is_max),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_minu           (_vecDispatchQueue_io_deq_bits_decode_is_minu),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_maxu           (_vecDispatchQueue_io_deq_bits_decode_is_maxu),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_bset           (_vecDispatchQueue_io_deq_bits_decode_is_bset),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_bseti
-      (_vecDispatchQueue_io_deq_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_bclr           (_vecDispatchQueue_io_deq_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_bseti),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_bclr           (_vecDispatchQueue_io_deq_bits_decode_is_bclr),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_bclri
-      (_vecDispatchQueue_io_deq_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_binv           (_vecDispatchQueue_io_deq_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_bclri),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_binv           (_vecDispatchQueue_io_deq_bits_decode_is_binv),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_binvi
-      (_vecDispatchQueue_io_deq_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_bext           (_vecDispatchQueue_io_deq_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_binvi),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_bext           (_vecDispatchQueue_io_deq_bits_decode_is_bext),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_bexti
-      (_vecDispatchQueue_io_deq_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_csr            (_vecDispatchQueue_io_deq_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_bexti),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_csr            (_vecDispatchQueue_io_deq_bits_decode_is_csr),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_csr_imm
-      (_vecDispatchQueue_io_deq_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_csr_cmd           (_vecDispatchQueue_io_deq_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_csr_imm),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_csr_cmd           (_vecDispatchQueue_io_deq_bits_decode_csr_cmd),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_csr_addr
-      (_vecDispatchQueue_io_deq_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_csr_addr),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_ecall
-      (_vecDispatchQueue_io_deq_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_ecall),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_ebreak
-      (_vecDispatchQueue_io_deq_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_mret           (_vecDispatchQueue_io_deq_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_sret           (_vecDispatchQueue_io_deq_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_wfi            (_vecDispatchQueue_io_deq_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_ebreak),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_mret           (_vecDispatchQueue_io_deq_bits_decode_is_mret),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_sret           (_vecDispatchQueue_io_deq_bits_decode_is_sret),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_wfi            (_vecDispatchQueue_io_deq_bits_decode_is_wfi),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_sfence_vma
-      (_vecDispatchQueue_io_deq_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_rd                (_vecDispatchQueue_io_deq_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_rs1               (_vecDispatchQueue_io_deq_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_imm               (_vecDispatchQueue_io_deq_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_sfence_vma),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_rd                (_vecDispatchQueue_io_deq_bits_decode_rd),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_rs1               (_vecDispatchQueue_io_deq_bits_decode_rs1),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_imm               (_vecDispatchQueue_io_deq_bits_decode_imm),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_fused_lui_addi
-      (_vecDispatchQueue_io_deq_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_fused_lui_addi),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_fused_type
-      (_vecDispatchQueue_io_deq_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_fused_type),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_rd_is_fp
-      (_vecDispatchQueue_io_deq_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_rd_is_fp),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_rs1_is_vec
-      (_vecDispatchQueue_io_deq_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_rs1_is_vec),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_rs2_is_vec
-      (_vecDispatchQueue_io_deq_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_rs2_is_vec),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_rs3_is_vec
-      (_vecDispatchQueue_io_deq_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_rs3_is_vec),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_rd_is_vec
-      (_vecDispatchQueue_io_deq_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_amx            (_vecDispatchQueue_io_deq_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_tcfg           (_vecDispatchQueue_io_deq_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_rd_is_vec),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_amx            (_vecDispatchQueue_io_deq_bits_decode_is_amx),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_tcfg           (_vecDispatchQueue_io_deq_bits_decode_is_tcfg),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_tzero
-      (_vecDispatchQueue_io_deq_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_tld            (_vecDispatchQueue_io_deq_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_tst            (_vecDispatchQueue_io_deq_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_tzero),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_tld            (_vecDispatchQueue_io_deq_bits_decode_is_tld),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_tst            (_vecDispatchQueue_io_deq_bits_decode_is_tst),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_tmma_i8
-      (_vecDispatchQueue_io_deq_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_tmma_i8),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_tmma_bf16
-      (_vecDispatchQueue_io_deq_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_tmma_bf16),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_tmma_fp32
-      (_vecDispatchQueue_io_deq_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_tmma_fp32),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_amx_tdest
-      (_vecDispatchQueue_io_deq_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_amx_tdest),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_amx_tsrc1
-      (_vecDispatchQueue_io_deq_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_amx_tsrc1),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_amx_tsrc2
-      (_vecDispatchQueue_io_deq_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_amx_tsrc2),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_vsetivli
-      (_vecDispatchQueue_io_deq_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_vsetivli),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_vsetvl
-      (_vecDispatchQueue_io_deq_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_is_vset           (_vecDispatchQueue_io_deq_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_vec_vs1           (_vecDispatchQueue_io_deq_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_vec_vs2           (_vecDispatchQueue_io_deq_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_vec_vd            (_vecDispatchQueue_io_deq_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_decode_vec_vm            (_vecDispatchQueue_io_deq_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_vsetvl),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_is_vset           (_vecDispatchQueue_io_deq_bits_decode_is_vset),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_vec_vs1           (_vecDispatchQueue_io_deq_bits_decode_vec_vs1),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_vec_vs2           (_vecDispatchQueue_io_deq_bits_decode_vec_vs2),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_vec_vd            (_vecDispatchQueue_io_deq_bits_decode_vec_vd),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_decode_vec_vm            (_vecDispatchQueue_io_deq_bits_decode_vec_vm),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_vec_zimm
-      (_vecDispatchQueue_io_deq_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_vec_zimm),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_vec_arith
-      (_vecDispatchQueue_io_deq_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_vec_arith),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_vec_load
-      (_vecDispatchQueue_io_deq_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_vec_load),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_vec_store
-      (_vecDispatchQueue_io_deq_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_vec_store),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_vec_mem
-      (_vecDispatchQueue_io_deq_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_vec_mem),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_is_vec_strided
-      (_vecDispatchQueue_io_deq_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_is_vec_strided),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_vec_funct3
-      (_vecDispatchQueue_io_deq_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_vec_funct3),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_vec_funct6
-      (_vecDispatchQueue_io_deq_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_vec_funct6),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_0_bits_decode_vec_simm5
-      (_vecDispatchQueue_io_deq_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_psrs1                    (_vecDispatchQueue_io_deq_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_psrs2                    (_vecDispatchQueue_io_deq_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_psrs3                    (_vecDispatchQueue_io_deq_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_pdest                    (_vecDispatchQueue_io_deq_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_old_pdest                (_vecDispatchQueue_io_deq_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_snapshotIdx              (_vecDispatchQueue_io_deq_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:499:32
-    .io_in_0_bits_robIdx                   (_vecDispatchQueue_io_deq_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:499:32
+      (_vecDispatchQueue_io_deq_bits_decode_vec_simm5),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_psrs1                    (_vecDispatchQueue_io_deq_bits_psrs1),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_psrs2                    (_vecDispatchQueue_io_deq_bits_psrs2),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_psrs3                    (_vecDispatchQueue_io_deq_bits_psrs3),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_pdest                    (_vecDispatchQueue_io_deq_bits_pdest),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_old_pdest                (_vecDispatchQueue_io_deq_bits_old_pdest),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_snapshotIdx              (_vecDispatchQueue_io_deq_bits_snapshotIdx),	// backend/src/zaqal/backend/Backend.scala:500:32
+    .io_in_0_bits_robIdx                   (_vecDispatchQueue_io_deq_bits_robIdx),	// backend/src/zaqal/backend/Backend.scala:500:32
     .io_in_1_ready                         (_int0_arb_io_in_1_ready),
     .io_in_1_valid                         (_intIq_io_deq_0_valid),	// backend/src/zaqal/backend/Backend.scala:299:21
     .io_in_1_bits_uop_pc                   (_intIq_io_deq_0_bits_uop_pc),	// backend/src/zaqal/backend/Backend.scala:299:21
@@ -45505,7 +45511,7 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_out_bits_snapshotIdx               (_int0_arb_io_out_bits_snapshotIdx),
     .io_out_bits_robIdx                    (_int0_arb_io_out_bits_robIdx)
   );
-  DCache dcache (	// backend/src/zaqal/backend/Backend.scala:581:22
+  DCache dcache (	// backend/src/zaqal/backend/Backend.scala:582:22
     .clock                        (clock),
     .reset                        (reset),
     .io_req_ready                 (_dcache_io_req_ready),
@@ -45550,12 +45556,12 @@ module Backend(	// backend/src/zaqal/backend/Backend.scala:14:7
     .io_snoop_probe_valid         (_dcache_io_snoop_probe_valid),
     .io_snoop_probe_addr          (_dcache_io_snoop_probe_addr)
   );
-  assign io_dispatch_0_ready = io_dispatch_0_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :545:65
-  assign io_dispatch_1_ready = io_dispatch_1_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :545:84
-  assign io_dispatch_2_ready = io_dispatch_2_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :545:84
-  assign io_dispatch_3_ready = io_dispatch_3_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :545:84
-  assign io_dispatch_4_ready = io_dispatch_4_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :545:84
-  assign io_dispatch_5_ready = io_dispatch_5_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :545:84
+  assign io_dispatch_0_ready = io_dispatch_0_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :546:65
+  assign io_dispatch_1_ready = io_dispatch_1_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :546:84
+  assign io_dispatch_2_ready = io_dispatch_2_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :546:84
+  assign io_dispatch_3_ready = io_dispatch_3_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :546:84
+  assign io_dispatch_4_ready = io_dispatch_4_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :546:84
+  assign io_dispatch_5_ready = io_dispatch_5_ready_0;	// backend/src/zaqal/backend/Backend.scala:14:7, :546:84
   assign io_redirect_valid = _exec_io_redirect_valid;	// backend/src/zaqal/backend/Backend.scala:14:7, :294:20
   assign io_redirect_is_exception = _exec_io_redirect_is_exception;	// backend/src/zaqal/backend/Backend.scala:14:7, :294:20
   assign io_redirect_is_cfi = _exec_io_redirect_is_cfi;	// backend/src/zaqal/backend/Backend.scala:14:7, :294:20

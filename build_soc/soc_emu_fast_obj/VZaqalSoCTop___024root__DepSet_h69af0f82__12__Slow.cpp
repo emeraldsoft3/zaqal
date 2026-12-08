@@ -10,22 +10,40 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     VZaqalSoCTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Init
-    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____VdfgRegularize_h45dc82ee_0_0;
-    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____VdfgRegularize_h45dc82ee_0_0 = 0;
-    CData/*5:0*/ ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_2__DOT___u_idx_fh_T_3;
-    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_2__DOT___u_idx_fh_T_3 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5;
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5 = 0;
+    CData/*6:0*/ ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_2__DOT___u_idx_fh_T_3;
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_2__DOT___u_idx_fh_T_3 = 0;
+    CData/*6:0*/ ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_3__DOT___u_idx_fh_T_13;
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_3__DOT___u_idx_fh_T_13 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2;
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2 = 0;
+    SData/*10:0*/ ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__composer__DOT___upd_idx_fh_T;
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__composer__DOT___upd_idx_fh_T = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT___dispatch_io_memOut_0_valid;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT___dispatch_io_memOut_0_valid = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT___dispatch_io_vecOut_0_valid;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT___dispatch_io_vecOut_0_valid = 0;
+    CData/*6:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_0_wen;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_0_wen = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42 = 0;
     SData/*9:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_1;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_1 = 0;
+    SData/*9:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7 = 0;
     SData/*9:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_1;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_1 = 0;
+    SData/*9:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7 = 0;
     SData/*8:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_1;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_1 = 0;
+    SData/*8:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_0;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_0 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_1;
@@ -38,6 +56,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_4 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_5;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_5 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_6;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_6 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_7;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_7 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_8;
@@ -240,6 +260,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_106 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_107;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_107 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_108;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_108 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_109;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_109 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_110;
@@ -308,6 +330,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_141 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_142;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_142 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_143;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_143 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_144;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_144 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_145;
@@ -356,6 +380,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_166 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_167;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_167 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_168;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_168 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_169;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_169 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_170;
@@ -380,6 +406,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_179 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_180;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_180 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_181;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_181 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_182;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_182 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_183;
@@ -398,28 +426,16 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_189 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_190;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_190 = 0;
-    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_191;
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_191 = 0;
-    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_192;
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_192 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_193;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_193 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_194;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_194 = 0;
-    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_195;
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_195 = 0;
-    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_196;
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_196 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_197;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_197 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_198;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_198 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_199;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_199 = 0;
-    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_200;
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_200 = 0;
-    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_201;
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_201 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_202;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_202 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_203;
@@ -780,14 +796,28 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_380 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_381;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_381 = 0;
-    CData/*6:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_52;
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_52 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_51;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_51 = 0;
+    CData/*6:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_53;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_53 = 0;
+    CData/*6:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_55;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_55 = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T = 0;
+    CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_0;
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_0 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_1;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_1 = 0;
     CData/*0:0*/ ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_2;
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_2 = 0;
     CData/*0:0*/ __VdfgRegularize_h3c5bdd75_0_766;
     __VdfgRegularize_h3c5bdd75_0_766 = 0;
+    CData/*0:0*/ __VdfgRegularize_h3c5bdd75_0_767;
+    __VdfgRegularize_h3c5bdd75_0_767 = 0;
     VlWide<3>/*95:0*/ __Vtemp_1;
     VlWide<4>/*127:0*/ __Vtemp_2;
     VlWide<3>/*95:0*/ __Vtemp_3;
@@ -840,51 +870,6 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     IData/*31:0*/ __VExpandSel_HiShift_1;
     IData/*31:0*/ __VExpandSel_HiMask_1;
     // Body
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_9984 
-        = ((~ vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_52
-            [0U]) & (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException) 
-                      | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid) 
-                         & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_is_exception) 
-                            | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_1345)))) 
-                     & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_52_valid) 
-                        & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_52_rfWen) 
-                           & (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_52_pdest))))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_6084 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException) 
-           | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid) 
-              & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_is_exception) 
-                 | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_49_valid) 
-                    & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_1342)))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_9408 
-        = ((~ vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_49
-            [0U]) & (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException) 
-                      | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid) 
-                         & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_is_exception) 
-                            | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_1342)))) 
-                     & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_49_valid) 
-                        & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_49_rfWen) 
-                           & (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_49_pdest))))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_6085 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException) 
-           | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid) 
-              & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_is_exception) 
-                 | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_50_valid) 
-                    & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_1343)))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_9600 
-        = ((~ vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_50
-            [0U]) & (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException) 
-                      | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid) 
-                         & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_is_exception) 
-                            | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_1343)))) 
-                     & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_50_valid) 
-                        & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_50_rfWen) 
-                           & (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_50_pdest))))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_6082 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException) 
-           | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid) 
-              & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_is_exception) 
-                 | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_47_valid) 
-                    & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_1340)))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_9024 
         = ((~ vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_47
             [0U]) & (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException) 
@@ -1614,6 +1599,37 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                      & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_0_valid) 
                         & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_0_rfWen) 
                            & (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__robEntries_0_pdest))))));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_78 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__exe_val_int_0) 
+           & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___div_0_io_flush_T_2)) 
+              & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__div0_inflight)));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__div_0__DOT___GEN 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__div0_inflight) 
+           & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___div_0_io_flush_T_2)) 
+              & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__exe_is_div_op0)));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_80 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__exe_val_int_1) 
+           & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___div_1_io_flush_T_2)) 
+              & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__div1_inflight)));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__div_1__DOT___GEN 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__div1_inflight) 
+           & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___div_1_io_flush_T_2)) 
+              & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__exe_is_div_op1)));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT___GEN_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___fpdiv_io_fire_T_1) 
+           & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___fpdiv_io_flush_T_2)) 
+              & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__exe_is_fpdiv)));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_not_flushed 
+        = ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_69)) 
+           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_miss_valid));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_flushed 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_miss_valid) 
+           & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid) 
+              & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_69)));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__cand_older_than_curr 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__cand_valid) 
+           & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_67) 
+              < (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_64)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dcache__DOT__prefetcher__DOT__coordinator__DOT__allowPrefetch 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dcache__DOT__prefetcher__DOT___fdpPrefetcher_io_prefetch_req_valid) 
             | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dcache__DOT__prefetcher__DOT__streamPrefetcher__DOT__pfValidReg) 
@@ -1661,7 +1677,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
            & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException)) 
               & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_1) 
                  | (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_2)))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_0 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_0 
         = (1U & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__isReadyToCommit)) 
                  | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___dispatch_io_in_0_ready 
@@ -1689,7 +1705,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = (1U & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__ifu_skid__DOT__slot0_valid)) 
                  | ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__ifu_skid__DOT__slot1_valid)) 
                     & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT___ibuf_io_inst_data_ready))));
-    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____VdfgRegularize_h45dc82ee_0_0 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____VdfgRegularize_h45dc82ee_0_0 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ftb__io_update_valid) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_is_cfi));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT__new_entry_br_type 
@@ -3614,8 +3630,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__paddr_is_executable)) 
            & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT____VdfgRegularize_hd858b7c8_0_6) 
               & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT____VdfgRegularize_hd858b7c8_0_4)));
-    vlSelfRef.__VdfgRegularize_h3c5bdd75_0_767 = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__paddr_is_executable) 
-                                                  & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT____VdfgRegularize_hd858b7c8_0_4));
+    __VdfgRegularize_h3c5bdd75_0_767 = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__paddr_is_executable) 
+                                        & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT____VdfgRegularize_hd858b7c8_0_4));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__cfi_mask_5 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT___frontend_io_dispatch_5_valid) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___robEntries_is_cfi_T_11));
@@ -3631,31 +3647,12 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__cfi_mask_1 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT___frontend_io_dispatch_1_valid) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___robEntries_is_cfi_T_3));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42 
         = ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid)) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT___frontend_io_dispatch_0_valid));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__cfi_mask_0 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT___frontend_io_dispatch_0_valid) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___robEntries_is_cfi_T_1));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT___GEN_2 
-        = ((~ (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT__state))) 
-           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT___GEN_1));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT___GEN_4 
-        = (1U & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT___GEN_1)) 
-                 | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__exe_uop_fp_3_decode_is_fsqrt)));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_97 
-        = ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_flushed)) 
-           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_miss_valid));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_94 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__cand_older_than_curr) 
-           & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_miss_valid)) 
-              | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_flushed) 
-                 | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_66) 
-                    < (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_67)))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_92 
-        = (((2U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_state)) 
-            | (3U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_state))) 
-           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__cand_older_than_curr));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_3475 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_3220) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_10
@@ -4168,7 +4165,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_3220) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_10
            [0x7fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_51 
         = (1U & (~ ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__int_exc_vec_3)) 
                     | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__int_exc_vec_2) 
                        & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_9) 
@@ -4897,17 +4894,6 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2708) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_8
            [0x34U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT____Vcellinp__baseTable_ext__W0_data 
-        = (3U & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_taken)
-                  ? ((3U == vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__baseTable_ext__DOT__Memory
-                      [(0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc))])
-                      ? 3U : ((IData)(1U) + vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__baseTable_ext__DOT__Memory
-                              [(0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc))]))
-                  : ((0U == vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__baseTable_ext__DOT__Memory
-                      [(0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc))])
-                      ? 0U : (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__baseTable_ext__DOT__Memory
-                              [(0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc))] 
-                              - (IData)(1U)))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_3016 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2708) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_8
@@ -4928,6 +4914,17 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2708) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_8
            [0x39U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT____Vcellinp__baseTable_ext__W0_data 
+        = (3U & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_taken)
+                  ? ((3U == vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__baseTable_ext__DOT__Memory
+                      [(0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc))])
+                      ? 3U : ((IData)(1U) + vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__baseTable_ext__DOT__Memory
+                              [(0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc))]))
+                  : ((0U == vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__baseTable_ext__DOT__Memory
+                      [(0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc))])
+                      ? 0U : (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__baseTable_ext__DOT__Memory
+                              [(0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc))] 
+                              - (IData)(1U)))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_3021 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2708) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_8
@@ -5208,12 +5205,12 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2708) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_8
            [0x7fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_49 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50 
         = (1U & (~ ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__int_exc_vec_1)) 
                     | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__int_exc_vec_0) 
-                       & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_7) 
+                       & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_6) 
                           <= (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_8))))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire 
         = ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_flushed)) 
            & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_stalled) 
               & ((~ ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___io_exuWriteback_0_bits_robIdx_T_1) 
@@ -5244,7 +5241,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [6U]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_6));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_6 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_6 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [7U]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_7));
@@ -5652,7 +5649,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [0x6cU]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_108));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_108 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_108 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [0x6dU]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_109));
@@ -5792,7 +5789,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [0x8fU]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_143));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_143 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_143 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [0x90U]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_144));
@@ -5892,7 +5889,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [0xa8U]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_168));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_168 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_168 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [0xa9U]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_169));
@@ -5944,7 +5941,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [0xb5U]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_181));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_181 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_181 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [0xb6U]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_182));
@@ -5984,6 +5981,25 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_0) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_0
             [0xbfU]) | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT__ready_table_191));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT___GEN_2 
+        = ((~ (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT__state))) 
+           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT___GEN_1));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT___GEN_4 
+        = (1U & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__fpdiv__DOT___GEN_1)) 
+                 | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__exe_uop_fp_3_decode_is_fsqrt)));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_97 
+        = ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_flushed)) 
+           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_miss_valid));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_94 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__cand_older_than_curr) 
+           & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_miss_valid)) 
+              | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__older_flushed) 
+                 | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_67) 
+                    < (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_68)))));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_92 
+        = (((2U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_state)) 
+            | (3U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_state))) 
+           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__cand_older_than_curr));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__has_itlb_fault 
         = ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__is_valid_redirect)) 
            & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__itlb_miss) 
@@ -6090,18 +6106,18 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_info_0_commit_w));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_commitValid_1 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__isReadyToCommit_1) 
-           & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_0)) 
+           & ((~ (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_0)) 
               & (0U != (0x7fU & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__elementsInRob) 
                                  >> 1U)))));
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_1 
-        = (1U & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_0) 
+        = (1U & ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__blockCommitCascade_0) 
                  | ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__isReadyToCommit_1)) 
                     | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch_in_buffered_0_buf__DOT___GEN_0 
         = (1U & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch_in_buffered_0_buf__DOT__slot0_valid)) 
                  | ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch_in_buffered_0_buf__DOT__slot1_valid)) 
                     & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___dispatch_io_in_0_ready))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT__active) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___dispatch_io_in_0_ready));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__has_spec_cond_br 
@@ -6113,7 +6129,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
            & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb_valid) 
               & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT___is_spec_jalr_T_2)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_update_valid 
-        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____VdfgRegularize_h45dc82ee_0_0) 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____VdfgRegularize_h45dc82ee_0_0) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_is_jalr));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__do_non_spec_shift 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT___backend_io_bpu_update_valid) 
@@ -6249,7 +6265,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                               >> (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_ftqPtr))) 
                      | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__is_valid_redirect))) 
                  & (~ (IData)(vlSelfRef.__VdfgRegularize_h3c5bdd75_0_2)))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5 
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_is_cfi) 
            & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ftb__io_update_valid) 
               & (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_taken) 
@@ -6258,7 +6274,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                                              >> 1U)))))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT___sc_io_update_valid_T_7 
         = ((~ (IData)(vlSelfRef.__VdfgRegularize_h3c5bdd75_0_2)) 
-           & (IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____VdfgRegularize_h45dc82ee_0_0));
+           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____VdfgRegularize_h45dc82ee_0_0));
     if ((0x17fU >= (0x1ffU & ((IData)(6U) * (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__sc__DOT__upd_idx))))) {
         vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__sc__DOT____VdfgRegularize_he53ab88f_0_14 
             = (0x3fU & (((0U == (0x1fU & ((IData)(6U) 
@@ -6496,7 +6512,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                     ^ (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_update_phr 
                        ^ (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_update_phr 
                           >> 6U))));
-    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_2__DOT___u_idx_fh_T_3 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_2__DOT___u_idx_fh_T_3 
         = (0x3fU & (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_update_phr 
                     ^ ((vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_update_phr 
                         >> 6U) ^ ((vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_update_phr 
@@ -6599,7 +6615,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_taken) 
            == (1U & (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
                      >> 7U)));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__composer__DOT___upd_idx_fh_T 
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__composer__DOT___upd_idx_fh_T 
         = (0x7ffU & (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
                      ^ ((vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
                          << 0x15U) | (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
@@ -6633,65 +6649,57 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__icache__DOT___GEN_12 
         = ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__icache__DOT__isHit)) 
            & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT____VdfgRegularize_hd858b7c8_0_6) 
-              & (IData)(vlSelfRef.__VdfgRegularize_h3c5bdd75_0_767)));
+              & (IData)(__VdfgRegularize_h3c5bdd75_0_767)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT___ifu_io_toIbuffer_valid 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__ftq_skid__DOT__slot0_valid) 
            & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT___icache_io_ready) 
               & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__itlb_miss)) 
-                 & (IData)(vlSelfRef.__VdfgRegularize_h3c5bdd75_0_767))));
+                 & (IData)(__VdfgRegularize_h3c5bdd75_0_767))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___vecFreeList_io_allocateReq_0_T_4 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___vec_wen_T_7) 
-           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42));
+           & (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___intFreeList_io_allocateReq_0_T_4 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rf_wen_T_12) 
-           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42));
+           & (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___fpFreeList_io_allocateReq_0_T_4 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___fp_wen_T_7) 
-           & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42));
+           & (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_42));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____VdfgRegularize_h8e7c020d_0_31 
         = (1U & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid)) 
                  & (~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__cfi_mask_0))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__has_older_cfi_2 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__cfi_mask_0) 
            | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__cfi_mask_1));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_99 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_97) 
-           | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__cand_older_than_curr));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_95 
-        = ((0U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_state)) 
-           | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_flushed_by_older) 
-              | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_35) 
-                 | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_92))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_54 
-        = ((0x1bU >= (0x1fU & ((IData)(7U) * (2U | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50)))))
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_55 
+        = ((0x1bU >= (0x1fU & ((IData)(7U) * (2U | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_51)))))
             ? (0x7fU & (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_11 
                         >> (0x1fU & ((IData)(7U) * 
-                                     (2U | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50))))))
+                                     (2U | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_51))))))
             : 0U);
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_52 
-        = ((0x1bU >= (0x1fU & ((IData)(7U) * (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_49))))
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_53 
+        = ((0x1bU >= (0x1fU & ((IData)(7U) * (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50))))
             ? (0x7fU & (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_11 
-                        >> (0x1fU & ((IData)(7U) * (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_49)))))
+                        >> (0x1fU & ((IData)(7U) * (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50)))))
             : 0U);
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_103 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_flushed) 
-           | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx 
+           | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire));
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___io_exuWriteback_0_bits_robIdx_T)
             ? (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__vec_rob_idx)
             : ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___io_exuWriteback_0_bits_robIdx_T_1)
                 ? (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__amx_rob_idx)
-                : ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire)
+                : ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire)
                     ? (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_robIdx)
                     : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__exe_uop_int_0_robIdx))));
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_191 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_191 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [1U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
                       ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
                          [1U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_0))
                       : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_0)));
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_192 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_192 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [2U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
@@ -6712,14 +6720,14 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                       ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
                          [4U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_3))
                       : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_3)));
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_195 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_195 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [5U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
                       ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
                          [5U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_4))
                       : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_4)));
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_196 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_196 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [6U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
@@ -6731,8 +6739,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [7U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
                       ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
-                         [7U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_6))
-                      : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_6)));
+                         [7U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_6))
+                      : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_6)));
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_198 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
@@ -6747,14 +6755,14 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                       ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
                          [9U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_8))
                       : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_8)));
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_200 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_200 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [0xaU]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
                         ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
                            [0xaU] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_9))
                         : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_9)));
-    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_201 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_201 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [0xbU]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
@@ -7445,8 +7453,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [0x6dU]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
                          ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
-                            [0x6dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_108))
-                         : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_108)));
+                            [0x6dU] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_108))
+                         : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_108)));
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_300 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
@@ -7690,8 +7698,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [0x90U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
                          ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
-                            [0x90U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_143))
-                         : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_143)));
+                            [0x90U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_143))
+                         : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_143)));
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_335 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
@@ -7865,8 +7873,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [0xa9U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
                          ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
-                            [0xa9U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_168))
-                         : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_168)));
+                            [0xa9U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_168))
+                         : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_168)));
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_360 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
@@ -7956,8 +7964,8 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
             [0xb6U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_192)
                          ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
-                            [0xb6U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_181))
-                         : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_181)));
+                            [0xb6U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_181))
+                         : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_181)));
     ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_373 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_384) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_2
@@ -8021,6 +8029,14 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                          ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_1
                             [0xbfU] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_190))
                          : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_190)));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_99 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_97) 
+           | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__cand_older_than_curr));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_95 
+        = ((0U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_state)) 
+           | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__dtlb_flushed_by_older) 
+              | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_34) 
+                 | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_92))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT____Vcellinp__ifu_skid__io_enq_bits_exception_type_0 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__has_itlb_fault)
             ? ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__itlb_fault_now)
@@ -8111,13 +8127,13 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                      & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__lq__DOT__entries_15_robIdx) 
                         == (0x7fU & ((IData)(1U) + (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__deqPtr))))) 
                     | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__lq__DOT___GEN_375))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7 
         = (0x3ffU & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__tailPtr) 
                      + (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__effectiveFreeReq_0)));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7 
         = (0x3ffU & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__tailPtr) 
                      + (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__effectiveFreeReq_0)));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7 
         = (0x1ffU & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__tailPtr) 
                      + (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__effectiveFreeReq_0)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT____Vcellinp__fpRat__io_commitPorts_0_wen 
@@ -8658,7 +8674,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
             & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_info_1_vecWen) 
                & (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_info_1_old_pdest)))) 
            & (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_info_1_old_pdest)));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen 
+    ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_commitValid_1) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_info_1_commit_w));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_commitValid_2 
@@ -8671,20 +8687,20 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                     | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__headHasException))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpIq__DOT___GEN_771 
         = (((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid)) 
-            & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T) 
+            & ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T) 
                & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT__is_fpu))) 
            & (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpIq__DOT__current_empty_mask)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intIq__DOT___GEN_771 
         = (((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_redirect_valid)) 
-            & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T) 
+            & ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T) 
                & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT____VdfgRegularize_h97afacb5_0_17) 
                   | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT__is_bru)))) 
            & (0U != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intIq__DOT__current_empty_mask)));
     ZaqalSoCTop__DOT__core__DOT__backend__DOT___dispatch_io_memOut_0_valid 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT__is_mem));
     ZaqalSoCTop__DOT__core__DOT__backend__DOT___dispatch_io_vecOut_0_valid 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT___io_vecOut_0_valid_T) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__dispatch__DOT__is_vec));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT___bpu_io_out_bits_mask 
         = (((- (IData)((1U & (~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT___bpu_io_out_bits_prediction_taken))))) 
@@ -8718,196 +8734,196 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
             = vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ghr[3U];
     }
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_6 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_7 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x20ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_8 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x40ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_9 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x60ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_10 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x80ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_11 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0xa0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_12 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0xc0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_13 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0xe0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_14 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x100ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_15 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x120ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_16 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x140ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_17 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x160ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_18 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x180ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_19 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x1a0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_20 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x1c0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_21 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x1e0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_22 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x200ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_23 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x220ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_24 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x240ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_25 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x260ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_26 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x280ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_27 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x2a0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_28 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x2c0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_29 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x2e0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_30 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x300ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_31 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x320ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_32 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x340ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_33 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x360ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_34 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x380ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_35 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x3a0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_36 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x3c0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_37 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x3e0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_38 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x400ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_39 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x420ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_40 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x440ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_41 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x460ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_42 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x480ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_43 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x4a0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_44 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x4c0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_45 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x4e0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_46 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x500ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_47 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x520ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_48 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x540ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_49 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x560ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_50 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x580ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_51 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x5a0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_52 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x5c0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_53 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x5e0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_54 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x600ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_55 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x620ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_56 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x640ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_57 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x660ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_58 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x680ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_59 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x6a0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_60 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x6c0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_61 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x6e0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_62 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x700ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_63 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x720ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_64 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x740ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_65 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x760ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_66 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x780ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_67 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x7a0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_68 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x7c0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_69 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ftb__DOT___GEN_5) 
            & (0x7e0ULL == (0x7e0ULL & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT___GEN_9 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__tage__io_providerHit) 
@@ -8942,7 +8958,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
            | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__tage__io_providerHit) 
               & ((1U & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__tage__io_providerCtr) 
                         >> 2U)) != (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_taken))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2 
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_update_valid) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_1 
@@ -8970,14 +8986,14 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
               [vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_1__DOT__u_idx]));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_2__DOT__u_idx 
         = ((0x20U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)) 
-           ^ ((0x3cU & (IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_2__DOT___u_idx_fh_T_3)) 
-              | (3U & ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_2__DOT___u_idx_fh_T_3) 
+           ^ ((0x3cU & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_2__DOT___u_idx_fh_T_3)) 
+              | (3U & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__tables_2__DOT___u_idx_fh_T_3) 
                        ^ (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_update_phr 
                           >> 0x1eU)))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__composer__DOT__upd_idx 
         = ((0x7e0U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)) 
-           ^ ((0x400U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__composer__DOT___upd_idx_fh_T)) 
-              | (0x3ffU & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__composer__DOT___upd_idx_fh_T) 
+           ^ ((0x400U & (IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__composer__DOT___upd_idx_fh_T)) 
+              | (0x3ffU & ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__composer__DOT___upd_idx_fh_T) 
                            ^ ((vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
                                << 0xaU) | (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
                                            >> 0x16U))))));
@@ -8989,7 +9005,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT___GEN_19) 
            & (0U == vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_1__DOT__us_ext__DOT__Memory
               [vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_1__DOT__u_idx]));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_3__DOT___u_idx_fh_T_13 
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_3__DOT___u_idx_fh_T_13 
         = (0x7fU & (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
                     ^ ((IData)(vlSelfRef.__VdfgRegularize_h3c5bdd75_0_20) 
                        ^ (((vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
@@ -9040,7 +9056,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                                                       << 0x1eU) 
                                                      | (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[3U] 
                                                         >> 2U))))))))))))))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_2__DOT___u_idx_fh_T_3 
+    ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_2__DOT___u_idx_fh_T_3 
         = (0x7fU & (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
                     ^ ((IData)(vlSelfRef.__VdfgRegularize_h3c5bdd75_0_20) 
                        ^ (((vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[0U] 
@@ -9230,48 +9246,48 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                       | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__int_exc_vec_3))) 
                   | (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__int_exc_vec_0) 
                       | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__int_exc_vec_1)) 
-                     & ((0xffU & (((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_52) 
+                     & ((0xffU & (((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_53) 
                                    >= (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__deqPtr))
-                                   ? (0x7fU & ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_52) 
+                                   ? (0x7fU & ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_53) 
                                                - (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__deqPtr)))
-                                   : (((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_52) 
+                                   : (((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_53) 
                                        - (IData)(0x80U)) 
                                       - (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__deqPtr)))) 
-                        <= (0xffU & (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_54) 
+                        <= (0xffU & (((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_55) 
                                       >= (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__deqPtr))
-                                      ? (0x7fU & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_54) 
+                                      ? (0x7fU & ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_55) 
                                                   - (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__deqPtr)))
-                                      : (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_54) 
+                                      : (((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_55) 
                                           - (IData)(0x80U)) 
                                          - (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT__deqPtr))))))))
-            ? (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_49)
-            : (2U | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50)));
+            ? (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_50)
+            : (2U | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_51)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_7[vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Pre_h9d2b670c_0_7] = 0U;
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_7[vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx] = 1U;
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_7[ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx] = 1U;
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Pre_h9d2b670c_0_7 
-        = vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx;
+        = ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx;
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_517 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wb_val_int) 
             | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___io_exuWriteback_0_bits_robIdx_T_1) 
                | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___io_exuWriteback_0_bits_robIdx_T) 
-                  | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire)))) 
+                  | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__wfi_wake_fire)))) 
            & (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN[
-              ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx) 
-               >> 5U)] >> (0x1fU & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx))));
+              ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx) 
+               >> 5U)] >> (0x1fU & (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT___exec_io_exuWriteback_0_bits_robIdx))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_382 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_768) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_4
             [1U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_576)
                       ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_3
-                         [1U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_191))
-                      : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_191)));
+                         [1U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_191))
+                      : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_191)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_383 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_768) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_4
             [2U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_576)
                       ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_3
-                         [2U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_192))
-                      : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_192)));
+                         [2U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_192))
+                      : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_192)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_384 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_768) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_4
@@ -9291,15 +9307,15 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_4
             [5U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_576)
                       ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_3
-                         [5U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_195))
-                      : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_195)));
+                         [5U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_195))
+                      : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_195)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_387 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_768) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_4
             [6U]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_576)
                       ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_3
-                         [6U] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_196))
-                      : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_196)));
+                         [6U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_196))
+                      : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_196)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_388 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_768) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_4
@@ -9326,15 +9342,15 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_4
             [0xaU]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_576)
                         ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_3
-                           [0xaU] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_200))
-                        : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_200)));
+                           [0xaU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_200))
+                        : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_200)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_392 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_768) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_4
             [0xbU]) | ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_576)
                         ? (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_3
-                           [0xbU] | (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_201))
-                        : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_201)));
+                           [0xbU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_201))
+                        : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_201)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgRegularize_h7374a686_0_393 
         = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT___GEN_768) 
             & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intBusyTable__DOT____VdfgBinToOneHot_Tab_h7374a686_0_4
@@ -10839,17 +10855,17 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = (1U & ((~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__has_fetch_fault)) 
                  & (~ (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__ifu_skid__DOT__slot1_valid))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT___ptr_T_31 
-        = (0x1ffU & ((0x13fU < (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7))
-                      ? ((IData)(0xc0U) + (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7))
-                      : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7)));
+        = (0x1ffU & ((0x13fU < (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7))
+                      ? ((IData)(0xc0U) + (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7))
+                      : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__intFreeList__DOT__ptr_next_7)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT___ptr_T_31 
-        = (0x1ffU & ((0x13fU < (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7))
-                      ? ((IData)(0xc0U) + (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7))
-                      : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7)));
+        = (0x1ffU & ((0x13fU < (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7))
+                      ? ((IData)(0xc0U) + (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7))
+                      : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__ptr_next_7)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT___ptr_T_31 
-        = (0xffU & ((0xbfU < (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7))
-                     ? ((IData)(0x40U) + (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7))
-                     : (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7)));
+        = (0xffU & ((0xbfU < (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7))
+                     ? ((IData)(0x40U) + (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7))
+                     : (IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__ptr_next_7)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT___GEN_293 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT____Vcellinp__fpRat__io_commitPorts_0_wen) 
            & (0U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_info_0_rd)));
@@ -11148,13 +11164,13 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = (3U & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__effectiveFreeReq_0) 
                  + (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__vecFreeList__DOT__effectiveFreeReq_1)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT____Vcellinp__fpRat__io_commitPorts_1_wen 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_info_1_fpWen));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT____Vcellinp__vecRat__io_commitPorts_1_wen 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_info_1_vecWen));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__wen_7 
-        = (((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen) 
+        = (((IData)(ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__rat__io_commitPorts_1_wen) 
             & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_commits_info_1_rfWen)) 
            & ((0x27fU >= (0x3ffU & ((IData)(5U) * (0x7fU 
                                                    & ((IData)(1U) 
@@ -11446,16 +11462,16 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT___sc_io_update_valid_T_7) 
            & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__mispredict));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT____Vcellinp__tables_0__io_we_u 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2) 
            & (0U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_providerIdx)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT____Vcellinp__tables_1__io_we_u 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2) 
            & (1U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_providerIdx)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT____Vcellinp__tables_2__io_we_u 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2) 
            & (2U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_providerIdx)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT____Vcellinp__tables_3__io_we_u 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2) 
+        = ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_2) 
            & (3U == (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__ittage__io_providerIdx)));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT__eligible_2 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__ittage__DOT___GEN_15) 
@@ -11474,15 +11490,15 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
                           - (IData)(1U))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_3__DOT__u_idx 
         = ((0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)) 
-           ^ ((0x78U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_3__DOT___u_idx_fh_T_13)) 
-              | (7U & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_3__DOT___u_idx_fh_T_13) 
+           ^ ((0x78U & (IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_3__DOT___u_idx_fh_T_13)) 
+              | (7U & ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_3__DOT___u_idx_fh_T_13) 
                        ^ ((vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[3U] 
                            << 0x17U) | (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[3U] 
                                         >> 9U))))));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_2__DOT__u_idx 
         = ((0x60U & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__bpu_update_pc)) 
-           ^ ((0x7eU & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_2__DOT___u_idx_fh_T_3)) 
-              | (1U & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_2__DOT___u_idx_fh_T_3) 
+           ^ ((0x7eU & (IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_2__DOT___u_idx_fh_T_3)) 
+              | (1U & ((IData)(ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT__tage__DOT__tables_2__DOT___u_idx_fh_T_3) 
                        ^ (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__bpu__DOT____Vcellinp__composer__io_update_ghr[1U] 
                           >> 3U)))));
     if (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__ifu__DOT__is_cross_match) {
@@ -11538,7 +11554,7 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__has_older_cfi_4 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__has_older_cfi_3) 
            | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__cfi_mask_3));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_57 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT____VdfgRegularize_ha7c02441_0_58 
         = ((0x1bU >= (0x1fU & ((IData)(7U) * (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__ifault_cand_lane))))
             ? (0x7fU & (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT___GEN_11 
                         >> (0x1fU & ((IData)(7U) * (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__exec__DOT__ifault_cand_lane)))))
@@ -11839,4 +11855,24 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__13(VZaqalSoCTop___0
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_517) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_7
            [0x49U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2653 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_517) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_7
+           [0x4aU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2654 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_517) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_7
+           [0x4bU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2655 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_517) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_7
+           [0x4cU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2656 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_517) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_7
+           [0x4dU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_2657 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgRegularize_h9d2b670c_0_517) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_7
+           [0x4eU]);
 }

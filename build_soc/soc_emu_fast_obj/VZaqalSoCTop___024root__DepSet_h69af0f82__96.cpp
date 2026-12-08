@@ -124,6 +124,8 @@ void VZaqalSoCTop___024root___eval_debug_assertions(VZaqalSoCTop___024root* vlSe
         Verilated::overWidthError("clock");}
     if (VL_UNLIKELY(((vlSelfRef.reset & 0xfeU)))) {
         Verilated::overWidthError("reset");}
+    if (VL_UNLIKELY(((vlSelfRef.io_uart_rx_valid & 0xfeU)))) {
+        Verilated::overWidthError("io_uart_rx_valid");}
     if (VL_UNLIKELY(((vlSelfRef.io_spi_miso & 0xfeU)))) {
         Verilated::overWidthError("io_spi_miso");}
 }
