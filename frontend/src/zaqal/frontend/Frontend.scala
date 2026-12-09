@@ -48,8 +48,8 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
   val ifu      = Module(new IFU)
   val icache   = Module(new ICache)
   io.mem <> icache.io.mem
-  val uopCache = Module(new UOpCache)
-  dontTouch(uopCache.io) // Prevent optimization so it appears in GTKWave
+  val uopCache = if (enableUOpCache) Some(Module(new UOpCache)) else None
+  uopCache.foreach(u => dontTouch(u.io)) // Prevent optimization when enabled
   val ibuf     = Module(new IBUF)
 
   // Epoch Check Reg
@@ -82,14 +82,17 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
   ftq_skid.io.flush := is_valid_redirect
 
   // uOp Cache Hit Evaluation (Moved up for bypass)
-  val uop_hit = uopCache.io.read.resp.hit && ftq_skid.io.deq.valid && enableUOpCache.B
+  val uop_hit = uopCache.map(_.io.read.resp.hit && ftq_skid.io.deq.valid).getOrElse(false.B)
   
   val uop_packet = Wire(new FetchPacket)
-  uop_packet.pc := uopCache.io.read.resp.data.pc
-  uop_packet.instructions := uopCache.io.read.resp.data.instructions
-  uop_packet.pre_decoded := uopCache.io.read.resp.data.pre_decoded
-  uop_packet.mask := uopCache.io.read.resp.data.mask
-  uop_packet.exception_type := uopCache.io.read.resp.data.exception_type
+  uop_packet := 0.U.asTypeOf(new FetchPacket)
+  uopCache.foreach { u =>
+    uop_packet.pc := u.io.read.resp.data.pc
+    uop_packet.instructions := u.io.read.resp.data.instructions
+    uop_packet.pre_decoded := u.io.read.resp.data.pre_decoded
+    uop_packet.mask := u.io.read.resp.data.mask
+    uop_packet.exception_type := u.io.read.resp.data.exception_type
+  }
   uop_packet.debug_seqNum := VecInit.fill(predictWidth)(0.U)
   uop_packet.prediction := ftq_skid.io.deq.bits.prediction
   uop_packet.ftqPtr := ftq_skid.io.deq.bits.ftqPtr
@@ -182,18 +185,20 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
   ibuf.io.inst_data <> ifu_skid.io.deq
 
   // 5. uOp Cache Probe & Update Logic
-  uopCache.io.read.req.valid := ftq_skid.io.deq.valid
-  uopCache.io.read.req.bits.pc := ftq_skid.io.deq.bits.pc
-  uopCache.io.flush := is_valid_redirect || io.tlb_flush
+  uopCache.foreach { u =>
+    u.io.read.req.valid := ftq_skid.io.deq.valid
+    u.io.read.req.bits.pc := ftq_skid.io.deq.bits.pc
+    u.io.flush := is_valid_redirect || io.tlb_flush
 
-  // Populate uOp Cache on IFU packet dispatch
-  uopCache.io.write.req.valid := ifu.io.toIbuffer.valid && !is_valid_redirect
-  uopCache.io.write.req.bits.pc := ifu.io.toIbuffer.bits.pc(0)
-  uopCache.io.write.req.bits.data.pc := ifu.io.toIbuffer.bits.pc
-  uopCache.io.write.req.bits.data.instructions := ifu.io.toIbuffer.bits.instructions
-  uopCache.io.write.req.bits.data.pre_decoded := ifu.io.toIbuffer.bits.pre_decoded
-  uopCache.io.write.req.bits.data.mask := ifu.io.toIbuffer.bits.mask
-  uopCache.io.write.req.bits.data.exception_type := ifu.io.toIbuffer.bits.exception_type
+    // Populate uOp Cache on IFU packet dispatch
+    u.io.write.req.valid := ifu.io.toIbuffer.valid && !is_valid_redirect
+    u.io.write.req.bits.pc := ifu.io.toIbuffer.bits.pc(0)
+    u.io.write.req.bits.data.pc := ifu.io.toIbuffer.bits.pc
+    u.io.write.req.bits.data.instructions := ifu.io.toIbuffer.bits.instructions
+    u.io.write.req.bits.data.pre_decoded := ifu.io.toIbuffer.bits.pre_decoded
+    u.io.write.req.bits.data.mask := ifu.io.toIbuffer.bits.mask
+    u.io.write.req.bits.data.exception_type := ifu.io.toIbuffer.bits.exception_type
+  }
 
   // Calculate Total Skid Buffer Occupancy
   val total_skid_occupancy = bpu_skid.io.occupancy +& ftq_skid.io.occupancy +& ifu_skid.io.occupancy

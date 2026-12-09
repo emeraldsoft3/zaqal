@@ -22,6 +22,7 @@ case class ZaqalParams(
   ibufSize: Int = 48,
   enableDebugPorts: Boolean = true,
   enableDifftest: Boolean = true,
+  enableSimMem: Boolean = true,
   enableFusion: Boolean = false,
   ftbEntries: Int = 64,
   
@@ -109,6 +110,7 @@ trait HasZaqalParameter {
   def ibufSize = zP.ibufSize
   def enableDebugPorts = zP.enableDebugPorts
   def enableDifftest = zP.enableDifftest
+  def enableSimMem = zP.enableSimMem
   def enableFusion = zP.enableFusion
   def ftbEntries = zP.ftbEntries
   def phyRegIdxWidth = log2Up(phyRegs)

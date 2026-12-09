@@ -7,7 +7,8 @@ object ElaborateSynth extends App {
   implicit val p = (new ZaqalConfig).alter((site, here, up) => {
     case ZaqalParamsKey => up(ZaqalParamsKey).copy(
       enableDebugPorts = false,
-      enableDifftest   = false
+      enableDifftest   = false,
+      enableSimMem     = false
     )
   })
   ChiselStage.emitSystemVerilogFile(

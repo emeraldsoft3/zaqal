@@ -205,28 +205,23 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
     }
   }
 
-  // Memory uses RegInit to allow persistent writes
-  // mem has 2048 entries (16KB) to support 3-level page tables:
-  // Page 0 (0x0000 - 0x0FF8): Root Level 2 Page Table (PPN=0)
-  // Page 1 (0x1000 - 0x1FF8): Level 1 Page Table (PPN=1)
-  // Page 2 (0x2000 - 0x2FF8): Level 0 Page Table (PPN=2)
-  val memInit = Seq.fill(2048)(0.U(64.W))
-  val mem = RegInit(VecInit(memInit))
+  val memOpt = if (enableSimMem) Some(RegInit(VecInit(Seq.fill(2048)(0.U(64.W))))) else None
 
   // UART registers, CLINT, PLIC and DRAM DPI-C Backing
-  val dpi = Module(new DataMemDpi)
-  dpi.io.clock := clock
-  dpi.io.raddr0 := io.raddr(0)
-  dpi.io.raddr1 := io.raddr(1)
-  dpi.io.ptw_raddr := io.ptw_raddr
-  dpi.io.waddr := io.addr
-
+  val dpiOpt = if (enableSimMem) Some(Module(new DataMemDpi)) else None
   val is_dram_write = io.wen && (io.addr >= "h80000000".U)
-  dpi.io.wen := is_dram_write
-  dpi.io.store_addr := io.addr
-  dpi.io.store_wdata_lo := io.wdata(63, 0)
-  dpi.io.store_wdata_hi := io.wdata(127, 64)
-  dpi.io.store_wmask := io.wmask
+  dpiOpt.foreach { dpi =>
+    dpi.io.clock := clock
+    dpi.io.raddr0 := io.raddr(0)
+    dpi.io.raddr1 := io.raddr(1)
+    dpi.io.ptw_raddr := io.ptw_raddr
+    dpi.io.waddr := io.addr
+    dpi.io.wen := is_dram_write
+    dpi.io.store_addr := io.addr
+    dpi.io.store_wdata_lo := io.wdata(63, 0)
+    dpi.io.store_wdata_hi := io.wdata(127, 64)
+    dpi.io.store_wmask := io.wmask
+  }
 
   val uart_r_pops = Wire(Vec(2, Bool()))
   for (p <- 0 until 2) {
@@ -253,8 +248,8 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
 
     val idx = io.raddr(p)(13, 3)
     val idx_next = Mux(idx === 2047.U, 0.U, idx + 1.U)
-    val sram_r_data = Cat(mem(idx_next), mem(idx))
-    val dram_rdata = if (p == 0) Cat(dpi.io.rdata0_hi, dpi.io.rdata0_lo) else Cat(dpi.io.rdata1_hi, dpi.io.rdata1_lo)
+    val sram_r_data = memOpt.map(m => Cat(m(idx_next), m(idx))).getOrElse(0.U(128.W))
+    val dram_rdata = dpiOpt.map(dpi => if (p == 0) Cat(dpi.io.rdata0_hi, dpi.io.rdata0_lo) else Cat(dpi.io.rdata1_hi, dpi.io.rdata1_lo)).getOrElse(0.U(128.W))
 
     io.rdata(p) := Mux(is_uart_read, uart_r_data,
                    Mux(is_clint_read, clint.io.rdata(p),
@@ -267,12 +262,12 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
   val index = io.addr(13, 3) 
   val index_next = Mux(index === 2047.U, 0.U, index + 1.U)
   val is_store_dram = io.addr >= "h80000000".U
-  val dram_wdata = Cat(dpi.io.wdata_hi, dpi.io.wdata_lo)
-  io.data := Mux(is_store_dram, dram_wdata, Cat(mem(index_next), mem(index)))
+  val dram_wdata = dpiOpt.map(dpi => Cat(dpi.io.wdata_hi, dpi.io.wdata_lo)).getOrElse(0.U(128.W))
+  io.data := Mux(is_store_dram, dram_wdata, memOpt.map(m => Cat(m(index_next), m(index))).getOrElse(0.U(128.W)))
 
   // Dedicated PTW port read
   val is_ptw_dram = io.ptw_raddr >= "h80000000".U
-  io.ptw_rdata := Mux(is_ptw_dram, dpi.io.ptw_rdata, mem(io.ptw_raddr(13, 3)))
+  io.ptw_rdata := Mux(is_ptw_dram, dpiOpt.map(_.io.ptw_rdata).getOrElse(0.U(64.W)), memOpt.map(m => m(io.ptw_raddr(13, 3))).getOrElse(0.U(64.W)))
 
   // Masked Write Implementation (16-bit) - Protected against MMIO address space
   val bitMask = Cat(Seq.tabulate(16)(i => Fill(8, io.wmask(i))).reverse)
@@ -280,40 +275,46 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
                       (io.addr >= "h02000000".U && io.addr < "h02010000".U) || 
                       (io.addr >= "h0C000000".U && io.addr < "h0C400000".U)
   
-  when(io.wen && !is_mmio_write && !is_dram_write) {
-    val fullData = (io.data & ~bitMask) | (io.wdata & bitMask)
-    mem(index)      := fullData(63, 0)
-    mem(index_next) := fullData(127, 64)
+  memOpt.foreach { mem =>
+    when(io.wen && !is_mmio_write && !is_dram_write) {
+      val fullData = (io.data & ~bitMask) | (io.wdata & bitMask)
+      mem(index)      := fullData(63, 0)
+      mem(index_next) := fullData(127, 64)
+    }
   }
 
   // Dedicated AMX Port Read (128-bit)
   val amx_r_idx = io.amx_raddr(13, 3)
   val amx_r_idx_next = Mux(amx_r_idx === 2047.U, 0.U, amx_r_idx + 1.U)
-  io.amx_rdata := Cat(mem(amx_r_idx_next), mem(amx_r_idx))
+  io.amx_rdata := memOpt.map(m => Cat(m(amx_r_idx_next), m(amx_r_idx))).getOrElse(0.U(128.W))
 
   // Dedicated AMX Port Write (128-bit)
-  when(io.amx_wen) {
-    val amx_w_idx = io.amx_waddr(13, 3)
-    val amx_w_idx_next = Mux(amx_w_idx === 2047.U, 0.U, amx_w_idx + 1.U)
-    mem(amx_w_idx)      := io.amx_wdata(63, 0)
-    mem(amx_w_idx_next) := io.amx_wdata(127, 64)
+  memOpt.foreach { mem =>
+    when(io.amx_wen) {
+      val amx_w_idx = io.amx_waddr(13, 3)
+      val amx_w_idx_next = Mux(amx_w_idx === 2047.U, 0.U, amx_w_idx + 1.U)
+      mem(amx_w_idx)      := io.amx_wdata(63, 0)
+      mem(amx_w_idx_next) := io.amx_wdata(127, 64)
+    }
   }
 
   // Dedicated Vector Port Read (128-bit)
   val vec_r_idx = io.vec_raddr(13, 3)
   val vec_r_idx_next = Mux(vec_r_idx === 2047.U, 0.U, vec_r_idx + 1.U)
-  io.vec_rdata := Cat(mem(vec_r_idx_next), mem(vec_r_idx))
+  io.vec_rdata := memOpt.map(m => Cat(m(vec_r_idx_next), m(vec_r_idx))).getOrElse(0.U(128.W))
 
   // Dedicated Vector Port Write (128-bit with byte write mask)
-  when(io.vec_wen) {
-    val vec_w_idx = io.vec_waddr(13, 3)
-    val vec_w_idx_next = Mux(vec_w_idx === 2047.U, 0.U, vec_w_idx + 1.U)
-    val cur_low  = mem(vec_w_idx)
-    val cur_high = mem(vec_w_idx_next)
-    val cur_full = Cat(cur_high, cur_low)
-    val bitMask_vec = Cat(Seq.tabulate(16)(i => Fill(8, io.vec_wmask(i))).reverse)
-    val fullData_vec = (cur_full & ~bitMask_vec) | (io.vec_wdata & bitMask_vec)
-    mem(vec_w_idx)      := fullData_vec(63, 0)
-    mem(vec_w_idx_next) := fullData_vec(127, 64)
+  memOpt.foreach { mem =>
+    when(io.vec_wen) {
+      val vec_w_idx = io.vec_waddr(13, 3)
+      val vec_w_idx_next = Mux(vec_w_idx === 2047.U, 0.U, vec_w_idx + 1.U)
+      val cur_low  = mem(vec_w_idx)
+      val cur_high = mem(vec_w_idx_next)
+      val cur_full = Cat(cur_high, cur_low)
+      val bitMask_vec = Cat(Seq.tabulate(16)(i => Fill(8, io.vec_wmask(i))).reverse)
+      val fullData_vec = (cur_full & ~bitMask_vec) | (io.vec_wdata & bitMask_vec)
+      mem(vec_w_idx)      := fullData_vec(63, 0)
+      mem(vec_w_idx_next) := fullData_vec(127, 64)
+    }
   }
 }
