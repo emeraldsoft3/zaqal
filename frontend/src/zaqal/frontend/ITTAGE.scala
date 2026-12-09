@@ -22,12 +22,14 @@ class ITTagePrediction(implicit val p: Parameters) extends Bundle with HasZaqalP
 
 class ITTageTable(val histLen: Int, val tIdx: Int)(implicit val p: Parameters) extends Module with HasZaqalParameter with ITTageConfig {
   val io = IO(new Bundle {
-    val req_pc  = Input(UInt(xLen.W))
-    val req_phr = Input(UInt(32.W))  // Path History Register (32-bit)
-    val hit     = Output(Bool())
-    val tag     = Output(UInt(ittageTagWidth.W))
-    val target  = Output(UInt(xLen.W))
-    val u       = Output(UInt(ittageUBits.W))
+    val req_pc   = Input(UInt(xLen.W))
+    val req_phr  = Input(UInt(32.W))  // Path History Register (32-bit)
+    val next_pc  = Input(UInt(xLen.W))
+    val next_phr = Input(UInt(32.W))
+    val hit      = Output(Bool())
+    val tag      = Output(UInt(ittageTagWidth.W))
+    val target   = Output(UInt(xLen.W))
+    val u        = Output(UInt(ittageUBits.W))
 
     // Update port
     val update_valid  = Input(Bool())
@@ -61,17 +63,19 @@ class ITTageTable(val histLen: Int, val tIdx: Int)(implicit val p: Parameters) e
 
   val req_idx = (io.req_pc(indexWidth - 1, 0) ^ idx_fh)(indexWidth - 1, 0)
   val req_tag = (io.req_pc(ittageTagWidth - 1, 0) ^ tag_fh)(ittageTagWidth - 1, 0)
+  val next_idx_fh = fold(io.next_phr, histLen, indexWidth)
+  val next_idx = (io.next_pc(indexWidth - 1, 0) ^ next_idx_fh)(indexWidth - 1, 0)
 
-  // Storage arrays
-  val tags    = Mem(ittageTableRows, UInt(ittageTagWidth.W))
-  val targets = Mem(ittageTableRows, UInt(xLen.W))
-  val us      = Mem(ittageTableRows, UInt(ittageUBits.W))
+  // Storage arrays: synchronous 1R1W SRAMs for tags and targets
+  val tags    = SyncReadMem(ittageTableRows, UInt(ittageTagWidth.W), SyncReadMem.WriteFirst)
+  val targets = SyncReadMem(ittageTableRows, UInt(xLen.W), SyncReadMem.WriteFirst)
+  val us      = RegInit(VecInit(Seq.fill(ittageTableRows)(0.U(ittageUBits.W))))
   val valids  = RegInit(VecInit(Seq.fill(ittageTableRows)(false.B)))
 
-  // Read logic
-  val read_tag    = tags.read(req_idx)
-  val read_target = targets.read(req_idx)
-  val read_u      = us.read(req_idx)
+  // Read logic (SyncReadMem driven by next_pc/next_phr aligns with req_pc/req_phr)
+  val read_tag    = tags.read(next_idx)
+  val read_target = targets.read(next_idx)
+  val read_u      = us(req_idx)
   val read_valid  = valids(req_idx)
 
   val u_idx_fh = fold(io.update_phr, histLen, indexWidth)
@@ -83,23 +87,23 @@ class ITTageTable(val histLen: Int, val tIdx: Int)(implicit val p: Parameters) e
   io.tag := read_tag
   io.target := read_target
   io.u := read_u
-  io.update_u := us.read(u_idx)
+  io.update_u := us(u_idx)
   
   when(io.update_valid) {
     when(io.allocate) {
       valids(u_idx) := true.B
-      tags(u_idx) := u_tag
-      targets(u_idx) := io.update_target
+      tags.write(u_idx, u_tag)
+      targets.write(u_idx, io.update_target)
       us(u_idx) := 0.U
     } .otherwise {
       when(io.decrement_u) {
-        val old_u = us.read(u_idx)
+        val old_u = us(u_idx)
         when(old_u > 0.U) {
           us(u_idx) := old_u - 1.U
         }
       }
       when(io.we_target) {
-        targets(u_idx) := io.update_target
+        targets.write(u_idx, io.update_target)
       }
       when(io.we_u) {
         us(u_idx) := io.update_u_val
@@ -110,8 +114,10 @@ class ITTageTable(val histLen: Int, val tIdx: Int)(implicit val p: Parameters) e
 
 class ITTagePredictor(implicit val p: Parameters) extends Module with HasZaqalParameter with ITTageConfig {
   val io = IO(new Bundle {
-    val req_pc  = Input(UInt(xLen.W))
-    val req_phr = Input(UInt(32.W))  // Path History Register
+    val req_pc   = Input(UInt(xLen.W))
+    val req_phr  = Input(UInt(32.W))  // Path History Register
+    val next_pc  = Input(UInt(xLen.W))
+    val next_phr = Input(UInt(32.W))
 
     val pred = Output(new ITTagePrediction)
 
@@ -128,8 +134,10 @@ class ITTagePredictor(implicit val p: Parameters) extends Module with HasZaqalPa
 
   val tables = ittageHistoryLengths.zipWithIndex.map { case (len, i) =>
     val t = Module(new ITTageTable(len, i))
-    t.io.req_pc  := io.req_pc
-    t.io.req_phr := io.req_phr
+    t.io.req_pc   := io.req_pc
+    t.io.req_phr  := io.req_phr
+    t.io.next_pc  := io.next_pc
+    t.io.next_phr := io.next_phr
 
     t.io.update_valid  := false.B
     t.io.update_pc     := io.update_pc

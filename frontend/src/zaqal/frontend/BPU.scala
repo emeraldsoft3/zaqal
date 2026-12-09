@@ -71,11 +71,18 @@ class BPU(implicit val p: Parameters) extends Module with HasZaqalParameter {
   uftb.io.req_pc := s0_pc
   ftb.io.req_pc  := s0_pc
 
-  tage.io.req_pc  := s0_pc
-  tage.io.req_ghr := ghr
+  tage.io.req_pc   := s0_pc
+  tage.io.req_ghr  := ghr
+  val s0_next_pc_w  = Wire(UInt(xLen.W))
+  val s0_next_ghr_w = Wire(UInt(128.W))
+  val s0_next_phr_w = Wire(UInt(32.W))
+  tage.io.next_pc  := s0_next_pc_w
+  tage.io.next_ghr := s0_next_ghr_w
 
-  ittage.io.req_pc  := s0_pc
-  ittage.io.req_phr := phr  // PHR feeds ITTAGE, not GHR
+  ittage.io.req_pc   := s0_pc
+  ittage.io.req_phr  := phr  // PHR feeds ITTAGE, not GHR
+  ittage.io.next_pc  := s0_next_pc_w
+  ittage.io.next_phr := s0_next_phr_w
 
   sc.io.req_pc  := s0_pc
   sc.io.req_ghr := ghr
@@ -95,6 +102,8 @@ class BPU(implicit val p: Parameters) extends Module with HasZaqalParameter {
   val meta = Wire(new PredictionMeta)
   val exact_pc = RegInit("h8000_0000".U(xLen.W))
   
+  s0_next_pc_w := Mux(is_new_redirect, align(io.redirect.target),
+                  Mux(io.out.fire, Mux(meta.taken, align(meta.target), s0_pc + (fetchWidth * 4).U), s0_pc))
   when(is_new_redirect) {
     exact_pc := io.redirect.target
   } .elsewhen(io.out.fire) {
@@ -231,6 +240,8 @@ class BPU(implicit val p: Parameters) extends Module with HasZaqalParameter {
   meta.taken  := final_taken && ftb_valid && current_mask(ftb.io.slot)
   meta.slot   := ftb.io.slot
 
+  s0_next_pc_w := Mux(is_new_redirect, align(io.redirect.target),
+                  Mux(io.out.fire, Mux(meta.taken, align(meta.target), s0_pc + (fetchWidth * 4).U), s0_pc))
   when(is_new_redirect) {
     s0_pc    := align(io.redirect.target)
     val slot_shift = if (hasCExtension) 1 else 2
@@ -259,12 +270,15 @@ class BPU(implicit val p: Parameters) extends Module with HasZaqalParameter {
   val spec_shift_val     = final_taken
   val has_spec_cond_br   = ftb_valid && current_mask(ftb.io.slot) && (ftb.io.br_type === 0.U)
   val do_non_spec_shift = io.bpu_update.valid && bpu_update_is_cfi && !bpu_update_is_jal && !bpu_update_is_jalr && !bpu_update_meta.ghr_spec_shifted && !io.redirect.valid
+  val non_spec_ghr = Cat(ghr(126, 0), bpu_update_taken)
+  s0_next_ghr_w := Mux(io.redirect.valid, restored_ghr,
+                   Mux(do_non_spec_shift, non_spec_ghr,
+                   Mux(io.out.fire && has_spec_cond_br, Cat(ghr(126, 0), spec_shift_val), ghr)))
 
   when(io.redirect.valid) {
     ghr := restored_ghr
     // printf(p"[BPU GHR RESTORE] ghr=${Hexadecimal(restored_ghr)} redirect_pc=${Hexadecimal(io.redirect.pc)} target=${Hexadecimal(io.redirect.target)}\n")
   } .elsewhen(do_non_spec_shift) {
-    val non_spec_ghr = Cat(ghr(126, 0), bpu_update_taken)
     ghr := non_spec_ghr
     // printf(p"[BPU GHR NON-SPEC SHIFT] ghr=${Hexadecimal(non_spec_ghr)} pc=${Hexadecimal(bpu_update_pc)} val=$bpu_update_taken\n")
   } .elsewhen(io.out.fire && has_spec_cond_br) {
@@ -279,6 +293,8 @@ class BPU(implicit val p: Parameters) extends Module with HasZaqalParameter {
   val restored_phr = Mux(io.redirect.is_cfi && io.redirect.is_jalr,
                          Cat(redirect_meta.phr(25, 0), io.redirect.target(7, 2)),
                          redirect_meta.phr)
+  s0_next_phr_w := Mux(io.redirect.valid, restored_phr,
+                   Mux(io.out.fire && is_spec_jalr, Cat(phr(25, 0), final_target(7, 2)), phr))
 
   when(io.redirect.valid) {
     phr := restored_phr

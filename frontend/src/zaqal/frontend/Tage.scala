@@ -23,12 +23,14 @@ class TagePrediction(implicit val p: Parameters) extends Bundle with TageConfig 
 
 class TageTable(val histLen: Int, val tIdx: Int)(implicit val p: Parameters) extends Module with HasZaqalParameter with TageConfig {
   val io = IO(new Bundle {
-    val req_pc = Input(UInt(xLen.W))
-    val req_ghr = Input(UInt(128.W))
-    val hit = Output(Bool())
-    val tag = Output(UInt(tageTagWidth.W))
-    val ctr = Output(UInt(tageCtrBits.W))
-    val u = Output(UInt(tageUBits.W))
+    val req_pc   = Input(UInt(xLen.W))
+    val req_ghr  = Input(UInt(128.W))
+    val next_pc  = Input(UInt(xLen.W))
+    val next_ghr = Input(UInt(128.W))
+    val hit      = Output(Bool())
+    val tag      = Output(UInt(tageTagWidth.W))
+    val ctr      = Output(UInt(tageCtrBits.W))
+    val u        = Output(UInt(tageUBits.W))
     
     // Update port
     val update_valid = Input(Bool())
@@ -61,17 +63,19 @@ class TageTable(val histLen: Int, val tIdx: Int)(implicit val p: Parameters) ext
   
   val req_idx = (io.req_pc(indexWidth - 1, 0) ^ idx_fh)(indexWidth - 1, 0)
   val req_tag = (io.req_pc(tageTagWidth - 1, 0) ^ tag_fh)(tageTagWidth - 1, 0)
+  val next_idx_fh = fold(io.next_ghr, histLen, indexWidth)
+  val next_idx = (io.next_pc(indexWidth - 1, 0) ^ next_idx_fh)(indexWidth - 1, 0)
   
-  // Storage arrays
-  val tags = Mem(tageTableRows, UInt(tageTagWidth.W))
-  val ctrs = Mem(tageTableRows, UInt(tageCtrBits.W))
-  val us = Mem(tageTableRows, UInt(tageUBits.W))
+  // Storage arrays: synchronous 1R1W SRAMs for tags and ctrs
+  val tags = SyncReadMem(tageTableRows, UInt(tageTagWidth.W), SyncReadMem.WriteFirst)
+  val ctrs = SyncReadMem(tageTableRows, UInt(tageCtrBits.W), SyncReadMem.WriteFirst)
+  val us = RegInit(VecInit(Seq.fill(tageTableRows)(0.U(tageUBits.W))))
   val valids = RegInit(VecInit(Seq.fill(tageTableRows)(false.B)))
   
-  // Read logic
-  val read_tag = tags.read(req_idx)
-  val read_ctr = ctrs.read(req_idx)
-  val read_u = us.read(req_idx)
+  // Read logic (SyncReadMem driven by next_pc/next_ghr aligns with req_pc/req_ghr)
+  val read_tag = tags.read(next_idx)
+  val read_ctr = ctrs.read(next_idx)
+  val read_u = us(req_idx)
   val read_valid = valids(req_idx)
   
   val u_idx_fh = fold(io.update_ghr, histLen, indexWidth)
@@ -83,23 +87,23 @@ class TageTable(val histLen: Int, val tIdx: Int)(implicit val p: Parameters) ext
   io.tag := read_tag
   io.ctr := read_ctr
   io.u := read_u
-  io.update_u := us.read(u_idx)
+  io.update_u := us(u_idx)
   
   when(io.update_valid) {
     when(io.allocate) {
       valids(u_idx) := true.B
-      tags(u_idx) := u_tag
-      ctrs(u_idx) := Mux(io.update_dir, 4.U, 3.U) // Weak taken or weak not taken
+      tags.write(u_idx, u_tag)
+      ctrs.write(u_idx, Mux(io.update_dir, 4.U, 3.U)) // Weak taken or weak not taken
       us(u_idx) := 0.U
     } .otherwise {
       when(io.decrement_u) {
-        val old_u = us.read(u_idx)
+        val old_u = us(u_idx)
         when(old_u > 0.U) {
           us(u_idx) := old_u - 1.U
         }
       }
       when(io.we_ctr) {
-        ctrs(u_idx) := io.update_ctr
+        ctrs.write(u_idx, io.update_ctr)
       }
       when(io.we_u) {
         us(u_idx) := io.update_u_val
@@ -110,8 +114,10 @@ class TageTable(val histLen: Int, val tIdx: Int)(implicit val p: Parameters) ext
 
 class TagePredictor(implicit val p: Parameters) extends Module with HasZaqalParameter with TageConfig {
   val io = IO(new Bundle {
-    val req_pc = Input(UInt(xLen.W))
-    val req_ghr = Input(UInt(128.W))
+    val req_pc   = Input(UInt(xLen.W))
+    val req_ghr  = Input(UInt(128.W))
+    val next_pc  = Input(UInt(xLen.W))
+    val next_ghr = Input(UInt(128.W))
     
     val pred = Output(new TagePrediction)
     
@@ -135,8 +141,10 @@ class TagePredictor(implicit val p: Parameters) extends Module with HasZaqalPara
   
   val tables = tageHistoryLengths.zipWithIndex.map { case (len, i) =>
     val t = Module(new TageTable(len, i))
-    t.io.req_pc := io.req_pc
-    t.io.req_ghr := io.req_ghr
+    t.io.req_pc   := io.req_pc
+    t.io.req_ghr  := io.req_ghr
+    t.io.next_pc  := io.next_pc
+    t.io.next_ghr := io.next_ghr
     
     t.io.update_valid := false.B
     t.io.update_pc := io.update_pc
