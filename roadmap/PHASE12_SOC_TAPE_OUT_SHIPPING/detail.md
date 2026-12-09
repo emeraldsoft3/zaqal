@@ -29,10 +29,12 @@ The final milestone: integrating Zaqal into an industry-grade SoC, proving full-
 - **Detailed Plan**: We will load OpenSBI and U-Boot, booting a customized RISC-V Linux kernel (Buildroot/BusyBox) in simulation and on FPGA. We will measure architectural IPC across CoreMark and SPECint benchmarks.
 
 ## Day 13-16: 14nm Physical Design & Tapeout Sign-off (Consolidated from Phase 5 & 7)
-- [x] **Logic Synthesis Audit (Yosys 0.30+48)**: Verified zero-latch/zero-error synthesis on core units (`ALU`, `BRU`, `Decoder`, `CSRFile`, `Multiplier`, `Divider`); identified `UOpCache`/`DataMem`/register arrays for SRAM macro conversion before full-`Core` P&R.
-- [ ] **SRAM Macro Generation**: Integrate compiled physical SRAM macros for multi-ported PRF, ROB, UOpCache, and L1/L2 Cache data/tag arrays.
+- [x] **Logic Synthesis Audit (Yosys 0.30+48)**: Verified zero-latch/zero-error synthesis on core units (`ALU`, `BRU`, `Decoder`, `CSRFile`, `Multiplier`, `Divider`) and full `Core` (`650,427` RTL cells, `29` inferred SRAMs / `32,016` bits); blackboxing the 8 BPU SRAM table types (`26` instances) reduced `BPU` from `216,566` to `117,965` cells (-45.5% cells, -53.7% FFs).
+- [ ] **SRAM Macro Generation**: Integrate compiled physical SRAM macros (`sky130_sram_macros` / OpenRAM) for `Tage`/`ITTAGE`/`BPUComposer`, multi-ported PRF, ROB, and L1/L2 Cache data/tag arrays.
 - [ ] **Floorplanning & Power Grid (PDN)**: Define core die dimensions, power stripes, and IO pad ring.
-- [x] **Unit-Level OpenLane RTL-to-GDSII Validation (Sky130A `CSRFile`)**: Ran full 42-step flow (`14,335` std cells, `3.24 mm²` die, `0` Magic DRC errors, `0` Netgen LVS errors across `19,631` nets, `0` hold violations, `17.07 ns` / ~58.5 MHz max arrival at typical Sky130 corner); full-`Core` P&R pending SRAM macro conversion.
+- [x] **Unit-Level OpenLane RTL-to-GDSII Validation (Sky130A `CSRFile` & `FPU`)**: Ran full 40–42 step OpenLane flows:
+  - `CSRFile`: `14,335` std cells, `3.24 mm²` die, `0` Magic DRC, `0` Netgen LVS (`19,631` nets), `0` hold violations, `17.07 ns` max arrival.
+  - `FPU`: `26,167` std cells, `1.00 mm²` die, `0` Magic DRC, `0` Netgen LVS (`26,795` nets), `0` hold violations, `-53.49 ns` setup WNS at `20 ns` target.
 - [ ] **Sign-off Static Timing Analysis (STA)**: Extract routed wire RC parasitics, calculate Worst Negative Slack (WNS), and verify $F_{max} \ge 1.0\text{--}1.5\text{ GHz}$ on target 14nm node.
 - [ ] **Full-Chip DRC & LVS Sign-off**: Verify 100% clean Design Rule Checks (DRC) and Layout Versus Schematic (LVS) ready for foundry tapeout.
 
