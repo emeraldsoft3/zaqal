@@ -64,7 +64,7 @@ class AXI4UART16550(val config: AXI4Config) extends Module {
         // Write to Transmitter Holding Register (THR)
         tx_pulse := true.B
         tx_byte  := w_data_byte
-        printf("[UART CONSOLE]: %c (ASCII 0x%x)\n", w_data_byte, w_data_byte)
+        // printf("[UART CONSOLE]: %c (ASCII 0x%x)\n", w_data_byte, w_data_byte)
       }
       is(1.U) { r_ier := w_data_byte }
       is(3.U) { r_lcr := w_data_byte }

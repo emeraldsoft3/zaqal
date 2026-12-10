@@ -3,7 +3,9 @@
 #include <iomanip>
 #include <unistd.h>
 
+#ifdef ENABLE_DEBUG_DIFF
 #define DEBUG_DIFF 1
+#endif
 
 RefProxy g_ref;
 uint64_t g_commit_count = 0;

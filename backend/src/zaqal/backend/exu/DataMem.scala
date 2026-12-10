@@ -196,7 +196,7 @@ class DataMem(implicit val p: Parameters) extends Module with HasZaqalParameter 
   when(is_uart_write) {
     switch(uart_w_offset) {
       is(0.U) {
-        printf("[UART CONSOLE]: %c (ASCII 0x%x)\n", uart_w_byte, uart_w_byte)
+        // printf("[UART CONSOLE]: %c (ASCII 0x%x)\n", uart_w_byte, uart_w_byte)
       }
       is(1.U) { r_uart_ier := uart_w_byte }
       is(3.U) { r_uart_lcr := uart_w_byte }
