@@ -842,6 +842,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   csr.io.csr_wen   := has_csr && !is_async_interrupt && !csr_flush_stage1 && !csr_flush_stage2
   csr.io.set_flags := false.B
   csr.io.flags_to_set := 0.U
+  csr.io.instret_inc  := PopCount(io.robCommits.commitValid)
 
   csr.io.trap_in.valid := trap_valid && !csr_flush_stage1 && !csr_flush_stage2
   csr.io.trap_in.epc   := Mux(async_irq_fire, int_pc(0),

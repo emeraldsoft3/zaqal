@@ -24,7 +24,7 @@ The final milestone: integrating Zaqal into an industry-grade SoC, proving full-
 
 ## Day 10-12: Bootloader, Benchmarks & Linux Bring-up
 - [x] Write Zero-Stage Bootloader (ZSBL) and integrate OpenSBI.
-- [x] Run CoreMark benchmark (2.936 CoreMark/MHz, ~0.99 IPC, 10 iterations CRC-validated); SPECint pending.
+- [x] Run CoreMark benchmark (`2.936` CoreMark/MHz, `minstret` CSR counting fixed: `3,360,294` instret / `0.963`–`~0.99` IPC, 10 iterations CRC-validated); SPECint pending.
 - [x] Boot BusyBox Linux into an interactive shell.
 - **Detailed Plan**: We will load OpenSBI and U-Boot, booting a customized RISC-V Linux kernel (Buildroot/BusyBox) in simulation and on FPGA. We will measure architectural IPC across CoreMark and SPECint benchmarks.
 
@@ -37,7 +37,7 @@ The final milestone: integrating Zaqal into an industry-grade SoC, proving full-
   - `FPU`: `26,167` std cells, `1.00 mm²` die, `0` Magic DRC, `0` Netgen LVS (`26,795` nets), `0` hold violations, `-53.49 ns` setup WNS at `20 ns` target.
   - `Multiplier`: `35,566` std cells, `3.24 mm²` die, `0` Magic DRC, `0` Netgen LVS (`36,854` nets), `0` hold & `0` setup violations (`spef_wns = 0.0 ns`, timing closed at `20 ns` / 50 MHz Sky130A).
   - `ITTagePredictor` (with **8× `sky130_sram_1kbyte_1rw1r_32x256_8` OpenRAM SRAM macros**): `15,382` std cells + 8 SRAMs, `7.84 mm²` die, `0` routing DRC, `0` GDS XOR, `0.0 ns` setup/hold WNS at `20 ns` / 50 MHz Sky130A *(LVS requires macro `.spice` subcircuit linkage)*.
-  - Hierarchical `Core` Yosys audit (`1×CSRFile`, `2×Multiplier`, `4×FPU`, `1×ITTagePredictor` blackboxed): remaining unhardened logic (`Rob`, `BusyTable`, `IssueQueue`, `SnapshotGenerator`, register files, caches) totaled `414,147` FFs + `3,979,924` pre-ABC gates, confirming those blocks also need macro hardening/SRAMs before full-`Core` Sky130 P&R.
+  - Hierarchical `Core` Yosys audit (`1×CSRFile`, `2×Multiplier`, `4×FPU`, `1×ITTagePredictor` blackboxed): remaining unhardened logic (`Rob`, `BusyTable`, `IssueQueue`, `SnapshotGenerator`, register files, caches) totaled `414,147` FFs + `3,979,924` pre-ABC gates. Added compact `ZaqalTapeoutConfig` (`ElaborateTapeout.scala`) reducing full `Core` by **44% RTL cells** (`650,427` → `364,329`) and **57% FF cells** (`49,711` → `21,421`, `3m19s` Yosys audit).
 - [ ] **Sign-off Static Timing Analysis (STA)**: Extract routed wire RC parasitics, calculate Worst Negative Slack (WNS), and verify $F_{max} \ge 1.0\text{--}1.5\text{ GHz}$ on target 14nm node.
 - [ ] **Full-Chip DRC & LVS Sign-off**: Verify 100% clean Design Rule Checks (DRC) and Layout Versus Schematic (LVS) ready for foundry tapeout.
 

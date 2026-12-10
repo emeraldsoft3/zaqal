@@ -115,6 +115,9 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     val set_flags    = Input(Bool())
     val flags_to_set = Input(UInt(5.W))
 
+    // Retired Instruction Counter Increment
+    val instret_inc  = Input(UInt(4.W))
+
     // Architectural Status Outputs (for MMU, Trap & Pipeline Control)
     val priv_mode    = Output(UInt(2.W))
     val satp_mode    = Output(UInt(4.W))
@@ -282,6 +285,7 @@ class CSRFile(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val r_scounteren    = RegInit(0.U(32.W))
 
   r_mcycle := r_mcycle + 1.U
+  r_minstret := r_minstret + io.instret_inc
 
   // Accumulate FPU flags from execution units
   when(io.set_flags) {
