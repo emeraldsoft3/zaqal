@@ -10,6 +10,837 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__20(VZaqalSoCTop___0
     VZaqalSoCTop__Syms* const __restrict vlSymsp VL_ATTR_UNUSED = vlSelf->vlSymsp;
     auto& vlSelfRef = std::ref(*vlSelf).get();
     // Body
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_88_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x58U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_89_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x59U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_90_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x5aU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_91_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x5bU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_92_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x5cU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_93_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x5dU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_94_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x5eU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_95_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x5fU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_96_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x60U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_97_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x61U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_98_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x62U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_99_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x63U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_100_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x64U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_101_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x65U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_102_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x66U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_103_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x67U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_104_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x68U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_105_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x69U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_106_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x6aU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_107_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x6bU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_108_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x6cU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_109_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x6dU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_110_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x6eU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_111_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x6fU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_112_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x70U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_113_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x71U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_114_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x72U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_115_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x73U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_116_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x74U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_117_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x75U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_118_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x76U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_119_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x77U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_120_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x78U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_121_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x79U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_122_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x7aU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_123_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x7bU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_124_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x7cU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_125_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x7dU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_126_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x7eU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_127_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x7fU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_128_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x80U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_129_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x81U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_130_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x82U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_131_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x83U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_132_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x84U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_133_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x85U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_134_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x86U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_135_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x87U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_136_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x88U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_137_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x89U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_138_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x8aU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_139_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x8bU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_140_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x8cU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_141_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x8dU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_142_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x8eU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_143_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x8fU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_144_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x90U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_145_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x91U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_146_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x92U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_147_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x93U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_148_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x94U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_149_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x95U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_150_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x96U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_151_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x97U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_152_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x98U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_153_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x99U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_154_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x9aU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_155_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x9bU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_156_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x9cU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_157_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x9dU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_158_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x9eU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_159_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x9fU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_160_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa0U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_161_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa1U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_162_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa2U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_163_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa3U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_164_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa4U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_165_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa5U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_166_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa6U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_167_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa7U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_168_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa8U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_169_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xa9U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_170_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xaaU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_171_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xabU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_172_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xacU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_173_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xadU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_174_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xaeU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_175_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xafU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_176_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb0U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_177_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb1U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_178_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb2U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_179_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb3U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_180_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb4U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_181_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb5U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_182_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb6U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_183_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb7U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_184_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb8U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_185_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xb9U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_186_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xbaU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_187_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xbbU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_188_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xbcU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_189_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xbdU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_190_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xbeU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_191_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xbfU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_192_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc0U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_193_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc1U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_194_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc2U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_195_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc3U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_196_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc4U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_197_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc5U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_198_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc6U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_199_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc7U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_200_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc8U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_201_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xc9U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_202_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xcaU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_203_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xcbU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_204_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xccU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_205_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xcdU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_206_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xceU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_207_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xcfU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_208_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd0U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_209_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd1U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_210_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd2U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_211_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd3U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_212_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd4U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_213_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd5U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_214_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd6U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_215_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd7U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_216_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd8U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_217_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xd9U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_218_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xdaU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_219_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xdbU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_220_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xdcU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_221_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xddU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_222_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xdeU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_223_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xdfU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_224_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe0U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_225_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe1U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_226_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe2U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_227_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe3U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_228_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe4U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_229_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe5U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_230_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe6U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_231_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe7U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_232_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe8U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_233_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xe9U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_234_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xeaU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_235_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xebU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_236_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xecU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_237_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xedU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_238_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xeeU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_239_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xefU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_240_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf0U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_241_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf1U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_242_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf2U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_243_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf3U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_244_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf4U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_245_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf5U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_246_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf6U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_247_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf7U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_248_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf8U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_249_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xf9U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_250_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xfaU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_251_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xfbU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_252_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xfcU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_253_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xfdU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_254_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xfeU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT___io_snapshots_255_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__intRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xffU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_0_T_1 
+        = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0U] & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_1_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [1U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_2_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [2U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_3_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [3U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_4_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [4U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_5_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [5U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_6_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [6U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_7_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [7U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_8_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [8U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_9_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [9U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_10_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xaU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_11_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xbU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_12_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xcU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_13_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xdU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_14_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xeU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_15_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0xfU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_16_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x10U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_17_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x11U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_18_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x12U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_19_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x13U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_20_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x14U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_21_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x15U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_22_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x16U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_23_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x17U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_24_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x18U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_25_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x19U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_26_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x1aU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_27_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x1bU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_28_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x1cU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_29_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x1dU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_30_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x1eU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_31_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x1fU]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_32_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x20U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_33_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x21U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_34_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x22U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_35_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x23U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_36_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x24U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_37_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x25U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_38_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x26U]);
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_39_T_1 
+        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
+           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
+           [0x27U]);
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT___io_snapshots_40_T_1 
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT____Vcellinp__fpFreeList__io_snptEnq) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rat__DOT__fpRat__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0fc5d0b2_0_0
@@ -3347,390 +4178,390 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__20(VZaqalSoCTop___0
                            | (IData)(((0x30000U == 
                                        (0x30000U & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT___icache_io_insts_5)) 
                                       & (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__frontend__DOT__ifu__DOT__raw_mask_11))))));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1046 
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1047 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_917));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1049 
+           [0U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_918));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1050 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [1U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_918));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1052 
+           [1U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_919));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1053 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [2U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_919));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1055 
+           [2U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_920));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1056 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [3U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_920));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1058 
+           [3U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_921));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1059 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [4U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_921));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1061 
+           [4U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_922));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1062 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [5U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_922));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1064 
+           [5U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_923));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1065 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [6U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_923));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1067 
+           [6U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_924));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1068 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [7U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_924));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1070 
+           [7U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_925));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1071 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [8U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_925));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1073 
+           [8U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_926));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1074 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [9U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_926));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1076 
+           [9U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_927));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1077 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0xaU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_927));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1079 
+           [0xaU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_928));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1080 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0xbU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_928));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1082 
+           [0xbU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_929));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1083 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0xcU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_929));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1085 
+           [0xcU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_930));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1086 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0xdU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_930));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1088 
+           [0xdU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_931));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1089 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0xeU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_931));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1091 
+           [0xeU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_932));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1092 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0xfU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_932));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1094 
+           [0xfU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_933));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1095 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x10U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_933));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1097 
+           [0x10U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_934));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1098 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x11U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_934));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1100 
+           [0x11U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_935));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1101 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x12U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_935));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1103 
+           [0x12U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_936));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1104 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x13U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_936));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1106 
+           [0x13U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_937));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1107 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x14U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_937));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1109 
+           [0x14U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_938));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1110 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x15U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_938));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1112 
+           [0x15U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_939));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1113 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x16U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_939));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1115 
+           [0x16U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_940));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1116 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x17U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_940));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1118 
+           [0x17U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_941));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1119 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x18U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_941));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1121 
+           [0x18U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_942));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1122 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x19U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_942));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1124 
+           [0x19U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_943));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1125 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x1aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_943));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1127 
+           [0x1aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_944));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1128 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x1bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_944));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1130 
+           [0x1bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_945));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1131 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x1cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_945));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1133 
+           [0x1cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_946));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1134 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x1dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_946));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1136 
+           [0x1dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_947));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1137 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x1eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_947));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1139 
+           [0x1eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_948));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1140 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x1fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_948));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1142 
+           [0x1fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_949));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1143 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x20U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_949));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1145 
+           [0x20U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_950));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1146 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x21U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_950));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1148 
+           [0x21U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_951));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1149 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x22U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_951));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1151 
+           [0x22U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_952));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1152 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x23U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_952));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1154 
+           [0x23U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_953));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1155 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x24U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_953));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1157 
+           [0x24U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_954));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1158 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x25U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_954));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1160 
+           [0x25U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_955));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1161 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x26U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_955));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1163 
+           [0x26U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_956));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1164 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x27U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_956));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1166 
+           [0x27U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_957));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1167 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x28U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_957));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1169 
+           [0x28U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_958));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1170 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x29U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_958));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1172 
+           [0x29U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_959));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1173 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x2aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_959));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1175 
+           [0x2aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_960));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1176 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x2bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_960));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1178 
+           [0x2bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_961));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1179 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x2cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_961));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1181 
+           [0x2cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_962));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1182 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x2dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_962));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1184 
+           [0x2dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_963));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1185 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x2eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_963));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1187 
+           [0x2eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_964));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1188 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x2fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_964));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1190 
+           [0x2fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_965));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1191 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x30U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_965));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1193 
+           [0x30U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_966));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1194 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x31U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_966));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1196 
+           [0x31U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_967));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1197 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x32U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_967));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1199 
+           [0x32U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_968));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1200 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x33U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_968));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1202 
+           [0x33U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_969));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1203 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x34U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_969));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1205 
+           [0x34U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_970));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1206 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x35U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_970));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1208 
+           [0x35U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_971));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1209 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x36U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_971));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1211 
+           [0x36U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_972));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1212 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x37U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_972));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1214 
+           [0x37U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_973));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1215 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x38U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_973));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1217 
+           [0x38U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_974));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1218 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x39U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_974));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1220 
+           [0x39U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_975));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1221 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x3aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_975));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1223 
+           [0x3aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_976));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1224 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x3bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_976));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1226 
+           [0x3bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_977));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1227 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x3cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_977));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1229 
+           [0x3cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_978));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1230 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x3dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_978));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1232 
+           [0x3dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_979));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1233 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x3eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_979));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1235 
+           [0x3eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_980));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1236 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x3fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_980));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1238 
+           [0x3fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_981));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1239 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x40U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_981));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1241 
+           [0x40U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_982));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1242 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x41U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_982));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1244 
+           [0x41U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_983));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1245 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x42U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_983));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1247 
+           [0x42U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_984));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1248 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x43U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_984));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1250 
+           [0x43U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_985));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1251 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x44U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_985));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1253 
+           [0x44U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_986));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1254 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x45U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_986));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1256 
+           [0x45U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_987));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1257 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x46U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_987));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1259 
+           [0x46U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_988));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1260 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x47U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_988));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1262 
+           [0x47U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_989));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1263 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x48U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_989));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1265 
+           [0x48U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_990));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1266 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x49U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_990));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1268 
+           [0x49U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_991));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1269 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x4aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_991));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1271 
+           [0x4aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_992));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1272 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x4bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_992));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1274 
+           [0x4bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_993));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1275 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x4cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_993));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1277 
+           [0x4cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_994));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1278 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x4dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_994));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1280 
+           [0x4dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_995));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1281 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x4eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_995));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1283 
+           [0x4eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_996));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1284 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x4fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_996));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1286 
+           [0x4fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_997));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1287 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x50U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_997));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1289 
+           [0x50U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_998));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1290 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x51U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_998));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1292 
+           [0x51U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_999));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1293 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x52U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_999));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1295 
+           [0x52U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1000));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1296 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x53U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1000));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1298 
+           [0x53U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1001));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1299 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x54U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1001));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1301 
+           [0x54U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1002));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1302 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x55U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1002));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1304 
+           [0x55U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1003));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1305 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x56U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1003));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1307 
+           [0x56U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1004));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1308 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x57U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1004));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1310 
+           [0x57U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1005));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1311 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x58U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1005));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1313 
+           [0x58U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1006));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1314 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x59U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1006));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1316 
+           [0x59U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1007));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1317 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x5aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1007));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1319 
+           [0x5aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1008));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1320 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x5bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1008));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1322 
+           [0x5bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1009));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1323 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x5cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1009));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1325 
+           [0x5cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1010));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1326 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x5dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1010));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1328 
+           [0x5dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1011));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1329 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x5eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1011));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1331 
+           [0x5eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1012));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1332 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x5fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1012));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1334 
+           [0x5fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1013));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1335 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x60U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1013));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1337 
+           [0x60U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1014));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1338 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x61U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1014));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1340 
+           [0x61U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1015));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1341 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x62U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1015));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1343 
+           [0x62U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1016));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1344 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x63U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1016));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1346 
+           [0x63U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1017));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1347 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x64U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1017));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1349 
+           [0x64U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1018));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1350 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x65U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1018));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1352 
+           [0x65U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1019));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1353 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x66U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1019));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1355 
+           [0x66U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1020));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1356 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x67U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1020));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1358 
+           [0x67U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1021));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1359 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x68U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1021));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1361 
+           [0x68U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1022));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1362 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x69U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1022));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1364 
+           [0x69U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1023));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1365 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x6aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1023));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1367 
+           [0x6aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1024));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1368 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x6bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1024));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1370 
+           [0x6bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1025));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1371 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x6cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1025));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1373 
+           [0x6cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1026));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1374 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x6dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1026));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1376 
+           [0x6dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1027));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1377 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x6eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1027));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1379 
+           [0x6eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1028));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1380 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x6fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1028));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1382 
+           [0x6fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1029));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1383 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x70U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1029));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1385 
+           [0x70U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1030));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1386 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x71U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1030));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1388 
+           [0x71U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1031));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1389 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x72U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1031));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1391 
+           [0x72U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1032));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1392 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x73U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1032));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1394 
+           [0x73U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1033));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1395 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x74U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1033));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1397 
+           [0x74U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1034));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1398 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x75U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1034));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1400 
+           [0x75U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1035));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1401 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x76U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1035));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1403 
+           [0x76U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1036));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1404 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x77U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1036));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1406 
+           [0x77U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1037));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1407 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x78U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1037));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1409 
+           [0x78U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1038));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1410 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x79U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1038));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1412 
+           [0x79U] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1039));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1413 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x7aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1039));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1415 
+           [0x7aU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1040));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1416 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x7bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1040));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1418 
+           [0x7bU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1041));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1419 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x7cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1041));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1421 
+           [0x7cU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1042));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1422 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x7dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1042));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1424 
+           [0x7dU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1043));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1425 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x7eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1043));
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1426 
+           [0x7eU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1044));
+    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1427 
         = (vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT____VdfgBinToOneHot_Tab_h9d2b670c_0_4
-           [0x7fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1044));
+           [0x7fU] | (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___GEN_1045));
     vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_allocPtrs_5 
         = (0x7fU & ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT___rob_io_allocPtrs_4) 
                     + (IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__rob__DOT___io_allocPtrs_5_T_1)));
@@ -9644,836 +10475,4 @@ VL_ATTR_COLD void VZaqalSoCTop___024root___stl_sequent__TOP__20(VZaqalSoCTop___0
         = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
            & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
            [0xcU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_788 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xdU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_789 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xeU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_790 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xfU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_791 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x10U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_792 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x11U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_793 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x12U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_794 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x13U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_795 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x14U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_796 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x15U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_797 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x16U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_798 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x17U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_799 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x18U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_800 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x19U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_801 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x1aU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_802 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x1bU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_803 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x1cU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_804 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x1dU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_805 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x1eU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_806 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x1fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_807 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x20U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_808 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x21U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_809 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x22U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_810 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x23U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_811 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x24U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_812 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x25U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_813 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x26U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_814 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x27U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_815 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x28U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_816 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x29U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_817 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x2aU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_818 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x2bU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_819 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x2cU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_820 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x2dU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_821 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x2eU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_822 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x2fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_823 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x30U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_824 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x31U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_825 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x32U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_826 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x33U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_827 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x34U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_828 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x35U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_829 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x36U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_830 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x37U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_831 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x38U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_832 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x39U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_833 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x3aU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_834 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x3bU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_835 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x3cU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_836 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x3dU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_837 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x3eU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_838 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x3fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_839 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x40U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_840 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x41U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_841 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x42U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_842 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x43U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_843 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x44U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_844 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x45U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_845 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x46U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_846 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x47U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_847 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x48U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_848 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x49U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_849 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x4aU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_850 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x4bU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_851 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x4cU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_852 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x4dU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_853 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x4eU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_854 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x4fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_855 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x50U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_856 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x51U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_857 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x52U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_858 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x53U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_859 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x54U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_860 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x55U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_861 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x56U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_862 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x57U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_863 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x58U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_864 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x59U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_865 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x5aU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_866 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x5bU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_867 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x5cU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_868 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x5dU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_869 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x5eU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_870 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x5fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_871 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x60U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_872 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x61U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_873 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x62U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_874 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x63U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_875 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x64U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_876 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x65U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_877 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x66U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_878 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x67U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_879 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x68U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_880 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x69U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_881 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x6aU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_882 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x6bU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_883 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x6cU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_884 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x6dU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_885 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x6eU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_886 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x6fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_887 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x70U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_888 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x71U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_889 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x72U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_890 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x73U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_891 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x74U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_892 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x75U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_893 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x76U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_894 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x77U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_895 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x78U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_896 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x79U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_897 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x7aU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_898 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x7bU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_899 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x7cU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_900 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x7dU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_901 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x7eU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_902 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x7fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_903 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x80U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_904 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x81U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_905 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x82U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_906 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x83U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_907 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x84U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_908 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x85U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_909 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x86U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_910 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x87U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_911 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x88U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_912 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x89U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_913 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x8aU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_914 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x8bU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_915 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x8cU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_916 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x8dU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_917 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x8eU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_918 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x8fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_919 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x90U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_920 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x91U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_921 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x92U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_922 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x93U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_923 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x94U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_924 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x95U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_925 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x96U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_926 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x97U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_927 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x98U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_928 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x99U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_929 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x9aU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_930 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x9bU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_931 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x9cU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_932 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x9dU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_933 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x9eU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_934 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0x9fU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_935 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa0U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_936 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa1U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_937 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa2U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_938 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa3U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_939 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa4U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_940 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa5U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_941 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa6U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_942 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa7U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_943 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa8U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_944 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xa9U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_945 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xaaU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_946 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xabU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_947 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xacU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_948 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xadU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_949 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xaeU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_950 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xafU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_951 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb0U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_952 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb1U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_953 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb2U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_954 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb3U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_955 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb4U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_956 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb5U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_957 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb6U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_958 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb7U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_959 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb8U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_960 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xb9U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_961 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xbaU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_962 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xbbU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_963 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xbcU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_964 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xbdU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_965 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xbeU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_966 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xbfU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_967 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc0U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_968 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc1U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_969 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc2U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_970 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc3U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_971 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc4U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_972 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc5U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_973 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc6U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_974 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc7U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_975 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc8U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_976 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xc9U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_977 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xcaU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_978 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xcbU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_979 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xccU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_980 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xcdU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_981 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xceU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_982 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xcfU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_983 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd0U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_984 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd1U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_985 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd2U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_986 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd3U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_987 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd4U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_988 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd5U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_989 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd6U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_990 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd7U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_991 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd8U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_992 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xd9U]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_993 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xdaU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_994 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xdbU]);
-    vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_995 
-        = ((IData)(vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT___GEN_774) 
-           & vlSelfRef.ZaqalSoCTop__DOT__core__DOT__backend__DOT__fpFreeList__DOT__snapshots__DOT____VdfgBinToOneHot_Tab_h0292aa51_0_3
-           [0xdcU]);
 }

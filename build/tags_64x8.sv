@@ -67,7 +67,7 @@
 `endif // not def PRINTF_COND_
 
 // VCS coverage exclude_file
-module tags_64x8(	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
+module tags_64x8(	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
   input  [5:0] R0_addr,
   input        R0_en,
                R0_clk,
@@ -78,23 +78,37 @@ module tags_64x8(	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
   input  [7:0] W0_data
 );
 
-  reg [7:0] Memory[0:63];	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-  always @(posedge W0_clk) begin	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-    if (W0_en & 1'h1)	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-      Memory[W0_addr] <= W0_data;	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
+  reg [7:0] Memory[0:63];	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+  reg       _R0_en_d0;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+  reg [5:0] _R0_addr_d0;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+  always @(posedge R0_clk) begin	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+    _R0_en_d0 <= R0_en;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+    _R0_addr_d0 <= R0_addr;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_MEM_	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-    reg [31:0] _RANDOM_MEM;	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-    initial begin	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-      `INIT_RANDOM_PROLOG_	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-      `ifdef RANDOMIZE_MEM_INIT	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
+  always @(posedge W0_clk) begin	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+    if (W0_en & 1'h1)	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+      Memory[W0_addr] <= W0_data;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+  end // always @(posedge)
+  `ifdef ENABLE_INITIAL_MEM_	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+    `ifdef RANDOMIZE_REG_INIT	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+      reg [31:0] _RANDOM;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+    `endif // RANDOMIZE_REG_INIT
+    reg [31:0] _RANDOM_MEM;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+    initial begin	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+      `INIT_RANDOM_PROLOG_	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+      `ifdef RANDOMIZE_MEM_INIT	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
         for (logic [6:0] i = 7'h0; i < 7'h40; i += 7'h1) begin
-          _RANDOM_MEM = `RANDOM;	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-          Memory[i[5:0]] = _RANDOM_MEM[7:0];	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-        end	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
+          _RANDOM_MEM = `RANDOM;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+          Memory[i[5:0]] = _RANDOM_MEM[7:0];	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+        end	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
       `endif // RANDOMIZE_MEM_INIT
+      `ifdef RANDOMIZE_REG_INIT	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+        _RANDOM = {`RANDOM};	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+        _R0_en_d0 = _RANDOM[0];	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+        _R0_addr_d0 = _RANDOM[6:1];	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+      `endif // RANDOMIZE_REG_INIT
     end // initial
   `endif // ENABLE_INITIAL_MEM_
-  assign R0_data = R0_en ? Memory[R0_addr] : 8'bx;	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
+  assign R0_data = _R0_en_d0 ? Memory[_R0_addr_d0] : 8'bx;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
 endmodule
 

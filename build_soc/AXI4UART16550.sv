@@ -102,27 +102,19 @@ module AXI4UART16550(	// common/src/zaqal/common/AXI4UART16550.scala:19:7
   wire [63:0]     _w_data_byte_T_1 = 64'h0 >> {58'h0, w_addr[2:0], 3'h0};	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :20:14, :44:24, :55:26, :56:40
   wire            _GEN = io_in_w_ready_0 & io_in_w_valid;	// common/src/zaqal/common/AXI4UART16550.scala:47:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
   wire            _GEN_0 = w_addr[2:0] == 3'h0;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :44:24, :55:26, :62:24
-  wire            _GEN_1 = _GEN & _GEN_0;	// common/src/zaqal/common/AXI4UART16550.scala:62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
-  `ifndef SYNTHESIS	// common/src/zaqal/common/AXI4UART16550.scala:67:15
-    always @(posedge clock) begin	// common/src/zaqal/common/AXI4UART16550.scala:67:15
-      if ((`PRINTF_COND_) & _GEN_1 & ~reset)	// common/src/zaqal/common/AXI4UART16550.scala:62:24, :67:15
-        $fwrite(32'h80000002, "[UART CONSOLE]: %c (ASCII 0x%x)\n", _w_data_byte_T_1[7:0],
-                _w_data_byte_T_1[7:0]);	// common/src/zaqal/common/AXI4UART16550.scala:56:{40,61}, :67:15
-    end // always @(posedge)
-  `endif // not def SYNTHESIS
   wire            io_in_b_valid_0 = w_state == 2'h2;	// common/src/zaqal/common/AXI4UART16550.scala:42:24, :74:13, :81:33
   reg             r_state;	// common/src/zaqal/common/AXI4UART16550.scala:93:24
   reg  [5:0]      r_id;	// common/src/zaqal/common/AXI4UART16550.scala:94:24
   reg  [63:0]     r_addr;	// common/src/zaqal/common/AXI4UART16550.scala:95:24
-  wire [7:0][7:0] _GEN_2 =
+  wire [7:0][7:0] _GEN_1 =
     {{r_scr}, {8'h0}, {8'h60}, {r_mcr}, {r_lcr}, {8'h1}, {r_ier}, {8'h0}};	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :31:22, :32:22, :33:22, :36:18, :106:45
   wire [126:0]    r_data_shifted =
-    {119'h0, _GEN_2[r_addr[2:0]]} << {121'h0, r_addr[2:0], 3'h0};	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :95:24, :105:24, :106:45, :117:55
-  wire            _GEN_3 = io_in_aw_ready_0 & io_in_aw_valid;	// common/src/zaqal/common/AXI4UART16550.scala:46:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
-  wire            _GEN_4 = w_addr[2:0] == 3'h1;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :44:24, :55:26, :62:24
-  wire            _GEN_5 = w_addr[2:0] == 3'h3;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :44:24, :55:26, :62:24
-  wire            _GEN_6 = w_addr[2:0] == 3'h4;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :44:24, :55:26, :62:24
-  wire            _GEN_7 = ~r_state & io_in_ar_valid;	// common/src/zaqal/common/AXI4UART16550.scala:93:24, :97:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
+    {119'h0, _GEN_1[r_addr[2:0]]} << {121'h0, r_addr[2:0], 3'h0};	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :95:24, :105:24, :106:45, :117:55
+  wire            _GEN_2 = io_in_aw_ready_0 & io_in_aw_valid;	// common/src/zaqal/common/AXI4UART16550.scala:46:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
+  wire            _GEN_3 = w_addr[2:0] == 3'h1;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :44:24, :55:26, :62:24
+  wire            _GEN_4 = w_addr[2:0] == 3'h3;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :44:24, :55:26, :62:24
+  wire            _GEN_5 = w_addr[2:0] == 3'h4;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :44:24, :55:26, :62:24
+  wire            _GEN_6 = ~r_state & io_in_ar_valid;	// common/src/zaqal/common/AXI4UART16550.scala:93:24, :97:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
   always @(posedge clock) begin	// common/src/zaqal/common/AXI4UART16550.scala:19:7
     if (reset) begin	// common/src/zaqal/common/AXI4UART16550.scala:19:7
       r_ier <= 8'h0;	// common/src/zaqal/common/AXI4UART16550.scala:30:22
@@ -137,19 +129,19 @@ module AXI4UART16550(	// common/src/zaqal/common/AXI4UART16550.scala:19:7
       r_addr <= 64'h0;	// common/src/zaqal/common/AXI4UART16550.scala:20:14, :95:24
     end
     else begin	// common/src/zaqal/common/AXI4UART16550.scala:19:7
-      if (~_GEN | _GEN_0 | ~_GEN_4) begin	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :61:22, :62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      if (~_GEN | _GEN_0 | ~_GEN_3) begin	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :61:22, :62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
       end
       else	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :61:22, :62:24
         r_ier <= _w_data_byte_T_1[7:0];	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :56:{40,61}
-      if (~_GEN | _GEN_0 | _GEN_4 | ~_GEN_5) begin	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :31:22, :61:22, :62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      if (~_GEN | _GEN_0 | _GEN_3 | ~_GEN_4) begin	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :31:22, :61:22, :62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
       end
       else	// common/src/zaqal/common/AXI4UART16550.scala:31:22, :61:22, :62:24
         r_lcr <= _w_data_byte_T_1[7:0];	// common/src/zaqal/common/AXI4UART16550.scala:31:22, :56:{40,61}
-      if (~_GEN | _GEN_0 | _GEN_4 | _GEN_5 | ~_GEN_6) begin	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :32:22, :61:22, :62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      if (~_GEN | _GEN_0 | _GEN_3 | _GEN_4 | ~_GEN_5) begin	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :32:22, :61:22, :62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
       end
       else	// common/src/zaqal/common/AXI4UART16550.scala:32:22, :61:22, :62:24
         r_mcr <= _w_data_byte_T_1[7:0];	// common/src/zaqal/common/AXI4UART16550.scala:32:22, :56:{40,61}
-      if (~_GEN | _GEN_0 | _GEN_4 | _GEN_5 | _GEN_6 | w_addr[2:0] != 3'h7) begin	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :33:22, :44:24, :55:26, :61:22, :62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      if (~_GEN | _GEN_0 | _GEN_3 | _GEN_4 | _GEN_5 | w_addr[2:0] != 3'h7) begin	// common/src/zaqal/common/AXI4UART16550.scala:30:22, :33:22, :44:24, :55:26, :61:22, :62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
       end
       else	// common/src/zaqal/common/AXI4UART16550.scala:33:22, :61:22, :62:24
         r_scr <= _w_data_byte_T_1[7:0];	// common/src/zaqal/common/AXI4UART16550.scala:33:22, :56:{40,61}
@@ -157,14 +149,14 @@ module AXI4UART16550(	// common/src/zaqal/common/AXI4UART16550.scala:19:7
         w_state <= 2'h0;	// common/src/zaqal/common/AXI4UART16550.scala:42:24
       else if (_GEN)	// src/main/scala/chisel3/util/Decoupled.scala:51:35
         w_state <= 2'h2;	// common/src/zaqal/common/AXI4UART16550.scala:42:24, :74:13
-      else if (_GEN_3)	// src/main/scala/chisel3/util/Decoupled.scala:51:35
+      else if (_GEN_2)	// src/main/scala/chisel3/util/Decoupled.scala:51:35
         w_state <= 2'h1;	// common/src/zaqal/common/AXI4UART16550.scala:42:24, :47:30
-      if (_GEN_3) begin	// src/main/scala/chisel3/util/Decoupled.scala:51:35
+      if (_GEN_2) begin	// src/main/scala/chisel3/util/Decoupled.scala:51:35
         w_id <= io_in_aw_bits_id;	// common/src/zaqal/common/AXI4UART16550.scala:43:24
         w_addr <= io_in_aw_bits_addr;	// common/src/zaqal/common/AXI4UART16550.scala:44:24
       end
-      r_state <= ~(io_in_r_ready & r_state) & (_GEN_7 | r_state);	// common/src/zaqal/common/AXI4UART16550.scala:93:24, :99:23, :102:13, :125:22, :126:13, src/main/scala/chisel3/util/Decoupled.scala:51:35
-      if (_GEN_7) begin	// src/main/scala/chisel3/util/Decoupled.scala:51:35
+      r_state <= ~(io_in_r_ready & r_state) & (_GEN_6 | r_state);	// common/src/zaqal/common/AXI4UART16550.scala:93:24, :99:23, :102:13, :125:22, :126:13, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      if (_GEN_6) begin	// src/main/scala/chisel3/util/Decoupled.scala:51:35
         r_id <= io_in_ar_bits_id;	// common/src/zaqal/common/AXI4UART16550.scala:94:24
         r_addr <= io_in_ar_bits_addr;	// common/src/zaqal/common/AXI4UART16550.scala:95:24
       end
@@ -208,6 +200,6 @@ module AXI4UART16550(	// common/src/zaqal/common/AXI4UART16550.scala:19:7
   assign io_in_r_bits_id = r_id;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :94:24
   assign io_in_r_bits_data = r_data_shifted[63:0];	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :117:55, :121:21
   assign io_tx_valid = _GEN & _GEN_0;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :58:29, :61:22, :62:24, src/main/scala/chisel3/util/Decoupled.scala:51:35
-  assign io_tx_char = _GEN_1 ? _w_data_byte_T_1[7:0] : 8'h0;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :30:22, :56:{40,61}, :59:29, :61:22, :62:24, :66:18
+  assign io_tx_char = _GEN & _GEN_0 ? _w_data_byte_T_1[7:0] : 8'h0;	// common/src/zaqal/common/AXI4UART16550.scala:19:7, :30:22, :56:{40,61}, :59:29, :61:22, :62:24, :66:18, src/main/scala/chisel3/util/Decoupled.scala:51:35
 endmodule
 

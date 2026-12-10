@@ -71,6 +71,8 @@ module ITTageTable_1(	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
                 reset,	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
   input  [63:0] io_req_pc,	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
   input  [31:0] io_req_phr,	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
+  input  [63:0] io_next_pc,	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
+  input  [31:0] io_next_phr,	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
   output        io_hit,	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
   output [63:0] io_target,	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
   output [1:0]  io_u,	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
@@ -85,75 +87,139 @@ module ITTageTable_1(	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
   output [1:0]  io_update_u	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
 );
 
-  wire [1:0]  _us_ext_R1_data;	// frontend/src/zaqal/frontend/ITTAGE.scala:68:20
-  wire [7:0]  _tags_ext_R0_data;	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-  wire [5:0]  req_idx = io_req_pc[5:0] ^ io_req_phr[5:0] ^ io_req_phr[11:6];	// frontend/src/zaqal/frontend/ITTAGE.scala:53:10, :62:{27,47}
-  reg         valids_0;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_1;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_2;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_3;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_4;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_5;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_6;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_7;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_8;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_9;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_10;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_11;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_12;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_13;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_14;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_15;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_16;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_17;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_18;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_19;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_20;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_21;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_22;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_23;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_24;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_25;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_26;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_27;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_28;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_29;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_30;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_31;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_32;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_33;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_34;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_35;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_36;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_37;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_38;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_39;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_40;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_41;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_42;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_43;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_44;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_45;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_46;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_47;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_48;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_49;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_50;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_51;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_52;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_53;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_54;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_55;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_56;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_57;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_58;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_59;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_60;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_61;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_62;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  reg         valids_63;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24
-  wire [5:0]  u_idx = io_update_pc[5:0] ^ io_update_phr[5:0] ^ io_update_phr[11:6];	// frontend/src/zaqal/frontend/ITTAGE.scala:53:10, :79:{31,51}
-  wire [63:0] _GEN =
+  wire [7:0]       _tags_ext_R0_data;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+  wire [5:0]       req_idx = io_req_pc[5:0] ^ io_req_phr[5:0] ^ io_req_phr[11:6];	// frontend/src/zaqal/frontend/ITTAGE.scala:55:10, :64:{27,47}
+  wire [5:0]       next_idx = io_next_pc[5:0] ^ io_next_phr[5:0] ^ io_next_phr[11:6];	// frontend/src/zaqal/frontend/ITTAGE.scala:55:10, :67:{29,49}
+  reg  [1:0]       us_0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_1;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_2;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_3;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_4;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_5;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_6;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_7;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_8;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_9;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_10;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_11;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_12;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_13;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_14;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_15;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_16;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_17;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_18;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_19;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_20;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_21;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_22;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_23;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_24;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_25;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_26;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_27;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_28;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_29;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_30;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_31;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_32;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_33;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_34;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_35;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_36;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_37;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_38;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_39;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_40;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_41;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_42;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_43;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_44;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_45;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_46;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_47;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_48;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_49;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_50;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_51;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_52;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_53;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_54;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_55;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_56;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_57;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_58;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_59;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_60;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_61;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_62;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg  [1:0]       us_63;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+  reg              valids_0;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_1;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_2;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_3;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_4;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_5;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_6;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_7;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_8;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_9;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_10;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_11;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_12;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_13;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_14;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_15;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_16;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_17;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_18;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_19;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_20;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_21;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_22;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_23;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_24;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_25;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_26;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_27;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_28;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_29;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_30;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_31;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_32;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_33;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_34;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_35;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_36;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_37;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_38;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_39;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_40;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_41;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_42;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_43;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_44;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_45;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_46;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_47;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_48;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_49;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_50;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_51;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_52;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_53;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_54;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_55;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_56;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_57;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_58;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_59;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_60;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_61;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_62;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  reg              valids_63;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24
+  wire [5:0]       u_idx = io_update_pc[5:0] ^ io_update_phr[5:0] ^ io_update_phr[11:6];	// frontend/src/zaqal/frontend/ITTAGE.scala:55:10, :83:{31,51}
+  wire [63:0]      _GEN =
     {{valids_63},
      {valids_62},
      {valids_61},
@@ -217,275 +283,898 @@ module ITTageTable_1(	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
      {valids_3},
      {valids_2},
      {valids_1},
-     {valids_0}};	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :82:24
-  wire        _GEN_0 = io_update_valid & io_allocate;	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20, :88:25, :89:23
+     {valids_0}};	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :86:24
+  wire [63:0][1:0] _GEN_0 =
+    {{us_63},
+     {us_62},
+     {us_61},
+     {us_60},
+     {us_59},
+     {us_58},
+     {us_57},
+     {us_56},
+     {us_55},
+     {us_54},
+     {us_53},
+     {us_52},
+     {us_51},
+     {us_50},
+     {us_49},
+     {us_48},
+     {us_47},
+     {us_46},
+     {us_45},
+     {us_44},
+     {us_43},
+     {us_42},
+     {us_41},
+     {us_40},
+     {us_39},
+     {us_38},
+     {us_37},
+     {us_36},
+     {us_35},
+     {us_34},
+     {us_33},
+     {us_32},
+     {us_31},
+     {us_30},
+     {us_29},
+     {us_28},
+     {us_27},
+     {us_26},
+     {us_25},
+     {us_24},
+     {us_23},
+     {us_22},
+     {us_21},
+     {us_20},
+     {us_19},
+     {us_18},
+     {us_17},
+     {us_16},
+     {us_15},
+     {us_14},
+     {us_13},
+     {us_12},
+     {us_11},
+     {us_10},
+     {us_9},
+     {us_8},
+     {us_7},
+     {us_6},
+     {us_5},
+     {us_4},
+     {us_3},
+     {us_2},
+     {us_1},
+     {us_0}};	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :89:8
+  wire             _GEN_1 = io_update_valid & io_allocate;	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28, :92:25, :93:23
+  wire [1:0]       _us_T = _GEN_0[u_idx] - 2'h1;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :89:8, :90:15, :102:30
+  wire             _GEN_2 = u_idx == 6'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_3 = u_idx == 6'h1;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_4 = u_idx == 6'h2;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_5 = u_idx == 6'h3;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_6 = u_idx == 6'h4;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_7 = u_idx == 6'h5;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_8 = u_idx == 6'h6;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_9 = u_idx == 6'h7;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_10 = u_idx == 6'h8;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_11 = u_idx == 6'h9;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_12 = u_idx == 6'hA;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_13 = u_idx == 6'hB;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_14 = u_idx == 6'hC;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_15 = u_idx == 6'hD;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_16 = u_idx == 6'hE;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_17 = u_idx == 6'hF;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_18 = u_idx == 6'h10;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_19 = u_idx == 6'h11;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_20 = u_idx == 6'h12;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_21 = u_idx == 6'h13;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_22 = u_idx == 6'h14;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_23 = u_idx == 6'h15;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_24 = u_idx == 6'h16;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_25 = u_idx == 6'h17;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_26 = u_idx == 6'h18;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_27 = u_idx == 6'h19;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_28 = u_idx == 6'h1A;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_29 = u_idx == 6'h1B;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_30 = u_idx == 6'h1C;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_31 = u_idx == 6'h1D;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_32 = u_idx == 6'h1E;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_33 = u_idx == 6'h1F;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_34 = u_idx == 6'h20;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_35 = u_idx == 6'h21;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_36 = u_idx == 6'h22;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_37 = u_idx == 6'h23;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_38 = u_idx == 6'h24;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_39 = u_idx == 6'h25;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_40 = u_idx == 6'h26;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_41 = u_idx == 6'h27;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_42 = u_idx == 6'h28;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_43 = u_idx == 6'h29;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_44 = u_idx == 6'h2A;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_45 = u_idx == 6'h2B;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_46 = u_idx == 6'h2C;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_47 = u_idx == 6'h2D;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_48 = u_idx == 6'h2E;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_49 = u_idx == 6'h2F;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_50 = u_idx == 6'h30;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_51 = u_idx == 6'h31;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_52 = u_idx == 6'h32;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_53 = u_idx == 6'h33;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_54 = u_idx == 6'h34;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_55 = u_idx == 6'h35;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_56 = u_idx == 6'h36;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_57 = u_idx == 6'h37;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_58 = u_idx == 6'h38;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_59 = u_idx == 6'h39;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_60 = u_idx == 6'h3A;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_61 = u_idx == 6'h3B;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_62 = u_idx == 6'h3C;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_63 = u_idx == 6'h3D;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+  wire             _GEN_64 = u_idx == 6'h3E;	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
   always @(posedge clock) begin	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
     if (reset) begin	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
-      valids_0 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_1 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_2 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_3 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_4 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_5 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_6 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_7 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_8 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_9 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_10 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_11 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_12 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_13 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_14 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_15 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_16 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_17 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_18 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_19 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_20 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_21 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_22 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_23 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_24 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_25 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_26 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_27 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_28 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_29 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_30 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_31 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_32 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_33 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_34 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_35 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_36 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_37 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_38 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_39 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_40 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_41 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_42 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_43 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_44 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_45 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_46 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_47 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_48 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_49 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_50 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_51 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_52 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_53 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_54 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_55 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_56 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_57 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_58 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_59 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_60 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_61 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_62 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-      valids_63 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
+      us_0 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_1 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_2 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_3 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_4 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_5 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_6 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_7 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_8 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_9 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_10 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_11 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_12 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_13 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_14 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_15 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_16 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_17 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_18 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_19 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_20 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_21 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_22 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_23 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_24 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_25 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_26 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_27 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_28 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_29 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_30 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_31 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_32 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_33 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_34 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_35 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_36 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_37 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_38 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_39 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_40 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_41 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_42 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_43 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_44 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_45 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_46 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_47 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_48 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_49 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_50 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_51 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_52 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_53 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_54 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_55 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_56 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_57 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_58 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_59 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_60 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_61 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_62 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      us_63 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+      valids_0 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_1 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_2 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_3 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_4 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_5 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_6 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_7 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_8 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_9 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_10 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_11 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_12 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_13 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_14 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_15 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_16 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_17 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_18 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_19 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_20 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_21 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_22 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_23 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_24 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_25 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_26 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_27 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_28 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_29 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_30 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_31 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_32 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_33 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_34 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_35 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_36 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_37 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_38 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_39 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_40 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_41 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_42 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_43 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_44 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_45 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_46 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_47 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_48 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_49 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_50 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_51 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_52 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_53 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_54 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_55 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_56 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_57 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_58 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_59 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_60 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_61 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_62 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
+      valids_63 <= 1'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14, :71:28, :73:24, :92:25, :93:23
     end
     else begin	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
-      valids_0 <= io_update_valid & io_allocate & u_idx == 6'h0 | valids_0;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_1 <= io_update_valid & io_allocate & u_idx == 6'h1 | valids_1;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_2 <= io_update_valid & io_allocate & u_idx == 6'h2 | valids_2;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_3 <= io_update_valid & io_allocate & u_idx == 6'h3 | valids_3;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_4 <= io_update_valid & io_allocate & u_idx == 6'h4 | valids_4;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_5 <= io_update_valid & io_allocate & u_idx == 6'h5 | valids_5;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_6 <= io_update_valid & io_allocate & u_idx == 6'h6 | valids_6;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_7 <= io_update_valid & io_allocate & u_idx == 6'h7 | valids_7;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_8 <= io_update_valid & io_allocate & u_idx == 6'h8 | valids_8;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_9 <= io_update_valid & io_allocate & u_idx == 6'h9 | valids_9;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_10 <= io_update_valid & io_allocate & u_idx == 6'hA | valids_10;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_11 <= io_update_valid & io_allocate & u_idx == 6'hB | valids_11;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_12 <= io_update_valid & io_allocate & u_idx == 6'hC | valids_12;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_13 <= io_update_valid & io_allocate & u_idx == 6'hD | valids_13;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_14 <= io_update_valid & io_allocate & u_idx == 6'hE | valids_14;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_15 <= io_update_valid & io_allocate & u_idx == 6'hF | valids_15;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_16 <= io_update_valid & io_allocate & u_idx == 6'h10 | valids_16;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_17 <= io_update_valid & io_allocate & u_idx == 6'h11 | valids_17;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_18 <= io_update_valid & io_allocate & u_idx == 6'h12 | valids_18;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_19 <= io_update_valid & io_allocate & u_idx == 6'h13 | valids_19;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_20 <= io_update_valid & io_allocate & u_idx == 6'h14 | valids_20;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_21 <= io_update_valid & io_allocate & u_idx == 6'h15 | valids_21;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_22 <= io_update_valid & io_allocate & u_idx == 6'h16 | valids_22;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_23 <= io_update_valid & io_allocate & u_idx == 6'h17 | valids_23;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_24 <= io_update_valid & io_allocate & u_idx == 6'h18 | valids_24;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_25 <= io_update_valid & io_allocate & u_idx == 6'h19 | valids_25;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_26 <= io_update_valid & io_allocate & u_idx == 6'h1A | valids_26;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_27 <= io_update_valid & io_allocate & u_idx == 6'h1B | valids_27;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_28 <= io_update_valid & io_allocate & u_idx == 6'h1C | valids_28;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_29 <= io_update_valid & io_allocate & u_idx == 6'h1D | valids_29;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_30 <= io_update_valid & io_allocate & u_idx == 6'h1E | valids_30;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_31 <= io_update_valid & io_allocate & u_idx == 6'h1F | valids_31;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_32 <= io_update_valid & io_allocate & u_idx == 6'h20 | valids_32;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_33 <= io_update_valid & io_allocate & u_idx == 6'h21 | valids_33;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_34 <= io_update_valid & io_allocate & u_idx == 6'h22 | valids_34;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_35 <= io_update_valid & io_allocate & u_idx == 6'h23 | valids_35;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_36 <= io_update_valid & io_allocate & u_idx == 6'h24 | valids_36;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_37 <= io_update_valid & io_allocate & u_idx == 6'h25 | valids_37;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_38 <= io_update_valid & io_allocate & u_idx == 6'h26 | valids_38;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_39 <= io_update_valid & io_allocate & u_idx == 6'h27 | valids_39;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_40 <= io_update_valid & io_allocate & u_idx == 6'h28 | valids_40;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_41 <= io_update_valid & io_allocate & u_idx == 6'h29 | valids_41;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_42 <= io_update_valid & io_allocate & u_idx == 6'h2A | valids_42;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_43 <= io_update_valid & io_allocate & u_idx == 6'h2B | valids_43;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_44 <= io_update_valid & io_allocate & u_idx == 6'h2C | valids_44;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_45 <= io_update_valid & io_allocate & u_idx == 6'h2D | valids_45;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_46 <= io_update_valid & io_allocate & u_idx == 6'h2E | valids_46;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_47 <= io_update_valid & io_allocate & u_idx == 6'h2F | valids_47;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_48 <= io_update_valid & io_allocate & u_idx == 6'h30 | valids_48;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_49 <= io_update_valid & io_allocate & u_idx == 6'h31 | valids_49;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_50 <= io_update_valid & io_allocate & u_idx == 6'h32 | valids_50;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_51 <= io_update_valid & io_allocate & u_idx == 6'h33 | valids_51;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_52 <= io_update_valid & io_allocate & u_idx == 6'h34 | valids_52;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_53 <= io_update_valid & io_allocate & u_idx == 6'h35 | valids_53;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_54 <= io_update_valid & io_allocate & u_idx == 6'h36 | valids_54;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_55 <= io_update_valid & io_allocate & u_idx == 6'h37 | valids_55;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_56 <= io_update_valid & io_allocate & u_idx == 6'h38 | valids_56;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_57 <= io_update_valid & io_allocate & u_idx == 6'h39 | valids_57;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_58 <= io_update_valid & io_allocate & u_idx == 6'h3A | valids_58;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_59 <= io_update_valid & io_allocate & u_idx == 6'h3B | valids_59;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_60 <= io_update_valid & io_allocate & u_idx == 6'h3C | valids_60;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_61 <= io_update_valid & io_allocate & u_idx == 6'h3D | valids_61;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_62 <= io_update_valid & io_allocate & u_idx == 6'h3E | valids_62;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
-      valids_63 <= io_update_valid & io_allocate & (&u_idx) | valids_63;	// frontend/src/zaqal/frontend/ITTAGE.scala:69:24, :79:51, :88:25, :89:23, :90:21
+      if (io_update_valid) begin	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
+        if (io_allocate) begin	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
+          if (_GEN_2)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_0 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_3)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_1 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_4)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_2 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_5)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_3 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_6)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_4 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_7)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_5 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_8)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_6 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_9)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_7 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_10)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_8 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_11)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_9 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_12)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_10 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_13)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_11 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_14)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_12 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_15)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_13 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_16)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_14 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_17)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_15 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_18)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_16 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_19)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_17 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_20)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_18 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_21)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_19 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_22)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_20 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_23)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_21 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_24)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_22 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_25)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_23 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_26)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_24 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_27)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_25 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_28)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_26 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_29)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_27 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_30)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_28 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_31)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_29 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_32)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_30 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_33)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_31 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_34)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_32 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_35)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_33 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_36)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_34 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_37)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_35 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_38)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_36 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_39)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_37 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_40)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_38 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_41)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_39 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_42)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_40 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_43)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_41 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_44)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_42 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_45)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_43 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_46)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_44 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_47)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_45 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_48)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_46 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_49)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_47 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_50)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_48 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_51)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_49 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_52)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_50 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_53)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_51 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_54)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_52 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_55)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_53 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_56)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_54 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_57)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_55 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_58)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_56 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_59)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_57 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_60)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_58 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_61)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_59 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_62)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_60 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_63)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_61 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (_GEN_64)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21
+            us_62 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+          if (&u_idx)	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21
+            us_63 <= 2'h0;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:{24,32}
+        end
+        else begin	// frontend/src/zaqal/frontend/ITTAGE.scala:24:14
+          if (io_we_u & _GEN_2)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_0 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_2)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_0 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_3)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_1 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_3)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_1 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_4)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_2 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_4)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_2 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_5)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_3 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_5)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_3 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_6)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_4 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_6)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_4 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_7)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_5 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_7)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_5 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_8)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_6 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_8)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_6 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_9)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_7 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_9)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_7 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_10)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_8 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_10)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_8 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_11)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_9 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_11)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_9 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_12)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_10 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_12)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_10 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_13)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_11 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_13)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_11 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_14)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_12 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_14)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_12 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_15)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_13 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_15)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_13 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_16)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_14 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_16)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_14 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_17)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_15 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_17)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_15 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_18)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_16 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_18)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_16 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_19)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_17 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_19)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_17 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_20)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_18 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_20)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_18 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_21)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_19 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_21)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_19 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_22)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_20 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_22)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_20 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_23)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_21 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_23)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_21 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_24)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_22 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_24)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_22 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_25)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_23 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_25)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_23 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_26)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_24 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_26)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_24 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_27)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_25 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_27)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_25 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_28)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_26 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_28)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_26 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_29)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_27 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_29)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_27 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_30)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_28 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_30)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_28 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_31)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_29 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_31)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_29 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_32)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_30 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_32)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_30 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_33)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_31 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_33)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_31 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_34)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_32 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_34)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_32 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_35)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_33 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_35)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_33 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_36)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_34 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_36)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_34 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_37)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_35 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_37)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_35 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_38)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_36 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_38)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_36 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_39)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_37 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_39)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_37 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_40)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_38 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_40)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_38 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_41)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_39 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_41)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_39 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_42)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_40 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_42)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_40 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_43)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_41 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_43)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_41 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_44)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_42 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_44)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_42 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_45)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_43 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_45)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_43 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_46)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_44 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_46)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_44 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_47)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_45 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_47)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_45 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_48)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_46 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_48)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_46 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_49)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_47 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_49)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_47 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_50)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_48 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_50)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_48 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_51)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_49 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_51)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_49 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_52)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_50 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_52)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_50 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_53)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_51 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_53)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_51 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_54)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_52 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_54)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_52 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_55)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_53 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_55)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_53 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_56)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_54 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_56)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_54 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_57)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_55 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_57)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_55 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_58)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_56 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_58)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_56 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_59)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_57 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_59)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_57 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_60)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_58 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_60)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_58 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_61)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_59 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_61)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_59 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_62)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_60 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_62)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_60 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_63)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_61 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_63)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_61 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & _GEN_64)	// frontend/src/zaqal/frontend/ITTAGE.scala:94:21, :99:28, :108:21, :109:19
+            us_62 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & _GEN_64)	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_62 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+          if (io_we_u & (&u_idx))	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51, :94:21, :99:28, :108:21, :109:19
+            us_63 <= io_update_u_val;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24
+          else if (io_decrement_u & (|_GEN_0[u_idx]) & (&u_idx))	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :83:51, :89:8, :90:15, :94:21, :99:28, :101:{20,27}, :102:21
+            us_63 <= _us_T;	// frontend/src/zaqal/frontend/ITTAGE.scala:72:24, :102:30
+        end
+      end
+      valids_0 <= io_update_valid & io_allocate & _GEN_2 | valids_0;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_1 <= io_update_valid & io_allocate & _GEN_3 | valids_1;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_2 <= io_update_valid & io_allocate & _GEN_4 | valids_2;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_3 <= io_update_valid & io_allocate & _GEN_5 | valids_3;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_4 <= io_update_valid & io_allocate & _GEN_6 | valids_4;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_5 <= io_update_valid & io_allocate & _GEN_7 | valids_5;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_6 <= io_update_valid & io_allocate & _GEN_8 | valids_6;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_7 <= io_update_valid & io_allocate & _GEN_9 | valids_7;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_8 <= io_update_valid & io_allocate & _GEN_10 | valids_8;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_9 <= io_update_valid & io_allocate & _GEN_11 | valids_9;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_10 <= io_update_valid & io_allocate & _GEN_12 | valids_10;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_11 <= io_update_valid & io_allocate & _GEN_13 | valids_11;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_12 <= io_update_valid & io_allocate & _GEN_14 | valids_12;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_13 <= io_update_valid & io_allocate & _GEN_15 | valids_13;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_14 <= io_update_valid & io_allocate & _GEN_16 | valids_14;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_15 <= io_update_valid & io_allocate & _GEN_17 | valids_15;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_16 <= io_update_valid & io_allocate & _GEN_18 | valids_16;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_17 <= io_update_valid & io_allocate & _GEN_19 | valids_17;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_18 <= io_update_valid & io_allocate & _GEN_20 | valids_18;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_19 <= io_update_valid & io_allocate & _GEN_21 | valids_19;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_20 <= io_update_valid & io_allocate & _GEN_22 | valids_20;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_21 <= io_update_valid & io_allocate & _GEN_23 | valids_21;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_22 <= io_update_valid & io_allocate & _GEN_24 | valids_22;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_23 <= io_update_valid & io_allocate & _GEN_25 | valids_23;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_24 <= io_update_valid & io_allocate & _GEN_26 | valids_24;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_25 <= io_update_valid & io_allocate & _GEN_27 | valids_25;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_26 <= io_update_valid & io_allocate & _GEN_28 | valids_26;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_27 <= io_update_valid & io_allocate & _GEN_29 | valids_27;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_28 <= io_update_valid & io_allocate & _GEN_30 | valids_28;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_29 <= io_update_valid & io_allocate & _GEN_31 | valids_29;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_30 <= io_update_valid & io_allocate & _GEN_32 | valids_30;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_31 <= io_update_valid & io_allocate & _GEN_33 | valids_31;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_32 <= io_update_valid & io_allocate & _GEN_34 | valids_32;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_33 <= io_update_valid & io_allocate & _GEN_35 | valids_33;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_34 <= io_update_valid & io_allocate & _GEN_36 | valids_34;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_35 <= io_update_valid & io_allocate & _GEN_37 | valids_35;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_36 <= io_update_valid & io_allocate & _GEN_38 | valids_36;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_37 <= io_update_valid & io_allocate & _GEN_39 | valids_37;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_38 <= io_update_valid & io_allocate & _GEN_40 | valids_38;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_39 <= io_update_valid & io_allocate & _GEN_41 | valids_39;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_40 <= io_update_valid & io_allocate & _GEN_42 | valids_40;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_41 <= io_update_valid & io_allocate & _GEN_43 | valids_41;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_42 <= io_update_valid & io_allocate & _GEN_44 | valids_42;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_43 <= io_update_valid & io_allocate & _GEN_45 | valids_43;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_44 <= io_update_valid & io_allocate & _GEN_46 | valids_44;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_45 <= io_update_valid & io_allocate & _GEN_47 | valids_45;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_46 <= io_update_valid & io_allocate & _GEN_48 | valids_46;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_47 <= io_update_valid & io_allocate & _GEN_49 | valids_47;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_48 <= io_update_valid & io_allocate & _GEN_50 | valids_48;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_49 <= io_update_valid & io_allocate & _GEN_51 | valids_49;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_50 <= io_update_valid & io_allocate & _GEN_52 | valids_50;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_51 <= io_update_valid & io_allocate & _GEN_53 | valids_51;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_52 <= io_update_valid & io_allocate & _GEN_54 | valids_52;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_53 <= io_update_valid & io_allocate & _GEN_55 | valids_53;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_54 <= io_update_valid & io_allocate & _GEN_56 | valids_54;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_55 <= io_update_valid & io_allocate & _GEN_57 | valids_55;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_56 <= io_update_valid & io_allocate & _GEN_58 | valids_56;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_57 <= io_update_valid & io_allocate & _GEN_59 | valids_57;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_58 <= io_update_valid & io_allocate & _GEN_60 | valids_58;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_59 <= io_update_valid & io_allocate & _GEN_61 | valids_59;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_60 <= io_update_valid & io_allocate & _GEN_62 | valids_60;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_61 <= io_update_valid & io_allocate & _GEN_63 | valids_61;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_62 <= io_update_valid & io_allocate & _GEN_64 | valids_62;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :92:25, :93:23, :94:21
+      valids_63 <= io_update_valid & io_allocate & (&u_idx) | valids_63;	// frontend/src/zaqal/frontend/ITTAGE.scala:73:24, :83:51, :92:25, :93:23, :94:21
     end
   end // always @(posedge)
   `ifdef ENABLE_INITIAL_REG_	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
     `ifdef FIRRTL_BEFORE_INITIAL	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
       `FIRRTL_BEFORE_INITIAL	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM[0:1];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
+    logic [31:0] _RANDOM[0:5];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
     initial begin	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
       `ifdef INIT_RANDOM_PROLOG_	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
         `INIT_RANDOM_PROLOG_	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
       `endif // INIT_RANDOM_PROLOG_
       `ifdef RANDOMIZE_REG_INIT	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
-        for (logic [1:0] i = 2'h0; i < 2'h2; i += 2'h1) begin
-          _RANDOM[i[0]] = `RANDOM;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
+        for (logic [2:0] i = 3'h0; i < 3'h6; i += 3'h1) begin
+          _RANDOM[i] = `RANDOM;	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
         end	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
-        valids_0 = _RANDOM[1'h0][0];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_1 = _RANDOM[1'h0][1];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_2 = _RANDOM[1'h0][2];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_3 = _RANDOM[1'h0][3];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_4 = _RANDOM[1'h0][4];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_5 = _RANDOM[1'h0][5];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_6 = _RANDOM[1'h0][6];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_7 = _RANDOM[1'h0][7];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_8 = _RANDOM[1'h0][8];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_9 = _RANDOM[1'h0][9];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_10 = _RANDOM[1'h0][10];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_11 = _RANDOM[1'h0][11];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_12 = _RANDOM[1'h0][12];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_13 = _RANDOM[1'h0][13];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_14 = _RANDOM[1'h0][14];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_15 = _RANDOM[1'h0][15];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_16 = _RANDOM[1'h0][16];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_17 = _RANDOM[1'h0][17];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_18 = _RANDOM[1'h0][18];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_19 = _RANDOM[1'h0][19];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_20 = _RANDOM[1'h0][20];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_21 = _RANDOM[1'h0][21];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_22 = _RANDOM[1'h0][22];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_23 = _RANDOM[1'h0][23];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_24 = _RANDOM[1'h0][24];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_25 = _RANDOM[1'h0][25];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_26 = _RANDOM[1'h0][26];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_27 = _RANDOM[1'h0][27];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_28 = _RANDOM[1'h0][28];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_29 = _RANDOM[1'h0][29];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_30 = _RANDOM[1'h0][30];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_31 = _RANDOM[1'h0][31];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_32 = _RANDOM[1'h1][0];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_33 = _RANDOM[1'h1][1];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_34 = _RANDOM[1'h1][2];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_35 = _RANDOM[1'h1][3];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_36 = _RANDOM[1'h1][4];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_37 = _RANDOM[1'h1][5];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_38 = _RANDOM[1'h1][6];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_39 = _RANDOM[1'h1][7];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_40 = _RANDOM[1'h1][8];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_41 = _RANDOM[1'h1][9];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_42 = _RANDOM[1'h1][10];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_43 = _RANDOM[1'h1][11];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_44 = _RANDOM[1'h1][12];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_45 = _RANDOM[1'h1][13];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_46 = _RANDOM[1'h1][14];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_47 = _RANDOM[1'h1][15];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_48 = _RANDOM[1'h1][16];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_49 = _RANDOM[1'h1][17];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_50 = _RANDOM[1'h1][18];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_51 = _RANDOM[1'h1][19];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_52 = _RANDOM[1'h1][20];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_53 = _RANDOM[1'h1][21];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_54 = _RANDOM[1'h1][22];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_55 = _RANDOM[1'h1][23];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_56 = _RANDOM[1'h1][24];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_57 = _RANDOM[1'h1][25];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_58 = _RANDOM[1'h1][26];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_59 = _RANDOM[1'h1][27];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_60 = _RANDOM[1'h1][28];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_61 = _RANDOM[1'h1][29];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_62 = _RANDOM[1'h1][30];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
-        valids_63 = _RANDOM[1'h1][31];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :69:24
+        us_0 = _RANDOM[3'h0][1:0];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_1 = _RANDOM[3'h0][3:2];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_2 = _RANDOM[3'h0][5:4];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_3 = _RANDOM[3'h0][7:6];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_4 = _RANDOM[3'h0][9:8];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_5 = _RANDOM[3'h0][11:10];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_6 = _RANDOM[3'h0][13:12];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_7 = _RANDOM[3'h0][15:14];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_8 = _RANDOM[3'h0][17:16];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_9 = _RANDOM[3'h0][19:18];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_10 = _RANDOM[3'h0][21:20];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_11 = _RANDOM[3'h0][23:22];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_12 = _RANDOM[3'h0][25:24];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_13 = _RANDOM[3'h0][27:26];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_14 = _RANDOM[3'h0][29:28];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_15 = _RANDOM[3'h0][31:30];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_16 = _RANDOM[3'h1][1:0];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_17 = _RANDOM[3'h1][3:2];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_18 = _RANDOM[3'h1][5:4];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_19 = _RANDOM[3'h1][7:6];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_20 = _RANDOM[3'h1][9:8];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_21 = _RANDOM[3'h1][11:10];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_22 = _RANDOM[3'h1][13:12];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_23 = _RANDOM[3'h1][15:14];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_24 = _RANDOM[3'h1][17:16];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_25 = _RANDOM[3'h1][19:18];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_26 = _RANDOM[3'h1][21:20];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_27 = _RANDOM[3'h1][23:22];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_28 = _RANDOM[3'h1][25:24];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_29 = _RANDOM[3'h1][27:26];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_30 = _RANDOM[3'h1][29:28];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_31 = _RANDOM[3'h1][31:30];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_32 = _RANDOM[3'h2][1:0];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_33 = _RANDOM[3'h2][3:2];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_34 = _RANDOM[3'h2][5:4];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_35 = _RANDOM[3'h2][7:6];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_36 = _RANDOM[3'h2][9:8];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_37 = _RANDOM[3'h2][11:10];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_38 = _RANDOM[3'h2][13:12];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_39 = _RANDOM[3'h2][15:14];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_40 = _RANDOM[3'h2][17:16];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_41 = _RANDOM[3'h2][19:18];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_42 = _RANDOM[3'h2][21:20];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_43 = _RANDOM[3'h2][23:22];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_44 = _RANDOM[3'h2][25:24];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_45 = _RANDOM[3'h2][27:26];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_46 = _RANDOM[3'h2][29:28];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_47 = _RANDOM[3'h2][31:30];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_48 = _RANDOM[3'h3][1:0];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_49 = _RANDOM[3'h3][3:2];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_50 = _RANDOM[3'h3][5:4];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_51 = _RANDOM[3'h3][7:6];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_52 = _RANDOM[3'h3][9:8];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_53 = _RANDOM[3'h3][11:10];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_54 = _RANDOM[3'h3][13:12];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_55 = _RANDOM[3'h3][15:14];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_56 = _RANDOM[3'h3][17:16];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_57 = _RANDOM[3'h3][19:18];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_58 = _RANDOM[3'h3][21:20];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_59 = _RANDOM[3'h3][23:22];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_60 = _RANDOM[3'h3][25:24];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_61 = _RANDOM[3'h3][27:26];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_62 = _RANDOM[3'h3][29:28];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        us_63 = _RANDOM[3'h3][31:30];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :72:24
+        valids_0 = _RANDOM[3'h4][0];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_1 = _RANDOM[3'h4][1];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_2 = _RANDOM[3'h4][2];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_3 = _RANDOM[3'h4][3];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_4 = _RANDOM[3'h4][4];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_5 = _RANDOM[3'h4][5];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_6 = _RANDOM[3'h4][6];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_7 = _RANDOM[3'h4][7];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_8 = _RANDOM[3'h4][8];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_9 = _RANDOM[3'h4][9];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_10 = _RANDOM[3'h4][10];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_11 = _RANDOM[3'h4][11];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_12 = _RANDOM[3'h4][12];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_13 = _RANDOM[3'h4][13];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_14 = _RANDOM[3'h4][14];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_15 = _RANDOM[3'h4][15];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_16 = _RANDOM[3'h4][16];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_17 = _RANDOM[3'h4][17];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_18 = _RANDOM[3'h4][18];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_19 = _RANDOM[3'h4][19];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_20 = _RANDOM[3'h4][20];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_21 = _RANDOM[3'h4][21];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_22 = _RANDOM[3'h4][22];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_23 = _RANDOM[3'h4][23];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_24 = _RANDOM[3'h4][24];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_25 = _RANDOM[3'h4][25];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_26 = _RANDOM[3'h4][26];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_27 = _RANDOM[3'h4][27];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_28 = _RANDOM[3'h4][28];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_29 = _RANDOM[3'h4][29];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_30 = _RANDOM[3'h4][30];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_31 = _RANDOM[3'h4][31];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_32 = _RANDOM[3'h5][0];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_33 = _RANDOM[3'h5][1];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_34 = _RANDOM[3'h5][2];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_35 = _RANDOM[3'h5][3];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_36 = _RANDOM[3'h5][4];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_37 = _RANDOM[3'h5][5];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_38 = _RANDOM[3'h5][6];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_39 = _RANDOM[3'h5][7];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_40 = _RANDOM[3'h5][8];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_41 = _RANDOM[3'h5][9];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_42 = _RANDOM[3'h5][10];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_43 = _RANDOM[3'h5][11];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_44 = _RANDOM[3'h5][12];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_45 = _RANDOM[3'h5][13];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_46 = _RANDOM[3'h5][14];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_47 = _RANDOM[3'h5][15];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_48 = _RANDOM[3'h5][16];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_49 = _RANDOM[3'h5][17];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_50 = _RANDOM[3'h5][18];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_51 = _RANDOM[3'h5][19];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_52 = _RANDOM[3'h5][20];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_53 = _RANDOM[3'h5][21];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_54 = _RANDOM[3'h5][22];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_55 = _RANDOM[3'h5][23];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_56 = _RANDOM[3'h5][24];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_57 = _RANDOM[3'h5][25];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_58 = _RANDOM[3'h5][26];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_59 = _RANDOM[3'h5][27];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_60 = _RANDOM[3'h5][28];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_61 = _RANDOM[3'h5][29];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_62 = _RANDOM[3'h5][30];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
+        valids_63 = _RANDOM[3'h5][31];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :73:24
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
       `FIRRTL_AFTER_INITIAL	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  mem_64x8 tags_ext (	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20
-    .R0_addr (req_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:62:47
+  tags_64x8 tags_ext (	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28
+    .R0_addr (next_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:67:49
     .R0_en   (1'h1),	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
     .R0_clk  (clock),
     .R0_data (_tags_ext_R0_data),
-    .W0_addr (u_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:79:51
-    .W0_en   (_GEN_0),	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20, :88:25, :89:23
+    .W0_addr (u_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51
+    .W0_en   (_GEN_1),	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28, :92:25, :93:23
     .W0_clk  (clock),
     .W0_data
-      (io_update_pc[7:0] ^ {io_update_phr[7:4], io_update_phr[3:0] ^ io_update_phr[11:8]})	// frontend/src/zaqal/frontend/ITTAGE.scala:53:10, :55:20, :80:{31,55}
+      (io_update_pc[7:0] ^ {io_update_phr[7:4], io_update_phr[3:0] ^ io_update_phr[11:8]})	// frontend/src/zaqal/frontend/ITTAGE.scala:55:10, :57:20, :84:{31,55}
   );
-  targets_64x64 targets_ext (	// frontend/src/zaqal/frontend/ITTAGE.scala:67:20
-    .R0_addr (req_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:62:47
+  targets_64x64 targets_ext (	// frontend/src/zaqal/frontend/ITTAGE.scala:71:28
+    .R0_addr (next_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:67:49
     .R0_en   (1'h1),	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
     .R0_clk  (clock),
     .R0_data (io_target),
-    .W0_addr (u_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:79:51
-    .W0_en   (_GEN_0),	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20, :88:25, :89:23
+    .W0_addr (u_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:83:51
+    .W0_en   (_GEN_1),	// frontend/src/zaqal/frontend/ITTAGE.scala:70:28, :92:25, :93:23
     .W0_clk  (clock),
     .W0_data (io_update_target)
-  );
-  us_64x2 us_ext (	// frontend/src/zaqal/frontend/ITTAGE.scala:68:20
-    .R0_addr (req_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:62:47
-    .R0_en   (1'h1),	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
-    .R0_clk  (clock),
-    .R0_data (io_u),
-    .R1_addr (u_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:79:51
-    .R1_en   (io_update_valid & ~io_allocate & io_decrement_u),	// frontend/src/zaqal/frontend/ITTAGE.scala:68:20, :88:25, :89:23, :95:28
-    .R1_clk  (clock),
-    .R1_data (_us_ext_R1_data),
-    .R2_addr (u_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:79:51
-    .R2_en   (1'h1),	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
-    .R2_clk  (clock),
-    .R2_data (io_update_u),
-    .W0_addr (u_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:79:51
-    .W0_en   (io_update_valid & ~io_allocate & io_we_u),	// frontend/src/zaqal/frontend/ITTAGE.scala:68:20, :88:25, :89:23, :95:28
-    .W0_clk  (clock),
-    .W0_data (io_update_u_val),
-    .W1_addr (u_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:79:51
-    .W1_en   (io_update_valid & ~io_allocate & io_decrement_u & (|_us_ext_R1_data)),	// frontend/src/zaqal/frontend/ITTAGE.scala:68:20, :88:25, :89:23, :95:28, :97:20
-    .W1_clk  (clock),
-    .W1_data (_us_ext_R1_data - 2'h1),	// frontend/src/zaqal/frontend/ITTAGE.scala:68:20, :98:30
-    .W2_addr (u_idx),	// frontend/src/zaqal/frontend/ITTAGE.scala:79:51
-    .W2_en   (_GEN_0),	// frontend/src/zaqal/frontend/ITTAGE.scala:66:20, :88:25, :89:23
-    .W2_clk  (clock),
-    .W2_data (2'h0)	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7
   );
   assign io_hit =
     _GEN[req_idx]
     & _tags_ext_R0_data == (io_req_pc[7:0]
-                            ^ {io_req_phr[7:4], io_req_phr[3:0] ^ io_req_phr[11:8]});	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :53:10, :55:20, :62:47, :63:{27,51}, :66:20, :82:{24,37}
+                            ^ {io_req_phr[7:4], io_req_phr[3:0] ^ io_req_phr[11:8]});	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :55:10, :57:20, :64:47, :65:{27,51}, :70:28, :86:{24,37}
+  assign io_u = _GEN_0[req_idx];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :64:47, :89:8
+  assign io_update_u = _GEN_0[u_idx];	// frontend/src/zaqal/frontend/ITTAGE.scala:23:7, :83:51, :89:8, :90:15
 endmodule
 

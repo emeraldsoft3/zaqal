@@ -1234,21 +1234,21 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                 io_itlb_ptw_resp_bits_access_fault	// backend/src/zaqal/backend/exu/Execute.scala:12:14
 );
 
-  wire              dtlb_fault_fire;	// backend/src/zaqal/backend/exu/Execute.scala:1352:53
-  wire              dtlb_replay_fire;	// backend/src/zaqal/backend/exu/Execute.scala:1351:54
-  reg  [5:0]        dtlb_fault_cause;	// backend/src/zaqal/backend/exu/Execute.scala:1280:35
-  reg  [5:0]        dtlb_miss_ftq;	// backend/src/zaqal/backend/exu/Execute.scala:1279:35
-  reg  [7:0]        dtlb_miss_snap;	// backend/src/zaqal/backend/exu/Execute.scala:1278:35
-  reg               dtlb_miss_epoch;	// backend/src/zaqal/backend/exu/Execute.scala:1277:35
-  reg  [63:0]       dtlb_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:1276:35
-  reg  [6:0]        dtlb_miss_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1275:35
-  reg  [63:0]       dtlb_miss_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:1273:35
-  wire [6:0]        io_redirect_robIdx_0;	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :910:30, :911:33
-  wire              io_redirect_is_exception_0;	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :901:30, :911:33, :915:30, :925:32, :929:30, :939:27, :943:30, :953:31, :957:30, :967:37
-  wire              io_redirect_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
-  wire              _load_q_io_deq_valid;	// backend/src/zaqal/backend/exu/Execute.scala:1657:22
-  wire [63:0]       _load_q_io_deq_bits_addr;	// backend/src/zaqal/backend/exu/Execute.scala:1657:22
-  wire              _load_q_io_deq_bits_is_write;	// backend/src/zaqal/backend/exu/Execute.scala:1657:22
+  wire              dtlb_fault_fire;	// backend/src/zaqal/backend/exu/Execute.scala:1353:53
+  wire              dtlb_replay_fire;	// backend/src/zaqal/backend/exu/Execute.scala:1352:54
+  reg  [5:0]        dtlb_fault_cause;	// backend/src/zaqal/backend/exu/Execute.scala:1281:35
+  reg  [5:0]        dtlb_miss_ftq;	// backend/src/zaqal/backend/exu/Execute.scala:1280:35
+  reg  [7:0]        dtlb_miss_snap;	// backend/src/zaqal/backend/exu/Execute.scala:1279:35
+  reg               dtlb_miss_epoch;	// backend/src/zaqal/backend/exu/Execute.scala:1278:35
+  reg  [63:0]       dtlb_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:1277:35
+  reg  [6:0]        dtlb_miss_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1276:35
+  reg  [63:0]       dtlb_miss_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:1274:35
+  wire [6:0]        io_redirect_robIdx_0;	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :911:30, :912:33
+  wire              io_redirect_is_exception_0;	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :902:30, :912:33, :916:30, :926:32, :930:30, :940:27, :944:30, :954:31, :958:30, :968:37
+  wire              io_redirect_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
+  wire              _load_q_io_deq_valid;	// backend/src/zaqal/backend/exu/Execute.scala:1658:22
+  wire [63:0]       _load_q_io_deq_bits_addr;	// backend/src/zaqal/backend/exu/Execute.scala:1658:22
+  wire              _load_q_io_deq_bits_is_write;	// backend/src/zaqal/backend/exu/Execute.scala:1658:22
   wire              _pmp_mem_checker_2_io_fault;	// backend/src/zaqal/backend/exu/Execute.scala:701:43
   wire              _pmp_mem_checker_1_io_fault;	// backend/src/zaqal/backend/exu/Execute.scala:701:43
   wire              _pmp_mem_checker_0_io_fault;	// backend/src/zaqal/backend/exu/Execute.scala:701:43
@@ -2232,9 +2232,9 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
   reg  [7:0]        exe_uop_int_3_snapshotIdx;	// backend/src/zaqal/backend/exu/Execute.scala:281:24
   reg  [6:0]        exe_uop_int_3_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:281:24
   wire [7:0]        _GEN = {1'h0, io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:93
-  wire              _fpdiv_is_younger_T_8 = io_redirect_robIdx_0 >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :897:26, :910:30, :911:33
-  wire [7:0]        _fpdiv_is_younger_T_11 = {1'h0, io_redirect_robIdx_0} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:85, :897:26, :910:30, :911:33
-  wire [7:0]        _GEN_0 = {1'h0, io_redirect_robIdx_0 - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,65}, :897:26, :910:30, :911:33
+  wire              _fpdiv_is_younger_T_8 = io_redirect_robIdx_0 >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :898:26, :911:30, :912:33
+  wire [7:0]        _fpdiv_is_younger_T_11 = {1'h0, io_redirect_robIdx_0} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:85, :898:26, :911:30, :912:33
+  wire [7:0]        _GEN_0 = {1'h0, io_redirect_robIdx_0 - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,65}, :898:26, :911:30, :912:33
   reg               exe_val_mem_0;	// backend/src/zaqal/backend/exu/Execute.scala:293:28
   reg               exe_val_mem_1;	// backend/src/zaqal/backend/exu/Execute.scala:293:28
   reg               exe_val_mem_2;	// backend/src/zaqal/backend/exu/Execute.scala:293:28
@@ -2515,7 +2515,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     | exe_uop_int_0_decode_is_mulw;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :380:127
   wire              exe_is_link0 =
     exe_uop_int_0_decode_is_jal | exe_uop_int_0_decode_is_jalr;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :381:46
-  wire [63:0]       _GEN_1 = {61'h0, exe_uop_int_0_uop_pre_is_rvc ? 3'h2 : 3'h4};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :382:{46,51}, :1626:26
+  wire [63:0]       _GEN_1 = {61'h0, exe_uop_int_0_uop_pre_is_rvc ? 3'h2 : 3'h4};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :382:{46,51}, :1627:26
   wire [63:0]       _exe_link_addr0_T_1 = exe_uop_int_0_uop_pc + _GEN_1;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :382:46
   wire              exe_is_div_op1 =
     exe_uop_int_1_decode_is_div | exe_uop_int_1_decode_is_divu
@@ -2529,7 +2529,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
   wire              exe_is_link1 =
     exe_uop_int_1_decode_is_jal | exe_uop_int_1_decode_is_jalr;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :387:46
   wire [63:0]       _exe_link_addr1_T_1 =
-    exe_uop_int_1_uop_pc + {61'h0, exe_uop_int_1_uop_pre_is_rvc ? 3'h2 : 3'h4};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :382:{46,51}, :388:{46,51}, :1626:26
+    exe_uop_int_1_uop_pc + {61'h0, exe_uop_int_1_uop_pre_is_rvc ? 3'h2 : 3'h4};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :382:{46,51}, :388:{46,51}, :1627:26
   wire              div0_inflight = exe_val_int_0 & exe_is_div_op0;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :379:100, :390:38
   wire              div1_inflight = exe_val_int_1 & exe_is_div_op1;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :385:100, :391:38
   wire              io_int_in_0_ready_0 =
@@ -2571,7 +2571,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
        | (_ifault_01_older_T_1
             ? _GEN_2
             : _ifault_01_older_T_4
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :422:75, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :422:75, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   wire              _ifault_01_older_T_9 = exe_uop_int_1_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :281:24
   wire [7:0]        _ifault_01_older_T_12 = {1'h0, exe_uop_int_1_robIdx} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:85, :281:24
   wire [7:0]        _GEN_3 = {1'h0, exe_uop_int_1_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,65}, :281:24
@@ -2581,7 +2581,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
        | (_ifault_01_older_T_9
             ? _GEN_3
             : _ifault_01_older_T_12
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :422:75, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :422:75, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   wire              _ifault_23_older_T_1 = exe_uop_int_2_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :281:24
   wire [7:0]        _ifault_23_older_T_4 = {1'h0, exe_uop_int_2_robIdx} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:85, :281:24
   wire [7:0]        _GEN_4 = {1'h0, exe_uop_int_2_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,65}, :281:24
@@ -2591,7 +2591,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
        | (_ifault_23_older_T_1
             ? _GEN_4
             : _ifault_23_older_T_4
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :422:75, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :422:75, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   wire              _ifault_23_older_T_9 = exe_uop_int_3_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :281:24
   wire [7:0]        _ifault_23_older_T_12 = {1'h0, exe_uop_int_3_robIdx} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:85, :281:24
   wire [7:0]        _GEN_5 = {1'h0, exe_uop_int_3_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,65}, :281:24
@@ -2601,7 +2601,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
        | (_ifault_23_older_T_9
             ? _GEN_5
             : _ifault_23_older_T_12
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :422:75, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :422:75, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   wire              _io_exuWriteback_0_bits_data_T =
     exe_uop_int_0_decode_is_vec_arith & _valu_io_is_reduction;	// backend/src/zaqal/backend/exu/Execute.scala:103:20, :281:24, :428:53
   wire [63:0]       _io_exuWriteback_0_bits_data_T_1 =
@@ -3244,7 +3244,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                                                                               ? r2_wb_mul_data_1
                                                                                               : r_int_rdata_6;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :281:24, :343:24, :481:118, :493:25, :506:30, :507:30, :508:30, :510:30, :511:30, :512:30, :514:30, :515:30, :516:30, :518:30, :519:30, :520:30, :522:33, :523:33, :524:33, :527:31, :528:31, :529:31, :531:31, :532:31, :533:31, :535:31, :536:31, :537:31, :539:31, :540:31, :541:31, :572:{66,77,87}, src/main/scala/chisel3/util/Mux.scala:126:16
   wire              _csr_io_vec_vl_upd_T = exe_val_int_0 & exe_uop_int_0_decode_is_vset;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :281:24, :593:41
-  wire [7:0]        _GEN_10 = {3'h0, exe_uop_int_0_decode_vec_vd};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :609:23, :1624:26
+  wire [7:0]        _GEN_10 = {3'h0, exe_uop_int_0_decode_vec_vd};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :609:23, :1625:26
   wire              is_vec_arith0 = exe_val_int_0 & exe_uop_int_0_decode_is_vec_arith;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :281:24, :614:38
   wire              is_vec_ld0 = exe_val_int_0 & exe_uop_int_0_decode_is_vec_load;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :281:24, :633:38
   reg               vec_inflight;	// backend/src/zaqal/backend/exu/Execute.scala:664:29
@@ -3372,9 +3372,9 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
           ? (_ecall_lane_T ? 2'h0 : _ecall_lane_T_1 ? 2'h1 : {1'h1, ~_ecall_lane_T_2})
           : (|_has_mret_T_4) ? mret_lane : (|_has_sret_T_4) ? sret_lane : csr_lane;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :142:38, :711:45, :732:{64,93,100}, :735:{65,95,102}, :738:{92,99}, :741:{92,99}, :803:21, :804:21, :805:21, :806:21, src/main/scala/chisel3/util/Mux.scala:50:70
   wire              async_irq_fire =
-    is_async_interrupt & ~dtlb_replay_fire & ~dtlb_fault_fire & ~has_ifault;	// backend/src/zaqal/backend/exu/Execute.scala:415:174, :774:47, :813:{47,68,88}, :817:84, :1351:54, :1352:53
+    is_async_interrupt & ~dtlb_replay_fire & ~dtlb_fault_fire & ~has_ifault;	// backend/src/zaqal/backend/exu/Execute.scala:415:174, :774:47, :813:{47,68,88}, :817:84, :1352:54, :1353:53
   wire              trap_valid =
-    async_irq_fire | has_ifault | is_int_trap | is_mem_fault | dtlb_fault_fire;	// backend/src/zaqal/backend/exu/Execute.scala:722:47, :774:47, :801:45, :817:84, :818:81, :1352:53
+    async_irq_fire | has_ifault | is_int_trap | is_mem_fault | dtlb_fault_fire;	// backend/src/zaqal/backend/exu/Execute.scala:722:47, :774:47, :801:45, :817:84, :818:81, :1353:53
   wire [3:0][63:0]  _GEN_16 =
     {{r_agu_uop_0_uop_pc},
      {r_agu_uop_2_uop_pc},
@@ -3427,39 +3427,39 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
   wire [63:0]       _io_redirect_pc_T_1 =
     is_int_trap
       ? _GEN_12[sys_lane]
-      : is_mem_fault ? _GEN_16[fault_mem_idx] : dtlb_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:722:47, :726:28, :788:22, :801:45, :803:21, :820:28, :849:30, :1276:35
+      : is_mem_fault ? _GEN_16[fault_mem_idx] : dtlb_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:722:47, :726:28, :788:22, :801:45, :803:21, :820:28, :850:30, :1277:35
   wire [3:0][31:0]  _GEN_27 =
     {{exe_uop_int_3_uop_inst_raw},
      {exe_uop_int_2_uop_inst_raw},
      {exe_uop_int_1_uop_inst_raw},
-     {exe_uop_int_0_uop_inst_raw}};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :853:47
+     {exe_uop_int_0_uop_inst_raw}};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :854:47
   wire [6:0]        div_current_robIdx =
-    div0_inflight ? exe_uop_int_0_robIdx : div_robIdx_latch_0;	// backend/src/zaqal/backend/exu/Execute.scala:149:33, :281:24, :390:38, :880:33
+    div0_inflight ? exe_uop_int_0_robIdx : div_robIdx_latch_0;	// backend/src/zaqal/backend/exu/Execute.scala:149:33, :281:24, :390:38, :881:33
   wire              _div_0_io_flush_T_2 =
     (~_div_0_io_ready | div0_inflight) & io_redirect_valid_0
     & (io_redirect_is_exception_0 | csr_flush_stage2
        | (div_current_robIdx >= io_robDeqPtr
             ? {1'h0, div_current_robIdx - io_robDeqPtr}
             : {1'h0, div_current_robIdx} - 8'h80
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :138:38, :276:{39,44,65,85,93}, :277:47, :390:38, :407:33, :879:{22,39}, :880:33, :882:{56,85}, :897:26, :898:23, :901:30, :911:33, :912:23, :915:30, :925:32, :926:23, :929:30, :939:27, :940:23, :943:30, :953:31, :954:23, :957:30, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :138:38, :276:{39,44,65,85,93}, :277:47, :390:38, :407:33, :880:{22,39}, :881:33, :883:{56,85}, :898:26, :899:23, :902:30, :912:33, :913:23, :916:30, :926:32, :927:23, :930:30, :940:27, :941:23, :944:30, :954:31, :955:23, :958:30, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   wire [6:0]        div_current_robIdx_1 =
-    div1_inflight ? exe_uop_int_1_robIdx : div_robIdx_latch_1;	// backend/src/zaqal/backend/exu/Execute.scala:149:33, :281:24, :391:38, :880:33
+    div1_inflight ? exe_uop_int_1_robIdx : div_robIdx_latch_1;	// backend/src/zaqal/backend/exu/Execute.scala:149:33, :281:24, :391:38, :881:33
   wire              _div_1_io_flush_T_2 =
     (~_div_1_io_ready | div1_inflight) & io_redirect_valid_0
     & (io_redirect_is_exception_0 | csr_flush_stage2
        | (div_current_robIdx_1 >= io_robDeqPtr
             ? {1'h0, div_current_robIdx_1 - io_robDeqPtr}
             : {1'h0, div_current_robIdx_1} - 8'h80
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :138:38, :276:{39,44,65,85,93}, :277:47, :391:38, :407:33, :879:{22,39}, :880:33, :882:{56,85}, :897:26, :898:23, :901:30, :911:33, :912:23, :915:30, :925:32, :926:23, :929:30, :939:27, :940:23, :943:30, :953:31, :954:23, :957:30, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
-  wire [8:0]        _GEN_28 = {1'h0, exe_uop_int_0_snapshotIdx - io_snptDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :281:24, :890:{53,94}
-  wire [8:0]        _GEN_29 = {1'h0, exe_uop_int_1_snapshotIdx - io_snptDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :281:24, :891:{53,94}
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :138:38, :276:{39,44,65,85,93}, :277:47, :391:38, :407:33, :880:{22,39}, :881:33, :883:{56,85}, :898:26, :899:23, :902:30, :912:33, :913:23, :916:30, :926:32, :927:23, :930:30, :940:27, :941:23, :944:30, :954:31, :955:23, :958:30, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
+  wire [8:0]        _GEN_28 = {1'h0, exe_uop_int_0_snapshotIdx - io_snptDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :281:24, :891:{53,94}
+  wire [8:0]        _GEN_29 = {1'h0, exe_uop_int_1_snapshotIdx - io_snptDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :281:24, :892:{53,94}
   wire              lane0_is_older =
     (exe_uop_int_0_snapshotIdx >= io_snptDeqPtr
        ? _GEN_28
        : _GEN_28
          - 9'h100) < (exe_uop_int_1_snapshotIdx >= io_snptDeqPtr
                         ? _GEN_29
-                        : _GEN_29 - 9'h100);	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :890:{18,27,94}, :891:{18,27,94}, :892:30
+                        : _GEN_29 - 9'h100);	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :891:{18,27,94}, :892:{18,27,94}, :893:30
   wire [255:0]      _GEN_30 =
     {{io_snptValids_255},
      {io_snptValids_254},
@@ -3716,21 +3716,21 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
      {io_snptValids_3},
      {io_snptValids_2},
      {io_snptValids_1},
-     {io_snptValids_0}};	// backend/src/zaqal/backend/exu/Execute.scala:894:82
+     {io_snptValids_0}};	// backend/src/zaqal/backend/exu/Execute.scala:895:82
   wire              r0_valid =
     exe_val_int_0
-    & (_bru_0_io_exc_valid | _bru_0_io_mispredict & _GEN_30[exe_uop_int_0_snapshotIdx]);	// backend/src/zaqal/backend/exu/Execute.scala:89:32, :280:28, :281:24, :894:{33,57,82}
+    & (_bru_0_io_exc_valid | _bru_0_io_mispredict & _GEN_30[exe_uop_int_0_snapshotIdx]);	// backend/src/zaqal/backend/exu/Execute.scala:89:32, :280:28, :281:24, :895:{33,57,82}
   wire              r1_valid =
     exe_val_int_1
-    & (_bru_1_io_exc_valid | _bru_1_io_mispredict & _GEN_30[exe_uop_int_1_snapshotIdx]);	// backend/src/zaqal/backend/exu/Execute.scala:89:32, :280:28, :281:24, :894:82, :895:{33,57,82}
-  wire              _GEN_31 = r0_valid & r1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:894:33, :895:33, :967:24
-  wire              _GEN_32 = trap_valid | (|_has_mret_T_4) | (|_has_sret_T_4);	// backend/src/zaqal/backend/exu/Execute.scala:738:{92,99}, :741:{92,99}, :818:81, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+    & (_bru_1_io_exc_valid | _bru_1_io_mispredict & _GEN_30[exe_uop_int_1_snapshotIdx]);	// backend/src/zaqal/backend/exu/Execute.scala:89:32, :280:28, :281:24, :895:82, :896:{33,57,82}
+  wire              _GEN_31 = r0_valid & r1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:895:33, :896:33, :968:24
+  wire              _GEN_32 = trap_valid | (|_has_mret_T_4) | (|_has_sret_T_4);	// backend/src/zaqal/backend/exu/Execute.scala:738:{92,99}, :741:{92,99}, :818:81, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   assign io_redirect_valid_0 =
     csr_flush_stage2 | dtlb_replay_fire | dtlb_fault_fire | has_ifault | async_irq_fire
-    | _GEN_31 | r0_valid | r1_valid | _lq_io_violation_valid | _GEN_32 | is_sfence_vma;	// backend/src/zaqal/backend/exu/Execute.scala:108:18, :407:33, :774:47, :799:38, :817:84, :894:33, :895:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:{24,37}, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1351:54, :1352:53
-  wire              _GEN_33 = dtlb_fault_fire | has_ifault | async_irq_fire;	// backend/src/zaqal/backend/exu/Execute.scala:774:47, :817:84, :925:32, :927:24, :939:27, :941:24, :953:31, :955:24, :967:37, :1352:53
-  wire              _GEN_34 = dtlb_replay_fire | dtlb_fault_fire;	// backend/src/zaqal/backend/exu/Execute.scala:911:33, :914:24, :925:32, :928:24, :939:27, :1351:54, :1352:53
-  wire              _GEN_35 = csr_flush_stage2 | dtlb_replay_fire | _GEN_33;	// backend/src/zaqal/backend/exu/Execute.scala:407:33, :897:26, :901:30, :911:33, :915:30, :925:32, :927:24, :929:30, :939:27, :941:24, :943:30, :953:31, :955:24, :957:30, :967:37, :1351:54
+    | _GEN_31 | r0_valid | r1_valid | _lq_io_violation_valid | _GEN_32 | is_sfence_vma;	// backend/src/zaqal/backend/exu/Execute.scala:108:18, :407:33, :774:47, :799:38, :817:84, :895:33, :896:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:{24,37}, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1352:54, :1353:53
+  wire              _GEN_33 = dtlb_fault_fire | has_ifault | async_irq_fire;	// backend/src/zaqal/backend/exu/Execute.scala:774:47, :817:84, :926:32, :928:24, :940:27, :942:24, :954:31, :956:24, :968:37, :1353:53
+  wire              _GEN_34 = dtlb_replay_fire | dtlb_fault_fire;	// backend/src/zaqal/backend/exu/Execute.scala:912:33, :915:24, :926:32, :929:24, :940:27, :1352:54, :1353:53
+  wire              _GEN_35 = csr_flush_stage2 | dtlb_replay_fire | _GEN_33;	// backend/src/zaqal/backend/exu/Execute.scala:407:33, :898:26, :902:30, :912:33, :916:30, :926:32, :928:24, :930:30, :940:27, :942:24, :944:30, :954:31, :956:24, :958:30, :968:37, :1352:54
   assign io_redirect_is_exception_0 =
     _GEN_35
     | (_GEN_31
@@ -3739,7 +3739,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
              ? _bru_0_io_exc_valid
              : r1_valid
                  ? _bru_1_io_exc_valid
-                 : ~_lq_io_violation_valid & (_GEN_32 | is_sfence_vma));	// backend/src/zaqal/backend/exu/Execute.scala:89:32, :108:18, :799:38, :892:30, :894:33, :895:33, :897:26, :901:30, :911:33, :915:30, :925:32, :929:30, :939:27, :943:30, :953:31, :957:30, :967:{24,37}, :971:{30,36}, :981:25, :985:30, :995:25, :999:30, :1009:38, :1012:24, :1013:30, :1027:27, :1028:23, :1032:30, :1046:24, :1047:23, :1050:30, :1060:24, :1061:23, :1064:30, :1074:30
+                 : ~_lq_io_violation_valid & (_GEN_32 | is_sfence_vma));	// backend/src/zaqal/backend/exu/Execute.scala:89:32, :108:18, :799:38, :893:30, :895:33, :896:33, :898:26, :902:30, :912:33, :916:30, :926:32, :930:30, :940:27, :944:30, :954:31, :958:30, :968:{24,37}, :972:{30,36}, :982:25, :986:30, :996:25, :1000:30, :1010:38, :1013:24, :1014:30, :1028:27, :1029:23, :1033:30, :1047:24, :1048:23, :1051:30, :1061:24, :1062:23, :1065:30, :1075:30
   assign io_redirect_robIdx_0 =
     csr_flush_stage2
       ? csr_flush_rob
@@ -3771,29 +3771,29 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                               ? _GEN_11[sret_lane]
                                               : is_sfence_vma
                                                   ? exe_uop_int_0_robIdx
-                                                  : 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:108:18, :149:41, :218:22, :281:24, :407:33, :413:33, :415:174, :722:47, :726:28, :738:{92,99}, :741:{92,99}, :744:48, :767:33, :774:47, :799:38, :801:45, :803:21, :817:84, :818:81, :820:28, :825:28, :892:30, :894:33, :895:33, :897:26, :910:30, :911:33, :914:24, :924:30, :925:32, :928:24, :938:30, :939:27, :952:30, :953:31, :966:30, :967:{24,37}, :980:{30,36}, :981:25, :994:30, :995:25, :1008:30, :1009:38, :1022:30, :1027:27, :1044:{30,36}, :1045:36, :1046:24, :1059:30, :1060:24, :1073:30, :1074:30, :1087:30, :1275:35, src/main/scala/chisel3/util/Mux.scala:50:70
-  wire              io_tlb_flush_0 = is_sfence_vma | _csr_io_tlb_flush;	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :799:38, :1102:40
+                                                  : 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:108:18, :149:41, :218:22, :281:24, :407:33, :413:33, :415:174, :722:47, :726:28, :738:{92,99}, :741:{92,99}, :744:48, :767:33, :774:47, :799:38, :801:45, :803:21, :817:84, :818:81, :820:28, :825:28, :893:30, :895:33, :896:33, :898:26, :911:30, :912:33, :915:24, :925:30, :926:32, :929:24, :939:30, :940:27, :953:30, :954:31, :967:30, :968:{24,37}, :981:{30,36}, :982:25, :995:30, :996:25, :1009:30, :1010:38, :1023:30, :1028:27, :1045:{30,36}, :1046:36, :1047:24, :1060:30, :1061:24, :1074:30, :1075:30, :1088:30, :1276:35, src/main/scala/chisel3/util/Mux.scala:50:70
+  wire              io_tlb_flush_0 = is_sfence_vma | _csr_io_tlb_flush;	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :799:38, :1103:40
   wire              update0_valid =
     exe_val_int_0
     & (exe_uop_int_0_decode_is_branch | exe_uop_int_0_decode_is_jal
-       | exe_uop_int_0_decode_is_jalr) & ~r0_valid;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :281:24, :894:33, :1106:{92,119,122}
+       | exe_uop_int_0_decode_is_jalr) & ~r0_valid;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :281:24, :895:33, :1107:{92,119,122}
   wire              update1_valid =
     exe_val_int_1
     & (exe_uop_int_1_decode_is_branch | exe_uop_int_1_decode_is_jal
-       | exe_uop_int_1_decode_is_jalr) & ~r1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :281:24, :895:33, :1107:{92,119,122}
-  wire              io_bpu_update_valid_0 = update0_valid | update1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:1106:119, :1107:119, :1109:23, :1110:26, :1119:30
-  reg               r_wu_val;	// backend/src/zaqal/backend/exu/Execute.scala:1184:29
-  reg  [7:0]        r_wu_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1185:29
-  reg               r_wu_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:1184:29
-  reg  [7:0]        r_wu_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:1185:29
-  reg               r_wu_val_2;	// backend/src/zaqal/backend/exu/Execute.scala:1200:27
-  reg  [7:0]        r_wu_pdest_2;	// backend/src/zaqal/backend/exu/Execute.scala:1201:29
-  reg               r_wu_val_3;	// backend/src/zaqal/backend/exu/Execute.scala:1200:27
-  reg  [7:0]        r_wu_pdest_3;	// backend/src/zaqal/backend/exu/Execute.scala:1201:29
-  reg               r_wu_div_val;	// backend/src/zaqal/backend/exu/Execute.scala:1210:31
-  reg  [7:0]        r_wu_div_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1211:33
-  reg               r_wu_div_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:1210:31
-  reg  [7:0]        r_wu_div_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:1211:33
+       | exe_uop_int_1_decode_is_jalr) & ~r1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :281:24, :896:33, :1108:{92,119,122}
+  wire              io_bpu_update_valid_0 = update0_valid | update1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:1107:119, :1108:119, :1110:23, :1111:26, :1120:30
+  reg               r_wu_val;	// backend/src/zaqal/backend/exu/Execute.scala:1185:29
+  reg  [7:0]        r_wu_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1186:29
+  reg               r_wu_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:1185:29
+  reg  [7:0]        r_wu_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:1186:29
+  reg               r_wu_val_2;	// backend/src/zaqal/backend/exu/Execute.scala:1201:27
+  reg  [7:0]        r_wu_pdest_2;	// backend/src/zaqal/backend/exu/Execute.scala:1202:29
+  reg               r_wu_val_3;	// backend/src/zaqal/backend/exu/Execute.scala:1201:27
+  reg  [7:0]        r_wu_pdest_3;	// backend/src/zaqal/backend/exu/Execute.scala:1202:29
+  reg               r_wu_div_val;	// backend/src/zaqal/backend/exu/Execute.scala:1211:31
+  reg  [7:0]        r_wu_div_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1212:33
+  reg               r_wu_div_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:1211:31
+  reg  [7:0]        r_wu_div_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:1212:33
   wire [63:0]       src_mem_1_0 =
     wb_ld_val_0 & r_agu_uop_0_pdest == exe_uop_mem_0_psrs1 & (|exe_uop_mem_0_psrs1)
       ? _wb_ld_data_0_T
@@ -3879,7 +3879,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                                                                               ? r2_wb_mul_data_1
                                                                                               : r_int_rdata_8;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :294:24, :343:24, :481:118, :493:25, :506:30, :507:30, :508:30, :510:30, :511:30, :512:30, :514:30, :515:30, :516:30, :518:30, :519:30, :520:30, :522:33, :523:33, :524:33, :527:31, :528:31, :529:31, :531:31, :532:31, :533:31, :535:31, :536:31, :537:31, :539:31, :540:31, :541:31, :572:{66,77,87}, src/main/scala/chisel3/util/Mux.scala:126:16
   wire [63:0]       agu_vaddr =
-    exe_uop_mem_0_decode_is_atomic ? src_mem_1_0 : src_mem_1_0 + exe_uop_mem_0_decode_imm;	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1227:{24,93}, src/main/scala/chisel3/util/Mux.scala:126:16
+    exe_uop_mem_0_decode_is_atomic ? src_mem_1_0 : src_mem_1_0 + exe_uop_mem_0_decode_imm;	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1228:{24,93}, src/main/scala/chisel3/util/Mux.scala:126:16
   wire [63:0]       src_mem_1_1 =
     wb_ld_val_0 & r_agu_uop_0_pdest == exe_uop_mem_1_psrs1 & (|exe_uop_mem_1_psrs1)
       ? _wb_ld_data_0_T
@@ -3965,7 +3965,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                                                                               ? r2_wb_mul_data_1
                                                                                               : r_int_rdata_10;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :294:24, :343:24, :481:118, :493:25, :506:30, :507:30, :508:30, :510:30, :511:30, :512:30, :514:30, :515:30, :516:30, :518:30, :519:30, :520:30, :522:33, :523:33, :524:33, :527:31, :528:31, :529:31, :531:31, :532:31, :533:31, :535:31, :536:31, :537:31, :539:31, :540:31, :541:31, :572:{66,77,87}, src/main/scala/chisel3/util/Mux.scala:126:16
   wire [63:0]       agu_vaddr_1 =
-    exe_uop_mem_1_decode_is_atomic ? src_mem_1_1 : src_mem_1_1 + exe_uop_mem_1_decode_imm;	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1227:{24,93}, src/main/scala/chisel3/util/Mux.scala:126:16
+    exe_uop_mem_1_decode_is_atomic ? src_mem_1_1 : src_mem_1_1 + exe_uop_mem_1_decode_imm;	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1228:{24,93}, src/main/scala/chisel3/util/Mux.scala:126:16
   wire [63:0]       src_mem_1_2 =
     wb_ld_val_0 & r_agu_uop_0_pdest == exe_uop_mem_2_psrs1 & (|exe_uop_mem_2_psrs1)
       ? _wb_ld_data_0_T
@@ -4051,45 +4051,45 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                                                                               ? r2_wb_mul_data_1
                                                                                               : r_int_rdata_12;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :294:24, :343:24, :481:118, :493:25, :506:30, :507:30, :508:30, :510:30, :511:30, :512:30, :514:30, :515:30, :516:30, :518:30, :519:30, :520:30, :522:33, :523:33, :524:33, :527:31, :528:31, :529:31, :531:31, :532:31, :533:31, :535:31, :536:31, :537:31, :539:31, :540:31, :541:31, :572:{66,77,87}, src/main/scala/chisel3/util/Mux.scala:126:16
   wire [63:0]       agu_vaddr_2 =
-    exe_uop_mem_2_decode_is_atomic ? src_mem_1_2 : src_mem_1_2 + exe_uop_mem_2_decode_imm;	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1227:{24,93}, src/main/scala/chisel3/util/Mux.scala:126:16
+    exe_uop_mem_2_decode_is_atomic ? src_mem_1_2 : src_mem_1_2 + exe_uop_mem_2_decode_imm;	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1228:{24,93}, src/main/scala/chisel3/util/Mux.scala:126:16
   wire              ptw_flush_cond =
     io_redirect_valid_0 & io_redirect_is_exception_0 & ~dtlb_replay_fire
-    | _csr_io_flush_pipe | is_sfence_vma;	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :799:38, :813:47, :897:26, :898:23, :901:30, :911:33, :912:23, :915:30, :925:32, :926:23, :929:30, :939:27, :940:23, :943:30, :953:31, :954:23, :957:30, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1260:{71,114}, :1351:54
-  reg               ptw_io_mem_resp_valid_REG;	// backend/src/zaqal/backend/exu/Execute.scala:1266:35
-  reg  [63:0]       ptw_io_mem_resp_bits_REG;	// backend/src/zaqal/backend/exu/Execute.scala:1267:35
-  reg  [1:0]        dtlb_state;	// backend/src/zaqal/backend/exu/Execute.scala:1271:35
-  reg               dtlb_req_sent;	// backend/src/zaqal/backend/exu/Execute.scala:1272:35
-  reg               dtlb_miss_is_store;	// backend/src/zaqal/backend/exu/Execute.scala:1274:35
-  wire              _dmem_io_uart_r_en_0_T_2 = r_agu_uop_0_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1293:46
-  wire [7:0]        _dmem_io_uart_r_en_0_T_5 = {1'h0, r_agu_uop_0_robIdx} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :1293:87
-  wire [7:0]        _GEN_36 = {1'h0, r_agu_uop_0_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :1293:{41,67}
-  wire              _dmem_io_uart_r_en_1_T_2 = r_agu_uop_1_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1293:46
-  wire [7:0]        _dmem_io_uart_r_en_1_T_5 = {1'h0, r_agu_uop_1_robIdx} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :1293:87
-  wire [7:0]        _GEN_37 = {1'h0, r_agu_uop_1_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :1293:{41,67}
-  reg               ptw_busy;	// backend/src/zaqal/backend/exu/Execute.scala:1302:27
-  reg  [1:0]        ptw_client;	// backend/src/zaqal/backend/exu/Execute.scala:1303:27
-  wire              _dtlb_wants_ptw_T = dtlb_state == 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1271:35, :1305:36
-  wire              dtlb_wants_ptw = _dtlb_wants_ptw_T & ~dtlb_req_sent;	// backend/src/zaqal/backend/exu/Execute.scala:1272:35, :1305:{36,57,60}
+    | _csr_io_flush_pipe | is_sfence_vma;	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :799:38, :813:47, :898:26, :899:23, :902:30, :912:33, :913:23, :916:30, :926:32, :927:23, :930:30, :940:27, :941:23, :944:30, :954:31, :955:23, :958:30, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1261:{71,114}, :1352:54
+  reg               ptw_io_mem_resp_valid_REG;	// backend/src/zaqal/backend/exu/Execute.scala:1267:35
+  reg  [63:0]       ptw_io_mem_resp_bits_REG;	// backend/src/zaqal/backend/exu/Execute.scala:1268:35
+  reg  [1:0]        dtlb_state;	// backend/src/zaqal/backend/exu/Execute.scala:1272:35
+  reg               dtlb_req_sent;	// backend/src/zaqal/backend/exu/Execute.scala:1273:35
+  reg               dtlb_miss_is_store;	// backend/src/zaqal/backend/exu/Execute.scala:1275:35
+  wire              _dmem_io_uart_r_en_0_T_2 = r_agu_uop_0_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1294:46
+  wire [7:0]        _dmem_io_uart_r_en_0_T_5 = {1'h0, r_agu_uop_0_robIdx} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :1294:87
+  wire [7:0]        _GEN_36 = {1'h0, r_agu_uop_0_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :1294:{41,67}
+  wire              _dmem_io_uart_r_en_1_T_2 = r_agu_uop_1_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1294:46
+  wire [7:0]        _dmem_io_uart_r_en_1_T_5 = {1'h0, r_agu_uop_1_robIdx} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :1294:87
+  wire [7:0]        _GEN_37 = {1'h0, r_agu_uop_1_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :1294:{41,67}
+  reg               ptw_busy;	// backend/src/zaqal/backend/exu/Execute.scala:1303:27
+  reg  [1:0]        ptw_client;	// backend/src/zaqal/backend/exu/Execute.scala:1304:27
+  wire              _dtlb_wants_ptw_T = dtlb_state == 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1272:35, :1306:36
+  wire              dtlb_wants_ptw = _dtlb_wants_ptw_T & ~dtlb_req_sent;	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1306:{36,57,60}
   wire              _ptw_io_req_valid_T_2 =
-    ~ptw_busy & (dtlb_wants_ptw | io_itlb_ptw_req_valid);	// backend/src/zaqal/backend/exu/Execute.scala:1302:27, :1305:57, :1306:{34,44,63}
-  wire              dtlb_at_rob_head = dtlb_miss_robIdx == io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:1275:35, :1350:43
-  wire              _dtlb_replay_fire_T = dtlb_state == 2'h2;	// backend/src/zaqal/backend/exu/Execute.scala:382:51, :1271:35, :1351:35
-  assign dtlb_replay_fire = _dtlb_replay_fire_T & dtlb_at_rob_head;	// backend/src/zaqal/backend/exu/Execute.scala:1350:43, :1351:{35,54}
-  assign dtlb_fault_fire = (&dtlb_state) & dtlb_at_rob_head;	// backend/src/zaqal/backend/exu/Execute.scala:1271:35, :1350:43, :1352:{35,53}
-  reg               older_miss_valid;	// backend/src/zaqal/backend/exu/Execute.scala:1356:36
-  reg  [63:0]       older_miss_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:1357:36
-  reg               older_miss_is_store;	// backend/src/zaqal/backend/exu/Execute.scala:1358:36
-  reg  [6:0]        older_miss_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1359:36
-  reg  [63:0]       older_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:1360:36
-  reg               older_miss_epoch;	// backend/src/zaqal/backend/exu/Execute.scala:1361:36
-  reg  [7:0]        older_miss_snap;	// backend/src/zaqal/backend/exu/Execute.scala:1362:36
-  reg  [5:0]        older_miss_ftq;	// backend/src/zaqal/backend/exu/Execute.scala:1363:36
-  wire              _tlb_2_io_refill_valid_T = ptw_client == 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1303:27, :1468:67
-  wire [22:0]       _GEN_38 = {20'h0, _lsu_0_io_mem_addr[2:0]};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1489:{85,106}
-  wire [22:0]       _ld_mask_T_2 = 23'h1 << _GEN_38;	// backend/src/zaqal/backend/exu/Execute.scala:1489:85
-  wire [22:0]       _ld_mask_T_5 = 23'h3 << _GEN_38;	// backend/src/zaqal/backend/exu/Execute.scala:1489:85, :1490:85
-  wire [22:0]       _ld_mask_T_9 = 23'hF << _GEN_38;	// backend/src/zaqal/backend/exu/Execute.scala:1489:85, :1491:115, src/main/scala/chisel3/util/Mux.scala:126:16
-  wire [22:0]       _ld_mask_T_12 = 23'hFF << _GEN_38;	// backend/src/zaqal/backend/exu/Execute.scala:1489:85, :1492:85
+    ~ptw_busy & (dtlb_wants_ptw | io_itlb_ptw_req_valid);	// backend/src/zaqal/backend/exu/Execute.scala:1303:27, :1306:57, :1307:{34,44,63}
+  wire              dtlb_at_rob_head = dtlb_miss_robIdx == io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:1276:35, :1351:43
+  wire              _dtlb_replay_fire_T = dtlb_state == 2'h2;	// backend/src/zaqal/backend/exu/Execute.scala:382:51, :1272:35, :1352:35
+  assign dtlb_replay_fire = _dtlb_replay_fire_T & dtlb_at_rob_head;	// backend/src/zaqal/backend/exu/Execute.scala:1351:43, :1352:{35,54}
+  assign dtlb_fault_fire = (&dtlb_state) & dtlb_at_rob_head;	// backend/src/zaqal/backend/exu/Execute.scala:1272:35, :1351:43, :1353:{35,53}
+  reg               older_miss_valid;	// backend/src/zaqal/backend/exu/Execute.scala:1357:36
+  reg  [63:0]       older_miss_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:1358:36
+  reg               older_miss_is_store;	// backend/src/zaqal/backend/exu/Execute.scala:1359:36
+  reg  [6:0]        older_miss_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1360:36
+  reg  [63:0]       older_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:1361:36
+  reg               older_miss_epoch;	// backend/src/zaqal/backend/exu/Execute.scala:1362:36
+  reg  [7:0]        older_miss_snap;	// backend/src/zaqal/backend/exu/Execute.scala:1363:36
+  reg  [5:0]        older_miss_ftq;	// backend/src/zaqal/backend/exu/Execute.scala:1364:36
+  wire              _tlb_2_io_refill_valid_T = ptw_client == 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1304:27, :1469:67
+  wire [22:0]       _GEN_38 = {20'h0, _lsu_0_io_mem_addr[2:0]};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1490:{85,106}
+  wire [22:0]       _ld_mask_T_2 = 23'h1 << _GEN_38;	// backend/src/zaqal/backend/exu/Execute.scala:1490:85
+  wire [22:0]       _ld_mask_T_5 = 23'h3 << _GEN_38;	// backend/src/zaqal/backend/exu/Execute.scala:1490:85, :1491:85
+  wire [22:0]       _ld_mask_T_9 = 23'hF << _GEN_38;	// backend/src/zaqal/backend/exu/Execute.scala:1490:85, :1492:115, src/main/scala/chisel3/util/Mux.scala:126:16
+  wire [22:0]       _ld_mask_T_12 = 23'hFF << _GEN_38;	// backend/src/zaqal/backend/exu/Execute.scala:1490:85, :1493:85
   wire [15:0]       ld_mask =
     r_agu_uop_0_decode_is_lb | r_agu_uop_0_decode_is_lbu
       ? _ld_mask_T_2[15:0]
@@ -4100,26 +4100,26 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
               ? _ld_mask_T_9[15:0]
               : r_agu_uop_0_decode_is_ld | r_agu_uop_0_decode_is_fld
                   ? _ld_mask_T_12[15:0]
-                  : 16'hF;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1489:{34,85}, :1490:{34,85}, :1491:{64,115}, :1492:{34,85}, src/main/scala/chisel3/util/Mux.scala:126:16
+                  : 16'hF;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1490:{34,85}, :1491:{34,85}, :1492:{64,115}, :1493:{34,85}, src/main/scala/chisel3/util/Mux.scala:126:16
   wire              _GEN_39 =
-    io_exuWriteback_4_valid_0 & (|r_agu_uop_0_pdest) & ~load_pmp_fault_0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :481:{35,77}, :717:42, :1518:{73,76}
-  wire              _GEN_40 = _GEN_39 & _wb_ld_val_0_T_5;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :481:150, :1518:{73,95}, :1519:74, :1520:45
-  wire              _GEN_41 = _GEN_40 & r_agu_uop_0_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :172:39, :191:27, :1518:95, :1519:74, :1520:45
-  wire [7:0]        _GEN_42 = _GEN_41 ? r_agu_uop_0_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :147:37, :191:27, :192:27, :1518:95, :1519:74, :1520:45
+    io_exuWriteback_4_valid_0 & (|r_agu_uop_0_pdest) & ~load_pmp_fault_0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :481:{35,77}, :717:42, :1519:{73,76}
+  wire              _GEN_40 = _GEN_39 & _wb_ld_val_0_T_5;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :481:150, :1519:{73,95}, :1520:74, :1521:45
+  wire              _GEN_41 = _GEN_40 & r_agu_uop_0_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :172:39, :191:27, :1519:95, :1520:74, :1521:45
+  wire [7:0]        _GEN_42 = _GEN_41 ? r_agu_uop_0_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :147:37, :191:27, :192:27, :1519:95, :1520:74, :1521:45
   wire [63:0]       _GEN_43 =
     _GEN_41
       ? (r_agu_uop_0_decode_is_fld
            ? _lsu_0_io_result
            : {32'hFFFFFFFF, _lsu_0_io_result[31:0]})
-      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :139:26, :170:40, :191:27, :193:27, :1518:95, :1519:74, :1520:45, :1525:{31,88,126}
-  reg               r_wu_mem_val;	// backend/src/zaqal/backend/exu/Execute.scala:1538:31
-  reg  [7:0]        r_wu_mem_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1539:33
-  reg               r_wu_mem_fload;	// backend/src/zaqal/backend/exu/Execute.scala:1540:33
-  wire [22:0]       _GEN_44 = {20'h0, _lsu_1_io_mem_addr[2:0]};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1489:{85,106}
-  wire [22:0]       _ld_mask_T_18 = 23'h1 << _GEN_44;	// backend/src/zaqal/backend/exu/Execute.scala:1489:85
-  wire [22:0]       _ld_mask_T_21 = 23'h3 << _GEN_44;	// backend/src/zaqal/backend/exu/Execute.scala:1489:85, :1490:85
-  wire [22:0]       _ld_mask_T_25 = 23'hF << _GEN_44;	// backend/src/zaqal/backend/exu/Execute.scala:1489:85, :1491:115, src/main/scala/chisel3/util/Mux.scala:126:16
-  wire [22:0]       _ld_mask_T_28 = 23'hFF << _GEN_44;	// backend/src/zaqal/backend/exu/Execute.scala:1489:85, :1492:85
+      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :139:26, :170:40, :191:27, :193:27, :1519:95, :1520:74, :1521:45, :1526:{31,88,126}
+  reg               r_wu_mem_val;	// backend/src/zaqal/backend/exu/Execute.scala:1539:31
+  reg  [7:0]        r_wu_mem_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1540:33
+  reg               r_wu_mem_fload;	// backend/src/zaqal/backend/exu/Execute.scala:1541:33
+  wire [22:0]       _GEN_44 = {20'h0, _lsu_1_io_mem_addr[2:0]};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1490:{85,106}
+  wire [22:0]       _ld_mask_T_18 = 23'h1 << _GEN_44;	// backend/src/zaqal/backend/exu/Execute.scala:1490:85
+  wire [22:0]       _ld_mask_T_21 = 23'h3 << _GEN_44;	// backend/src/zaqal/backend/exu/Execute.scala:1490:85, :1491:85
+  wire [22:0]       _ld_mask_T_25 = 23'hF << _GEN_44;	// backend/src/zaqal/backend/exu/Execute.scala:1490:85, :1492:115, src/main/scala/chisel3/util/Mux.scala:126:16
+  wire [22:0]       _ld_mask_T_28 = 23'hFF << _GEN_44;	// backend/src/zaqal/backend/exu/Execute.scala:1490:85, :1493:85
   wire [15:0]       ld_mask_1 =
     r_agu_uop_1_decode_is_lb | r_agu_uop_1_decode_is_lbu
       ? _ld_mask_T_18[15:0]
@@ -4130,120 +4130,120 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
               ? _ld_mask_T_25[15:0]
               : r_agu_uop_1_decode_is_ld | r_agu_uop_1_decode_is_fld
                   ? _ld_mask_T_28[15:0]
-                  : 16'hF;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1489:{34,85}, :1490:{34,85}, :1491:{64,115}, :1492:{34,85}, src/main/scala/chisel3/util/Mux.scala:126:16
+                  : 16'hF;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1490:{34,85}, :1491:{34,85}, :1492:{64,115}, :1493:{34,85}, src/main/scala/chisel3/util/Mux.scala:126:16
   wire              _GEN_45 =
-    io_exuWriteback_5_valid_0 & (|r_agu_uop_1_pdest) & ~load_pmp_fault_1;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :481:{35,77}, :717:42, :1518:{73,76}
-  wire              _GEN_46 = _GEN_45 & _wb_ld_val_1_T_5;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :481:150, :1518:{73,95}, :1519:74, :1520:45
-  wire              _GEN_47 = _GEN_46 & r_agu_uop_1_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :172:39, :191:27, :1518:95, :1519:74, :1520:45
-  wire [7:0]        _GEN_48 = _GEN_47 ? r_agu_uop_1_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :147:37, :191:27, :192:27, :1518:95, :1519:74, :1520:45
+    io_exuWriteback_5_valid_0 & (|r_agu_uop_1_pdest) & ~load_pmp_fault_1;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :481:{35,77}, :717:42, :1519:{73,76}
+  wire              _GEN_46 = _GEN_45 & _wb_ld_val_1_T_5;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :481:150, :1519:{73,95}, :1520:74, :1521:45
+  wire              _GEN_47 = _GEN_46 & r_agu_uop_1_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :172:39, :191:27, :1519:95, :1520:74, :1521:45
+  wire [7:0]        _GEN_48 = _GEN_47 ? r_agu_uop_1_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :147:37, :191:27, :192:27, :1519:95, :1520:74, :1521:45
   wire [63:0]       _GEN_49 =
     _GEN_47
       ? (r_agu_uop_1_decode_is_fld
            ? _lsu_1_io_result
            : {32'hFFFFFFFF, _lsu_1_io_result[31:0]})
-      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :139:26, :170:40, :191:27, :193:27, :1518:95, :1519:74, :1520:45, :1525:{31,88,126}
-  reg               r_wu_mem_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:1538:31
-  reg  [7:0]        r_wu_mem_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:1539:33
-  reg               r_wu_mem_fload_1;	// backend/src/zaqal/backend/exu/Execute.scala:1540:33
+      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :139:26, :170:40, :191:27, :193:27, :1519:95, :1520:74, :1521:45, :1526:{31,88,126}
+  reg               r_wu_mem_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:1539:31
+  reg  [7:0]        r_wu_mem_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:1540:33
+  reg               r_wu_mem_fload_1;	// backend/src/zaqal/backend/exu/Execute.scala:1541:33
   wire [1:0]        active_store_port =
     is_store_agu_0 ? 2'h0 : is_store_agu_1 ? 2'h1 : 2'h2;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :382:51, :706:57, :711:45, src/main/scala/chisel3/util/Mux.scala:50:70
   wire [2:0]        _has_active_store_T =
-    {is_store_agu_2, is_store_agu_1, is_store_agu_0};	// backend/src/zaqal/backend/exu/Execute.scala:706:57, :1555:40
+    {is_store_agu_2, is_store_agu_1, is_store_agu_0};	// backend/src/zaqal/backend/exu/Execute.scala:706:57, :1556:40
   wire [3:0][63:0]  _GEN_50 =
     {{_lsu_0_io_mem_addr},
      {_lsu_2_io_mem_addr},
      {_lsu_1_io_mem_addr},
-     {_lsu_0_io_mem_addr}};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1563:22
+     {_lsu_0_io_mem_addr}};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1564:22
   wire [3:0][15:0]  _GEN_51 =
     {{_lsu_0_io_mem_wmask},
      {_lsu_2_io_mem_wmask},
      {_lsu_1_io_mem_wmask},
-     {_lsu_0_io_mem_wmask}};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1564:22
+     {_lsu_0_io_mem_wmask}};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1565:22
   wire [3:0][127:0] _GEN_52 =
     {{_lsu_0_io_mem_wdata},
      {_lsu_2_io_mem_wdata},
      {_lsu_1_io_mem_wdata},
-     {_lsu_0_io_mem_wdata}};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1565:22
-  reg               wfi_stalled;	// backend/src/zaqal/backend/exu/Execute.scala:1593:30
-  reg  [6:0]        wfi_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1594:30
+     {_lsu_0_io_mem_wdata}};	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1566:22
+  reg               wfi_stalled;	// backend/src/zaqal/backend/exu/Execute.scala:1594:30
+  reg  [6:0]        wfi_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1595:30
   wire              wfi_flushed =
     io_redirect_valid_0
     & (io_redirect_is_exception_0 | csr_flush_stage2
        | (wfi_robIdx >= io_robDeqPtr
             ? {1'h0, wfi_robIdx - io_robDeqPtr}
             : {1'h0, wfi_robIdx} - 8'h80
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:47, :407:33, :897:26, :898:23, :901:30, :911:33, :912:23, :915:30, :925:32, :926:23, :929:30, :939:27, :940:23, :943:30, :953:31, :954:23, :957:30, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1594:30, :1595:{41,70}
-  reg               amx_inflight;	// backend/src/zaqal/backend/exu/Execute.scala:1638:29
-  reg  [6:0]        amx_rob_idx;	// backend/src/zaqal/backend/exu/Execute.scala:1639:29
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:47, :407:33, :898:26, :899:23, :902:30, :912:33, :913:23, :916:30, :926:32, :927:23, :930:30, :940:27, :941:23, :944:30, :954:31, :955:23, :958:30, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1595:30, :1596:{41,70}
+  reg               amx_inflight;	// backend/src/zaqal/backend/exu/Execute.scala:1639:29
+  reg  [6:0]        amx_rob_idx;	// backend/src/zaqal/backend/exu/Execute.scala:1640:29
   wire              is_amx_multi0 =
     exe_uop_int_0_decode_is_tld | exe_uop_int_0_decode_is_tst
     | exe_uop_int_0_decode_is_tmma_i8 | exe_uop_int_0_decode_is_tmma_bf16
-    | exe_uop_int_0_decode_is_tmma_fp32;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :1641:80
+    | exe_uop_int_0_decode_is_tmma_fp32;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :1642:80
   wire              load_req_0 =
-    io_exuWriteback_4_valid_0 & _io_pf_train_valid_T_1 & ~_sq_io_stlf_resp_0_hit;	// backend/src/zaqal/backend/exu/Execute.scala:107:18, :481:35, :707:89, :1651:{118,121}
-  wire              _fpdiv_io_fire_T_1 = exe_val_fp_3 & exe_is_fpdiv;	// backend/src/zaqal/backend/exu/Execute.scala:306:27, :400:64, :1717:34
+    io_exuWriteback_4_valid_0 & _io_pf_train_valid_T_1 & ~_sq_io_stlf_resp_0_hit;	// backend/src/zaqal/backend/exu/Execute.scala:107:18, :481:35, :707:89, :1652:{118,121}
+  wire              _fpdiv_io_fire_T_1 = exe_val_fp_3 & exe_is_fpdiv;	// backend/src/zaqal/backend/exu/Execute.scala:306:27, :400:64, :1718:34
   wire [6:0]        fpdiv_current_robIdx =
-    _fpdiv_io_fire_T_1 ? exe_uop_fp_3_robIdx : fpdiv_robIdx_latch;	// backend/src/zaqal/backend/exu/Execute.scala:153:35, :307:23, :1717:34, :1719:33
+    _fpdiv_io_fire_T_1 ? exe_uop_fp_3_robIdx : fpdiv_robIdx_latch;	// backend/src/zaqal/backend/exu/Execute.scala:153:35, :307:23, :1718:34, :1720:33
   wire              _fpdiv_io_flush_T_2 =
     (~_fpdiv_io_ready | _fpdiv_io_fire_T_1) & io_redirect_valid_0
     & (io_redirect_is_exception_0 | csr_flush_stage2
        | (fpdiv_current_robIdx >= io_robDeqPtr
             ? {1'h0, fpdiv_current_robIdx - io_robDeqPtr}
             : {1'h0, fpdiv_current_robIdx} - 8'h80
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:94:21, :138:38, :276:{39,44,65,85,93}, :277:47, :407:33, :897:26, :898:23, :901:30, :911:33, :912:23, :915:30, :925:32, :926:23, :929:30, :939:27, :940:23, :943:30, :953:31, :954:23, :957:30, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1717:34, :1718:{22,38}, :1719:33, :1721:{55,84}
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:94:21, :138:38, :276:{39,44,65,85,93}, :277:47, :407:33, :898:26, :899:23, :902:30, :912:33, :913:23, :916:30, :926:32, :927:23, :930:30, :940:27, :941:23, :944:30, :954:31, :955:23, :958:30, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1718:34, :1719:{22,38}, :1720:33, :1722:{55,84}
   wire              _is_fpu_core_T =
-    exe_uop_fp_0_decode_is_fadd | exe_uop_fp_0_decode_is_fsub;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1726:52
+    exe_uop_fp_0_decode_is_fadd | exe_uop_fp_0_decode_is_fsub;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1727:52
   wire              exe_is_fp_wb_to_fp =
     _is_fpu_core_T | exe_uop_fp_0_decode_is_fmul | exe_uop_fp_0_decode_is_fmadd
     | exe_uop_fp_0_decode_is_fmsub | exe_uop_fp_0_decode_is_fnmsub
     | exe_uop_fp_0_decode_is_fnmadd | exe_uop_fp_0_decode_is_fmv_w_x
     | exe_uop_fp_0_decode_is_fmv_d_x | exe_uop_fp_0_decode_is_fcvt_i2f
     | exe_uop_fp_0_decode_is_fsgnj | exe_uop_fp_0_decode_is_fminmax
-    | exe_uop_fp_0_decode_is_fcvt_s_d | exe_uop_fp_0_decode_is_fcvt_d_s;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1726:52, :1729:110
-  wire              _GEN_53 = exe_val_fp_0 & (|exe_uop_fp_0_pdest) & exe_is_fp_wb_to_fp;	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :306:27, :307:23, :1729:110, :1733:25, :1734:{32,41}, :1735:34
+    | exe_uop_fp_0_decode_is_fcvt_s_d | exe_uop_fp_0_decode_is_fcvt_d_s;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1727:52, :1730:110
+  wire              _GEN_53 = exe_val_fp_0 & (|exe_uop_fp_0_pdest) & exe_is_fp_wb_to_fp;	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :306:27, :307:23, :1730:110, :1734:25, :1735:{32,41}, :1736:34
   wire [7:0]        _GEN_54 =
-    exe_val_fp_0 & (|exe_uop_fp_0_pdest) & exe_is_fp_wb_to_fp ? exe_uop_fp_0_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :192:27, :306:27, :307:23, :1729:110, :1733:25, :1734:{32,41}, :1735:34, :1737:33
+    exe_val_fp_0 & (|exe_uop_fp_0_pdest) & exe_is_fp_wb_to_fp ? exe_uop_fp_0_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :192:27, :306:27, :307:23, :1730:110, :1734:25, :1735:{32,41}, :1736:34, :1738:33
   wire [63:0]       _GEN_55 =
     exe_val_fp_0 & (|exe_uop_fp_0_pdest) & exe_is_fp_wb_to_fp
     & (_is_fpu_core_T | exe_uop_fp_0_decode_is_fmul | exe_uop_fp_0_decode_is_fmadd
        | exe_uop_fp_0_decode_is_fmsub | exe_uop_fp_0_decode_is_fnmsub
        | exe_uop_fp_0_decode_is_fnmadd)
       ? _fpu_0_io_result
-      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:93:32, :170:40, :193:27, :306:27, :307:23, :1726:52, :1729:110, :1733:25, :1734:{32,41}, :1735:34, :1739:79, :1741:27, :1742:33
+      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:93:32, :170:40, :193:27, :306:27, :307:23, :1727:52, :1730:110, :1734:25, :1735:{32,41}, :1736:34, :1740:79, :1742:27, :1743:33
   wire              _is_fpu_core_T_5 =
-    exe_uop_fp_1_decode_is_fadd | exe_uop_fp_1_decode_is_fsub;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1726:52
+    exe_uop_fp_1_decode_is_fadd | exe_uop_fp_1_decode_is_fsub;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1727:52
   wire              exe_is_fp_wb_to_fp_1 =
     _is_fpu_core_T_5 | exe_uop_fp_1_decode_is_fmul | exe_uop_fp_1_decode_is_fmadd
     | exe_uop_fp_1_decode_is_fmsub | exe_uop_fp_1_decode_is_fnmsub
     | exe_uop_fp_1_decode_is_fnmadd | exe_uop_fp_1_decode_is_fmv_w_x
     | exe_uop_fp_1_decode_is_fmv_d_x | exe_uop_fp_1_decode_is_fcvt_i2f
     | exe_uop_fp_1_decode_is_fsgnj | exe_uop_fp_1_decode_is_fminmax
-    | exe_uop_fp_1_decode_is_fcvt_s_d | exe_uop_fp_1_decode_is_fcvt_d_s;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1726:52, :1729:110
-  wire              _GEN_56 = exe_val_fp_1 & (|exe_uop_fp_1_pdest) & exe_is_fp_wb_to_fp_1;	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :306:27, :307:23, :1729:110, :1733:25, :1734:{32,41}, :1735:34
+    | exe_uop_fp_1_decode_is_fcvt_s_d | exe_uop_fp_1_decode_is_fcvt_d_s;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1727:52, :1730:110
+  wire              _GEN_56 = exe_val_fp_1 & (|exe_uop_fp_1_pdest) & exe_is_fp_wb_to_fp_1;	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :306:27, :307:23, :1730:110, :1734:25, :1735:{32,41}, :1736:34
   wire [7:0]        _GEN_57 =
     exe_val_fp_1 & (|exe_uop_fp_1_pdest) & exe_is_fp_wb_to_fp_1
       ? exe_uop_fp_1_pdest
-      : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :192:27, :306:27, :307:23, :1729:110, :1733:25, :1734:{32,41}, :1735:34, :1737:33
+      : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :192:27, :306:27, :307:23, :1730:110, :1734:25, :1735:{32,41}, :1736:34, :1738:33
   wire [63:0]       _GEN_58 =
     exe_val_fp_1 & (|exe_uop_fp_1_pdest) & exe_is_fp_wb_to_fp_1
     & (_is_fpu_core_T_5 | exe_uop_fp_1_decode_is_fmul | exe_uop_fp_1_decode_is_fmadd
        | exe_uop_fp_1_decode_is_fmsub | exe_uop_fp_1_decode_is_fnmsub
        | exe_uop_fp_1_decode_is_fnmadd)
       ? _fpu_1_io_result
-      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:93:32, :170:40, :193:27, :306:27, :307:23, :1726:52, :1729:110, :1733:25, :1734:{32,41}, :1735:34, :1739:79, :1741:27, :1742:33
+      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:93:32, :170:40, :193:27, :306:27, :307:23, :1727:52, :1730:110, :1734:25, :1735:{32,41}, :1736:34, :1740:79, :1742:27, :1743:33
   wire              _is_fpu_core_T_10 =
-    exe_uop_fp_2_decode_is_fadd | exe_uop_fp_2_decode_is_fsub;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1726:52
+    exe_uop_fp_2_decode_is_fadd | exe_uop_fp_2_decode_is_fsub;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1727:52
   wire              exe_is_fp_wb_to_fp_2 =
     _is_fpu_core_T_10 | exe_uop_fp_2_decode_is_fmul | exe_uop_fp_2_decode_is_fmadd
     | exe_uop_fp_2_decode_is_fmsub | exe_uop_fp_2_decode_is_fnmsub
     | exe_uop_fp_2_decode_is_fnmadd | exe_uop_fp_2_decode_is_fmv_w_x
     | exe_uop_fp_2_decode_is_fmv_d_x | exe_uop_fp_2_decode_is_fcvt_i2f
     | exe_uop_fp_2_decode_is_fsgnj | exe_uop_fp_2_decode_is_fminmax
-    | exe_uop_fp_2_decode_is_fcvt_s_d | exe_uop_fp_2_decode_is_fcvt_d_s;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1726:52, :1729:110
-  wire              _GEN_59 = exe_val_fp_2 & (|exe_uop_fp_2_pdest);	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :306:27, :307:23, :500:62, :1733:25, :1734:41, :1735:34
-  wire              _GEN_60 = _GEN_59 & exe_is_fp_wb_to_fp_2;	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1729:110, :1733:25, :1734:41, :1735:34
-  wire              _GEN_61 = exe_val_fp_2 & (|exe_uop_fp_2_pdest) & exe_is_fp_wb_to_fp_2;	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :306:27, :307:23, :500:62, :1729:110, :1733:25, :1734:41, :1735:34, :1737:33
-  wire [7:0]        _GEN_62 = _GEN_61 ? exe_uop_fp_2_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :192:27, :307:23, :1733:25, :1734:41, :1735:34, :1737:33
+    | exe_uop_fp_2_decode_is_fcvt_s_d | exe_uop_fp_2_decode_is_fcvt_d_s;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1727:52, :1730:110
+  wire              _GEN_59 = exe_val_fp_2 & (|exe_uop_fp_2_pdest);	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :306:27, :307:23, :500:62, :1734:25, :1735:41, :1736:34
+  wire              _GEN_60 = _GEN_59 & exe_is_fp_wb_to_fp_2;	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1730:110, :1734:25, :1735:41, :1736:34
+  wire              _GEN_61 = exe_val_fp_2 & (|exe_uop_fp_2_pdest) & exe_is_fp_wb_to_fp_2;	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :306:27, :307:23, :500:62, :1730:110, :1734:25, :1735:41, :1736:34, :1738:33
+  wire [7:0]        _GEN_62 = _GEN_61 ? exe_uop_fp_2_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :192:27, :307:23, :1734:25, :1735:41, :1736:34, :1738:33
   wire [63:0]       _GEN_63 =
     _GEN_61
       ? (_is_fpu_core_T_10 | exe_uop_fp_2_decode_is_fmul | exe_uop_fp_2_decode_is_fmadd
@@ -4251,19 +4251,19 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
          | exe_uop_fp_2_decode_is_fnmadd
            ? _fpu_2_io_result
            : _fpmisc_0_io_result_fp)
-      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:93:32, :95:34, :170:40, :192:27, :193:27, :307:23, :1726:52, :1733:25, :1734:41, :1735:34, :1737:33, :1739:79, :1741:27, :1742:33
+      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:93:32, :95:34, :170:40, :192:27, :193:27, :307:23, :1727:52, :1734:25, :1735:41, :1736:34, :1738:33, :1740:79, :1742:27, :1743:33
   wire              _is_fpu_core_T_15 =
-    exe_uop_fp_3_decode_is_fadd | exe_uop_fp_3_decode_is_fsub;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1726:52
+    exe_uop_fp_3_decode_is_fadd | exe_uop_fp_3_decode_is_fsub;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1727:52
   wire              exe_is_fp_wb_to_fp_3 =
     _is_fpu_core_T_15 | exe_uop_fp_3_decode_is_fmul | exe_uop_fp_3_decode_is_fmadd
     | exe_uop_fp_3_decode_is_fmsub | exe_uop_fp_3_decode_is_fnmsub
     | exe_uop_fp_3_decode_is_fnmadd | exe_uop_fp_3_decode_is_fmv_w_x
     | exe_uop_fp_3_decode_is_fmv_d_x | exe_uop_fp_3_decode_is_fcvt_i2f
     | exe_uop_fp_3_decode_is_fsgnj | exe_uop_fp_3_decode_is_fminmax
-    | exe_uop_fp_3_decode_is_fcvt_s_d | exe_uop_fp_3_decode_is_fcvt_d_s;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1726:52, :1729:110
-  wire              _GEN_64 = exe_val_fp_3 & (|exe_uop_fp_3_pdest) & exe_is_fp_wb_to_fp_3;	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :306:27, :307:23, :501:62, :1729:110, :1733:25, :1734:41, :1735:34
-  wire              _GEN_65 = exe_val_fp_3 & (|exe_uop_fp_3_pdest) & exe_is_fp_wb_to_fp_3;	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :306:27, :307:23, :501:62, :1729:110, :1733:25, :1734:41, :1735:34, :1737:33
-  wire [7:0]        _GEN_66 = _GEN_65 ? exe_uop_fp_3_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :192:27, :307:23, :1733:25, :1734:41, :1735:34, :1737:33
+    | exe_uop_fp_3_decode_is_fcvt_s_d | exe_uop_fp_3_decode_is_fcvt_d_s;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :1727:52, :1730:110
+  wire              _GEN_64 = exe_val_fp_3 & (|exe_uop_fp_3_pdest) & exe_is_fp_wb_to_fp_3;	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :306:27, :307:23, :501:62, :1730:110, :1734:25, :1735:41, :1736:34
+  wire              _GEN_65 = exe_val_fp_3 & (|exe_uop_fp_3_pdest) & exe_is_fp_wb_to_fp_3;	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :306:27, :307:23, :501:62, :1730:110, :1734:25, :1735:41, :1736:34, :1738:33
+  wire [7:0]        _GEN_66 = _GEN_65 ? exe_uop_fp_3_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :192:27, :307:23, :1734:25, :1735:41, :1736:34, :1738:33
   wire [63:0]       _GEN_67 =
     _GEN_65
       ? (_is_fpu_core_T_15 | exe_uop_fp_3_decode_is_fmul | exe_uop_fp_3_decode_is_fmadd
@@ -4271,33 +4271,33 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
          | exe_uop_fp_3_decode_is_fnmadd
            ? _fpu_3_io_result
            : _fpmisc_1_io_result_fp)
-      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:93:32, :95:34, :170:40, :192:27, :193:27, :307:23, :1726:52, :1733:25, :1734:41, :1735:34, :1737:33, :1739:79, :1741:27, :1742:33
-  reg               r_wu_fp_val;	// backend/src/zaqal/backend/exu/Execute.scala:1766:30
-  reg  [7:0]        r_wu_fp_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1767:32
-  reg               r_wu_fp_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:1766:30
-  reg  [7:0]        r_wu_fp_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:1767:32
-  reg               r_wu_fp_val_2;	// backend/src/zaqal/backend/exu/Execute.scala:1766:30
-  reg  [7:0]        r_wu_fp_pdest_2;	// backend/src/zaqal/backend/exu/Execute.scala:1767:32
-  reg               r_is_int_wb_2;	// backend/src/zaqal/backend/exu/Execute.scala:1769:30
-  wire [7:0]        _GEN_68 = _fpdiv_io_done ? fpdiv_rd_latch : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:94:21, :147:37, :151:31, :192:27, :1777:23, :1779:27
-  wire [63:0]       _GEN_69 = _fpdiv_io_done ? _fpdiv_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:94:21, :170:40, :193:27, :1777:23, :1780:27
-  reg               r_wu_fpdiv_val;	// backend/src/zaqal/backend/exu/Execute.scala:1787:31
-  reg  [7:0]        r_wu_fpdiv_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1788:33
+      : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:93:32, :95:34, :170:40, :192:27, :193:27, :307:23, :1727:52, :1734:25, :1735:41, :1736:34, :1738:33, :1740:79, :1742:27, :1743:33
+  reg               r_wu_fp_val;	// backend/src/zaqal/backend/exu/Execute.scala:1767:30
+  reg  [7:0]        r_wu_fp_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1768:32
+  reg               r_wu_fp_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:1767:30
+  reg  [7:0]        r_wu_fp_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:1768:32
+  reg               r_wu_fp_val_2;	// backend/src/zaqal/backend/exu/Execute.scala:1767:30
+  reg  [7:0]        r_wu_fp_pdest_2;	// backend/src/zaqal/backend/exu/Execute.scala:1768:32
+  reg               r_is_int_wb_2;	// backend/src/zaqal/backend/exu/Execute.scala:1770:30
+  wire [7:0]        _GEN_68 = _fpdiv_io_done ? fpdiv_rd_latch : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:94:21, :147:37, :151:31, :192:27, :1778:23, :1780:27
+  wire [63:0]       _GEN_69 = _fpdiv_io_done ? _fpdiv_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:94:21, :170:40, :193:27, :1778:23, :1781:27
+  reg               r_wu_fpdiv_val;	// backend/src/zaqal/backend/exu/Execute.scala:1788:31
+  reg  [7:0]        r_wu_fpdiv_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1789:33
   wire              wb_val_int =
     exe_val_int_0 & exe_uop_int_0_uop_exception_type == 2'h0 & ~exe_int_is_flushed_0
     & ~exe_is_div_op0 & ~exe_is_mul_op0 & ~is_amx_multi0
     & ~exe_uop_int_0_decode_is_vec_strided & ~is_async_interrupt
-    & ~(exe_uop_int_0_decode_is_wfi & ~_csr_io_wfi_wake);	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :98:20, :280:28, :281:24, :379:100, :380:127, :415:174, :422:75, :424:{39,97,165}, :1597:115, :1641:80, :1814:{57,106,117,134,148,188,212}
-  wire              _io_exuWriteback_0_bits_robIdx_T_1 = _amx_io_done & amx_inflight;	// backend/src/zaqal/backend/exu/Execute.scala:100:20, :1638:29, :1816:103
-  wire              _io_exuWriteback_0_bits_robIdx_T = _vlsu_io_done & vec_inflight;	// backend/src/zaqal/backend/exu/Execute.scala:104:20, :664:29, :1816:138
+    & ~(exe_uop_int_0_decode_is_wfi & ~_csr_io_wfi_wake);	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :98:20, :280:28, :281:24, :379:100, :380:127, :415:174, :422:75, :424:{39,97,165}, :1598:115, :1642:80, :1815:{57,106,117,134,148,188,212}
+  wire              _io_exuWriteback_0_bits_robIdx_T_1 = _amx_io_done & amx_inflight;	// backend/src/zaqal/backend/exu/Execute.scala:100:20, :1639:29, :1817:103
+  wire              _io_exuWriteback_0_bits_robIdx_T = _vlsu_io_done & vec_inflight;	// backend/src/zaqal/backend/exu/Execute.scala:104:20, :664:29, :1817:138
   wire              wfi_wake_fire =
     wfi_stalled & ~wfi_flushed & _csr_io_wfi_wake & ~wb_val_int
-    & ~_io_exuWriteback_0_bits_robIdx_T_1 & ~_io_exuWriteback_0_bits_robIdx_T;	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1593:30, :1595:41, :1814:148, :1816:{39,74,89,103,120,123,138}
+    & ~_io_exuWriteback_0_bits_robIdx_T_1 & ~_io_exuWriteback_0_bits_robIdx_T;	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1594:30, :1596:41, :1815:148, :1817:{39,74,89,103,120,123,138}
   wire [3:0]        _GEN_70 =
     {{exe_uop_int_3_uop_pre_is_rvc},
      {exe_uop_int_2_uop_pre_is_rvc},
      {exe_uop_int_1_uop_pre_is_rvc},
-     {exe_uop_int_0_uop_pre_is_rvc}};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :1094:47
+     {exe_uop_int_0_uop_pre_is_rvc}};	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :1095:47
   wire [3:0][1:0]   _GEN_71 =
     {{exe_uop_int_3_uop_exception_type},
      {exe_uop_int_2_uop_exception_type},
@@ -4364,7 +4364,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
        | (_ifault_flushed_T_1
             ? _GEN_74
             : _ifault_flushed_T_4
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:47, :407:33, :766:33, :774:47, :782:{60,89}, :783:19, :897:26, :898:23, :901:30, :911:33, :912:23, :915:30, :925:32, :926:23, :929:30, :939:27, :940:23, :943:30, :953:31, :954:23, :957:30, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:47, :407:33, :766:33, :774:47, :782:{60,89}, :783:19, :898:26, :899:23, :902:30, :912:33, :913:23, :916:30, :926:32, :927:23, :930:30, :940:27, :941:23, :944:30, :954:31, :955:23, :958:30, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   wire              _GEN_76 =
     (|{int_exc_vec_3, int_exc_vec_2, int_exc_vec_1, int_exc_vec_0})
     & (~ifault_pending
@@ -4374,32 +4374,32 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
               - _GEN) < (_ifault_flushed_T_1 ? _GEN_74 : _ifault_flushed_T_4 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,85,93}, :744:{43,48,69,89,97}, :746:95, :754:29, :758:{39,46}, :766:33, :785:{32,36,52,87}
   wire              _GEN_77 =
     exe_val_int_0 & (|exe_uop_int_0_pdest) & ~exe_is_div_op0 & ~exe_is_mul_op0
-    & ~exe_uop_int_0_decode_rd_is_vec & ~exe_uop_int_0_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :280:28, :281:24, :379:100, :380:127, :424:{86,97,188,217}, :1133:26, :1139:{58,127}, :1140:31
-  wire              _GEN_78 = exe_val_int_0 & div0_inflight & ~_div_0_io_flush_T_2;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :390:38, :882:56, :883:46, :1133:26, :1148:{32,50}, :1149:27
+    & ~exe_uop_int_0_decode_rd_is_vec & ~exe_uop_int_0_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :280:28, :281:24, :379:100, :380:127, :424:{86,97,188,217}, :1134:26, :1140:{58,127}, :1141:31
+  wire              _GEN_78 = exe_val_int_0 & div0_inflight & ~_div_0_io_flush_T_2;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :390:38, :883:56, :884:46, :1134:26, :1149:{32,50}, :1150:27
   wire              _GEN_79 =
     exe_val_int_1 & (|exe_uop_int_1_pdest) & ~exe_is_div_op1 & ~exe_is_mul_op1
-    & ~exe_uop_int_1_decode_rd_is_vec & ~exe_uop_int_1_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :280:28, :281:24, :385:100, :386:127, :431:{86,97,165,194}, :1133:26, :1139:{58,127}, :1140:31
-  wire              _GEN_80 = exe_val_int_1 & div1_inflight & ~_div_1_io_flush_T_2;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :391:38, :882:56, :883:46, :1133:26, :1148:{32,50}, :1149:27
+    & ~exe_uop_int_1_decode_rd_is_vec & ~exe_uop_int_1_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :280:28, :281:24, :385:100, :386:127, :431:{86,97,165,194}, :1134:26, :1140:{58,127}, :1141:31
+  wire              _GEN_80 = exe_val_int_1 & div1_inflight & ~_div_1_io_flush_T_2;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :391:38, :883:56, :884:46, :1134:26, :1149:{32,50}, :1150:27
   wire              _GEN_81 =
     exe_val_int_2 & (|exe_uop_int_2_pdest) & ~exe_uop_int_2_decode_rd_is_vec
-    & ~exe_uop_int_2_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :280:28, :281:24, :436:{86,126,155}, :1133:26, :1139:127, :1140:31
+    & ~exe_uop_int_2_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :280:28, :281:24, :436:{86,126,155}, :1134:26, :1140:127, :1141:31
   wire              _GEN_82 =
     exe_val_int_3 & (|exe_uop_int_3_pdest) & ~exe_uop_int_3_decode_rd_is_vec
-    & ~exe_uop_int_3_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :280:28, :281:24, :440:{86,126,155}, :1133:26, :1139:127, :1140:31
-  wire              next_regFile_wen_8 = _div_0_io_done & (|div_rd_latch_0);	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :147:29, :445:63, :1168:25
-  wire              next_regFile_wen_9 = _div_1_io_done & (|div_rd_latch_1);	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :147:29, :445:106, :1168:25
-  wire              is_st_i = _is_st_i_T | is_amo_i | r_agu_uop_0_decode_is_sc;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :704:51, :706:90, :1287:94
+    & ~exe_uop_int_3_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:172:39, :280:28, :281:24, :440:{86,126,155}, :1134:26, :1140:127, :1141:31
+  wire              next_regFile_wen_8 = _div_0_io_done & (|div_rd_latch_0);	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :147:29, :445:63, :1169:25
+  wire              next_regFile_wen_9 = _div_1_io_done & (|div_rd_latch_1);	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :147:29, :445:106, :1169:25
+  wire              is_st_i = _is_st_i_T | is_amo_i | r_agu_uop_0_decode_is_sc;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :704:51, :706:90, :1288:94
   wire              dtlb_miss_vec_0 =
     r_agu_val_0 & (is_st_i | _io_pf_train_valid_T_1 | r_agu_uop_0_decode_is_lr)
-    & ~r_agu_tlb_hit_0;	// backend/src/zaqal/backend/exu/Execute.scala:138:30, :139:26, :142:30, :707:89, :1287:94, :1290:{52,64,67}
-  wire              is_st_i_1 = _is_st_i_T_2 | is_amo_i_1 | r_agu_uop_1_decode_is_sc;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :704:51, :706:90, :1287:94
+    & ~r_agu_tlb_hit_0;	// backend/src/zaqal/backend/exu/Execute.scala:138:30, :139:26, :142:30, :707:89, :1288:94, :1291:{52,64,67}
+  wire              is_st_i_1 = _is_st_i_T_2 | is_amo_i_1 | r_agu_uop_1_decode_is_sc;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :704:51, :706:90, :1288:94
   wire              dtlb_miss_vec_1 =
     r_agu_val_1 & (is_st_i_1 | _load_req_1_T_1 | r_agu_uop_1_decode_is_lr)
-    & ~r_agu_tlb_hit_1;	// backend/src/zaqal/backend/exu/Execute.scala:138:30, :139:26, :142:30, :707:89, :1287:94, :1290:{52,64,67}
-  wire              is_st_i_2 = _is_st_i_T_4 | is_amo_i_2 | r_agu_uop_2_decode_is_sc;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :704:51, :706:90, :1287:94
+    & ~r_agu_tlb_hit_1;	// backend/src/zaqal/backend/exu/Execute.scala:138:30, :139:26, :142:30, :707:89, :1288:94, :1291:{52,64,67}
+  wire              is_st_i_2 = _is_st_i_T_4 | is_amo_i_2 | r_agu_uop_2_decode_is_sc;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :704:51, :706:90, :1288:94
   wire              dtlb_miss_vec_2 =
     r_agu_val_2 & (is_st_i_2 | _is_ld_i_T_2 | r_agu_uop_2_decode_is_lr)
-    & ~r_agu_tlb_hit_2;	// backend/src/zaqal/backend/exu/Execute.scala:138:30, :139:26, :142:30, :707:89, :1287:94, :1290:{52,64,67}
+    & ~r_agu_tlb_hit_2;	// backend/src/zaqal/backend/exu/Execute.scala:138:30, :139:26, :142:30, :707:89, :1288:94, :1291:{52,64,67}
   wire [1:0]        cand_01_lane =
     {1'h0,
      ~(~dtlb_miss_vec_1 | dtlb_miss_vec_0
@@ -4408,7 +4408,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
             : _dmem_io_uart_r_en_0_T_5
               - _GEN) <= (_dmem_io_uart_r_en_1_T_2
                             ? _GEN_37
-                            : _dmem_io_uart_r_en_1_T_5 - _GEN))};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:93, :1290:64, :1293:{41,46,87,95}, :1294:{24,42,63,100}, :1295:27
+                            : _dmem_io_uart_r_en_1_T_5 - _GEN))};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:93, :1291:64, :1294:{41,46,87,95}, :1295:{24,42,63,100}, :1296:27
   wire [1:0]        oldest_miss_lane =
     ~dtlb_miss_vec_2 | (dtlb_miss_vec_0 | dtlb_miss_vec_1)
     & (_GEN_20[cand_01_lane] >= io_robDeqPtr
@@ -4418,24 +4418,24 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                          ? {1'h0, r_agu_uop_2_robIdx - io_robDeqPtr}
                          : {1'h0, r_agu_uop_2_robIdx} - 8'h80 - _GEN)
       ? cand_01_lane
-      : 2'h2;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :276:93, :382:51, :820:28, :1290:64, :1293:{41,46,67,87,95}, :1295:27, :1296:41, :1297:29, :1298:29, :1299:74
-  wire              _GEN_83 = _ptw_io_req_ready & _ptw_io_req_valid_T_2;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1306:44, src/main/scala/chisel3/util/Decoupled.scala:51:35
-  wire              _GEN_84 = _ptw_io_resp_valid & ptw_client == 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :711:45, :1272:35, :1303:27, :1333:34, :1336:{21,30}, :1337:21
+      : 2'h2;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :139:26, :276:93, :382:51, :820:28, :1291:64, :1294:{41,46,67,87,95}, :1296:27, :1297:41, :1298:29, :1299:29, :1300:74
+  wire              _GEN_83 = _ptw_io_req_ready & _ptw_io_req_valid_T_2;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1307:44, src/main/scala/chisel3/util/Decoupled.scala:51:35
+  wire              _GEN_84 = _ptw_io_resp_valid & ptw_client == 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :711:45, :1273:35, :1304:27, :1334:34, :1337:{21,30}, :1338:21
   wire              _GEN_85 =
-    _GEN_83 ? dtlb_wants_ptw | dtlb_req_sent : ~_GEN_84 & dtlb_req_sent;	// backend/src/zaqal/backend/exu/Execute.scala:1272:35, :1305:57, :1327:32, :1330:26, :1331:21, :1333:34, :1336:30, :1337:21, src/main/scala/chisel3/util/Decoupled.scala:51:35
-  wire              _cand_older_than_curr_T_8 = dtlb_miss_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :1275:35
-  wire [7:0]        _cand_older_than_curr_T_11 = {1'h0, dtlb_miss_robIdx} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:85, :1275:35
-  wire [7:0]        _GEN_86 = {1'h0, dtlb_miss_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,65}, :1275:35
+    _GEN_83 ? dtlb_wants_ptw | dtlb_req_sent : ~_GEN_84 & dtlb_req_sent;	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1306:57, :1328:32, :1331:26, :1332:21, :1334:34, :1337:30, :1338:21, src/main/scala/chisel3/util/Decoupled.scala:51:35
+  wire              _cand_older_than_curr_T_8 = dtlb_miss_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :1276:35
+  wire [7:0]        _cand_older_than_curr_T_11 = {1'h0, dtlb_miss_robIdx} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:85, :1276:35
+  wire [7:0]        _GEN_86 = {1'h0, dtlb_miss_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,65}, :1276:35
   wire              dtlb_flushed_by_older =
     io_redirect_valid_0
     & (io_redirect_is_exception_0 | csr_flush_stage2
        | (_cand_older_than_curr_T_8
             ? _GEN_86
             : _cand_older_than_curr_T_11
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:47, :407:33, :897:26, :898:23, :901:30, :911:33, :912:23, :915:30, :925:32, :926:23, :929:30, :939:27, :940:23, :943:30, :953:31, :954:23, :957:30, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1354:{49,78}
-  wire              _cand_older_than_curr_T = _GEN_20[oldest_miss_lane] >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1297:29
-  wire [7:0]        _cand_older_than_curr_T_3 = {1'h0, _GEN_20[oldest_miss_lane]} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{44,85}, :820:28, :1297:29
-  wire [7:0]        _GEN_87 = {1'h0, _GEN_20[oldest_miss_lane] - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65}, :820:28, :1297:29
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:47, :407:33, :898:26, :899:23, :902:30, :912:33, :913:23, :916:30, :926:32, :927:23, :930:30, :940:27, :941:23, :944:30, :954:31, :955:23, :958:30, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1355:{49,78}
+  wire              _cand_older_than_curr_T = _GEN_20[oldest_miss_lane] >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1298:29
+  wire [7:0]        _cand_older_than_curr_T_3 = {1'h0, _GEN_20[oldest_miss_lane]} - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{44,85}, :820:28, :1298:29
+  wire [7:0]        _GEN_87 = {1'h0, _GEN_20[oldest_miss_lane] - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65}, :820:28, :1298:29
   wire              cand_valid =
     (|{dtlb_miss_vec_2, dtlb_miss_vec_1, dtlb_miss_vec_0})
     & ~(io_redirect_valid_0
@@ -4445,7 +4445,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                 : _cand_older_than_curr_T_3
                   - _GEN) > (_fpdiv_is_younger_T_8
                                ? _GEN_0
-                               : _fpdiv_is_younger_T_11 - _GEN)));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:47, :407:33, :897:26, :898:23, :901:30, :911:33, :912:23, :915:30, :925:32, :926:23, :929:30, :939:27, :940:23, :943:30, :953:31, :954:23, :957:30, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1290:64, :1366:{48,77}, :1367:{44,51,55,58}
+                               : _fpdiv_is_younger_T_11 - _GEN)));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:47, :407:33, :898:26, :899:23, :902:30, :912:33, :913:23, :916:30, :926:32, :927:23, :930:30, :940:27, :941:23, :944:30, :954:31, :955:23, :958:30, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1291:64, :1367:{48,77}, :1368:{44,51,55,58}
   wire              cand_older_than_curr =
     cand_valid
     & (_cand_older_than_curr_T
@@ -4453,12 +4453,12 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
          : _cand_older_than_curr_T_3
            - _GEN) < (_cand_older_than_curr_T_8
                         ? _GEN_86
-                        : _cand_older_than_curr_T_11 - _GEN);	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :1293:{41,95}, :1367:55, :1368:{41,67}
-  wire              _GEN_88 = dtlb_state == 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1271:35, :1370:19
+                        : _cand_older_than_curr_T_11 - _GEN);	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :1294:{41,95}, :1368:55, :1369:{41,67}
+  wire              _GEN_88 = dtlb_state == 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1272:35, :1371:19
   wire [3:0][63:0]  _GEN_89 =
-    {{r_agu_vaddr_0}, {r_agu_vaddr_2}, {r_agu_vaddr_1}, {r_agu_vaddr_0}};	// backend/src/zaqal/backend/exu/Execute.scala:140:26, :1373:26
-  wire [3:0]        _GEN_90 = {{is_st_i}, {is_st_i_2}, {is_st_i_1}, {is_st_i}};	// backend/src/zaqal/backend/exu/Execute.scala:1287:94, :1374:26
-  wire [7:0]        _GEN_91 = {1'h0, older_miss_robIdx};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:85, :1359:36
+    {{r_agu_vaddr_0}, {r_agu_vaddr_2}, {r_agu_vaddr_1}, {r_agu_vaddr_0}};	// backend/src/zaqal/backend/exu/Execute.scala:140:26, :1374:26
+  wire [3:0]        _GEN_90 = {{is_st_i}, {is_st_i_2}, {is_st_i_1}, {is_st_i}};	// backend/src/zaqal/backend/exu/Execute.scala:1288:94, :1375:26
+  wire [7:0]        _GEN_91 = {1'h0, older_miss_robIdx};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:85, :1360:36
   wire              older_not_flushed =
     older_miss_valid
     & ~(io_redirect_is_exception_0 | csr_flush_stage2
@@ -4467,52 +4467,52 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
              : _GEN_91 - 8'h80
                - _GEN) > (_fpdiv_is_younger_T_8
                             ? _GEN_0
-                            : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:47, :407:33, :897:26, :901:30, :911:33, :915:30, :925:32, :929:30, :939:27, :943:30, :953:31, :957:30, :967:37, :1356:36, :1359:36, :1383:{46,49,76}
+                            : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:47, :407:33, :898:26, :902:30, :912:33, :916:30, :926:32, :930:30, :940:27, :944:30, :954:31, :958:30, :968:37, :1357:36, :1360:36, :1384:{46,49,76}
   wire              _GEN_92 =
-    (_dtlb_replay_fire_T | (&dtlb_state)) & cand_older_than_curr;	// backend/src/zaqal/backend/exu/Execute.scala:1271:35, :1351:35, :1352:35, :1368:41, :1411:{45,77}
-  wire              _older_flushed_T_1 = older_miss_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :1359:36
+    (_dtlb_replay_fire_T | (&dtlb_state)) & cand_older_than_curr;	// backend/src/zaqal/backend/exu/Execute.scala:1272:35, :1352:35, :1353:35, :1369:41, :1412:{45,77}
+  wire              _older_flushed_T_1 = older_miss_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :1360:36
   wire [7:0]        _older_flushed_T_4 = _GEN_91 - 8'h80;	// backend/src/zaqal/backend/exu/Execute.scala:276:85
-  wire [7:0]        _GEN_93 = {1'h0, older_miss_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,65}, :1359:36
+  wire [7:0]        _GEN_93 = {1'h0, older_miss_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,65}, :1360:36
   wire              older_flushed =
     older_miss_valid & io_redirect_valid_0
     & (io_redirect_is_exception_0 | csr_flush_stage2
        | (_older_flushed_T_1
             ? _GEN_93
             : _older_flushed_T_4
-              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:47, :407:33, :897:26, :898:23, :901:30, :911:33, :912:23, :915:30, :925:32, :926:23, :929:30, :939:27, :940:23, :943:30, :953:31, :954:23, :957:30, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1356:36, :1422:{63,92}
+              - _GEN) > (_fpdiv_is_younger_T_8 ? _GEN_0 : _fpdiv_is_younger_T_11 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:47, :407:33, :898:26, :899:23, :902:30, :912:33, :913:23, :916:30, :926:32, :927:23, :930:30, :940:27, :941:23, :944:30, :954:31, :955:23, :958:30, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1357:36, :1423:{63,92}
   wire              _GEN_94 =
     cand_older_than_curr
     & (~older_miss_valid | older_flushed
        | (_cand_older_than_curr_T
             ? _GEN_87
             : _cand_older_than_curr_T_3
-              - _GEN) < (_older_flushed_T_1 ? _GEN_93 : _older_flushed_T_4 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :1293:{41,95}, :1356:36, :1368:41, :1422:63, :1426:{31,35,70,96}
-  wire              _GEN_95 = _GEN_88 | dtlb_flushed_by_older | _GEN_34 | _GEN_92;	// backend/src/zaqal/backend/exu/Execute.scala:911:33, :914:24, :925:32, :928:24, :939:27, :1354:49, :1357:36, :1370:{19,36}, :1382:38, :1408:52, :1411:{77,102}, :1421:47
+              - _GEN) < (_older_flushed_T_1 ? _GEN_93 : _older_flushed_T_4 - _GEN));	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :1294:{41,95}, :1357:36, :1369:41, :1423:63, :1427:{31,35,70,96}
+  wire              _GEN_95 = _GEN_88 | dtlb_flushed_by_older | _GEN_34 | _GEN_92;	// backend/src/zaqal/backend/exu/Execute.scala:912:33, :915:24, :926:32, :929:24, :940:27, :1355:49, :1358:36, :1371:{19,36}, :1383:38, :1409:52, :1412:{77,102}, :1422:47
   wire              _GEN_96 =
-    _GEN_84 & dtlb_req_sent & _ptw_io_resp_bits_vaddr[63:12] == dtlb_miss_vaddr[63:12];	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1272:35, :1273:35, :1333:34, :1336:30, :1337:21, :1436:{67,93,108,127}
-  wire              _GEN_97 = older_miss_valid & ~older_flushed;	// backend/src/zaqal/backend/exu/Execute.scala:1356:36, :1422:63, :1437:{29,32}
-  wire              _GEN_98 = _dtlb_wants_ptw_T & _GEN_96;	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1305:36, :1421:47, :1436:{67,144}, :1437:48
-  wire              _GEN_99 = _GEN_97 | cand_older_than_curr;	// backend/src/zaqal/backend/exu/Execute.scala:1368:41, :1426:132, :1437:{29,48}, :1445:28, :1447:41, :1455:28
+    _GEN_84 & dtlb_req_sent & _ptw_io_resp_bits_vaddr[63:12] == dtlb_miss_vaddr[63:12];	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1273:35, :1274:35, :1334:34, :1337:30, :1338:21, :1437:{67,93,108,127}
+  wire              _GEN_97 = older_miss_valid & ~older_flushed;	// backend/src/zaqal/backend/exu/Execute.scala:1357:36, :1423:63, :1438:{29,32}
+  wire              _GEN_98 = _dtlb_wants_ptw_T & _GEN_96;	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1306:36, :1422:47, :1437:{67,144}, :1438:48
+  wire              _GEN_99 = _GEN_97 | cand_older_than_curr;	// backend/src/zaqal/backend/exu/Execute.scala:1369:41, :1427:132, :1438:{29,48}, :1446:28, :1448:41, :1456:28
   wire              _GEN_100 =
-    _ptw_io_resp_bits_page_fault | _ptw_io_resp_bits_access_fault;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1457:47
-  wire              _GEN_101 = _GEN_39 & _wb_ld_val_0_T_5 & ~r_agu_uop_0_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :173:39, :481:{88,150}, :1518:{73,95}, :1519:74, :1520:45, :1522:37
-  wire              _GEN_102 = _GEN_45 & _wb_ld_val_1_T_5 & ~r_agu_uop_1_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :173:39, :481:{88,150}, :1518:{73,95}, :1519:74, :1520:45, :1522:37
+    _ptw_io_resp_bits_page_fault | _ptw_io_resp_bits_access_fault;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1458:47
+  wire              _GEN_101 = _GEN_39 & _wb_ld_val_0_T_5 & ~r_agu_uop_0_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :173:39, :481:{88,150}, :1519:{73,95}, :1520:74, :1521:45, :1523:37
+  wire              _GEN_102 = _GEN_45 & _wb_ld_val_1_T_5 & ~r_agu_uop_1_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :173:39, :481:{88,150}, :1519:{73,95}, :1520:74, :1521:45, :1523:37
   wire              wfi_start =
     exe_val_int_0 & exe_uop_int_0_decode_is_wfi & ~exe_int_is_flushed_0
-    & ~is_async_interrupt & ~_csr_io_wfi_wake;	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :280:28, :281:24, :415:174, :422:75, :424:{39,165}, :1597:{112,115}
-  wire              _GEN_103 = wfi_flushed | wfi_wake_fire;	// backend/src/zaqal/backend/exu/Execute.scala:1595:41, :1598:20, :1816:120
-  wire              _GEN_104 = exe_val_int_0 & is_amx_multi0;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :1641:80, :1643:23
+    & ~is_async_interrupt & ~_csr_io_wfi_wake;	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :280:28, :281:24, :415:174, :422:75, :424:{39,165}, :1598:{112,115}
+  wire              _GEN_103 = wfi_flushed | wfi_wake_fire;	// backend/src/zaqal/backend/exu/Execute.scala:1596:41, :1599:20, :1817:120
+  wire              _GEN_104 = exe_val_int_0 & is_amx_multi0;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :1642:80, :1644:23
   wire              exe_is_fp_wb_to_int_2 =
     _exe_is_fp_wb_to_int_T_10 | exe_uop_fp_2_decode_is_fcvt_f2i
     | exe_uop_fp_2_decode_is_feq | exe_uop_fp_2_decode_is_flt | exe_uop_fp_2_decode_is_fle
-    | exe_uop_fp_2_decode_is_fclass;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :497:55, :1731:185
+    | exe_uop_fp_2_decode_is_fclass;	// backend/src/zaqal/backend/exu/Execute.scala:307:23, :497:55, :1732:185
   wire              _GEN_105 =
-    exe_val_fp_2 & (|exe_uop_fp_2_pdest) & exe_is_fp_wb_to_int_2;	// backend/src/zaqal/backend/exu/Execute.scala:306:27, :307:23, :500:62, :1731:185, :1733:25, :1734:41, :1747:49, :1749:34
+    exe_val_fp_2 & (|exe_uop_fp_2_pdest) & exe_is_fp_wb_to_int_2;	// backend/src/zaqal/backend/exu/Execute.scala:306:27, :307:23, :500:62, :1732:185, :1734:25, :1735:41, :1748:49, :1750:34
   wire              _GEN_106 =
     exe_val_fp_3 & (|exe_uop_fp_3_pdest)
     & (_exe_is_fp_wb_to_int_T_15 | exe_uop_fp_3_decode_is_fcvt_f2i
        | exe_uop_fp_3_decode_is_feq | exe_uop_fp_3_decode_is_flt
-       | exe_uop_fp_3_decode_is_fle | exe_uop_fp_3_decode_is_fclass);	// backend/src/zaqal/backend/exu/Execute.scala:306:27, :307:23, :498:55, :501:62, :1731:185, :1733:25, :1734:41, :1747:49, :1748:34
+       | exe_uop_fp_3_decode_is_fle | exe_uop_fp_3_decode_is_fclass);	// backend/src/zaqal/backend/exu/Execute.scala:306:27, :307:23, :498:55, :501:62, :1732:185, :1734:25, :1735:41, :1748:49, :1749:34
   wire              hit_int_0 = _intRC_io_rhits_0 & _intRC_io_rhits_1;	// backend/src/zaqal/backend/exu/Execute.scala:161:21, :254:41
   wire              hit_int_1 = _intRC_io_rhits_2 & _intRC_io_rhits_3;	// backend/src/zaqal/backend/exu/Execute.scala:161:21, :254:41
   wire              hit_int_2 = _intRC_io_rhits_4 & _intRC_io_rhits_5;	// backend/src/zaqal/backend/exu/Execute.scala:161:21, :254:41
@@ -4671,59 +4671,59 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
       ifault_epoch_reg <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :770:33
       ifault_snap_reg <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :771:33
       ifault_ftq_reg <= 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:693:42, :772:33
-      r_wu_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1184:29
-      r_wu_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1185:29
-      r_wu_val_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1184:29
-      r_wu_pdest_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1185:29
-      r_wu_val_2 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1200:27
-      r_wu_pdest_2 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1201:29
-      r_wu_val_3 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1200:27
-      r_wu_pdest_3 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1201:29
-      r_wu_div_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1210:31
-      r_wu_div_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1211:33
-      r_wu_div_val_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1210:31
-      r_wu_div_pdest_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1211:33
-      ptw_io_mem_resp_valid_REG <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1266:35
-      ptw_io_mem_resp_bits_REG <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1267:35
-      dtlb_state <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1271:35
-      dtlb_req_sent <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1272:35
-      dtlb_miss_vaddr <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1273:35
-      dtlb_miss_is_store <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1274:35
-      dtlb_miss_robIdx <= 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:149:41, :1275:35
-      dtlb_miss_pc <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1276:35
-      dtlb_miss_epoch <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1277:35
-      dtlb_miss_snap <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1278:35
-      dtlb_miss_ftq <= 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:693:42, :1279:35
-      dtlb_fault_cause <= 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:693:42, :1280:35
-      ptw_busy <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1302:27
-      ptw_client <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1303:27
-      older_miss_valid <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1356:36
-      older_miss_vaddr <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1357:36
-      older_miss_is_store <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1358:36
-      older_miss_robIdx <= 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:149:41, :1359:36
-      older_miss_pc <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1360:36
-      older_miss_epoch <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1361:36
-      older_miss_snap <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1362:36
-      older_miss_ftq <= 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:693:42, :1363:36
-      r_wu_mem_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1538:31
-      r_wu_mem_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1539:33
-      r_wu_mem_fload <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1540:33
-      r_wu_mem_val_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1538:31
-      r_wu_mem_pdest_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1539:33
-      r_wu_mem_fload_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1540:33
-      wfi_stalled <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1593:30
-      wfi_robIdx <= 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:149:41, :1594:30
-      amx_inflight <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1638:29
-      amx_rob_idx <= 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:149:41, :1639:29
-      r_wu_fp_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1766:30
-      r_wu_fp_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1767:32
-      r_wu_fp_val_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1766:30
-      r_wu_fp_pdest_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1767:32
-      r_wu_fp_val_2 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1766:30
-      r_wu_fp_pdest_2 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1767:32
-      r_is_int_wb_2 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1769:30
-      r_wu_fpdiv_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1787:31
-      r_wu_fpdiv_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1788:33
+      r_wu_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1185:29
+      r_wu_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1186:29
+      r_wu_val_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1185:29
+      r_wu_pdest_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1186:29
+      r_wu_val_2 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1201:27
+      r_wu_pdest_2 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1202:29
+      r_wu_val_3 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1201:27
+      r_wu_pdest_3 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1202:29
+      r_wu_div_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1211:31
+      r_wu_div_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1212:33
+      r_wu_div_val_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1211:31
+      r_wu_div_pdest_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1212:33
+      ptw_io_mem_resp_valid_REG <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1267:35
+      ptw_io_mem_resp_bits_REG <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1268:35
+      dtlb_state <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1272:35
+      dtlb_req_sent <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1273:35
+      dtlb_miss_vaddr <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1274:35
+      dtlb_miss_is_store <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1275:35
+      dtlb_miss_robIdx <= 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:149:41, :1276:35
+      dtlb_miss_pc <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1277:35
+      dtlb_miss_epoch <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1278:35
+      dtlb_miss_snap <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1279:35
+      dtlb_miss_ftq <= 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:693:42, :1280:35
+      dtlb_fault_cause <= 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:693:42, :1281:35
+      ptw_busy <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1303:27
+      ptw_client <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1304:27
+      older_miss_valid <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1357:36
+      older_miss_vaddr <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1358:36
+      older_miss_is_store <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1359:36
+      older_miss_robIdx <= 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:149:41, :1360:36
+      older_miss_pc <= 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :1361:36
+      older_miss_epoch <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1362:36
+      older_miss_snap <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1363:36
+      older_miss_ftq <= 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:693:42, :1364:36
+      r_wu_mem_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1539:31
+      r_wu_mem_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1540:33
+      r_wu_mem_fload <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1541:33
+      r_wu_mem_val_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1539:31
+      r_wu_mem_pdest_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1540:33
+      r_wu_mem_fload_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1541:33
+      wfi_stalled <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1594:30
+      wfi_robIdx <= 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:149:41, :1595:30
+      amx_inflight <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1639:29
+      amx_rob_idx <= 7'h0;	// backend/src/zaqal/backend/exu/Execute.scala:149:41, :1640:29
+      r_wu_fp_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1767:30
+      r_wu_fp_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1768:32
+      r_wu_fp_val_1 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1767:30
+      r_wu_fp_pdest_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1768:32
+      r_wu_fp_val_2 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1767:30
+      r_wu_fp_pdest_2 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1768:32
+      r_is_int_wb_2 <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1770:30
+      r_wu_fpdiv_val <= 1'h0;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1788:31
+      r_wu_fpdiv_pdest <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :1789:33
     end
     else begin	// backend/src/zaqal/backend/exu/Execute.scala:11:7
       r_agu_val_0 <=
@@ -4732,69 +4732,69 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
              | (exe_uop_mem_0_robIdx >= io_robDeqPtr
                   ? {1'h0, exe_uop_mem_0_robIdx - io_robDeqPtr}
                   : {1'h0, exe_uop_mem_0_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & exe_val_mem_0;	// backend/src/zaqal/backend/exu/Execute.scala:138:{30,38}, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :294:24, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1237:{28,80}, :1238:20, :1240:20
+        & exe_val_mem_0;	// backend/src/zaqal/backend/exu/Execute.scala:138:{30,38}, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :294:24, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1238:{28,80}, :1239:20, :1241:20
       r_agu_val_1 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (exe_uop_mem_1_robIdx >= io_robDeqPtr
                   ? {1'h0, exe_uop_mem_1_robIdx - io_robDeqPtr}
                   : {1'h0, exe_uop_mem_1_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & exe_val_mem_1;	// backend/src/zaqal/backend/exu/Execute.scala:138:{30,38}, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :294:24, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1237:{28,80}, :1238:20, :1240:20
+        & exe_val_mem_1;	// backend/src/zaqal/backend/exu/Execute.scala:138:{30,38}, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :294:24, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1238:{28,80}, :1239:20, :1241:20
       r_agu_val_2 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (exe_uop_mem_2_robIdx >= io_robDeqPtr
                   ? {1'h0, exe_uop_mem_2_robIdx - io_robDeqPtr}
                   : {1'h0, exe_uop_mem_2_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & exe_val_mem_2;	// backend/src/zaqal/backend/exu/Execute.scala:138:{30,38}, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :294:24, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1237:{28,80}, :1238:20, :1240:20
-      r_agu_tlb_hit_0 <= ~translation_enabled | _tlb_0_io_hit;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :142:30, :681:56, :1245:{25,46}
-      r_agu_tlb_hit_1 <= ~translation_enabled | _tlb_1_io_hit;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :142:30, :681:56, :1245:{25,46}
-      r_agu_tlb_hit_2 <= ~translation_enabled | _tlb_2_io_hit;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :142:30, :681:56, :1245:{25,46}
-      if (next_regFile_wen_8 & ~div0_inflight)	// backend/src/zaqal/backend/exu/Execute.scala:390:38, :883:29, :1133:26, :1168:{25,53}, :1172:29, :1173:33
+        & exe_val_mem_2;	// backend/src/zaqal/backend/exu/Execute.scala:138:{30,38}, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :294:24, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1238:{28,80}, :1239:20, :1241:20
+      r_agu_tlb_hit_0 <= ~translation_enabled | _tlb_0_io_hit;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :142:30, :681:56, :1246:{25,46}
+      r_agu_tlb_hit_1 <= ~translation_enabled | _tlb_1_io_hit;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :142:30, :681:56, :1246:{25,46}
+      r_agu_tlb_hit_2 <= ~translation_enabled | _tlb_2_io_hit;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :142:30, :681:56, :1246:{25,46}
+      if (next_regFile_wen_8 & ~div0_inflight)	// backend/src/zaqal/backend/exu/Execute.scala:390:38, :884:29, :1134:26, :1169:{25,53}, :1173:29, :1174:33
         div_rd_latch_0 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:{29,37}
-      else if (_GEN_78)	// backend/src/zaqal/backend/exu/Execute.scala:883:46, :1133:26, :1148:50, :1149:27
+      else if (_GEN_78)	// backend/src/zaqal/backend/exu/Execute.scala:884:46, :1134:26, :1149:50, :1150:27
         div_rd_latch_0 <= exe_uop_int_0_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:147:29, :281:24
-      else if (_div_0_io_flush_T_2 & ~div0_inflight)	// backend/src/zaqal/backend/exu/Execute.scala:390:38, :882:56, :883:{26,29}
+      else if (_div_0_io_flush_T_2 & ~div0_inflight)	// backend/src/zaqal/backend/exu/Execute.scala:390:38, :883:56, :884:{26,29}
         div_rd_latch_0 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:{29,37}
-      if (next_regFile_wen_9 & ~div1_inflight)	// backend/src/zaqal/backend/exu/Execute.scala:391:38, :883:29, :1133:26, :1168:{25,53}, :1172:29, :1173:33
+      if (next_regFile_wen_9 & ~div1_inflight)	// backend/src/zaqal/backend/exu/Execute.scala:391:38, :884:29, :1134:26, :1169:{25,53}, :1173:29, :1174:33
         div_rd_latch_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:{29,37}
-      else if (_GEN_80)	// backend/src/zaqal/backend/exu/Execute.scala:883:46, :1133:26, :1148:50, :1149:27
+      else if (_GEN_80)	// backend/src/zaqal/backend/exu/Execute.scala:884:46, :1134:26, :1149:50, :1150:27
         div_rd_latch_1 <= exe_uop_int_1_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:147:29, :281:24
-      else if (_div_1_io_flush_T_2 & ~div1_inflight)	// backend/src/zaqal/backend/exu/Execute.scala:391:38, :882:56, :883:{26,29}
+      else if (_div_1_io_flush_T_2 & ~div1_inflight)	// backend/src/zaqal/backend/exu/Execute.scala:391:38, :883:56, :884:{26,29}
         div_rd_latch_1 <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:{29,37}
-      if (_GEN_78)	// backend/src/zaqal/backend/exu/Execute.scala:883:46, :1133:26, :1148:50, :1149:27
+      if (_GEN_78)	// backend/src/zaqal/backend/exu/Execute.scala:884:46, :1134:26, :1149:50, :1150:27
         div_robIdx_latch_0 <= exe_uop_int_0_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:149:33, :281:24
-      if (_GEN_80)	// backend/src/zaqal/backend/exu/Execute.scala:883:46, :1133:26, :1148:50, :1149:27
+      if (_GEN_80)	// backend/src/zaqal/backend/exu/Execute.scala:884:46, :1134:26, :1149:50, :1150:27
         div_robIdx_latch_1 <= exe_uop_int_1_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:149:33, :281:24
-      if (exe_val_fp_3 & _fpdiv_io_fire_T_1 & ~_fpdiv_io_flush_T_2) begin	// backend/src/zaqal/backend/exu/Execute.scala:306:27, :1717:34, :1721:55, :1722:24, :1733:25, :1754:{31,48}, :1755:26
+      if (exe_val_fp_3 & _fpdiv_io_fire_T_1 & ~_fpdiv_io_flush_T_2) begin	// backend/src/zaqal/backend/exu/Execute.scala:306:27, :1718:34, :1722:55, :1723:24, :1734:25, :1755:{31,48}, :1756:26
         fpdiv_rd_latch <= exe_uop_fp_3_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:151:31, :307:23
         fpdiv_robIdx_latch <= exe_uop_fp_3_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:153:35, :307:23
       end
-      else if (_fpdiv_io_flush_T_2)	// backend/src/zaqal/backend/exu/Execute.scala:1721:55
+      else if (_fpdiv_io_flush_T_2)	// backend/src/zaqal/backend/exu/Execute.scala:1722:55
         fpdiv_rd_latch <= 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :151:31
-      r_regFile_wen_0 <= _GEN_77 & (~exe_uop_int_0_decode_is_branch | exe_is_link0);	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :172:39, :281:24, :381:46, :424:118, :1133:26, :1139:127, :1140:{31,62}
-      r_regFile_wen_1 <= _GEN_79 & (~exe_uop_int_1_decode_is_branch | exe_is_link1);	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :172:39, :281:24, :387:46, :431:118, :1133:26, :1139:127, :1140:{31,62}
-      r_regFile_wen_2 <= _GEN_81 & ~exe_uop_int_2_decode_is_branch;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :172:39, :281:24, :436:97, :1133:26, :1139:127, :1140:31
-      r_regFile_wen_3 <= _GEN_82 & ~exe_uop_int_3_decode_is_branch;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :172:39, :281:24, :440:97, :1133:26, :1139:127, :1140:31
-      r_regFile_wen_4 <= _GEN_40 & ~r_agu_uop_0_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :168:32, :172:39, :481:88, :1518:95, :1519:74, :1520:45
-      r_regFile_wen_5 <= _GEN_46 & ~r_agu_uop_1_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :168:32, :172:39, :481:88, :1518:95, :1519:74, :1520:45
+      r_regFile_wen_0 <= _GEN_77 & (~exe_uop_int_0_decode_is_branch | exe_is_link0);	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :172:39, :281:24, :381:46, :424:118, :1134:26, :1140:127, :1141:{31,62}
+      r_regFile_wen_1 <= _GEN_79 & (~exe_uop_int_1_decode_is_branch | exe_is_link1);	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :172:39, :281:24, :387:46, :431:118, :1134:26, :1140:127, :1141:{31,62}
+      r_regFile_wen_2 <= _GEN_81 & ~exe_uop_int_2_decode_is_branch;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :172:39, :281:24, :436:97, :1134:26, :1140:127, :1141:31
+      r_regFile_wen_3 <= _GEN_82 & ~exe_uop_int_3_decode_is_branch;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :172:39, :281:24, :440:97, :1134:26, :1140:127, :1141:31
+      r_regFile_wen_4 <= _GEN_40 & ~r_agu_uop_0_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :168:32, :172:39, :481:88, :1519:95, :1520:74, :1521:45
+      r_regFile_wen_5 <= _GEN_46 & ~r_agu_uop_1_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :168:32, :172:39, :481:88, :1519:95, :1520:74, :1521:45
       r_regFile_wen_6 <= r2_mul_val_0;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :453:29
       r_regFile_wen_7 <= r2_mul_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :453:29
-      r_regFile_wen_8 <= next_regFile_wen_8;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :1168:25
-      r_regFile_wen_9 <= next_regFile_wen_9;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :1168:25
-      r_regFile_wen_10 <= _GEN_106 | _GEN_59 & exe_is_fp_wb_to_int_2;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :191:27, :1731:185, :1733:25, :1734:41, :1735:34, :1747:49, :1748:34
-      r_regFile_waddr_0 <= _GEN_77 ? exe_uop_int_0_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :172:39, :173:39, :281:24, :1133:26, :1139:127, :1140:31, :1141:31
-      r_regFile_waddr_1 <= _GEN_79 ? exe_uop_int_1_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :172:39, :173:39, :281:24, :1133:26, :1139:127, :1140:31, :1141:31
-      r_regFile_waddr_2 <= _GEN_81 ? exe_uop_int_2_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :172:39, :173:39, :281:24, :1133:26, :1139:127, :1140:31, :1141:31
-      r_regFile_waddr_3 <= _GEN_82 ? exe_uop_int_3_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :172:39, :173:39, :281:24, :1133:26, :1139:127, :1140:31, :1141:31
-      r_regFile_waddr_4 <= _GEN_101 ? r_agu_uop_0_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :147:37, :169:32, :173:39, :1518:95, :1519:74, :1520:45, :1522:37
-      r_regFile_waddr_5 <= _GEN_102 ? r_agu_uop_1_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :147:37, :169:32, :173:39, :1518:95, :1519:74, :1520:45, :1522:37
-      r_regFile_waddr_6 <= r2_mul_val_0 ? r2_mul_pdest_0 : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :173:39, :453:29, :454:29, :1159:25, :1161:33
-      r_regFile_waddr_7 <= r2_mul_val_1 ? r2_mul_pdest_1 : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :173:39, :453:29, :454:29, :1159:25, :1161:33
-      r_regFile_waddr_8 <= next_regFile_wen_8 ? div_rd_latch_0 : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:{29,37}, :169:32, :173:39, :1168:{25,53}, :1170:33
-      r_regFile_waddr_9 <= next_regFile_wen_9 ? div_rd_latch_1 : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:{29,37}, :169:32, :173:39, :1168:{25,53}, :1170:33
+      r_regFile_wen_8 <= next_regFile_wen_8;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :1169:25
+      r_regFile_wen_9 <= next_regFile_wen_9;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :1169:25
+      r_regFile_wen_10 <= _GEN_106 | _GEN_59 & exe_is_fp_wb_to_int_2;	// backend/src/zaqal/backend/exu/Execute.scala:168:32, :191:27, :1732:185, :1734:25, :1735:41, :1736:34, :1748:49, :1749:34
+      r_regFile_waddr_0 <= _GEN_77 ? exe_uop_int_0_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :172:39, :173:39, :281:24, :1134:26, :1140:127, :1141:31, :1142:31
+      r_regFile_waddr_1 <= _GEN_79 ? exe_uop_int_1_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :172:39, :173:39, :281:24, :1134:26, :1140:127, :1141:31, :1142:31
+      r_regFile_waddr_2 <= _GEN_81 ? exe_uop_int_2_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :172:39, :173:39, :281:24, :1134:26, :1140:127, :1141:31, :1142:31
+      r_regFile_waddr_3 <= _GEN_82 ? exe_uop_int_3_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :172:39, :173:39, :281:24, :1134:26, :1140:127, :1141:31, :1142:31
+      r_regFile_waddr_4 <= _GEN_101 ? r_agu_uop_0_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :147:37, :169:32, :173:39, :1519:95, :1520:74, :1521:45, :1523:37
+      r_regFile_waddr_5 <= _GEN_102 ? r_agu_uop_1_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :147:37, :169:32, :173:39, :1519:95, :1520:74, :1521:45, :1523:37
+      r_regFile_waddr_6 <= r2_mul_val_0 ? r2_mul_pdest_0 : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :173:39, :453:29, :454:29, :1160:25, :1162:33
+      r_regFile_waddr_7 <= r2_mul_val_1 ? r2_mul_pdest_1 : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :173:39, :453:29, :454:29, :1160:25, :1162:33
+      r_regFile_waddr_8 <= next_regFile_wen_8 ? div_rd_latch_0 : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:{29,37}, :169:32, :173:39, :1169:{25,53}, :1171:33
+      r_regFile_waddr_9 <= next_regFile_wen_9 ? div_rd_latch_1 : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:{29,37}, :169:32, :173:39, :1169:{25,53}, :1171:33
       r_regFile_waddr_10 <=
-        _GEN_106 ? exe_uop_fp_3_pdest : _GEN_105 ? exe_uop_fp_2_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :307:23, :1733:25, :1734:41, :1747:49, :1748:34, :1749:34
+        _GEN_106 ? exe_uop_fp_3_pdest : _GEN_105 ? exe_uop_fp_2_pdest : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:147:37, :169:32, :307:23, :1734:25, :1735:41, :1748:49, :1749:34, :1750:34
       r_regFile_wdata_0 <=
         _GEN_77
           ? (exe_is_link0
@@ -4804,7 +4804,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                    : _io_exuWriteback_0_bits_data_T
                        ? _valu_io_red_scalar
                        : _io_exuWriteback_0_bits_data_T_1)
-          : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:102:20, :103:20, :170:{32,40}, :172:39, :174:39, :281:24, :381:46, :382:46, :428:53, :429:24, :1133:26, :1139:127, :1140:31, :1142:{31,37}, :1143:37, :1144:37
+          : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:102:20, :103:20, :170:{32,40}, :172:39, :174:39, :281:24, :381:46, :382:46, :428:53, :429:24, :1134:26, :1140:127, :1141:31, :1143:{31,37}, :1144:37, :1145:37
       r_regFile_wdata_1 <=
         _GEN_79
           ? (exe_is_link1
@@ -4814,7 +4814,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                    : exe_uop_int_1_decode_is_vec_arith & _valu_io_is_reduction
                        ? _valu_io_red_scalar
                        : _io_exuWriteback_1_bits_data_T_1)
-          : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:102:20, :103:20, :170:{32,40}, :172:39, :174:39, :281:24, :387:46, :388:46, :434:24, :1133:26, :1139:127, :1140:31, :1142:{31,37}, :1143:37, :1144:{37,66}
+          : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:102:20, :103:20, :170:{32,40}, :172:39, :174:39, :281:24, :387:46, :388:46, :434:24, :1134:26, :1140:127, :1141:31, :1143:{31,37}, :1144:37, :1145:{37,66}
       r_regFile_wdata_2 <=
         _GEN_81
           ? (exe_uop_int_2_decode_is_vset
@@ -4822,7 +4822,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                : exe_uop_int_2_decode_is_vec_arith & _valu_io_is_reduction
                    ? _valu_io_red_scalar
                    : wb_alu_data_2)
-          : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:102:20, :103:20, :170:{32,40}, :172:39, :174:39, :281:24, :438:24, :1133:26, :1139:127, :1140:31, :1142:31, :1143:37, :1144:{37,66}
+          : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:102:20, :103:20, :170:{32,40}, :172:39, :174:39, :281:24, :438:24, :1134:26, :1140:127, :1141:31, :1143:31, :1144:37, :1145:{37,66}
       r_regFile_wdata_3 <=
         _GEN_82
           ? (exe_uop_int_3_decode_is_vset
@@ -4830,98 +4830,98 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                : exe_uop_int_3_decode_is_vec_arith & _valu_io_is_reduction
                    ? _valu_io_red_scalar
                    : wb_alu_data_3)
-          : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:102:20, :103:20, :170:{32,40}, :172:39, :174:39, :281:24, :442:24, :1133:26, :1139:127, :1140:31, :1142:31, :1143:37, :1144:{37,66}
-      r_regFile_wdata_4 <= _GEN_101 ? _wb_ld_data_0_T : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:{32,40}, :173:39, :174:39, :493:25, :1518:95, :1519:74, :1520:45, :1522:37, :1523:37
-      r_regFile_wdata_5 <= _GEN_102 ? _wb_ld_data_1_T : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:{32,40}, :173:39, :174:39, :493:25, :1518:95, :1519:74, :1520:45, :1522:37, :1523:37
-      r_regFile_wdata_6 <= r2_mul_val_0 ? _mul_0_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:91:32, :170:{32,40}, :174:39, :453:29, :1159:25, :1162:33
-      r_regFile_wdata_7 <= r2_mul_val_1 ? _mul_1_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:91:32, :170:{32,40}, :174:39, :453:29, :1159:25, :1162:33
-      r_regFile_wdata_8 <= next_regFile_wen_8 ? _div_0_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :170:{32,40}, :174:39, :1168:{25,53}, :1171:33
-      r_regFile_wdata_9 <= next_regFile_wen_9 ? _div_1_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :170:{32,40}, :174:39, :1168:{25,53}, :1171:33
+          : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:102:20, :103:20, :170:{32,40}, :172:39, :174:39, :281:24, :442:24, :1134:26, :1140:127, :1141:31, :1143:31, :1144:37, :1145:{37,66}
+      r_regFile_wdata_4 <= _GEN_101 ? _wb_ld_data_0_T : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:{32,40}, :173:39, :174:39, :493:25, :1519:95, :1520:74, :1521:45, :1523:37, :1524:37
+      r_regFile_wdata_5 <= _GEN_102 ? _wb_ld_data_1_T : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:170:{32,40}, :173:39, :174:39, :493:25, :1519:95, :1520:74, :1521:45, :1523:37, :1524:37
+      r_regFile_wdata_6 <= r2_mul_val_0 ? _mul_0_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:91:32, :170:{32,40}, :174:39, :453:29, :1160:25, :1163:33
+      r_regFile_wdata_7 <= r2_mul_val_1 ? _mul_1_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:91:32, :170:{32,40}, :174:39, :453:29, :1160:25, :1163:33
+      r_regFile_wdata_8 <= next_regFile_wen_8 ? _div_0_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :170:{32,40}, :174:39, :1169:{25,53}, :1172:33
+      r_regFile_wdata_9 <= next_regFile_wen_9 ? _div_1_io_result : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :170:{32,40}, :174:39, :1169:{25,53}, :1172:33
       r_regFile_wdata_10 <=
-        _GEN_106 ? _fpmisc_1_io_result_int : _GEN_105 ? _fpmisc_0_io_result_int : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:95:34, :170:{32,40}, :1733:25, :1734:41, :1747:49, :1748:34, :1749:34, :1750:34
+        _GEN_106 ? _fpmisc_1_io_result_int : _GEN_105 ? _fpmisc_0_io_result_int : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:95:34, :170:{32,40}, :1734:25, :1735:41, :1748:49, :1749:34, :1750:34, :1751:34
       exe_val_int_0 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (next_uop_robIdx >= io_robDeqPtr
                   ? {1'h0, next_uop_robIdx - io_robDeqPtr}
-                  : {1'h0, next_uop_robIdx} - 8'h80 - _GEN) > _GEN_72)) & next_val;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :280:28, :284:23, :285:{28,74}, :286:22, :288:22, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
+                  : {1'h0, next_uop_robIdx} - 8'h80 - _GEN) > _GEN_72)) & next_val;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :280:28, :284:23, :285:{28,74}, :286:22, :288:22, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
       exe_val_int_1 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (next_uop_1_robIdx >= io_robDeqPtr
                   ? {1'h0, next_uop_1_robIdx - io_robDeqPtr}
-                  : {1'h0, next_uop_1_robIdx} - 8'h80 - _GEN) > _GEN_72)) & next_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :280:28, :284:23, :285:{28,74}, :286:22, :288:22, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
+                  : {1'h0, next_uop_1_robIdx} - 8'h80 - _GEN) > _GEN_72)) & next_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :280:28, :284:23, :285:{28,74}, :286:22, :288:22, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, src/main/scala/chisel3/util/Decoupled.scala:51:35
       exe_val_int_2 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (io_int_in_2_bits_robIdx >= io_robDeqPtr
                   ? {1'h0, io_int_in_2_bits_robIdx - io_robDeqPtr}
                   : {1'h0, io_int_in_2_bits_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & io_int_in_2_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :280:28, :285:{28,74}, :286:22, :288:22, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+        & io_int_in_2_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :280:28, :285:{28,74}, :286:22, :288:22, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
       exe_val_int_3 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (io_int_in_3_bits_robIdx >= io_robDeqPtr
                   ? {1'h0, io_int_in_3_bits_robIdx - io_robDeqPtr}
                   : {1'h0, io_int_in_3_bits_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & io_int_in_3_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :280:28, :285:{28,74}, :286:22, :288:22, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+        & io_int_in_3_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :280:28, :285:{28,74}, :286:22, :288:22, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
       exe_val_mem_0 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (io_mem_in_0_bits_robIdx >= io_robDeqPtr
                   ? {1'h0, io_mem_in_0_bits_robIdx - io_robDeqPtr}
                   : {1'h0, io_mem_in_0_bits_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & io_mem_in_0_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :298:{28,74}, :299:22, :301:22, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+        & io_mem_in_0_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :298:{28,74}, :299:22, :301:22, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
       exe_val_mem_1 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (io_mem_in_1_bits_robIdx >= io_robDeqPtr
                   ? {1'h0, io_mem_in_1_bits_robIdx - io_robDeqPtr}
                   : {1'h0, io_mem_in_1_bits_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & io_mem_in_1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :298:{28,74}, :299:22, :301:22, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+        & io_mem_in_1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :298:{28,74}, :299:22, :301:22, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
       exe_val_mem_2 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (io_mem_in_2_bits_robIdx >= io_robDeqPtr
                   ? {1'h0, io_mem_in_2_bits_robIdx - io_robDeqPtr}
                   : {1'h0, io_mem_in_2_bits_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & io_mem_in_2_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :298:{28,74}, :299:22, :301:22, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+        & io_mem_in_2_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :293:28, :298:{28,74}, :299:22, :301:22, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
       exe_val_fp_0 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (io_fp_in_0_bits_robIdx >= io_robDeqPtr
                   ? {1'h0, io_fp_in_0_bits_robIdx - io_robDeqPtr}
                   : {1'h0, io_fp_in_0_bits_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & io_fp_in_0_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :306:27, :311:{28,74}, :312:21, :314:21, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+        & io_fp_in_0_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :306:27, :311:{28,74}, :312:21, :314:21, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
       exe_val_fp_1 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (io_fp_in_1_bits_robIdx >= io_robDeqPtr
                   ? {1'h0, io_fp_in_1_bits_robIdx - io_robDeqPtr}
                   : {1'h0, io_fp_in_1_bits_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & io_fp_in_1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :306:27, :311:{28,74}, :312:21, :314:21, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+        & io_fp_in_1_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :306:27, :311:{28,74}, :312:21, :314:21, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
       exe_val_fp_2 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (io_fp_in_2_bits_robIdx >= io_robDeqPtr
                   ? {1'h0, io_fp_in_2_bits_robIdx - io_robDeqPtr}
                   : {1'h0, io_fp_in_2_bits_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & io_fp_in_2_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :306:27, :311:{28,74}, :312:21, :314:21, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+        & io_fp_in_2_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :306:27, :311:{28,74}, :312:21, :314:21, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
       exe_val_fp_3 <=
         ~(io_redirect_valid_0
           & (csr_flush_stage2
              | (next_uop_10_robIdx >= io_robDeqPtr
                   ? {1'h0, next_uop_10_robIdx - io_robDeqPtr}
                   : {1'h0, next_uop_10_robIdx} - 8'h80 - _GEN) > _GEN_72))
-        & io_fp_in_3_ready_0 & io_fp_in_3_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :306:27, :310:23, :311:{28,74}, :312:21, :314:21, :401:27, :407:33, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+        & io_fp_in_3_ready_0 & io_fp_in_3_valid;	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :276:{39,44,65,85,93}, :277:{27,47}, :306:27, :310:23, :311:{28,74}, :312:21, :314:21, :401:27, :407:33, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
       csr_flush_stage1 <= _csr_io_flush_pipe;	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :406:33
       csr_flush_stage2 <= csr_flush_stage1;	// backend/src/zaqal/backend/exu/Execute.scala:406:33, :407:33
       if (_csr_io_flush_pipe) begin	// backend/src/zaqal/backend/exu/Execute.scala:98:20
-        csr_flush_target <= _GEN_12[csr_lane] + {61'h0, _GEN_70[csr_lane] ? 3'h2 : 3'h4};	// backend/src/zaqal/backend/exu/Execute.scala:382:{46,51}, :409:33, :788:22, :1094:{42,47}, :1626:26, src/main/scala/chisel3/util/Mux.scala:50:70
-        csr_flush_epoch <= _GEN_13[csr_lane];	// backend/src/zaqal/backend/exu/Execute.scala:410:33, :790:22, :1095:22, src/main/scala/chisel3/util/Mux.scala:50:70
-        csr_flush_pc <= _GEN_12[csr_lane];	// backend/src/zaqal/backend/exu/Execute.scala:411:33, :788:22, :1094:42, src/main/scala/chisel3/util/Mux.scala:50:70
-        csr_flush_ftq <= _GEN_15[csr_lane];	// backend/src/zaqal/backend/exu/Execute.scala:412:33, :792:22, :1097:22, src/main/scala/chisel3/util/Mux.scala:50:70
-        csr_flush_rob <= _GEN_11[csr_lane];	// backend/src/zaqal/backend/exu/Execute.scala:413:33, :744:48, :1098:22, src/main/scala/chisel3/util/Mux.scala:50:70
+        csr_flush_target <= _GEN_12[csr_lane] + {61'h0, _GEN_70[csr_lane] ? 3'h2 : 3'h4};	// backend/src/zaqal/backend/exu/Execute.scala:382:{46,51}, :409:33, :788:22, :1095:{42,47}, :1627:26, src/main/scala/chisel3/util/Mux.scala:50:70
+        csr_flush_epoch <= _GEN_13[csr_lane];	// backend/src/zaqal/backend/exu/Execute.scala:410:33, :790:22, :1096:22, src/main/scala/chisel3/util/Mux.scala:50:70
+        csr_flush_pc <= _GEN_12[csr_lane];	// backend/src/zaqal/backend/exu/Execute.scala:411:33, :788:22, :1095:42, src/main/scala/chisel3/util/Mux.scala:50:70
+        csr_flush_ftq <= _GEN_15[csr_lane];	// backend/src/zaqal/backend/exu/Execute.scala:412:33, :792:22, :1098:22, src/main/scala/chisel3/util/Mux.scala:50:70
+        csr_flush_rob <= _GEN_11[csr_lane];	// backend/src/zaqal/backend/exu/Execute.scala:413:33, :744:48, :1099:22, src/main/scala/chisel3/util/Mux.scala:50:70
       end
       r_mul_val_0 <= exe_val_int_0 & exe_is_mul_op0;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :380:127, :450:29, :457:37
       r_mul_val_1 <= exe_val_int_1 & exe_is_mul_op1;	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :386:127, :450:29, :464:37
@@ -5043,162 +5043,162 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
         & ~(io_int_in_0_bits_decode_is_mul | io_int_in_0_bits_decode_is_mulh
             | io_int_in_0_bits_decode_is_mulhsu | io_int_in_0_bits_decode_is_mulhu
             | io_int_in_0_bits_decode_is_mulw) & ~io_int_in_0_bits_decode_rd_is_vec
-        & ~io_int_in_0_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:240:81, :241:103, :1183:{67,78,92,106,127,130}, :1184:29, src/main/scala/chisel3/util/Decoupled.scala:51:35
-      r_wu_pdest <= io_int_in_0_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1185:29
+        & ~io_int_in_0_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:240:81, :241:103, :1184:{67,78,92,106,127,130}, :1185:29, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      r_wu_pdest <= io_int_in_0_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1186:29
       r_wu_val_1 <=
         next_val_1 & (|io_int_in_1_bits_pdest) & ~is_div_op1
         & ~(io_int_in_1_bits_decode_is_mul | io_int_in_1_bits_decode_is_mulh
             | io_int_in_1_bits_decode_is_mulhsu | io_int_in_1_bits_decode_is_mulhu
             | io_int_in_1_bits_decode_is_mulw) & ~io_int_in_1_bits_decode_rd_is_vec
-        & ~io_int_in_1_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:244:81, :245:103, :1183:{67,78,92,106,127,130}, :1184:29, src/main/scala/chisel3/util/Decoupled.scala:51:35
-      r_wu_pdest_1 <= io_int_in_1_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1185:29
+        & ~io_int_in_1_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:244:81, :245:103, :1184:{67,78,92,106,127,130}, :1185:29, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      r_wu_pdest_1 <= io_int_in_1_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1186:29
       r_wu_val_2 <=
         io_int_in_2_valid & (|io_int_in_2_bits_pdest) & ~io_int_in_2_bits_decode_is_branch
-        & ~io_int_in_2_bits_decode_rd_is_vec & ~io_int_in_2_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:1199:{63,74,98,119,122}, :1200:27
-      r_wu_pdest_2 <= io_int_in_2_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1201:29
+        & ~io_int_in_2_bits_decode_rd_is_vec & ~io_int_in_2_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:1200:{63,74,98,119,122}, :1201:27
+      r_wu_pdest_2 <= io_int_in_2_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1202:29
       r_wu_val_3 <=
         io_int_in_3_valid & (|io_int_in_3_bits_pdest) & ~io_int_in_3_bits_decode_is_branch
-        & ~io_int_in_3_bits_decode_rd_is_vec & ~io_int_in_3_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:1199:{63,74,98,119,122}, :1200:27
-      r_wu_pdest_3 <= io_int_in_3_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1201:29
-      r_wu_div_val <= _div_0_io_done & (|div_rd_latch_0);	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :147:29, :445:63, :1209:37, :1210:31
-      r_wu_div_pdest <= div_rd_latch_0;	// backend/src/zaqal/backend/exu/Execute.scala:147:29, :1211:33
-      r_wu_div_val_1 <= _div_1_io_done & (|div_rd_latch_1);	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :147:29, :445:106, :1209:37, :1210:31
-      r_wu_div_pdest_1 <= div_rd_latch_1;	// backend/src/zaqal/backend/exu/Execute.scala:147:29, :1211:33
-      ptw_io_mem_resp_valid_REG <= _ptw_io_mem_req_valid;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1266:35
-      ptw_io_mem_resp_bits_REG <= _dmem_io_ptw_rdata;	// backend/src/zaqal/backend/exu/Execute.scala:96:20, :1267:35
-      if (_GEN_88) begin	// backend/src/zaqal/backend/exu/Execute.scala:1370:19
-        if (cand_valid) begin	// backend/src/zaqal/backend/exu/Execute.scala:1367:55
-          dtlb_state <= 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1271:35
-          dtlb_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1297:29, :1373:26
-          dtlb_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1297:29, :1374:26
-          dtlb_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1275:35, :1297:29
-          dtlb_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1276:35, :1297:29
-          dtlb_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1277:35, :1297:29
-          dtlb_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1278:35, :1297:29
-          dtlb_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1279:35, :1297:29
+        & ~io_int_in_3_bits_decode_rd_is_vec & ~io_int_in_3_bits_decode_rd_is_fp;	// backend/src/zaqal/backend/exu/Execute.scala:1200:{63,74,98,119,122}, :1201:27
+      r_wu_pdest_3 <= io_int_in_3_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1202:29
+      r_wu_div_val <= _div_0_io_done & (|div_rd_latch_0);	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :147:29, :445:63, :1210:37, :1211:31
+      r_wu_div_pdest <= div_rd_latch_0;	// backend/src/zaqal/backend/exu/Execute.scala:147:29, :1212:33
+      r_wu_div_val_1 <= _div_1_io_done & (|div_rd_latch_1);	// backend/src/zaqal/backend/exu/Execute.scala:92:32, :147:29, :445:106, :1210:37, :1211:31
+      r_wu_div_pdest_1 <= div_rd_latch_1;	// backend/src/zaqal/backend/exu/Execute.scala:147:29, :1212:33
+      ptw_io_mem_resp_valid_REG <= _ptw_io_mem_req_valid;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1267:35
+      ptw_io_mem_resp_bits_REG <= _dmem_io_ptw_rdata;	// backend/src/zaqal/backend/exu/Execute.scala:96:20, :1268:35
+      if (_GEN_88) begin	// backend/src/zaqal/backend/exu/Execute.scala:1371:19
+        if (cand_valid) begin	// backend/src/zaqal/backend/exu/Execute.scala:1368:55
+          dtlb_state <= 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1272:35
+          dtlb_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1298:29, :1374:26
+          dtlb_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1275:35, :1298:29, :1375:26
+          dtlb_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1276:35, :1298:29
+          dtlb_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1277:35, :1298:29
+          dtlb_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1278:35, :1298:29
+          dtlb_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1279:35, :1298:29
+          dtlb_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1280:35, :1298:29
         end
       end
-      else if (dtlb_flushed_by_older) begin	// backend/src/zaqal/backend/exu/Execute.scala:1354:49
-        dtlb_state <= {1'h0, older_not_flushed | cand_valid};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1271:35, :1367:55, :1383:46, :1385:29, :1393:26, :1395:29, :1403:26, :1406:26
-        if (older_not_flushed) begin	// backend/src/zaqal/backend/exu/Execute.scala:1383:46
-          dtlb_miss_vaddr <= older_miss_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1357:36
-          dtlb_miss_is_store <= older_miss_is_store;	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1358:36
-          dtlb_miss_robIdx <= older_miss_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1275:35, :1359:36
-          dtlb_miss_pc <= older_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:1276:35, :1360:36
-          dtlb_miss_epoch <= older_miss_epoch;	// backend/src/zaqal/backend/exu/Execute.scala:1277:35, :1361:36
-          dtlb_miss_snap <= older_miss_snap;	// backend/src/zaqal/backend/exu/Execute.scala:1278:35, :1362:36
-          dtlb_miss_ftq <= older_miss_ftq;	// backend/src/zaqal/backend/exu/Execute.scala:1279:35, :1363:36
+      else if (dtlb_flushed_by_older) begin	// backend/src/zaqal/backend/exu/Execute.scala:1355:49
+        dtlb_state <= {1'h0, older_not_flushed | cand_valid};	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :1272:35, :1368:55, :1384:46, :1386:29, :1394:26, :1396:29, :1404:26, :1407:26
+        if (older_not_flushed) begin	// backend/src/zaqal/backend/exu/Execute.scala:1384:46
+          dtlb_miss_vaddr <= older_miss_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1358:36
+          dtlb_miss_is_store <= older_miss_is_store;	// backend/src/zaqal/backend/exu/Execute.scala:1275:35, :1359:36
+          dtlb_miss_robIdx <= older_miss_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1276:35, :1360:36
+          dtlb_miss_pc <= older_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:1277:35, :1361:36
+          dtlb_miss_epoch <= older_miss_epoch;	// backend/src/zaqal/backend/exu/Execute.scala:1278:35, :1362:36
+          dtlb_miss_snap <= older_miss_snap;	// backend/src/zaqal/backend/exu/Execute.scala:1279:35, :1363:36
+          dtlb_miss_ftq <= older_miss_ftq;	// backend/src/zaqal/backend/exu/Execute.scala:1280:35, :1364:36
         end
-        else if (cand_valid) begin	// backend/src/zaqal/backend/exu/Execute.scala:1367:55
-          dtlb_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1297:29, :1373:26
-          dtlb_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1297:29, :1374:26
-          dtlb_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1275:35, :1297:29
-          dtlb_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1276:35, :1297:29
-          dtlb_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1277:35, :1297:29
-          dtlb_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1278:35, :1297:29
-          dtlb_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1279:35, :1297:29
-        end
-      end
-      else if (_GEN_34)	// backend/src/zaqal/backend/exu/Execute.scala:911:33, :914:24, :925:32, :928:24, :939:27
-        dtlb_state <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1271:35
-      else if (_GEN_92) begin	// backend/src/zaqal/backend/exu/Execute.scala:1411:77
-        dtlb_state <= 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1271:35
-        dtlb_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1297:29, :1373:26
-        dtlb_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1297:29, :1374:26
-        dtlb_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1275:35, :1297:29
-        dtlb_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1276:35, :1297:29
-        dtlb_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1277:35, :1297:29
-        dtlb_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1278:35, :1297:29
-        dtlb_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1279:35, :1297:29
-      end
-      else if (_GEN_98) begin	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1421:47, :1436:144, :1437:48
-        if (_GEN_99)	// backend/src/zaqal/backend/exu/Execute.scala:1426:132, :1437:48, :1445:28, :1447:41, :1455:28
-          dtlb_state <= 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1271:35
-        else	// backend/src/zaqal/backend/exu/Execute.scala:1426:132, :1437:48, :1445:28, :1447:41, :1455:28
-          dtlb_state <= {1'h1, _GEN_100};	// backend/src/zaqal/backend/exu/Execute.scala:142:38, :1271:35, :1457:{47,81}, :1459:26, :1461:26
-        if (_GEN_97) begin	// backend/src/zaqal/backend/exu/Execute.scala:1437:29
-          dtlb_miss_vaddr <= older_miss_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1357:36
-          dtlb_miss_is_store <= older_miss_is_store;	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1358:36
-          dtlb_miss_robIdx <= older_miss_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1275:35, :1359:36
-          dtlb_miss_pc <= older_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:1276:35, :1360:36
-          dtlb_miss_epoch <= older_miss_epoch;	// backend/src/zaqal/backend/exu/Execute.scala:1277:35, :1361:36
-          dtlb_miss_snap <= older_miss_snap;	// backend/src/zaqal/backend/exu/Execute.scala:1278:35, :1362:36
-          dtlb_miss_ftq <= older_miss_ftq;	// backend/src/zaqal/backend/exu/Execute.scala:1279:35, :1363:36
-        end
-        else if (cand_older_than_curr) begin	// backend/src/zaqal/backend/exu/Execute.scala:1368:41
-          dtlb_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1297:29, :1373:26
-          dtlb_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1297:29, :1374:26
-          dtlb_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1275:35, :1297:29
-          dtlb_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1276:35, :1297:29
-          dtlb_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1277:35, :1297:29
-          dtlb_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1278:35, :1297:29
-          dtlb_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1279:35, :1297:29
+        else if (cand_valid) begin	// backend/src/zaqal/backend/exu/Execute.scala:1368:55
+          dtlb_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1298:29, :1374:26
+          dtlb_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1275:35, :1298:29, :1375:26
+          dtlb_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1276:35, :1298:29
+          dtlb_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1277:35, :1298:29
+          dtlb_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1278:35, :1298:29
+          dtlb_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1279:35, :1298:29
+          dtlb_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1280:35, :1298:29
         end
       end
-      if (_GEN_88 | ~dtlb_flushed_by_older)	// backend/src/zaqal/backend/exu/Execute.scala:1323:24, :1354:49, :1370:{19,36}, :1382:38
-        dtlb_req_sent <= ~ptw_flush_cond & _GEN_85;	// backend/src/zaqal/backend/exu/Execute.scala:1260:114, :1272:35, :1323:24, :1324:19, :1326:19, :1327:32, :1330:26, :1333:34
-      else	// backend/src/zaqal/backend/exu/Execute.scala:1323:24, :1370:36, :1382:38
-        dtlb_req_sent <= ~(older_not_flushed | cand_valid | ptw_flush_cond) & _GEN_85;	// backend/src/zaqal/backend/exu/Execute.scala:1260:114, :1272:35, :1323:24, :1326:19, :1327:32, :1330:26, :1333:34, :1367:55, :1383:46, :1385:29, :1394:26, :1395:29, :1404:26
-      if (_GEN_95 | ~_GEN_98 | _GEN_99 | ~_GEN_100) begin	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1280:35, :1357:36, :1370:36, :1382:38, :1408:52, :1411:102, :1421:47, :1426:132, :1436:144, :1437:48, :1445:28, :1447:41, :1455:28, :1457:{47,81}
+      else if (_GEN_34)	// backend/src/zaqal/backend/exu/Execute.scala:912:33, :915:24, :926:32, :929:24, :940:27
+        dtlb_state <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1272:35
+      else if (_GEN_92) begin	// backend/src/zaqal/backend/exu/Execute.scala:1412:77
+        dtlb_state <= 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1272:35
+        dtlb_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1298:29, :1374:26
+        dtlb_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1275:35, :1298:29, :1375:26
+        dtlb_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1276:35, :1298:29
+        dtlb_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1277:35, :1298:29
+        dtlb_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1278:35, :1298:29
+        dtlb_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1279:35, :1298:29
+        dtlb_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1280:35, :1298:29
       end
-      else	// backend/src/zaqal/backend/exu/Execute.scala:1280:35, :1370:36, :1382:38, :1408:52, :1411:102, :1421:47
-        dtlb_fault_cause <= _ptw_io_resp_bits_fault_cause;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1280:35
-      ptw_busy <= ~ptw_flush_cond & (_GEN_83 | ~_ptw_io_resp_valid & ptw_busy);	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1260:114, :1302:27, :1323:24, :1324:19, :1327:32, :1328:16, :1333:34, :1334:16, src/main/scala/chisel3/util/Decoupled.scala:51:35
-      if (ptw_flush_cond)	// backend/src/zaqal/backend/exu/Execute.scala:1260:114
-        ptw_client <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1303:27
+      else if (_GEN_98) begin	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1422:47, :1437:144, :1438:48
+        if (_GEN_99)	// backend/src/zaqal/backend/exu/Execute.scala:1427:132, :1438:48, :1446:28, :1448:41, :1456:28
+          dtlb_state <= 2'h1;	// backend/src/zaqal/backend/exu/Execute.scala:711:45, :1272:35
+        else	// backend/src/zaqal/backend/exu/Execute.scala:1427:132, :1438:48, :1446:28, :1448:41, :1456:28
+          dtlb_state <= {1'h1, _GEN_100};	// backend/src/zaqal/backend/exu/Execute.scala:142:38, :1272:35, :1458:{47,81}, :1460:26, :1462:26
+        if (_GEN_97) begin	// backend/src/zaqal/backend/exu/Execute.scala:1438:29
+          dtlb_miss_vaddr <= older_miss_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1358:36
+          dtlb_miss_is_store <= older_miss_is_store;	// backend/src/zaqal/backend/exu/Execute.scala:1275:35, :1359:36
+          dtlb_miss_robIdx <= older_miss_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:1276:35, :1360:36
+          dtlb_miss_pc <= older_miss_pc;	// backend/src/zaqal/backend/exu/Execute.scala:1277:35, :1361:36
+          dtlb_miss_epoch <= older_miss_epoch;	// backend/src/zaqal/backend/exu/Execute.scala:1278:35, :1362:36
+          dtlb_miss_snap <= older_miss_snap;	// backend/src/zaqal/backend/exu/Execute.scala:1279:35, :1363:36
+          dtlb_miss_ftq <= older_miss_ftq;	// backend/src/zaqal/backend/exu/Execute.scala:1280:35, :1364:36
+        end
+        else if (cand_older_than_curr) begin	// backend/src/zaqal/backend/exu/Execute.scala:1369:41
+          dtlb_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1298:29, :1374:26
+          dtlb_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1275:35, :1298:29, :1375:26
+          dtlb_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1276:35, :1298:29
+          dtlb_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1277:35, :1298:29
+          dtlb_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1278:35, :1298:29
+          dtlb_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1279:35, :1298:29
+          dtlb_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1280:35, :1298:29
+        end
+      end
+      if (_GEN_88 | ~dtlb_flushed_by_older)	// backend/src/zaqal/backend/exu/Execute.scala:1324:24, :1355:49, :1371:{19,36}, :1383:38
+        dtlb_req_sent <= ~ptw_flush_cond & _GEN_85;	// backend/src/zaqal/backend/exu/Execute.scala:1261:114, :1273:35, :1324:24, :1325:19, :1327:19, :1328:32, :1331:26, :1334:34
+      else	// backend/src/zaqal/backend/exu/Execute.scala:1324:24, :1371:36, :1383:38
+        dtlb_req_sent <= ~(older_not_flushed | cand_valid | ptw_flush_cond) & _GEN_85;	// backend/src/zaqal/backend/exu/Execute.scala:1261:114, :1273:35, :1324:24, :1327:19, :1328:32, :1331:26, :1334:34, :1368:55, :1384:46, :1386:29, :1395:26, :1396:29, :1405:26
+      if (_GEN_95 | ~_GEN_98 | _GEN_99 | ~_GEN_100) begin	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1281:35, :1358:36, :1371:36, :1383:38, :1409:52, :1412:102, :1422:47, :1427:132, :1437:144, :1438:48, :1446:28, :1448:41, :1456:28, :1458:{47,81}
+      end
+      else	// backend/src/zaqal/backend/exu/Execute.scala:1281:35, :1371:36, :1383:38, :1409:52, :1412:102, :1422:47
+        dtlb_fault_cause <= _ptw_io_resp_bits_fault_cause;	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1281:35
+      ptw_busy <= ~ptw_flush_cond & (_GEN_83 | ~_ptw_io_resp_valid & ptw_busy);	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1261:114, :1303:27, :1324:24, :1325:19, :1328:32, :1329:16, :1334:34, :1335:16, src/main/scala/chisel3/util/Decoupled.scala:51:35
+      if (ptw_flush_cond)	// backend/src/zaqal/backend/exu/Execute.scala:1261:114
+        ptw_client <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1304:27
       else if (_GEN_83)	// src/main/scala/chisel3/util/Decoupled.scala:51:35
-        ptw_client <= dtlb_wants_ptw ? 2'h1 : 2'h2;	// backend/src/zaqal/backend/exu/Execute.scala:382:51, :711:45, :1303:27, :1305:57, :1329:22
+        ptw_client <= dtlb_wants_ptw ? 2'h1 : 2'h2;	// backend/src/zaqal/backend/exu/Execute.scala:382:51, :711:45, :1304:27, :1306:57, :1330:22
       else if (_ptw_io_resp_valid)	// backend/src/zaqal/backend/exu/Execute.scala:99:20
-        ptw_client <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1303:27
+        ptw_client <= 2'h0;	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :1304:27
       older_miss_valid <=
         ~_GEN_95
         & (_dtlb_wants_ptw_T
              ? ~(_GEN_96 & _GEN_99) & (_GEN_94 | ~older_flushed & older_miss_valid)
-             : older_miss_valid);	// backend/src/zaqal/backend/exu/Execute.scala:1305:36, :1356:36, :1357:36, :1370:36, :1371:22, :1382:38, :1384:22, :1408:52, :1409:22, :1411:102, :1412:24, :1421:47, :1422:63, :1423:25, :1424:24, :1426:{31,132}, :1427:27, :1436:{67,144}, :1437:48, :1445:28, :1447:41, :1455:28
-      if (_GEN_95 | ~(_dtlb_wants_ptw_T & _GEN_94)) begin	// backend/src/zaqal/backend/exu/Execute.scala:1305:36, :1357:36, :1363:36, :1370:36, :1382:38, :1408:52, :1411:102, :1421:47, :1426:{31,132}, :1428:27
+             : older_miss_valid);	// backend/src/zaqal/backend/exu/Execute.scala:1306:36, :1357:36, :1358:36, :1371:36, :1372:22, :1383:38, :1385:22, :1409:52, :1410:22, :1412:102, :1413:24, :1422:47, :1423:63, :1424:25, :1425:24, :1427:{31,132}, :1428:27, :1437:{67,144}, :1438:48, :1446:28, :1448:41, :1456:28
+      if (_GEN_95 | ~(_dtlb_wants_ptw_T & _GEN_94)) begin	// backend/src/zaqal/backend/exu/Execute.scala:1306:36, :1358:36, :1364:36, :1371:36, :1383:38, :1409:52, :1412:102, :1422:47, :1427:{31,132}, :1429:27
       end
-      else begin	// backend/src/zaqal/backend/exu/Execute.scala:1363:36, :1370:36, :1382:38, :1408:52, :1411:102, :1421:47
-        older_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1297:29, :1357:36, :1373:26
-        older_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1297:29, :1358:36, :1374:26
-        older_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1297:29, :1359:36
-        older_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1297:29, :1360:36
-        older_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1297:29, :1361:36
-        older_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1297:29, :1362:36
-        older_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1297:29, :1363:36
+      else begin	// backend/src/zaqal/backend/exu/Execute.scala:1364:36, :1371:36, :1383:38, :1409:52, :1412:102, :1422:47
+        older_miss_vaddr <= _GEN_89[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1298:29, :1358:36, :1374:26
+        older_miss_is_store <= _GEN_90[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:1298:29, :1359:36, :1375:26
+        older_miss_robIdx <= _GEN_20[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1298:29, :1360:36
+        older_miss_pc <= _GEN_16[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1298:29, :1361:36
+        older_miss_epoch <= _GEN_18[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1298:29, :1362:36
+        older_miss_snap <= _GEN_19[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1298:29, :1363:36
+        older_miss_ftq <= _GEN_17[oldest_miss_lane];	// backend/src/zaqal/backend/exu/Execute.scala:276:44, :820:28, :1298:29, :1364:36
       end
-      r_wu_mem_val <= io_mem_in_0_valid & (|io_mem_in_0_bits_pdest);	// backend/src/zaqal/backend/exu/Execute.scala:1537:{40,67}, :1538:31
-      r_wu_mem_pdest <= io_mem_in_0_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1539:33
-      r_wu_mem_fload <= io_mem_in_0_bits_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:1540:33
-      r_wu_mem_val_1 <= io_mem_in_1_valid & (|io_mem_in_1_bits_pdest);	// backend/src/zaqal/backend/exu/Execute.scala:1537:{40,67}, :1538:31
-      r_wu_mem_pdest_1 <= io_mem_in_1_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1539:33
-      r_wu_mem_fload_1 <= io_mem_in_1_bits_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:1540:33
-      wfi_stalled <= ~_GEN_103 & (wfi_start | wfi_stalled);	// backend/src/zaqal/backend/exu/Execute.scala:1593:30, :1597:112, :1598:{20,38}, :1599:17, :1600:26, :1601:17
-      if (_GEN_103 | ~wfi_start) begin	// backend/src/zaqal/backend/exu/Execute.scala:1594:30, :1597:112, :1598:{20,38}, :1600:26
+      r_wu_mem_val <= io_mem_in_0_valid & (|io_mem_in_0_bits_pdest);	// backend/src/zaqal/backend/exu/Execute.scala:1538:{40,67}, :1539:31
+      r_wu_mem_pdest <= io_mem_in_0_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1540:33
+      r_wu_mem_fload <= io_mem_in_0_bits_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:1541:33
+      r_wu_mem_val_1 <= io_mem_in_1_valid & (|io_mem_in_1_bits_pdest);	// backend/src/zaqal/backend/exu/Execute.scala:1538:{40,67}, :1539:31
+      r_wu_mem_pdest_1 <= io_mem_in_1_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1540:33
+      r_wu_mem_fload_1 <= io_mem_in_1_bits_decode_is_fload;	// backend/src/zaqal/backend/exu/Execute.scala:1541:33
+      wfi_stalled <= ~_GEN_103 & (wfi_start | wfi_stalled);	// backend/src/zaqal/backend/exu/Execute.scala:1594:30, :1598:112, :1599:{20,38}, :1600:17, :1601:26, :1602:17
+      if (_GEN_103 | ~wfi_start) begin	// backend/src/zaqal/backend/exu/Execute.scala:1595:30, :1598:112, :1599:{20,38}, :1601:26
       end
-      else	// backend/src/zaqal/backend/exu/Execute.scala:1594:30, :1598:38, :1600:26
-        wfi_robIdx <= exe_uop_int_0_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :1594:30
-      amx_inflight <= ~_amx_io_done & (_GEN_104 | amx_inflight);	// backend/src/zaqal/backend/exu/Execute.scala:100:20, :1638:29, :1643:{23,41}, :1644:18, :1647:21, :1648:18
-      if (_GEN_104)	// backend/src/zaqal/backend/exu/Execute.scala:1643:23
-        amx_rob_idx <= exe_uop_int_0_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :1639:29
+      else	// backend/src/zaqal/backend/exu/Execute.scala:1595:30, :1599:38, :1601:26
+        wfi_robIdx <= exe_uop_int_0_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :1595:30
+      amx_inflight <= ~_amx_io_done & (_GEN_104 | amx_inflight);	// backend/src/zaqal/backend/exu/Execute.scala:100:20, :1639:29, :1644:{23,41}, :1645:18, :1648:21, :1649:18
+      if (_GEN_104)	// backend/src/zaqal/backend/exu/Execute.scala:1644:23
+        amx_rob_idx <= exe_uop_int_0_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :1640:29
       r_wu_fp_val <=
         io_fp_in_0_valid & (|io_fp_in_0_bits_pdest) & ~io_fp_in_0_bits_decode_is_fdiv
-        & ~io_fp_in_0_bits_decode_is_fsqrt;	// backend/src/zaqal/backend/exu/Execute.scala:1765:{64,75,93,96}, :1766:30
-      r_wu_fp_pdest <= io_fp_in_0_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1767:32
+        & ~io_fp_in_0_bits_decode_is_fsqrt;	// backend/src/zaqal/backend/exu/Execute.scala:1766:{64,75,93,96}, :1767:30
+      r_wu_fp_pdest <= io_fp_in_0_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1768:32
       r_wu_fp_val_1 <=
         io_fp_in_1_valid & (|io_fp_in_1_bits_pdest) & ~io_fp_in_1_bits_decode_is_fdiv
-        & ~io_fp_in_1_bits_decode_is_fsqrt;	// backend/src/zaqal/backend/exu/Execute.scala:1765:{64,75,93,96}, :1766:30
-      r_wu_fp_pdest_1 <= io_fp_in_1_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1767:32
+        & ~io_fp_in_1_bits_decode_is_fsqrt;	// backend/src/zaqal/backend/exu/Execute.scala:1766:{64,75,93,96}, :1767:30
+      r_wu_fp_pdest_1 <= io_fp_in_1_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1768:32
       r_wu_fp_val_2 <=
         io_fp_in_2_valid & (|io_fp_in_2_bits_pdest) & ~io_fp_in_2_bits_decode_is_fdiv
-        & ~io_fp_in_2_bits_decode_is_fsqrt;	// backend/src/zaqal/backend/exu/Execute.scala:1765:{64,75,93,96}, :1766:30
-      r_wu_fp_pdest_2 <= io_fp_in_2_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1767:32
+        & ~io_fp_in_2_bits_decode_is_fsqrt;	// backend/src/zaqal/backend/exu/Execute.scala:1766:{64,75,93,96}, :1767:30
+      r_wu_fp_pdest_2 <= io_fp_in_2_bits_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:1768:32
       r_is_int_wb_2 <=
         io_fp_in_2_bits_decode_is_fmv_x_w | io_fp_in_2_bits_decode_is_fmv_x_d
         | io_fp_in_2_bits_decode_is_fcvt_f2i | io_fp_in_2_bits_decode_is_feq
         | io_fp_in_2_bits_decode_is_flt | io_fp_in_2_bits_decode_is_fle
-        | io_fp_in_2_bits_decode_is_fclass;	// backend/src/zaqal/backend/exu/Execute.scala:1768:157, :1769:30
-      r_wu_fpdiv_val <= _fpdiv_io_done & (|fpdiv_rd_latch);	// backend/src/zaqal/backend/exu/Execute.scala:94:21, :151:31, :1786:{36,54}, :1787:31
-      r_wu_fpdiv_pdest <= fpdiv_rd_latch;	// backend/src/zaqal/backend/exu/Execute.scala:151:31, :1788:33
+        | io_fp_in_2_bits_decode_is_fclass;	// backend/src/zaqal/backend/exu/Execute.scala:1769:157, :1770:30
+      r_wu_fpdiv_val <= _fpdiv_io_done & (|fpdiv_rd_latch);	// backend/src/zaqal/backend/exu/Execute.scala:94:21, :151:31, :1787:{36,54}, :1788:31
+      r_wu_fpdiv_pdest <= fpdiv_rd_latch;	// backend/src/zaqal/backend/exu/Execute.scala:151:31, :1789:33
     end
     r_agu_uop_0_uop_pc <= exe_uop_mem_0_uop_pc;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :294:24
     r_agu_uop_0_uop_ftqPtr <= exe_uop_mem_0_uop_ftqPtr;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :294:24
@@ -5333,12 +5333,12 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     r_agu_uop_2_decode_is_fsd <= exe_uop_mem_2_decode_is_fsd;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :294:24
     r_agu_uop_2_snapshotIdx <= exe_uop_mem_2_snapshotIdx;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :294:24
     r_agu_uop_2_robIdx <= exe_uop_mem_2_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :294:24
-    r_agu_vaddr_0 <= agu_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:140:26, :1227:24
-    r_agu_vaddr_1 <= agu_vaddr_1;	// backend/src/zaqal/backend/exu/Execute.scala:140:26, :1227:24
-    r_agu_vaddr_2 <= agu_vaddr_2;	// backend/src/zaqal/backend/exu/Execute.scala:140:26, :1227:24
-    r_agu_paddr_0 <= translation_enabled ? _tlb_0_io_paddr : agu_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :141:26, :681:56, :1227:24, :1244:28
-    r_agu_paddr_1 <= translation_enabled ? _tlb_1_io_paddr : agu_vaddr_1;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :141:26, :681:56, :1227:24, :1244:28
-    r_agu_paddr_2 <= translation_enabled ? _tlb_2_io_paddr : agu_vaddr_2;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :141:26, :681:56, :1227:24, :1244:28
+    r_agu_vaddr_0 <= agu_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:140:26, :1228:24
+    r_agu_vaddr_1 <= agu_vaddr_1;	// backend/src/zaqal/backend/exu/Execute.scala:140:26, :1228:24
+    r_agu_vaddr_2 <= agu_vaddr_2;	// backend/src/zaqal/backend/exu/Execute.scala:140:26, :1228:24
+    r_agu_paddr_0 <= translation_enabled ? _tlb_0_io_paddr : agu_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :141:26, :681:56, :1228:24, :1245:28
+    r_agu_paddr_1 <= translation_enabled ? _tlb_1_io_paddr : agu_vaddr_1;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :141:26, :681:56, :1228:24, :1245:28
+    r_agu_paddr_2 <= translation_enabled ? _tlb_2_io_paddr : agu_vaddr_2;	// backend/src/zaqal/backend/exu/Execute.scala:97:32, :141:26, :681:56, :1228:24, :1245:28
     r_agu_src2_0 <=
       wb_ld_val_0 & r_agu_uop_0_pdest == exe_uop_mem_0_psrs2 & (|exe_uop_mem_0_psrs2)
         ? _wb_ld_data_0_T
@@ -7395,59 +7395,59 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
         ifault_epoch_reg = _RANDOM[9'h1DB][26];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :768:33, :770:33
         ifault_snap_reg = {_RANDOM[9'h1DB][31:27], _RANDOM[9'h1DC][2:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :768:33, :771:33
         ifault_ftq_reg = _RANDOM[9'h1DC][8:3];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :772:33
-        r_wu_val = _RANDOM[9'h1DC][9];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1184:29
-        r_wu_pdest = _RANDOM[9'h1DC][17:10];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1185:29
-        r_wu_val_1 = _RANDOM[9'h1DC][18];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1184:29
-        r_wu_pdest_1 = _RANDOM[9'h1DC][26:19];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1185:29
-        r_wu_val_2 = _RANDOM[9'h1DC][27];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1200:27
-        r_wu_pdest_2 = {_RANDOM[9'h1DC][31:28], _RANDOM[9'h1DD][3:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1201:29
-        r_wu_val_3 = _RANDOM[9'h1DD][4];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1200:27, :1201:29
-        r_wu_pdest_3 = _RANDOM[9'h1DD][12:5];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:29
-        r_wu_div_val = _RANDOM[9'h1DD][13];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:29, :1210:31
-        r_wu_div_pdest = _RANDOM[9'h1DD][21:14];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:29, :1211:33
-        r_wu_div_val_1 = _RANDOM[9'h1DD][22];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:29, :1210:31
-        r_wu_div_pdest_1 = _RANDOM[9'h1DD][30:23];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:29, :1211:33
-        ptw_io_mem_resp_valid_REG = _RANDOM[9'h1DD][31];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:29, :1266:35
-        ptw_io_mem_resp_bits_REG = {_RANDOM[9'h1DE], _RANDOM[9'h1DF]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1267:35
-        dtlb_state = _RANDOM[9'h1E0][1:0];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1271:35
-        dtlb_req_sent = _RANDOM[9'h1E0][2];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1271:35, :1272:35
-        dtlb_miss_vaddr = {_RANDOM[9'h1E0][31:3], _RANDOM[9'h1E1], _RANDOM[9'h1E2][2:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1271:35, :1273:35
-        dtlb_miss_is_store = _RANDOM[9'h1E2][3];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1273:35, :1274:35
-        dtlb_miss_robIdx = _RANDOM[9'h1E2][10:4];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1273:35, :1275:35
-        dtlb_miss_pc = {_RANDOM[9'h1E2][31:11], _RANDOM[9'h1E3], _RANDOM[9'h1E4][10:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1273:35, :1276:35
-        dtlb_miss_epoch = _RANDOM[9'h1E4][11];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1276:35, :1277:35
-        dtlb_miss_snap = _RANDOM[9'h1E4][19:12];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1276:35, :1278:35
-        dtlb_miss_ftq = _RANDOM[9'h1E4][25:20];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1276:35, :1279:35
-        dtlb_fault_cause = _RANDOM[9'h1E4][31:26];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1276:35, :1280:35
-        ptw_busy = _RANDOM[9'h1E5][0];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1302:27
-        ptw_client = _RANDOM[9'h1E5][2:1];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1302:27, :1303:27
-        older_miss_valid = _RANDOM[9'h1E5][3];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1302:27, :1356:36
-        older_miss_vaddr = {_RANDOM[9'h1E5][31:4], _RANDOM[9'h1E6], _RANDOM[9'h1E7][3:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1302:27, :1357:36
-        older_miss_is_store = _RANDOM[9'h1E7][4];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1357:36, :1358:36
-        older_miss_robIdx = _RANDOM[9'h1E7][11:5];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1357:36, :1359:36
-        older_miss_pc = {_RANDOM[9'h1E7][31:12], _RANDOM[9'h1E8], _RANDOM[9'h1E9][11:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1357:36, :1360:36
-        older_miss_epoch = _RANDOM[9'h1E9][12];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1360:36, :1361:36
-        older_miss_snap = _RANDOM[9'h1E9][20:13];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1360:36, :1362:36
-        older_miss_ftq = _RANDOM[9'h1E9][26:21];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1360:36, :1363:36
-        r_wu_mem_val = _RANDOM[9'h1E9][27];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1360:36, :1538:31
-        r_wu_mem_pdest = {_RANDOM[9'h1E9][31:28], _RANDOM[9'h1EA][3:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1360:36, :1539:33
-        r_wu_mem_fload = _RANDOM[9'h1EA][4];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33, :1540:33
-        r_wu_mem_val_1 = _RANDOM[9'h1EA][5];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1538:31, :1539:33
-        r_wu_mem_pdest_1 = _RANDOM[9'h1EA][13:6];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33
-        r_wu_mem_fload_1 = _RANDOM[9'h1EA][14];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33, :1540:33
-        wfi_stalled = _RANDOM[9'h1EA][15];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33, :1593:30
-        wfi_robIdx = _RANDOM[9'h1EA][22:16];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33, :1594:30
-        amx_inflight = _RANDOM[9'h1EA][23];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33, :1638:29
-        amx_rob_idx = _RANDOM[9'h1EA][30:24];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33, :1639:29
-        r_wu_fp_val = _RANDOM[9'h1EA][31];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33, :1766:30
-        r_wu_fp_pdest = _RANDOM[9'h1EB][7:0];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:32
-        r_wu_fp_val_1 = _RANDOM[9'h1EB][9];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1766:30, :1767:32
-        r_wu_fp_pdest_1 = _RANDOM[9'h1EB][17:10];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:32
-        r_wu_fp_val_2 = _RANDOM[9'h1EB][19];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1766:30, :1767:32
-        r_wu_fp_pdest_2 = _RANDOM[9'h1EB][27:20];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:32
-        r_is_int_wb_2 = _RANDOM[9'h1EB][28];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:32, :1769:30
-        r_wu_fpdiv_val = _RANDOM[9'h1EB][29];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:32, :1787:31
-        r_wu_fpdiv_pdest = {_RANDOM[9'h1EB][31:30], _RANDOM[9'h1EC][5:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:32, :1788:33
+        r_wu_val = _RANDOM[9'h1DC][9];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1185:29
+        r_wu_pdest = _RANDOM[9'h1DC][17:10];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1186:29
+        r_wu_val_1 = _RANDOM[9'h1DC][18];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1185:29
+        r_wu_pdest_1 = _RANDOM[9'h1DC][26:19];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1186:29
+        r_wu_val_2 = _RANDOM[9'h1DC][27];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1201:27
+        r_wu_pdest_2 = {_RANDOM[9'h1DC][31:28], _RANDOM[9'h1DD][3:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :771:33, :1202:29
+        r_wu_val_3 = _RANDOM[9'h1DD][4];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:27, :1202:29
+        r_wu_pdest_3 = _RANDOM[9'h1DD][12:5];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1202:29
+        r_wu_div_val = _RANDOM[9'h1DD][13];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1202:29, :1211:31
+        r_wu_div_pdest = _RANDOM[9'h1DD][21:14];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1202:29, :1212:33
+        r_wu_div_val_1 = _RANDOM[9'h1DD][22];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1202:29, :1211:31
+        r_wu_div_pdest_1 = _RANDOM[9'h1DD][30:23];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1202:29, :1212:33
+        ptw_io_mem_resp_valid_REG = _RANDOM[9'h1DD][31];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1202:29, :1267:35
+        ptw_io_mem_resp_bits_REG = {_RANDOM[9'h1DE], _RANDOM[9'h1DF]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1268:35
+        dtlb_state = _RANDOM[9'h1E0][1:0];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1272:35
+        dtlb_req_sent = _RANDOM[9'h1E0][2];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1272:35, :1273:35
+        dtlb_miss_vaddr = {_RANDOM[9'h1E0][31:3], _RANDOM[9'h1E1], _RANDOM[9'h1E2][2:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1272:35, :1274:35
+        dtlb_miss_is_store = _RANDOM[9'h1E2][3];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1274:35, :1275:35
+        dtlb_miss_robIdx = _RANDOM[9'h1E2][10:4];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1274:35, :1276:35
+        dtlb_miss_pc = {_RANDOM[9'h1E2][31:11], _RANDOM[9'h1E3], _RANDOM[9'h1E4][10:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1274:35, :1277:35
+        dtlb_miss_epoch = _RANDOM[9'h1E4][11];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1277:35, :1278:35
+        dtlb_miss_snap = _RANDOM[9'h1E4][19:12];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1277:35, :1279:35
+        dtlb_miss_ftq = _RANDOM[9'h1E4][25:20];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1277:35, :1280:35
+        dtlb_fault_cause = _RANDOM[9'h1E4][31:26];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1277:35, :1281:35
+        ptw_busy = _RANDOM[9'h1E5][0];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1303:27
+        ptw_client = _RANDOM[9'h1E5][2:1];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1303:27, :1304:27
+        older_miss_valid = _RANDOM[9'h1E5][3];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1303:27, :1357:36
+        older_miss_vaddr = {_RANDOM[9'h1E5][31:4], _RANDOM[9'h1E6], _RANDOM[9'h1E7][3:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1303:27, :1358:36
+        older_miss_is_store = _RANDOM[9'h1E7][4];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1358:36, :1359:36
+        older_miss_robIdx = _RANDOM[9'h1E7][11:5];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1358:36, :1360:36
+        older_miss_pc = {_RANDOM[9'h1E7][31:12], _RANDOM[9'h1E8], _RANDOM[9'h1E9][11:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1358:36, :1361:36
+        older_miss_epoch = _RANDOM[9'h1E9][12];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1361:36, :1362:36
+        older_miss_snap = _RANDOM[9'h1E9][20:13];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1361:36, :1363:36
+        older_miss_ftq = _RANDOM[9'h1E9][26:21];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1361:36, :1364:36
+        r_wu_mem_val = _RANDOM[9'h1E9][27];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1361:36, :1539:31
+        r_wu_mem_pdest = {_RANDOM[9'h1E9][31:28], _RANDOM[9'h1EA][3:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1361:36, :1540:33
+        r_wu_mem_fload = _RANDOM[9'h1EA][4];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33, :1541:33
+        r_wu_mem_val_1 = _RANDOM[9'h1EA][5];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:31, :1540:33
+        r_wu_mem_pdest_1 = _RANDOM[9'h1EA][13:6];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33
+        r_wu_mem_fload_1 = _RANDOM[9'h1EA][14];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33, :1541:33
+        wfi_stalled = _RANDOM[9'h1EA][15];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33, :1594:30
+        wfi_robIdx = _RANDOM[9'h1EA][22:16];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33, :1595:30
+        amx_inflight = _RANDOM[9'h1EA][23];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33, :1639:29
+        amx_rob_idx = _RANDOM[9'h1EA][30:24];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33, :1640:29
+        r_wu_fp_val = _RANDOM[9'h1EA][31];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33, :1767:30
+        r_wu_fp_pdest = _RANDOM[9'h1EB][7:0];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1768:32
+        r_wu_fp_val_1 = _RANDOM[9'h1EB][9];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:30, :1768:32
+        r_wu_fp_pdest_1 = _RANDOM[9'h1EB][17:10];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1768:32
+        r_wu_fp_val_2 = _RANDOM[9'h1EB][19];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:30, :1768:32
+        r_wu_fp_pdest_2 = _RANDOM[9'h1EB][27:20];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1768:32
+        r_is_int_wb_2 = _RANDOM[9'h1EB][28];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1768:32, :1770:30
+        r_wu_fpdiv_val = _RANDOM[9'h1EB][29];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1768:32, :1788:31
+        r_wu_fpdiv_pdest = {_RANDOM[9'h1EB][31:30], _RANDOM[9'h1EC][5:0]};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1768:32, :1789:33
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// backend/src/zaqal/backend/exu/Execute.scala:11:7
@@ -7939,7 +7939,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_src2
       (exe_uop_int_0_decode_is_jalr | exe_uop_int_0_decode_is_branch
          ? src_int_2_0
-         : exe_uop_int_0_decode_imm),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :860:{26,50}, src/main/scala/chisel3/util/Mux.scala:126:16
+         : exe_uop_int_0_decode_imm),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :861:{26,50}, src/main/scala/chisel3/util/Mux.scala:126:16
     .io_dec_is_beq    (exe_uop_int_0_decode_is_beq),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_dec_is_bne    (exe_uop_int_0_decode_is_bne),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_dec_is_blt    (exe_uop_int_0_decode_is_blt),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
@@ -7964,7 +7964,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_src2
       (exe_uop_int_1_decode_is_jalr | exe_uop_int_1_decode_is_branch
          ? src_int_2_1
-         : exe_uop_int_1_decode_imm),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :860:{26,50}, src/main/scala/chisel3/util/Mux.scala:126:16
+         : exe_uop_int_1_decode_imm),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :861:{26,50}, src/main/scala/chisel3/util/Mux.scala:126:16
     .io_dec_is_beq    (exe_uop_int_1_decode_is_beq),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_dec_is_bne    (exe_uop_int_1_decode_is_bne),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_dec_is_blt    (exe_uop_int_1_decode_is_blt),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
@@ -7988,7 +7988,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .clock             (clock),
     .reset             (reset),
     .io_src1           (r_agu_paddr_0),	// backend/src/zaqal/backend/exu/Execute.scala:141:26
-    .io_src2           (r_agu_uop_0_decode_is_fstore ? r_agu_fsrc2_0 : r_agu_src2_0),	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :143:26, :144:26, :1484:26
+    .io_src2           (r_agu_uop_0_decode_is_fstore ? r_agu_fsrc2_0 : r_agu_src2_0),	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :143:26, :144:26, :1485:26
     .io_dec_is_lb      (r_agu_uop_0_decode_is_lb),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_dec_is_lh      (r_agu_uop_0_decode_is_lh),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_dec_is_lw      (r_agu_uop_0_decode_is_lw),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
@@ -8071,7 +8071,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
           : _dmem_io_rdata_0[15:8],
         _sq_io_stlf_resp_0_hit & _sq_io_stlf_resp_0_wmask[0]
           ? _sq_io_stlf_resp_0_wdata[7:0]
-          : _dmem_io_rdata_0[7:0]}),	// backend/src/zaqal/backend/exu/Execute.scala:96:20, :107:18, :1508:{37,55}, :1509:38, :1510:39, :1511:10, :1513:30
+          : _dmem_io_rdata_0[7:0]}),	// backend/src/zaqal/backend/exu/Execute.scala:96:20, :107:18, :1509:{37,55}, :1510:38, :1511:39, :1512:10, :1514:30
     .io_mem_wmask      (_lsu_0_io_mem_wmask),
     .io_mem_wdata      (_lsu_0_io_mem_wdata),
     .io_result         (_lsu_0_io_result)
@@ -8080,7 +8080,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .clock             (clock),
     .reset             (reset),
     .io_src1           (r_agu_paddr_1),	// backend/src/zaqal/backend/exu/Execute.scala:141:26
-    .io_src2           (r_agu_uop_1_decode_is_fstore ? r_agu_fsrc2_1 : r_agu_src2_1),	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :143:26, :144:26, :1484:26
+    .io_src2           (r_agu_uop_1_decode_is_fstore ? r_agu_fsrc2_1 : r_agu_src2_1),	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :143:26, :144:26, :1485:26
     .io_dec_is_lb      (r_agu_uop_1_decode_is_lb),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_dec_is_lh      (r_agu_uop_1_decode_is_lh),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_dec_is_lw      (r_agu_uop_1_decode_is_lw),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
@@ -8163,7 +8163,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
           : _dmem_io_rdata_1[15:8],
         _sq_io_stlf_resp_1_hit & _sq_io_stlf_resp_1_wmask[0]
           ? _sq_io_stlf_resp_1_wdata[7:0]
-          : _dmem_io_rdata_1[7:0]}),	// backend/src/zaqal/backend/exu/Execute.scala:96:20, :107:18, :1508:{37,55}, :1509:38, :1510:39, :1511:10, :1513:30
+          : _dmem_io_rdata_1[7:0]}),	// backend/src/zaqal/backend/exu/Execute.scala:96:20, :107:18, :1509:{37,55}, :1510:38, :1511:39, :1512:10, :1514:30
     .io_mem_wmask      (_lsu_1_io_mem_wmask),
     .io_mem_wdata      (_lsu_1_io_mem_wdata),
     .io_result         (_lsu_1_io_result)
@@ -8172,7 +8172,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .clock             (clock),
     .reset             (reset),
     .io_src1           (r_agu_paddr_2),	// backend/src/zaqal/backend/exu/Execute.scala:141:26
-    .io_src2           (r_agu_uop_2_decode_is_fstore ? r_agu_fsrc2_2 : r_agu_src2_2),	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :143:26, :144:26, :1549:24
+    .io_src2           (r_agu_uop_2_decode_is_fstore ? r_agu_fsrc2_2 : r_agu_src2_2),	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :143:26, :144:26, :1550:24
     .io_dec_is_lb      (r_agu_uop_2_decode_is_lb),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_dec_is_lh      (r_agu_uop_2_decode_is_lh),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_dec_is_lw      (r_agu_uop_2_decode_is_lw),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
@@ -8207,7 +8207,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_dec_is_fsw     (r_agu_uop_2_decode_is_fsw),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_dec_is_fsd     (r_agu_uop_2_decode_is_fsd),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_mem_addr       (_lsu_2_io_mem_addr),
-    .io_mem_data       (128'h0),	// backend/src/zaqal/backend/exu/Execute.scala:1552:22
+    .io_mem_data       (128'h0),	// backend/src/zaqal/backend/exu/Execute.scala:1553:22
     .io_mem_wmask      (_lsu_2_io_mem_wmask),
     .io_mem_wdata      (_lsu_2_io_mem_wdata),
     .io_result         (/* unused */)
@@ -8248,7 +8248,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_dec_is_remw  (exe_uop_int_0_decode_is_remw),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_dec_is_remuw (exe_uop_int_0_decode_is_remuw),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_fire         (div0_inflight),	// backend/src/zaqal/backend/exu/Execute.scala:390:38
-    .io_flush        (_div_0_io_flush_T_2),	// backend/src/zaqal/backend/exu/Execute.scala:882:56
+    .io_flush        (_div_0_io_flush_T_2),	// backend/src/zaqal/backend/exu/Execute.scala:883:56
     .io_ready        (_div_0_io_ready),
     .io_result       (_div_0_io_result),
     .io_done         (_div_0_io_done)
@@ -8267,7 +8267,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_dec_is_remw  (exe_uop_int_1_decode_is_remw),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_dec_is_remuw (exe_uop_int_1_decode_is_remuw),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_fire         (div1_inflight),	// backend/src/zaqal/backend/exu/Execute.scala:391:38
-    .io_flush        (_div_1_io_flush_T_2),	// backend/src/zaqal/backend/exu/Execute.scala:882:56
+    .io_flush        (_div_1_io_flush_T_2),	// backend/src/zaqal/backend/exu/Execute.scala:883:56
     .io_ready        (_div_1_io_ready),
     .io_result       (_div_1_io_result),
     .io_done         (_div_1_io_done)
@@ -8332,8 +8332,8 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_dec_is_fdiv      (exe_uop_fp_3_decode_is_fdiv),	// backend/src/zaqal/backend/exu/Execute.scala:307:23
     .io_dec_is_fsqrt     (exe_uop_fp_3_decode_is_fsqrt),	// backend/src/zaqal/backend/exu/Execute.scala:307:23
     .io_dec_is_fp_double (exe_uop_fp_3_decode_is_fp_double),	// backend/src/zaqal/backend/exu/Execute.scala:307:23
-    .io_fire             (_fpdiv_io_fire_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:1717:34
-    .io_flush            (_fpdiv_io_flush_T_2),	// backend/src/zaqal/backend/exu/Execute.scala:1721:55
+    .io_fire             (_fpdiv_io_fire_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:1718:34
+    .io_flush            (_fpdiv_io_flush_T_2),	// backend/src/zaqal/backend/exu/Execute.scala:1722:55
     .io_ready            (_fpdiv_io_ready),
     .io_result           (_fpdiv_io_result),
     .io_done             (_fpdiv_io_done)
@@ -8557,7 +8557,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_raddr_1       (_lsu_1_io_mem_addr),	// backend/src/zaqal/backend/exu/Execute.scala:90:32
     .io_rdata_0       (_dmem_io_rdata_0),
     .io_rdata_1       (_dmem_io_rdata_1),
-    .io_addr          (_sq_io_drain_valid ? _sq_io_drain_paddr : _lsu_0_io_mem_addr),	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :107:18, :1579:23
+    .io_addr          (_sq_io_drain_valid ? _sq_io_drain_paddr : _lsu_0_io_mem_addr),	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :107:18, :1580:23
     .io_wen           (_sq_io_drain_valid),	// backend/src/zaqal/backend/exu/Execute.scala:107:18
     .io_wmask         (_sq_io_drain_wmask),	// backend/src/zaqal/backend/exu/Execute.scala:107:18
     .io_wdata         (_sq_io_drain_wdata),	// backend/src/zaqal/backend/exu/Execute.scala:107:18
@@ -8587,7 +8587,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                    : _dmem_io_uart_r_en_0_T_5
                      - _GEN) > (_fpdiv_is_younger_T_8
                                   ? _GEN_0
-                                  : _fpdiv_is_younger_T_11 - _GEN)))),	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :707:57, :717:42, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1293:{41,46,87}, :1518:76, :1589:{65,68,88}
+                                  : _fpdiv_is_younger_T_11 - _GEN)))),	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :707:57, :717:42, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1294:{41,46,87}, :1519:76, :1590:{65,68,88}
     .io_uart_r_en_1
       (is_load_agu_1 & ~load_pmp_fault_1
        & ~(io_redirect_valid_0
@@ -8597,11 +8597,11 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                    : _dmem_io_uart_r_en_1_T_5
                      - _GEN) > (_fpdiv_is_younger_T_8
                                   ? _GEN_0
-                                  : _fpdiv_is_younger_T_11 - _GEN)))),	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :707:57, :717:42, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30, :1293:{41,46,87}, :1518:76, :1590:{65,68,88}
+                                  : _fpdiv_is_younger_T_11 - _GEN)))),	// backend/src/zaqal/backend/exu/Execute.scala:276:{39,44,85,93}, :277:{27,47}, :407:33, :707:57, :717:42, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30, :1294:{41,46,87}, :1519:76, :1591:{65,68,88}
     .io_clint_mtip    (_dmem_io_clint_mtip),
     .io_clint_msip    (_dmem_io_clint_msip),
     .io_clint_mtime   (_dmem_io_clint_mtime),
-    .io_wfi_active    (wfi_stalled & ~_csr_io_wfi_wake),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1593:30, :1597:115, :1606:39
+    .io_wfi_active    (wfi_stalled & ~_csr_io_wfi_wake),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1594:30, :1598:115, :1607:39
     .io_plic_meip     (_dmem_io_plic_meip),
     .io_plic_seip     (_dmem_io_plic_seip),
     .io_plic_ext_irq  (io_plic_ext_irq)
@@ -8609,74 +8609,74 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
   FastTLB tlb_0 (	// backend/src/zaqal/backend/exu/Execute.scala:97:32
     .clock              (clock),
     .reset              (reset),
-    .io_vaddr           (agu_vaddr),	// backend/src/zaqal/backend/exu/Execute.scala:1227:24
+    .io_vaddr           (agu_vaddr),	// backend/src/zaqal/backend/exu/Execute.scala:1228:24
     .io_is_write
       (exe_uop_mem_0_decode_is_store | exe_uop_mem_0_decode_is_fstore
        | exe_uop_mem_0_decode_is_amo_w | exe_uop_mem_0_decode_is_amo_d
-       | exe_uop_mem_0_decode_is_sc),	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1228:158
+       | exe_uop_mem_0_decode_is_sc),	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1229:158
     .io_is_fetch        (1'h0),	// backend/src/zaqal/backend/exu/Execute.scala:138:38
     .io_priv_mode       (_csr_io_priv_mode),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
-    .io_sstatus_sum     (_csr_io_mstatus_val[18]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1233:48
-    .io_sstatus_mxr     (_csr_io_mstatus_val[19]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1234:48
+    .io_sstatus_sum     (_csr_io_mstatus_val[18]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1234:48
+    .io_sstatus_mxr     (_csr_io_mstatus_val[19]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1235:48
     .io_paddr           (_tlb_0_io_paddr),
     .io_hit             (_tlb_0_io_hit),
     .io_refill_valid
       (_ptw_io_resp_valid & _tlb_2_io_refill_valid_T & ~ptw_flush_cond
-       & ~_ptw_io_resp_bits_page_fault & ~_ptw_io_resp_bits_access_fault),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1260:114, :1314:86, :1468:{67,98,127,130}
-    .io_refill_bits_vpn (_ptw_io_resp_bits_vaddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1469:56
-    .io_refill_bits_ppn (_ptw_io_resp_bits_paddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1470:56
-    .io_refill_bits_pte (_ptw_io_resp_bits_pte[7:0]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1471:54
-    .io_flush           (io_tlb_flush_0)	// backend/src/zaqal/backend/exu/Execute.scala:1102:40
+       & ~_ptw_io_resp_bits_page_fault & ~_ptw_io_resp_bits_access_fault),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1261:114, :1315:86, :1469:{67,98,127,130}
+    .io_refill_bits_vpn (_ptw_io_resp_bits_vaddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1470:56
+    .io_refill_bits_ppn (_ptw_io_resp_bits_paddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1471:56
+    .io_refill_bits_pte (_ptw_io_resp_bits_pte[7:0]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1472:54
+    .io_flush           (io_tlb_flush_0)	// backend/src/zaqal/backend/exu/Execute.scala:1103:40
   );
   FastTLB tlb_1 (	// backend/src/zaqal/backend/exu/Execute.scala:97:32
     .clock              (clock),
     .reset              (reset),
-    .io_vaddr           (agu_vaddr_1),	// backend/src/zaqal/backend/exu/Execute.scala:1227:24
+    .io_vaddr           (agu_vaddr_1),	// backend/src/zaqal/backend/exu/Execute.scala:1228:24
     .io_is_write
       (exe_uop_mem_1_decode_is_store | exe_uop_mem_1_decode_is_fstore
        | exe_uop_mem_1_decode_is_amo_w | exe_uop_mem_1_decode_is_amo_d
-       | exe_uop_mem_1_decode_is_sc),	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1228:158
+       | exe_uop_mem_1_decode_is_sc),	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1229:158
     .io_is_fetch        (1'h0),	// backend/src/zaqal/backend/exu/Execute.scala:138:38
     .io_priv_mode       (_csr_io_priv_mode),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
-    .io_sstatus_sum     (_csr_io_mstatus_val[18]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1233:48
-    .io_sstatus_mxr     (_csr_io_mstatus_val[19]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1234:48
+    .io_sstatus_sum     (_csr_io_mstatus_val[18]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1234:48
+    .io_sstatus_mxr     (_csr_io_mstatus_val[19]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1235:48
     .io_paddr           (_tlb_1_io_paddr),
     .io_hit             (_tlb_1_io_hit),
     .io_refill_valid
       (_ptw_io_resp_valid & _tlb_2_io_refill_valid_T & ~ptw_flush_cond
-       & ~_ptw_io_resp_bits_page_fault & ~_ptw_io_resp_bits_access_fault),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1260:114, :1314:86, :1468:{67,98,127,130}
-    .io_refill_bits_vpn (_ptw_io_resp_bits_vaddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1469:56
-    .io_refill_bits_ppn (_ptw_io_resp_bits_paddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1470:56
-    .io_refill_bits_pte (_ptw_io_resp_bits_pte[7:0]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1471:54
-    .io_flush           (io_tlb_flush_0)	// backend/src/zaqal/backend/exu/Execute.scala:1102:40
+       & ~_ptw_io_resp_bits_page_fault & ~_ptw_io_resp_bits_access_fault),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1261:114, :1315:86, :1469:{67,98,127,130}
+    .io_refill_bits_vpn (_ptw_io_resp_bits_vaddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1470:56
+    .io_refill_bits_ppn (_ptw_io_resp_bits_paddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1471:56
+    .io_refill_bits_pte (_ptw_io_resp_bits_pte[7:0]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1472:54
+    .io_flush           (io_tlb_flush_0)	// backend/src/zaqal/backend/exu/Execute.scala:1103:40
   );
   FastTLB tlb_2 (	// backend/src/zaqal/backend/exu/Execute.scala:97:32
     .clock              (clock),
     .reset              (reset),
-    .io_vaddr           (agu_vaddr_2),	// backend/src/zaqal/backend/exu/Execute.scala:1227:24
+    .io_vaddr           (agu_vaddr_2),	// backend/src/zaqal/backend/exu/Execute.scala:1228:24
     .io_is_write
       (exe_uop_mem_2_decode_is_store | exe_uop_mem_2_decode_is_fstore
        | exe_uop_mem_2_decode_is_amo_w | exe_uop_mem_2_decode_is_amo_d
-       | exe_uop_mem_2_decode_is_sc),	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1228:158
+       | exe_uop_mem_2_decode_is_sc),	// backend/src/zaqal/backend/exu/Execute.scala:294:24, :1229:158
     .io_is_fetch        (1'h0),	// backend/src/zaqal/backend/exu/Execute.scala:138:38
     .io_priv_mode       (_csr_io_priv_mode),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
-    .io_sstatus_sum     (_csr_io_mstatus_val[18]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1233:48
-    .io_sstatus_mxr     (_csr_io_mstatus_val[19]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1234:48
+    .io_sstatus_sum     (_csr_io_mstatus_val[18]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1234:48
+    .io_sstatus_mxr     (_csr_io_mstatus_val[19]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1235:48
     .io_paddr           (_tlb_2_io_paddr),
     .io_hit             (_tlb_2_io_hit),
     .io_refill_valid
       (_ptw_io_resp_valid & _tlb_2_io_refill_valid_T & ~ptw_flush_cond
-       & ~_ptw_io_resp_bits_page_fault & ~_ptw_io_resp_bits_access_fault),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1260:114, :1314:86, :1468:{67,98,127,130}
-    .io_refill_bits_vpn (_ptw_io_resp_bits_vaddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1469:56
-    .io_refill_bits_ppn (_ptw_io_resp_bits_paddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1470:56
-    .io_refill_bits_pte (_ptw_io_resp_bits_pte[7:0]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1471:54
-    .io_flush           (io_tlb_flush_0)	// backend/src/zaqal/backend/exu/Execute.scala:1102:40
+       & ~_ptw_io_resp_bits_page_fault & ~_ptw_io_resp_bits_access_fault),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1261:114, :1315:86, :1469:{67,98,127,130}
+    .io_refill_bits_vpn (_ptw_io_resp_bits_vaddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1470:56
+    .io_refill_bits_ppn (_ptw_io_resp_bits_paddr[63:12]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1471:56
+    .io_refill_bits_pte (_ptw_io_resp_bits_pte[7:0]),	// backend/src/zaqal/backend/exu/Execute.scala:99:20, :1472:54
+    .io_flush           (io_tlb_flush_0)	// backend/src/zaqal/backend/exu/Execute.scala:1103:40
   );
   CSRFile csr (	// backend/src/zaqal/backend/exu/Execute.scala:98:20
     .clock                (clock),
     .reset                (reset),
     .io_csr_addr          (_GEN_22[csr_lane]),	// backend/src/zaqal/backend/exu/Execute.scala:839:20, src/main/scala/chisel3/util/Mux.scala:50:70
-    .io_csr_cmd           ((|_has_csr_T_4) ? _GEN_23[csr_lane] : 3'h0),	// backend/src/zaqal/backend/exu/Execute.scala:729:{91,98}, :840:26, :1624:26, src/main/scala/chisel3/util/Mux.scala:50:70
+    .io_csr_cmd           ((|_has_csr_T_4) ? _GEN_23[csr_lane] : 3'h0),	// backend/src/zaqal/backend/exu/Execute.scala:729:{91,98}, :840:26, :1625:26, src/main/scala/chisel3/util/Mux.scala:50:70
     .io_csr_wdata         (_GEN_24[csr_lane] ? _GEN_25[csr_lane] : _GEN_26[csr_lane]),	// backend/src/zaqal/backend/exu/Execute.scala:841:26, src/main/scala/chisel3/util/Mux.scala:50:70
     .io_csr_wen
       ((|_has_csr_T_4) & ~is_async_interrupt & ~csr_flush_stage1 & ~csr_flush_stage2),	// backend/src/zaqal/backend/exu/Execute.scala:406:33, :407:33, :415:{156,174,177}, :424:165, :729:{91,98}, :842:75
@@ -8684,11 +8684,11 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_is_illegal        (_csr_io_is_illegal),
     .io_flush_pipe        (_csr_io_flush_pipe),
     .io_tlb_flush         (_csr_io_tlb_flush),
-    .io_trap_in_valid     (trap_valid & ~csr_flush_stage1 & ~csr_flush_stage2),	// backend/src/zaqal/backend/exu/Execute.scala:406:33, :407:33, :415:{156,177}, :818:81, :846:59
+    .io_trap_in_valid     (trap_valid & ~csr_flush_stage1 & ~csr_flush_stage2),	// backend/src/zaqal/backend/exu/Execute.scala:406:33, :407:33, :415:{156,177}, :818:81, :847:59
     .io_trap_in_epc
       (async_irq_fire
          ? exe_uop_int_0_uop_pc
-         : has_ifault ? ifault_pc_reg : _io_redirect_pc_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :768:33, :774:47, :817:84, :847:30, :848:30, :849:30
+         : has_ifault ? ifault_pc_reg : _io_redirect_pc_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :768:33, :774:47, :817:84, :848:30, :849:30, :850:30
     .io_trap_in_cause
       (is_async_interrupt & ~dtlb_replay_fire & ~dtlb_fault_fire & ~has_ifault
          ? _csr_io_interrupt_cause
@@ -8706,7 +8706,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                : {2'h2, _csr_io_priv_mode != 2'h1, 1'h1}}
                   : is_mem_fault
                       ? {4'h1, |_is_store_pmp_fault_T, 1'h1}
-                      : dtlb_fault_cause}),	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :98:20, :142:38, :382:51, :415:174, :490:22, :681:47, :711:45, :720:{44,51}, :722:47, :735:{95,102}, :769:33, :774:47, :800:31, :801:45, :808:{24,42}, :809:{24,42}, :810:{27,48}, :813:{24,47,68,85,88}, :814:24, :815:24, :816:24, :1280:35, :1351:54, :1352:53
+                      : dtlb_fault_cause}),	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :98:20, :142:38, :382:51, :415:174, :490:22, :681:47, :711:45, :720:{44,51}, :722:47, :735:{95,102}, :769:33, :774:47, :800:31, :801:45, :808:{24,42}, :809:{24,42}, :810:{27,48}, :813:{24,47,68,85,88}, :814:24, :815:24, :816:24, :1281:35, :1352:54, :1353:53
     .io_trap_in_tval
       (async_irq_fire
          ? 64'h0
@@ -8714,14 +8714,22 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
              ? ifault_pc_reg
              : is_int_trap
                  ? {32'h0, is_illegal ? _GEN_27[sys_lane] : 32'h0}
-                 : is_mem_fault ? _GEN_21[fault_mem_idx] : dtlb_miss_vaddr),	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :210:25, :722:47, :726:28, :768:33, :774:47, :800:31, :801:45, :803:21, :817:84, :821:28, :851:30, :852:30, :853:{30,47}, :1273:35
+                 : is_mem_fault ? _GEN_21[fault_mem_idx] : dtlb_miss_vaddr),	// backend/src/zaqal/backend/exu/Execute.scala:170:40, :210:25, :722:47, :726:28, :768:33, :774:47, :800:31, :801:45, :803:21, :817:84, :821:28, :852:30, :853:30, :854:{30,47}, :1274:35
     .io_mret_valid
-      ((|_has_mret_T_4) & ~is_async_interrupt & ~csr_flush_stage1 & ~csr_flush_stage2),	// backend/src/zaqal/backend/exu/Execute.scala:406:33, :407:33, :415:{156,174,177}, :424:165, :738:{92,99}, :854:79
+      ((|_has_mret_T_4) & ~is_async_interrupt & ~csr_flush_stage1 & ~csr_flush_stage2),	// backend/src/zaqal/backend/exu/Execute.scala:406:33, :407:33, :415:{156,174,177}, :424:165, :738:{92,99}, :855:79
     .io_sret_valid
-      ((|_has_sret_T_4) & ~is_async_interrupt & ~csr_flush_stage1 & ~csr_flush_stage2),	// backend/src/zaqal/backend/exu/Execute.scala:406:33, :407:33, :415:{156,174,177}, :424:165, :741:{92,99}, :855:79
+      ((|_has_sret_T_4) & ~is_async_interrupt & ~csr_flush_stage1 & ~csr_flush_stage2),	// backend/src/zaqal/backend/exu/Execute.scala:406:33, :407:33, :415:{156,174,177}, :424:165, :741:{92,99}, :856:79
     .io_trap_target       (_csr_io_trap_target),
     .io_mepc_val          (_csr_io_mepc_val),
     .io_sepc_val          (_csr_io_sepc_val),
+    .io_instret_inc
+      ({1'h0,
+        {1'h0,
+         {1'h0, io_robCommits_commitValid_0} + {1'h0, io_robCommits_commitValid_1}
+           + {1'h0, io_robCommits_commitValid_2}}
+          + {1'h0,
+             {1'h0, io_robCommits_commitValid_3} + {1'h0, io_robCommits_commitValid_4}
+               + {1'h0, io_robCommits_commitValid_5}}}),	// backend/src/zaqal/backend/exu/Execute.scala:138:38, :845:{23,34}
     .io_priv_mode         (_csr_io_priv_mode),
     .io_satp_mode         (_csr_io_satp_mode),
     .io_satp_ppn          (_csr_io_satp_ppn),
@@ -8840,13 +8848,13 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .clock                     (clock),
     .reset                     (reset),
     .io_req_ready              (_ptw_io_req_ready),
-    .io_req_valid              (_ptw_io_req_valid_T_2),	// backend/src/zaqal/backend/exu/Execute.scala:1306:44
+    .io_req_valid              (_ptw_io_req_valid_T_2),	// backend/src/zaqal/backend/exu/Execute.scala:1307:44
     .io_req_bits_vaddr
-      (dtlb_wants_ptw ? dtlb_miss_vaddr : io_itlb_ptw_req_bits_vaddr),	// backend/src/zaqal/backend/exu/Execute.scala:1273:35, :1305:57, :1307:37
+      (dtlb_wants_ptw ? dtlb_miss_vaddr : io_itlb_ptw_req_bits_vaddr),	// backend/src/zaqal/backend/exu/Execute.scala:1274:35, :1306:57, :1308:37
     .io_req_bits_access_type
-      (dtlb_wants_ptw ? (dtlb_miss_is_store ? 2'h2 : 2'h1) : 2'h0),	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :382:51, :711:45, :1274:35, :1305:57, :1308:37, :1309:8
+      (dtlb_wants_ptw ? (dtlb_miss_is_store ? 2'h2 : 2'h1) : 2'h0),	// backend/src/zaqal/backend/exu/Execute.scala:12:14, :382:51, :711:45, :1275:35, :1306:57, :1309:37, :1310:8
     .io_req_bits_priv_mode
-      (dtlb_wants_ptw ? _csr_io_priv_mode : io_itlb_ptw_req_bits_priv_mode),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1305:57, :1311:37
+      (dtlb_wants_ptw ? _csr_io_priv_mode : io_itlb_ptw_req_bits_priv_mode),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1306:57, :1312:37
     .io_resp_valid             (_ptw_io_resp_valid),
     .io_resp_bits_vaddr        (_ptw_io_resp_bits_vaddr),
     .io_resp_bits_paddr        (_ptw_io_resp_bits_paddr),
@@ -8856,8 +8864,8 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_resp_bits_fault_cause  (_ptw_io_resp_bits_fault_cause),
     .io_satp_mode              (_csr_io_satp_mode),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
     .io_satp_ppn               (_csr_io_satp_ppn),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
-    .io_sstatus_sum            (_csr_io_mstatus_val[18]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1233:48
-    .io_sstatus_mxr            (_csr_io_mstatus_val[19]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1234:48
+    .io_sstatus_sum            (_csr_io_mstatus_val[18]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1234:48
+    .io_sstatus_mxr            (_csr_io_mstatus_val[19]),	// backend/src/zaqal/backend/exu/Execute.scala:98:20, :1235:48
     .io_pmpcfg_0_l             (_csr_io_pmpcfg_out_0_l),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
     .io_pmpcfg_0_a             (_csr_io_pmpcfg_out_0_a),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
     .io_pmpcfg_0_x             (_csr_io_pmpcfg_out_0_x),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
@@ -8956,14 +8964,14 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_pmpaddr_15             (_csr_io_pmpaddr_out_15),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
     .io_mem_req_valid          (_ptw_io_mem_req_valid),
     .io_mem_req_bits           (_ptw_io_mem_req_bits),
-    .io_mem_resp_valid         (ptw_io_mem_resp_valid_REG),	// backend/src/zaqal/backend/exu/Execute.scala:1266:35
-    .io_mem_resp_bits          (ptw_io_mem_resp_bits_REG),	// backend/src/zaqal/backend/exu/Execute.scala:1267:35
-    .io_flush                  (ptw_flush_cond)	// backend/src/zaqal/backend/exu/Execute.scala:1260:114
+    .io_mem_resp_valid         (ptw_io_mem_resp_valid_REG),	// backend/src/zaqal/backend/exu/Execute.scala:1267:35
+    .io_mem_resp_bits          (ptw_io_mem_resp_bits_REG),	// backend/src/zaqal/backend/exu/Execute.scala:1268:35
+    .io_flush                  (ptw_flush_cond)	// backend/src/zaqal/backend/exu/Execute.scala:1261:114
   );
   AMXUnit amx (	// backend/src/zaqal/backend/exu/Execute.scala:100:20
     .clock               (clock),
     .reset               (reset),
-    .io_cmd_valid        (exe_val_int_0 & exe_uop_int_0_decode_is_amx),	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :281:24, :1623:38
+    .io_cmd_valid        (exe_val_int_0 & exe_uop_int_0_decode_is_amx),	// backend/src/zaqal/backend/exu/Execute.scala:280:28, :281:24, :1624:38
     .io_cmd_op
       (exe_uop_int_0_decode_is_tzero
          ? 3'h0
@@ -8975,7 +8983,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                      ? 3'h3
                      : exe_uop_int_0_decode_is_tmma_i8
                          ? 3'h4
-                         : exe_uop_int_0_decode_is_tmma_bf16 ? 3'h5 : 3'h6),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :382:51, :484:72, :1624:26, :1625:26, :1626:26, :1627:26, :1628:26, :1629:26
+                         : exe_uop_int_0_decode_is_tmma_bf16 ? 3'h5 : 3'h6),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :382:51, :484:72, :1625:26, :1626:26, :1627:26, :1628:26, :1629:26, :1630:26
     .io_tdest            (exe_uop_int_0_decode_amx_tdest),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_tsrc1            (exe_uop_int_0_decode_amx_tsrc1),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
     .io_tsrc2            (exe_uop_int_0_decode_amx_tsrc2),	// backend/src/zaqal/backend/exu/Execute.scala:281:24
@@ -9000,12 +9008,12 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_raddr1
       (exe_uop_int_0_decode_rs1_is_vec
          ? exe_uop_int_0_psrs1
-         : {3'h0, exe_uop_int_0_decode_vec_vs1}),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :607:23, :1624:26
+         : {3'h0, exe_uop_int_0_decode_vec_vs1}),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :607:23, :1625:26
     .io_rdata1     (_vrf_io_rdata1),
     .io_raddr2
       (exe_uop_int_0_decode_rs2_is_vec
          ? exe_uop_int_0_psrs2
-         : {3'h0, exe_uop_int_0_decode_vec_vs2}),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :608:23, :1624:26
+         : {3'h0, exe_uop_int_0_decode_vec_vs2}),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :608:23, :1625:26
     .io_rdata2     (_vrf_io_rdata2),
     .io_raddr3     (exe_uop_int_0_decode_rd_is_vec ? exe_uop_int_0_old_pdest : _GEN_10),	// backend/src/zaqal/backend/exu/Execute.scala:281:24, :609:23
     .io_rdata3     (_vrf_io_rdata3),
@@ -9094,16 +9102,16 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_enq_5_ready           (io_sq_enq_5_ready),
     .io_enq_5_valid           (io_sq_enq_5_valid),
     .io_enq_5_bits_robIdx     (io_sq_enq_5_bits_robIdx),
-    .io_write_valid           ((|_has_active_store_T) & ~(|_is_store_pmp_fault_T)),	// backend/src/zaqal/backend/exu/Execute.scala:720:{44,51}, :1555:{40,47}, :1561:{42,45}
-    .io_write_robIdx          (_GEN_20[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:820:28, :1562:22, src/main/scala/chisel3/util/Mux.scala:50:70
-    .io_write_paddr           (_GEN_50[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1563:22, src/main/scala/chisel3/util/Mux.scala:50:70
-    .io_write_wmask           (_GEN_51[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1564:22, src/main/scala/chisel3/util/Mux.scala:50:70
-    .io_write_wdata           (_GEN_52[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1565:22, src/main/scala/chisel3/util/Mux.scala:50:70
-    .io_stlf_query_0_valid    (io_exuWriteback_4_valid_0 & _io_pf_train_valid_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:481:35, :707:89, :1495:68
+    .io_write_valid           ((|_has_active_store_T) & ~(|_is_store_pmp_fault_T)),	// backend/src/zaqal/backend/exu/Execute.scala:720:{44,51}, :1556:{40,47}, :1562:{42,45}
+    .io_write_robIdx          (_GEN_20[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:820:28, :1563:22, src/main/scala/chisel3/util/Mux.scala:50:70
+    .io_write_paddr           (_GEN_50[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1564:22, src/main/scala/chisel3/util/Mux.scala:50:70
+    .io_write_wmask           (_GEN_51[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1565:22, src/main/scala/chisel3/util/Mux.scala:50:70
+    .io_write_wdata           (_GEN_52[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1566:22, src/main/scala/chisel3/util/Mux.scala:50:70
+    .io_stlf_query_0_valid    (io_exuWriteback_4_valid_0 & _io_pf_train_valid_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:481:35, :707:89, :1496:68
     .io_stlf_query_0_robIdx   (r_agu_uop_0_robIdx),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_stlf_query_0_paddr    (_lsu_0_io_mem_addr),	// backend/src/zaqal/backend/exu/Execute.scala:90:32
     .io_stlf_query_0_mask     (ld_mask),	// src/main/scala/chisel3/util/Mux.scala:126:16
-    .io_stlf_query_1_valid    (io_exuWriteback_5_valid_0 & _load_req_1_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:481:35, :707:89, :1495:68
+    .io_stlf_query_1_valid    (io_exuWriteback_5_valid_0 & _load_req_1_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:481:35, :707:89, :1496:68
     .io_stlf_query_1_robIdx   (r_agu_uop_1_robIdx),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_stlf_query_1_paddr    (_lsu_1_io_mem_addr),	// backend/src/zaqal/backend/exu/Execute.scala:90:32
     .io_stlf_query_1_mask     (ld_mask_1),	// src/main/scala/chisel3/util/Mux.scala:126:16
@@ -9129,9 +9137,9 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_drain_paddr           (_sq_io_drain_paddr),
     .io_drain_wmask           (_sq_io_drain_wmask),
     .io_drain_wdata           (_sq_io_drain_wdata),
-    .io_redirect_valid        (io_redirect_valid_0),	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
-    .io_redirect_is_exception (io_redirect_is_exception_0),	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :901:30, :911:33, :915:30, :925:32, :929:30, :939:27, :943:30, :953:31, :957:30, :967:37
-    .io_redirect_robIdx       (io_redirect_robIdx_0),	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :910:30, :911:33
+    .io_redirect_valid        (io_redirect_valid_0),	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
+    .io_redirect_is_exception (io_redirect_is_exception_0),	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :902:30, :912:33, :916:30, :926:32, :930:30, :940:27, :944:30, :954:31, :958:30, :968:37
+    .io_redirect_robIdx       (io_redirect_robIdx_0),	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :911:30, :912:33
     .io_robHeadPtr            (io_robDeqPtr)
   );
   LoadQueue lq (	// backend/src/zaqal/backend/exu/Execute.scala:108:18
@@ -9167,20 +9175,20 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_enq_5_bits_robIdx      (io_lq_enq_5_bits_robIdx),
     .io_enq_5_bits_snapshotIdx (io_lq_enq_5_bits_snapshotIdx),
     .io_enq_5_bits_pc          (io_lq_enq_5_bits_pc),
-    .io_exec_update_0_valid    (io_exuWriteback_4_valid_0 & _io_pf_train_valid_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:481:35, :707:89, :1500:69
+    .io_exec_update_0_valid    (io_exuWriteback_4_valid_0 & _io_pf_train_valid_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:481:35, :707:89, :1501:69
     .io_exec_update_0_robIdx   (r_agu_uop_0_robIdx),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_exec_update_0_paddr    (_lsu_0_io_mem_addr),	// backend/src/zaqal/backend/exu/Execute.scala:90:32
     .io_exec_update_0_mask     (ld_mask),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_exec_update_0_pc       (r_agu_uop_0_uop_pc),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
-    .io_exec_update_1_valid    (io_exuWriteback_5_valid_0 & _load_req_1_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:481:35, :707:89, :1500:69
+    .io_exec_update_1_valid    (io_exuWriteback_5_valid_0 & _load_req_1_T_1),	// backend/src/zaqal/backend/exu/Execute.scala:481:35, :707:89, :1501:69
     .io_exec_update_1_robIdx   (r_agu_uop_1_robIdx),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
     .io_exec_update_1_paddr    (_lsu_1_io_mem_addr),	// backend/src/zaqal/backend/exu/Execute.scala:90:32
     .io_exec_update_1_mask     (ld_mask_1),	// src/main/scala/chisel3/util/Mux.scala:126:16
     .io_exec_update_1_pc       (r_agu_uop_1_uop_pc),	// backend/src/zaqal/backend/exu/Execute.scala:139:26
-    .io_store_snoop_valid      ((|_has_active_store_T) & ~(|_is_store_pmp_fault_T)),	// backend/src/zaqal/backend/exu/Execute.scala:720:{44,51}, :1555:{40,47}, :1561:45, :1567:48
-    .io_store_snoop_robIdx     (_GEN_20[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:820:28, :1562:22, src/main/scala/chisel3/util/Mux.scala:50:70
-    .io_store_snoop_paddr      (_GEN_50[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1563:22, src/main/scala/chisel3/util/Mux.scala:50:70
-    .io_store_snoop_mask       (_GEN_51[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1564:22, src/main/scala/chisel3/util/Mux.scala:50:70
+    .io_store_snoop_valid      ((|_has_active_store_T) & ~(|_is_store_pmp_fault_T)),	// backend/src/zaqal/backend/exu/Execute.scala:720:{44,51}, :1556:{40,47}, :1562:45, :1568:48
+    .io_store_snoop_robIdx     (_GEN_20[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:820:28, :1563:22, src/main/scala/chisel3/util/Mux.scala:50:70
+    .io_store_snoop_paddr      (_GEN_50[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1564:22, src/main/scala/chisel3/util/Mux.scala:50:70
+    .io_store_snoop_mask       (_GEN_51[active_store_port]),	// backend/src/zaqal/backend/exu/Execute.scala:1565:22, src/main/scala/chisel3/util/Mux.scala:50:70
     .io_violation_valid        (_lq_io_violation_valid),
     .io_violation_loadRobIdx   (_lq_io_violation_loadRobIdx),
     .io_violation_snapshotIdx  (_lq_io_violation_snapshotIdx),
@@ -9197,9 +9205,9 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_commit_robIdx_3        (io_robCommitIdx_3),
     .io_commit_robIdx_4        (io_robCommitIdx_4),
     .io_commit_robIdx_5        (io_robCommitIdx_5),
-    .io_redirect_valid         (io_redirect_valid_0),	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
-    .io_redirect_is_exception  (io_redirect_is_exception_0),	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :901:30, :911:33, :915:30, :925:32, :929:30, :939:27, :943:30, :953:31, :957:30, :967:37
-    .io_redirect_robIdx        (io_redirect_robIdx_0),	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :910:30, :911:33
+    .io_redirect_valid         (io_redirect_valid_0),	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
+    .io_redirect_is_exception  (io_redirect_is_exception_0),	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :902:30, :912:33, :916:30, :926:32, :930:30, :940:27, :944:30, :954:31, :958:30, :968:37
+    .io_redirect_robIdx        (io_redirect_robIdx_0),	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :911:30, :912:33
     .io_robHeadPtr             (io_robDeqPtr)
   );
   RegFile regFile (	// backend/src/zaqal/backend/exu/Execute.scala:158:23
@@ -9304,27 +9312,27 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_rdata_12 (_fpRegFile_io_rdata_12),
     .io_rdata_13 (_fpRegFile_io_rdata_13),
     .io_rdata_14 (_fpRegFile_io_rdata_14),
-    .io_wen_0    (_GEN_53),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1733:25, :1734:41, :1735:34
-    .io_wen_1    (_GEN_56),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1733:25, :1734:41, :1735:34
-    .io_wen_2    (_GEN_60),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1733:25, :1734:41, :1735:34
-    .io_wen_3    (_GEN_64),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1733:25, :1734:41, :1735:34
-    .io_wen_4    (_GEN_41),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1518:95, :1519:74, :1520:45
-    .io_wen_5    (_GEN_47),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1518:95, :1519:74, :1520:45
+    .io_wen_0    (_GEN_53),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1734:25, :1735:41, :1736:34
+    .io_wen_1    (_GEN_56),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1734:25, :1735:41, :1736:34
+    .io_wen_2    (_GEN_60),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1734:25, :1735:41, :1736:34
+    .io_wen_3    (_GEN_64),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1734:25, :1735:41, :1736:34
+    .io_wen_4    (_GEN_41),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1519:95, :1520:74, :1521:45
+    .io_wen_5    (_GEN_47),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1519:95, :1520:74, :1521:45
     .io_wen_6    (_fpdiv_io_done),	// backend/src/zaqal/backend/exu/Execute.scala:94:21
-    .io_waddr_0  (_GEN_54),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1733:25, :1734:41, :1735:34, :1737:33
-    .io_waddr_1  (_GEN_57),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1733:25, :1734:41, :1735:34, :1737:33
-    .io_waddr_2  (_GEN_62),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1733:25, :1734:41, :1735:34, :1737:33
-    .io_waddr_3  (_GEN_66),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1733:25, :1734:41, :1735:34, :1737:33
-    .io_waddr_4  (_GEN_42),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1518:95, :1519:74, :1520:45
-    .io_waddr_5  (_GEN_48),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1518:95, :1519:74, :1520:45
-    .io_waddr_6  (_GEN_68),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1777:23, :1779:27
-    .io_wdata_0  (_GEN_55),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1733:25, :1734:41, :1735:34, :1741:27, :1742:33
-    .io_wdata_1  (_GEN_58),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1733:25, :1734:41, :1735:34, :1741:27, :1742:33
-    .io_wdata_2  (_GEN_63),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1733:25, :1734:41, :1735:34, :1742:33
-    .io_wdata_3  (_GEN_67),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1733:25, :1734:41, :1735:34, :1742:33
-    .io_wdata_4  (_GEN_43),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1518:95, :1519:74, :1520:45
-    .io_wdata_5  (_GEN_49),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1518:95, :1519:74, :1520:45
-    .io_wdata_6  (_GEN_69)	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1777:23, :1780:27
+    .io_waddr_0  (_GEN_54),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1734:25, :1735:41, :1736:34, :1738:33
+    .io_waddr_1  (_GEN_57),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1734:25, :1735:41, :1736:34, :1738:33
+    .io_waddr_2  (_GEN_62),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1734:25, :1735:41, :1736:34, :1738:33
+    .io_waddr_3  (_GEN_66),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1734:25, :1735:41, :1736:34, :1738:33
+    .io_waddr_4  (_GEN_42),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1519:95, :1520:74, :1521:45
+    .io_waddr_5  (_GEN_48),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1519:95, :1520:74, :1521:45
+    .io_waddr_6  (_GEN_68),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1778:23, :1780:27
+    .io_wdata_0  (_GEN_55),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1734:25, :1735:41, :1736:34, :1742:27, :1743:33
+    .io_wdata_1  (_GEN_58),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1734:25, :1735:41, :1736:34, :1742:27, :1743:33
+    .io_wdata_2  (_GEN_63),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1734:25, :1735:41, :1736:34, :1743:33
+    .io_wdata_3  (_GEN_67),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1734:25, :1735:41, :1736:34, :1743:33
+    .io_wdata_4  (_GEN_43),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1519:95, :1520:74, :1521:45
+    .io_wdata_5  (_GEN_49),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1519:95, :1520:74, :1521:45
+    .io_wdata_6  (_GEN_69)	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1778:23, :1781:27
   );
   RegisterCache intRC (	// backend/src/zaqal/backend/exu/Execute.scala:161:21
     .clock       (clock),
@@ -9410,7 +9418,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_wdata_8  (r_regFile_wdata_8),	// backend/src/zaqal/backend/exu/Execute.scala:170:32
     .io_wdata_9  (r_regFile_wdata_9),	// backend/src/zaqal/backend/exu/Execute.scala:170:32
     .io_wdata_10 (r_regFile_wdata_10),	// backend/src/zaqal/backend/exu/Execute.scala:170:32
-    .io_flush    (io_redirect_valid_0)	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+    .io_flush    (io_redirect_valid_0)	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   );
   RegisterCache_1 fpRC (	// backend/src/zaqal/backend/exu/Execute.scala:162:21
     .clock       (clock),
@@ -9460,28 +9468,28 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_rhits_12 (_fpRC_io_rhits_12),
     .io_rhits_13 (_fpRC_io_rhits_13),
     .io_rhits_14 (_fpRC_io_rhits_14),
-    .io_wen_0    (_GEN_53),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1733:25, :1734:41, :1735:34
-    .io_wen_1    (_GEN_56),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1733:25, :1734:41, :1735:34
-    .io_wen_2    (_GEN_60),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1733:25, :1734:41, :1735:34
-    .io_wen_3    (_GEN_64),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1733:25, :1734:41, :1735:34
-    .io_wen_4    (_GEN_41),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1518:95, :1519:74, :1520:45
-    .io_wen_5    (_GEN_47),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1518:95, :1519:74, :1520:45
+    .io_wen_0    (_GEN_53),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1734:25, :1735:41, :1736:34
+    .io_wen_1    (_GEN_56),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1734:25, :1735:41, :1736:34
+    .io_wen_2    (_GEN_60),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1734:25, :1735:41, :1736:34
+    .io_wen_3    (_GEN_64),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1734:25, :1735:41, :1736:34
+    .io_wen_4    (_GEN_41),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1519:95, :1520:74, :1521:45
+    .io_wen_5    (_GEN_47),	// backend/src/zaqal/backend/exu/Execute.scala:191:27, :1519:95, :1520:74, :1521:45
     .io_wen_6    (_fpdiv_io_done),	// backend/src/zaqal/backend/exu/Execute.scala:94:21
-    .io_waddr_0  (_GEN_54),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1733:25, :1734:41, :1735:34, :1737:33
-    .io_waddr_1  (_GEN_57),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1733:25, :1734:41, :1735:34, :1737:33
-    .io_waddr_2  (_GEN_62),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1733:25, :1734:41, :1735:34, :1737:33
-    .io_waddr_3  (_GEN_66),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1733:25, :1734:41, :1735:34, :1737:33
-    .io_waddr_4  (_GEN_42),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1518:95, :1519:74, :1520:45
-    .io_waddr_5  (_GEN_48),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1518:95, :1519:74, :1520:45
-    .io_waddr_6  (_GEN_68),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1777:23, :1779:27
-    .io_wdata_0  (_GEN_55),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1733:25, :1734:41, :1735:34, :1741:27, :1742:33
-    .io_wdata_1  (_GEN_58),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1733:25, :1734:41, :1735:34, :1741:27, :1742:33
-    .io_wdata_2  (_GEN_63),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1733:25, :1734:41, :1735:34, :1742:33
-    .io_wdata_3  (_GEN_67),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1733:25, :1734:41, :1735:34, :1742:33
-    .io_wdata_4  (_GEN_43),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1518:95, :1519:74, :1520:45
-    .io_wdata_5  (_GEN_49),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1518:95, :1519:74, :1520:45
-    .io_wdata_6  (_GEN_69),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1777:23, :1780:27
-    .io_flush    (io_redirect_valid_0)	// backend/src/zaqal/backend/exu/Execute.scala:897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+    .io_waddr_0  (_GEN_54),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1734:25, :1735:41, :1736:34, :1738:33
+    .io_waddr_1  (_GEN_57),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1734:25, :1735:41, :1736:34, :1738:33
+    .io_waddr_2  (_GEN_62),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1734:25, :1735:41, :1736:34, :1738:33
+    .io_waddr_3  (_GEN_66),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1734:25, :1735:41, :1736:34, :1738:33
+    .io_waddr_4  (_GEN_42),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1519:95, :1520:74, :1521:45
+    .io_waddr_5  (_GEN_48),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1519:95, :1520:74, :1521:45
+    .io_waddr_6  (_GEN_68),	// backend/src/zaqal/backend/exu/Execute.scala:192:27, :1778:23, :1780:27
+    .io_wdata_0  (_GEN_55),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1734:25, :1735:41, :1736:34, :1742:27, :1743:33
+    .io_wdata_1  (_GEN_58),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1734:25, :1735:41, :1736:34, :1742:27, :1743:33
+    .io_wdata_2  (_GEN_63),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1734:25, :1735:41, :1736:34, :1743:33
+    .io_wdata_3  (_GEN_67),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1734:25, :1735:41, :1736:34, :1743:33
+    .io_wdata_4  (_GEN_43),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1519:95, :1520:74, :1521:45
+    .io_wdata_5  (_GEN_49),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1519:95, :1520:74, :1521:45
+    .io_wdata_6  (_GEN_69),	// backend/src/zaqal/backend/exu/Execute.scala:193:27, :1778:23, :1781:27
+    .io_flush    (io_redirect_valid_0)	// backend/src/zaqal/backend/exu/Execute.scala:898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   );
   PMPChecker pmp_mem_checker_0 (	// backend/src/zaqal/backend/exu/Execute.scala:701:43
     .io_addr        (r_agu_paddr_0),	// backend/src/zaqal/backend/exu/Execute.scala:141:26
@@ -9789,15 +9797,15 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
     .io_pmpaddr_15  (_csr_io_pmpaddr_out_15),	// backend/src/zaqal/backend/exu/Execute.scala:98:20
     .io_fault       (_pmp_mem_checker_2_io_fault)
   );
-  Queue8_1_Anon load_q (	// backend/src/zaqal/backend/exu/Execute.scala:1657:22
+  Queue8_1_Anon load_q (	// backend/src/zaqal/backend/exu/Execute.scala:1658:22
     .clock                (clock),
     .reset                (reset),
     .io_enq_valid
       (load_req_0 | io_exuWriteback_5_valid_0 & _load_req_1_T_1
-       & ~_sq_io_stlf_resp_1_hit),	// backend/src/zaqal/backend/exu/Execute.scala:107:18, :481:35, :707:89, :1651:118, :1652:{118,121}, :1653:33
-    .io_enq_bits_addr     (load_req_0 ? _lsu_0_io_mem_addr : _lsu_1_io_mem_addr),	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1651:118, :1654:29
-    .io_enq_bits_load_id  (load_req_0 ? r_agu_uop_0_pdest : r_agu_uop_1_pdest),	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1651:118, :1655:30
-    .io_deq_ready         (~_sq_io_drain_valid & io_dcache_req_ready),	// backend/src/zaqal/backend/exu/Execute.scala:107:18, :1664:27, :1671:25, :1676:25
+       & ~_sq_io_stlf_resp_1_hit),	// backend/src/zaqal/backend/exu/Execute.scala:107:18, :481:35, :707:89, :1652:118, :1653:{118,121}, :1654:33
+    .io_enq_bits_addr     (load_req_0 ? _lsu_0_io_mem_addr : _lsu_1_io_mem_addr),	// backend/src/zaqal/backend/exu/Execute.scala:90:32, :1652:118, :1655:29
+    .io_enq_bits_load_id  (load_req_0 ? r_agu_uop_0_pdest : r_agu_uop_1_pdest),	// backend/src/zaqal/backend/exu/Execute.scala:139:26, :1652:118, :1656:30
+    .io_deq_ready         (~_sq_io_drain_valid & io_dcache_req_ready),	// backend/src/zaqal/backend/exu/Execute.scala:107:18, :1665:27, :1672:25, :1677:25
     .io_deq_valid         (_load_q_io_deq_valid),
     .io_deq_bits_addr     (_load_q_io_deq_bits_addr),
     .io_deq_bits_is_write (_load_q_io_deq_bits_is_write)
@@ -9805,7 +9813,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
   assign io_int_in_0_ready = io_int_in_0_ready_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :392:28
   assign io_int_in_1_ready = io_int_in_1_ready_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :393:28
   assign io_fp_in_3_ready = io_fp_in_3_ready_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :401:27
-  assign io_redirect_valid = io_redirect_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :897:26, :898:23, :911:33, :912:23, :925:32, :926:23, :939:27, :940:23, :953:31, :954:23, :967:37, :968:23, :981:25, :982:23, :995:25, :996:23, :1009:38, :1010:23, :1027:27, :1028:23, :1046:24, :1047:23, :1060:24, :1061:23, :1074:30
+  assign io_redirect_valid = io_redirect_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :898:26, :899:23, :912:33, :913:23, :926:32, :927:23, :940:27, :941:23, :954:31, :955:23, :968:37, :969:23, :982:25, :983:23, :996:25, :997:23, :1010:38, :1011:23, :1028:27, :1029:23, :1047:24, :1048:23, :1061:24, :1062:23, :1075:30
   assign io_redirect_target =
     csr_flush_stage2
       ? csr_flush_target
@@ -9829,7 +9837,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                           ? _csr_io_sepc_val
                                           : is_sfence_vma
                                               ? exe_uop_int_0_uop_pc + _GEN_1
-                                              : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :89:32, :98:20, :108:18, :170:40, :207:22, :281:24, :382:46, :407:33, :409:33, :738:{92,99}, :741:{92,99}, :799:38, :818:81, :892:30, :894:33, :895:33, :897:26, :899:24, :911:33, :913:24, :925:32, :927:24, :939:27, :941:24, :953:31, :955:24, :967:{24,37}, :969:{24,30}, :981:25, :983:24, :995:25, :997:24, :1009:38, :1011:24, :1027:27, :1029:24, :1046:24, :1048:24, :1060:24, :1062:24, :1074:30, :1076:{24,49}, :1276:35, :1351:54
+                                              : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :89:32, :98:20, :108:18, :170:40, :207:22, :281:24, :382:46, :407:33, :409:33, :738:{92,99}, :741:{92,99}, :799:38, :818:81, :893:30, :895:33, :896:33, :898:26, :900:24, :912:33, :914:24, :926:32, :928:24, :940:27, :942:24, :954:31, :956:24, :968:{24,37}, :970:{24,30}, :982:25, :984:24, :996:25, :998:24, :1010:38, :1012:24, :1028:27, :1030:24, :1047:24, :1049:24, :1061:24, :1063:24, :1075:30, :1077:{24,49}, :1277:35, :1352:54
   assign io_redirect_epoch =
     csr_flush_stage2
       ? csr_flush_epoch
@@ -9860,8 +9868,8 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                          ? _GEN_13[mret_lane]
                                          : (|_has_sret_T_4)
                                              ? _GEN_13[sret_lane]
-                                             : is_sfence_vma & exe_uop_int_0_uop_epoch);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :108:18, :208:21, :281:24, :407:33, :410:33, :415:174, :722:47, :726:28, :738:{92,99}, :741:{92,99}, :770:33, :774:47, :790:22, :799:38, :801:45, :803:21, :817:84, :818:81, :820:28, :822:28, :892:30, :894:33, :895:33, :897:26, :900:24, :911:33, :914:24, :925:32, :928:24, :939:27, :942:24, :953:31, :956:24, :967:{24,37}, :970:{24,30}, :981:25, :984:24, :995:25, :998:24, :1009:38, :1012:24, :1027:27, :1030:{24,30}, :1031:30, :1046:24, :1049:24, :1060:24, :1063:24, :1074:30, :1077:24, :1277:35, src/main/scala/chisel3/util/Mux.scala:50:70
-  assign io_redirect_is_exception = io_redirect_is_exception_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :897:26, :901:30, :911:33, :915:30, :925:32, :929:30, :939:27, :943:30, :953:31, :957:30, :967:37
+                                             : is_sfence_vma & exe_uop_int_0_uop_epoch);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :108:18, :208:21, :281:24, :407:33, :410:33, :415:174, :722:47, :726:28, :738:{92,99}, :741:{92,99}, :770:33, :774:47, :790:22, :799:38, :801:45, :803:21, :817:84, :818:81, :820:28, :822:28, :893:30, :895:33, :896:33, :898:26, :901:24, :912:33, :915:24, :926:32, :929:24, :940:27, :943:24, :954:31, :957:24, :968:{24,37}, :971:{24,30}, :982:25, :985:24, :996:25, :999:24, :1010:38, :1013:24, :1028:27, :1031:{24,30}, :1032:30, :1047:24, :1050:24, :1061:24, :1064:24, :1075:30, :1078:24, :1278:35, src/main/scala/chisel3/util/Mux.scala:50:70
+  assign io_redirect_is_exception = io_redirect_is_exception_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :898:26, :902:30, :912:33, :916:30, :926:32, :930:30, :940:27, :944:30, :954:31, :958:30, :968:37
   assign io_redirect_snapshotIdx =
     csr_flush_stage2
       ? 8'h0
@@ -9895,7 +9903,7 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                               ? _GEN_14[sret_lane]
                                               : is_sfence_vma
                                                   ? exe_uop_int_0_snapshotIdx
-                                                  : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :108:18, :147:37, :211:27, :281:24, :407:33, :415:174, :722:47, :726:28, :738:{92,99}, :741:{92,99}, :771:33, :774:47, :791:22, :799:38, :801:45, :803:21, :817:84, :818:81, :820:28, :823:28, :892:30, :894:33, :895:33, :897:26, :903:30, :911:33, :914:24, :917:30, :925:32, :928:24, :931:30, :939:27, :945:30, :953:31, :959:30, :967:{24,37}, :973:{30,36}, :981:25, :987:30, :995:25, :1001:30, :1009:38, :1015:30, :1027:27, :1034:{30,36}, :1035:36, :1046:24, :1052:30, :1060:24, :1066:30, :1074:30, :1080:30, :1278:35, src/main/scala/chisel3/util/Mux.scala:50:70
+                                                  : 8'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :108:18, :147:37, :211:27, :281:24, :407:33, :415:174, :722:47, :726:28, :738:{92,99}, :741:{92,99}, :771:33, :774:47, :791:22, :799:38, :801:45, :803:21, :817:84, :818:81, :820:28, :823:28, :893:30, :895:33, :896:33, :898:26, :904:30, :912:33, :915:24, :918:30, :926:32, :929:24, :932:30, :940:27, :946:30, :954:31, :960:30, :968:{24,37}, :974:{30,36}, :982:25, :988:30, :996:25, :1002:30, :1010:38, :1016:30, :1028:27, :1035:{30,36}, :1036:36, :1047:24, :1053:30, :1061:24, :1067:30, :1075:30, :1081:30, :1279:35, src/main/scala/chisel3/util/Mux.scala:50:70
   assign io_redirect_pc =
     csr_flush_stage2
       ? csr_flush_pc
@@ -9923,12 +9931,12 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                               ? _GEN_12[sret_lane]
                                               : is_sfence_vma
                                                   ? exe_uop_int_0_uop_pc
-                                                  : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :108:18, :170:40, :212:18, :281:24, :407:33, :411:33, :415:174, :738:{92,99}, :741:{92,99}, :768:33, :774:47, :788:22, :799:38, :817:84, :818:81, :849:30, :892:30, :894:33, :895:33, :897:26, :904:30, :911:33, :914:24, :918:30, :925:32, :928:24, :932:30, :939:27, :946:30, :953:31, :960:30, :967:{24,37}, :974:{30,36}, :981:25, :988:30, :995:25, :1002:30, :1009:38, :1016:30, :1027:27, :1036:{30,36}, :1046:24, :1053:30, :1060:24, :1067:30, :1074:30, :1081:30, :1276:35, src/main/scala/chisel3/util/Mux.scala:50:70
+                                                  : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :108:18, :170:40, :212:18, :281:24, :407:33, :411:33, :415:174, :738:{92,99}, :741:{92,99}, :768:33, :774:47, :788:22, :799:38, :817:84, :818:81, :850:30, :893:30, :895:33, :896:33, :898:26, :905:30, :912:33, :915:24, :919:30, :926:32, :929:24, :933:30, :940:27, :947:30, :954:31, :961:30, :968:{24,37}, :975:{30,36}, :982:25, :989:30, :996:25, :1003:30, :1010:38, :1017:30, :1028:27, :1037:{30,36}, :1047:24, :1054:30, :1061:24, :1068:30, :1075:30, :1082:30, :1277:35, src/main/scala/chisel3/util/Mux.scala:50:70
   assign io_redirect_taken =
     ~_GEN_35
     & (_GEN_31
          ? (lane0_is_older ? _bru_0_io_taken : _bru_1_io_taken)
-         : r0_valid ? _bru_0_io_taken : r1_valid & _bru_1_io_taken);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :89:32, :892:30, :894:33, :895:33, :897:26, :901:30, :905:30, :911:33, :915:30, :919:30, :925:32, :929:30, :933:30, :939:27, :943:30, :947:30, :953:31, :957:30, :961:30, :967:{24,37}, :975:{30,36}, :981:25, :989:30, :995:25, :1003:30, :1009:38
+         : r0_valid ? _bru_0_io_taken : r1_valid & _bru_1_io_taken);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :89:32, :893:30, :895:33, :896:33, :898:26, :902:30, :906:30, :912:33, :916:30, :920:30, :926:32, :930:30, :934:30, :940:27, :944:30, :948:30, :954:31, :958:30, :962:30, :968:{24,37}, :976:{30,36}, :982:25, :990:30, :996:25, :1004:30, :1010:38
   assign io_redirect_is_cfi =
     ~_GEN_35
     & (_GEN_31
@@ -9942,21 +9950,21 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                | exe_uop_int_0_decode_is_jalr
              : r1_valid
                & (exe_uop_int_1_decode_is_branch | exe_uop_int_1_decode_is_jal
-                  | exe_uop_int_1_decode_is_jalr));	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24, :892:30, :894:33, :895:33, :897:26, :901:30, :905:30, :906:30, :911:33, :915:30, :919:30, :920:30, :925:32, :929:30, :933:30, :934:30, :939:27, :943:30, :947:30, :948:30, :953:31, :957:30, :961:30, :962:30, :967:{24,37}, :976:{30,36,103,180}, :981:25, :990:{30,83}, :995:25, :1004:{30,83}, :1009:38
+                  | exe_uop_int_1_decode_is_jalr));	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24, :893:30, :895:33, :896:33, :898:26, :902:30, :906:30, :907:30, :912:33, :916:30, :920:30, :921:30, :926:32, :930:30, :934:30, :935:30, :940:27, :944:30, :948:30, :949:30, :954:31, :958:30, :962:30, :963:30, :968:{24,37}, :977:{30,36,103,180}, :982:25, :991:{30,83}, :996:25, :1005:{30,83}, :1010:38
   assign io_redirect_is_jal =
     ~_GEN_35
     & (_GEN_31
          ? (lane0_is_older ? exe_uop_int_0_decode_is_jal : exe_uop_int_1_decode_is_jal)
          : r0_valid
              ? exe_uop_int_0_decode_is_jal
-             : r1_valid & exe_uop_int_1_decode_is_jal);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24, :892:30, :894:33, :895:33, :897:26, :901:30, :905:30, :907:30, :911:33, :915:30, :919:30, :921:30, :925:32, :929:30, :933:30, :935:30, :939:27, :943:30, :947:30, :949:30, :953:31, :957:30, :961:30, :963:30, :967:{24,37}, :977:{30,36}, :981:25, :991:30, :995:25, :1005:30, :1009:38
+             : r1_valid & exe_uop_int_1_decode_is_jal);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24, :893:30, :895:33, :896:33, :898:26, :902:30, :906:30, :908:30, :912:33, :916:30, :920:30, :922:30, :926:32, :930:30, :934:30, :936:30, :940:27, :944:30, :948:30, :950:30, :954:31, :958:30, :962:30, :964:30, :968:{24,37}, :978:{30,36}, :982:25, :992:30, :996:25, :1006:30, :1010:38
   assign io_redirect_is_jalr =
     ~_GEN_35
     & (_GEN_31
          ? (lane0_is_older ? exe_uop_int_0_decode_is_jalr : exe_uop_int_1_decode_is_jalr)
          : r0_valid
              ? exe_uop_int_0_decode_is_jalr
-             : r1_valid & exe_uop_int_1_decode_is_jalr);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24, :892:30, :894:33, :895:33, :897:26, :901:30, :905:30, :908:30, :911:33, :915:30, :919:30, :922:30, :925:32, :929:30, :933:30, :936:30, :939:27, :943:30, :947:30, :950:30, :953:31, :957:30, :961:30, :964:30, :967:{24,37}, :978:{30,36}, :981:25, :992:30, :995:25, :1006:30, :1009:38
+             : r1_valid & exe_uop_int_1_decode_is_jalr);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24, :893:30, :895:33, :896:33, :898:26, :902:30, :906:30, :909:30, :912:33, :916:30, :920:30, :923:30, :926:32, :930:30, :934:30, :937:30, :940:27, :944:30, :948:30, :951:30, :954:31, :958:30, :962:30, :965:30, :968:{24,37}, :979:{30,36}, :982:25, :993:30, :996:25, :1007:30, :1010:38
   assign io_redirect_ftqPtr =
     csr_flush_stage2
       ? csr_flush_ftq
@@ -9990,37 +9998,37 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
                                               ? _GEN_15[sret_lane]
                                               : is_sfence_vma
                                                   ? exe_uop_int_0_uop_ftqPtr
-                                                  : 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :108:18, :217:22, :281:24, :407:33, :412:33, :415:174, :693:42, :722:47, :726:28, :738:{92,99}, :741:{92,99}, :772:33, :774:47, :792:22, :799:38, :801:45, :803:21, :817:84, :818:81, :820:28, :824:28, :892:30, :894:33, :895:33, :897:26, :909:30, :911:33, :914:24, :923:30, :925:32, :928:24, :937:30, :939:27, :951:30, :953:31, :965:30, :967:{24,37}, :979:{30,36}, :981:25, :993:30, :995:25, :1007:30, :1009:38, :1021:30, :1027:27, :1042:{30,36}, :1043:36, :1046:24, :1058:30, :1060:24, :1072:30, :1074:30, :1086:30, :1279:35, src/main/scala/chisel3/util/Mux.scala:50:70
-  assign io_redirect_robIdx = io_redirect_robIdx_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :897:26, :910:30, :911:33
-  assign io_bpu_update_valid = io_bpu_update_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1109:23, :1110:26, :1119:30
+                                                  : 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :108:18, :217:22, :281:24, :407:33, :412:33, :415:174, :693:42, :722:47, :726:28, :738:{92,99}, :741:{92,99}, :772:33, :774:47, :792:22, :799:38, :801:45, :803:21, :817:84, :818:81, :820:28, :824:28, :893:30, :895:33, :896:33, :898:26, :910:30, :912:33, :915:24, :924:30, :926:32, :929:24, :938:30, :940:27, :952:30, :954:31, :966:30, :968:{24,37}, :980:{30,36}, :982:25, :994:30, :996:25, :1008:30, :1010:38, :1022:30, :1028:27, :1043:{30,36}, :1044:36, :1047:24, :1059:30, :1061:24, :1073:30, :1075:30, :1087:30, :1280:35, src/main/scala/chisel3/util/Mux.scala:50:70
+  assign io_redirect_robIdx = io_redirect_robIdx_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :898:26, :911:30, :912:33
+  assign io_bpu_update_valid = io_bpu_update_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1110:23, :1111:26, :1120:30
   assign io_bpu_update_pc =
-    update0_valid ? exe_uop_int_0_uop_pc : update1_valid ? exe_uop_int_1_uop_pc : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :170:40, :227:20, :281:24, :1106:119, :1107:119, :1109:23, :1111:26, :1119:30, :1121:26
+    update0_valid ? exe_uop_int_0_uop_pc : update1_valid ? exe_uop_int_1_uop_pc : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :170:40, :227:20, :281:24, :1107:119, :1108:119, :1110:23, :1112:26, :1120:30, :1122:26
   assign io_bpu_update_target =
-    update0_valid ? _bru_0_io_target : update1_valid ? _bru_1_io_target : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :89:32, :170:40, :228:24, :1106:119, :1107:119, :1109:23, :1112:26, :1119:30, :1122:26
+    update0_valid ? _bru_0_io_target : update1_valid ? _bru_1_io_target : 64'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :89:32, :170:40, :228:24, :1107:119, :1108:119, :1110:23, :1113:26, :1120:30, :1123:26
   assign io_bpu_update_taken =
-    update0_valid ? _bru_0_io_taken : update1_valid & _bru_1_io_taken;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :89:32, :229:23, :1106:119, :1107:119, :1109:23, :1113:26, :1119:30, :1123:26
-  assign io_bpu_update_is_cfi = io_bpu_update_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1109:23, :1110:26, :1119:30
+    update0_valid ? _bru_0_io_taken : update1_valid & _bru_1_io_taken;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :89:32, :229:23, :1107:119, :1108:119, :1110:23, :1114:26, :1120:30, :1124:26
+  assign io_bpu_update_is_cfi = io_bpu_update_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1110:23, :1111:26, :1120:30
   assign io_bpu_update_is_jal =
     update0_valid
       ? exe_uop_int_0_decode_is_jal
-      : update1_valid & exe_uop_int_1_decode_is_jal;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :231:24, :281:24, :1106:119, :1107:119, :1109:23, :1115:26, :1119:30, :1125:26
+      : update1_valid & exe_uop_int_1_decode_is_jal;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :231:24, :281:24, :1107:119, :1108:119, :1110:23, :1116:26, :1120:30, :1126:26
   assign io_bpu_update_is_jalr =
     update0_valid
       ? exe_uop_int_0_decode_is_jalr
-      : update1_valid & exe_uop_int_1_decode_is_jalr;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :232:25, :281:24, :1106:119, :1107:119, :1109:23, :1116:26, :1119:30, :1126:26
+      : update1_valid & exe_uop_int_1_decode_is_jalr;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :232:25, :281:24, :1107:119, :1108:119, :1110:23, :1117:26, :1120:30, :1127:26
   assign io_bpu_update_ftqPtr =
     update0_valid
       ? exe_uop_int_0_uop_ftqPtr
-      : update1_valid ? exe_uop_int_1_uop_ftqPtr : 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :233:24, :281:24, :693:42, :1106:119, :1107:119, :1109:23, :1117:26, :1119:30, :1127:26
+      : update1_valid ? exe_uop_int_1_uop_ftqPtr : 6'h0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :233:24, :281:24, :693:42, :1107:119, :1108:119, :1110:23, :1118:26, :1120:30, :1128:26
   assign io_exuWriteback_0_valid =
     wb_val_int | _io_exuWriteback_0_bits_robIdx_T_1 | _io_exuWriteback_0_bits_robIdx_T
-    | wfi_wake_fire;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1814:148, :1816:{103,120,138}, :1819:125
+    | wfi_wake_fire;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1815:148, :1817:{103,120,138}, :1820:125
   assign io_exuWriteback_0_bits_robIdx =
     _io_exuWriteback_0_bits_robIdx_T
       ? vec_rob_idx
       : _io_exuWriteback_0_bits_robIdx_T_1
           ? amx_rob_idx
-          : wfi_wake_fire ? wfi_robIdx : exe_uop_int_0_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24, :665:29, :1594:30, :1639:29, :1816:{103,120,138}, :1820:{55,102,148}
+          : wfi_wake_fire ? wfi_robIdx : exe_uop_int_0_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24, :665:29, :1595:30, :1640:29, :1817:{103,120,138}, :1821:{55,102,148}
   assign io_exuWriteback_0_bits_data =
     exe_is_link0
       ? _exe_link_addr0_T_1
@@ -10028,10 +10036,10 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
           ? _vcfg_io_vl_out
           : _io_exuWriteback_0_bits_data_T
               ? _valu_io_red_scalar
-              : _io_exuWriteback_0_bits_data_T_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :102:20, :103:20, :281:24, :381:46, :382:46, :428:53, :429:24, :1821:42, :1822:42, :1823:42
+              : _io_exuWriteback_0_bits_data_T_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :102:20, :103:20, :281:24, :381:46, :382:46, :428:53, :429:24, :1822:42, :1823:42, :1824:42
   assign io_exuWriteback_1_valid =
     exe_val_int_1 & exe_uop_int_1_uop_exception_type == 2'h0 & ~exe_int_is_flushed_1
-    & ~exe_is_div_op1 & ~exe_is_mul_op1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :12:14, :280:28, :281:24, :385:100, :386:127, :422:75, :431:{39,97}, :1814:{57,103,106}
+    & ~exe_is_div_op1 & ~exe_is_mul_op1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :12:14, :280:28, :281:24, :385:100, :386:127, :422:75, :431:{39,97}, :1815:{57,103,106}
   assign io_exuWriteback_1_bits_robIdx = exe_uop_int_1_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24
   assign io_exuWriteback_1_bits_data =
     exe_is_link1
@@ -10040,43 +10048,43 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
           ? _vcfg_io_vl_out
           : exe_uop_int_1_decode_is_vec_arith & _valu_io_is_reduction
               ? _valu_io_red_scalar
-              : _io_exuWriteback_1_bits_data_T_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :102:20, :103:20, :281:24, :387:46, :388:46, :434:24, :1821:42, :1822:42, :1823:{42,71}
+              : _io_exuWriteback_1_bits_data_T_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :102:20, :103:20, :281:24, :387:46, :388:46, :434:24, :1822:42, :1823:42, :1824:{42,71}
   assign io_exuWriteback_2_valid =
-    exe_val_int_2 & exe_uop_int_2_uop_exception_type == 2'h0 & ~exe_int_is_flushed_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :12:14, :280:28, :281:24, :422:75, :436:39, :1814:{57,66}
+    exe_val_int_2 & exe_uop_int_2_uop_exception_type == 2'h0 & ~exe_int_is_flushed_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :12:14, :280:28, :281:24, :422:75, :436:39, :1815:{57,66}
   assign io_exuWriteback_2_bits_robIdx = exe_uop_int_2_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24
   assign io_exuWriteback_2_bits_data =
     exe_uop_int_2_decode_is_vset
       ? _vcfg_io_vl_out
       : exe_uop_int_2_decode_is_vec_arith & _valu_io_is_reduction
           ? _valu_io_red_scalar
-          : wb_alu_data_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :102:20, :103:20, :281:24, :438:24, :1822:42, :1823:{42,71}
+          : wb_alu_data_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :102:20, :103:20, :281:24, :438:24, :1823:42, :1824:{42,71}
   assign io_exuWriteback_3_valid =
-    exe_val_int_3 & exe_uop_int_3_uop_exception_type == 2'h0 & ~exe_int_is_flushed_3;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :12:14, :280:28, :281:24, :422:75, :440:39, :1814:{57,66}
+    exe_val_int_3 & exe_uop_int_3_uop_exception_type == 2'h0 & ~exe_int_is_flushed_3;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :12:14, :280:28, :281:24, :422:75, :440:39, :1815:{57,66}
   assign io_exuWriteback_3_bits_robIdx = exe_uop_int_3_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :281:24
   assign io_exuWriteback_3_bits_data =
     exe_uop_int_3_decode_is_vset
       ? _vcfg_io_vl_out
       : exe_uop_int_3_decode_is_vec_arith & _valu_io_is_reduction
           ? _valu_io_red_scalar
-          : wb_alu_data_3;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :102:20, :103:20, :281:24, :442:24, :1822:42, :1823:{42,71}
+          : wb_alu_data_3;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :102:20, :103:20, :281:24, :442:24, :1823:42, :1824:{42,71}
   assign io_exuWriteback_4_valid = io_exuWriteback_4_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :481:35
   assign io_exuWriteback_4_bits_robIdx = r_agu_uop_0_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :139:26
   assign io_exuWriteback_4_bits_data = _wb_ld_data_0_T;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :493:25
   assign io_exuWriteback_4_bits_exceptionVec =
-    {13'h0, store_pmp_fault_0 ? 3'h7 : load_pmp_fault_0 ? 3'h5 : 3'h0};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :484:72, :716:43, :717:42, :811:27, :1624:26, :1835:{46,52,81}
+    {13'h0, store_pmp_fault_0 ? 3'h7 : load_pmp_fault_0 ? 3'h5 : 3'h0};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :484:72, :716:43, :717:42, :811:27, :1625:26, :1836:{46,52,81}
   assign io_exuWriteback_5_valid = io_exuWriteback_5_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :481:35
   assign io_exuWriteback_5_bits_robIdx = r_agu_uop_1_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :139:26
   assign io_exuWriteback_5_bits_data = _wb_ld_data_1_T;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :493:25
   assign io_exuWriteback_5_bits_exceptionVec =
-    {13'h0, store_pmp_fault_1 ? 3'h7 : load_pmp_fault_1 ? 3'h5 : 3'h0};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :484:72, :716:43, :717:42, :811:27, :1624:26, :1835:{46,52,81}
+    {13'h0, store_pmp_fault_1 ? 3'h7 : load_pmp_fault_1 ? 3'h5 : 3'h0};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :484:72, :716:43, :717:42, :811:27, :1625:26, :1836:{46,52,81}
   assign io_exuWriteback_6_valid = io_exuWriteback_6_valid_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :706:37
   assign io_exuWriteback_6_bits_robIdx = r_agu_uop_2_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :139:26
   assign io_exuWriteback_6_bits_exceptionVec =
-    {13'h0, store_pmp_fault_2 ? 3'h7 : load_pmp_fault_2 ? 3'h5 : 3'h0};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :484:72, :716:43, :717:42, :811:27, :1624:26, :1835:46, :1841:{40,46,75}
-  assign io_exuWriteback_7_valid = _div_0_io_done & (|div_rd_latch_0);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :92:32, :147:29, :445:63, :1845:52
+    {13'h0, store_pmp_fault_2 ? 3'h7 : load_pmp_fault_2 ? 3'h5 : 3'h0};	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :484:72, :716:43, :717:42, :811:27, :1625:26, :1836:46, :1842:{40,46,75}
+  assign io_exuWriteback_7_valid = _div_0_io_done & (|div_rd_latch_0);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :92:32, :147:29, :445:63, :1846:52
   assign io_exuWriteback_7_bits_robIdx = div_robIdx_latch_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :149:33
   assign io_exuWriteback_7_bits_data = _div_0_io_result;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :92:32
-  assign io_exuWriteback_8_valid = _div_1_io_done & (|div_rd_latch_1);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :92:32, :147:29, :445:106, :1845:52
+  assign io_exuWriteback_8_valid = _div_1_io_done & (|div_rd_latch_1);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :92:32, :147:29, :445:106, :1846:52
   assign io_exuWriteback_8_bits_robIdx = div_robIdx_latch_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :149:33
   assign io_exuWriteback_8_bits_data = _div_1_io_result;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :92:32
   assign io_exuWriteback_9_valid = r2_mul_val_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :453:29
@@ -10085,61 +10093,61 @@ module Execute(	// backend/src/zaqal/backend/exu/Execute.scala:11:7
   assign io_exuWriteback_10_valid = r2_mul_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :453:29
   assign io_exuWriteback_10_bits_robIdx = r2_mul_robIdx_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :455:30
   assign io_exuWriteback_10_bits_data = _mul_1_io_result;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :91:32
-  assign io_exuWriteback_11_valid = exe_val_fp_0 | exe_val_fp_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :306:27, :1858:46
+  assign io_exuWriteback_11_valid = exe_val_fp_0 | exe_val_fp_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :306:27, :1859:46
   assign io_exuWriteback_11_bits_robIdx =
-    exe_val_fp_0 ? exe_uop_fp_0_robIdx : exe_uop_fp_2_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :306:27, :307:23, :1859:41
-  assign io_exuWriteback_12_valid = exe_val_fp_1 | exe_val_fp_3 & ~exe_is_fpdiv;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :306:27, :400:64, :1862:{46,64,67}
+    exe_val_fp_0 ? exe_uop_fp_0_robIdx : exe_uop_fp_2_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :306:27, :307:23, :1860:41
+  assign io_exuWriteback_12_valid = exe_val_fp_1 | exe_val_fp_3 & ~exe_is_fpdiv;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :306:27, :400:64, :1863:{46,64,67}
   assign io_exuWriteback_12_bits_robIdx =
-    exe_val_fp_1 ? exe_uop_fp_1_robIdx : exe_uop_fp_3_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :306:27, :307:23, :1863:41
-  assign io_exuWriteback_13_valid = _fpdiv_io_done & (|fpdiv_rd_latch);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :94:21, :151:31, :1786:54, :1866:46
+    exe_val_fp_1 ? exe_uop_fp_1_robIdx : exe_uop_fp_3_robIdx;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :306:27, :307:23, :1864:41
+  assign io_exuWriteback_13_valid = _fpdiv_io_done & (|fpdiv_rd_latch);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :94:21, :151:31, :1787:54, :1867:46
   assign io_exuWriteback_13_bits_robIdx = fpdiv_robIdx_latch;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :153:35
-  assign io_wakeup_0_valid = r_wu_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1184:29
-  assign io_wakeup_0_pdest = r_wu_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1185:29
-  assign io_wakeup_1_valid = r_wu_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1184:29
-  assign io_wakeup_1_pdest = r_wu_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1185:29
-  assign io_wakeup_2_valid = r_wu_val_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1200:27
-  assign io_wakeup_2_pdest = r_wu_pdest_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:29
-  assign io_wakeup_3_valid = r_wu_val_3;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1200:27
-  assign io_wakeup_3_pdest = r_wu_pdest_3;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:29
-  assign io_wakeup_4_valid = r_wu_mem_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1538:31
-  assign io_wakeup_4_pdest = r_wu_mem_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33
-  assign io_wakeup_4_is_fp = r_wu_mem_fload;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33
-  assign io_wakeup_5_valid = r_wu_mem_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1538:31
-  assign io_wakeup_5_pdest = r_wu_mem_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:33
-  assign io_wakeup_5_is_fp = r_wu_mem_fload_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33
-  assign io_wakeup_6_valid = r_wu_div_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1210:31
-  assign io_wakeup_6_pdest = r_wu_div_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1211:33
-  assign io_wakeup_7_valid = r_wu_div_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1210:31
-  assign io_wakeup_7_pdest = r_wu_div_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1211:33
-  assign io_wakeup_8_valid = r_wu_fp_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1766:30
-  assign io_wakeup_8_pdest = r_wu_fp_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:32
-  assign io_wakeup_9_valid = r_wu_fp_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1766:30
-  assign io_wakeup_9_pdest = r_wu_fp_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:32
-  assign io_wakeup_10_valid = r_wu_fp_val_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1766:30
-  assign io_wakeup_10_pdest = r_wu_fp_pdest_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:32
-  assign io_wakeup_10_is_fp = ~r_is_int_wb_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1769:30, :1773:31
-  assign io_wakeup_11_valid = r2_mul_val_1 & (|r2_mul_pdest_1);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :453:29, :454:29, :471:104, :1192:51
+  assign io_wakeup_0_valid = r_wu_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1185:29
+  assign io_wakeup_0_pdest = r_wu_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1186:29
+  assign io_wakeup_1_valid = r_wu_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1185:29
+  assign io_wakeup_1_pdest = r_wu_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1186:29
+  assign io_wakeup_2_valid = r_wu_val_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:27
+  assign io_wakeup_2_pdest = r_wu_pdest_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1202:29
+  assign io_wakeup_3_valid = r_wu_val_3;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1201:27
+  assign io_wakeup_3_pdest = r_wu_pdest_3;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1202:29
+  assign io_wakeup_4_valid = r_wu_mem_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:31
+  assign io_wakeup_4_pdest = r_wu_mem_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33
+  assign io_wakeup_4_is_fp = r_wu_mem_fload;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1541:33
+  assign io_wakeup_5_valid = r_wu_mem_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1539:31
+  assign io_wakeup_5_pdest = r_wu_mem_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1540:33
+  assign io_wakeup_5_is_fp = r_wu_mem_fload_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1541:33
+  assign io_wakeup_6_valid = r_wu_div_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1211:31
+  assign io_wakeup_6_pdest = r_wu_div_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1212:33
+  assign io_wakeup_7_valid = r_wu_div_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1211:31
+  assign io_wakeup_7_pdest = r_wu_div_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1212:33
+  assign io_wakeup_8_valid = r_wu_fp_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:30
+  assign io_wakeup_8_pdest = r_wu_fp_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1768:32
+  assign io_wakeup_9_valid = r_wu_fp_val_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:30
+  assign io_wakeup_9_pdest = r_wu_fp_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1768:32
+  assign io_wakeup_10_valid = r_wu_fp_val_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1767:30
+  assign io_wakeup_10_pdest = r_wu_fp_pdest_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1768:32
+  assign io_wakeup_10_is_fp = ~r_is_int_wb_2;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1770:30, :1774:31
+  assign io_wakeup_11_valid = r2_mul_val_1 & (|r2_mul_pdest_1);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :453:29, :454:29, :471:104, :1193:51
   assign io_wakeup_11_pdest = r2_mul_pdest_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :454:29
-  assign io_wakeup_12_valid = r_wu_fpdiv_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1787:31
-  assign io_wakeup_12_pdest = r_wu_fpdiv_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1788:33
-  assign io_wakeup_13_valid = r2_mul_val_0 & (|r2_mul_pdest_0);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :453:29, :454:29, :471:62, :1192:51
+  assign io_wakeup_12_valid = r_wu_fpdiv_val;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1788:31
+  assign io_wakeup_12_pdest = r_wu_fpdiv_pdest;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1789:33
+  assign io_wakeup_13_valid = r2_mul_val_0 & (|r2_mul_pdest_0);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :453:29, :454:29, :471:62, :1193:51
   assign io_wakeup_13_pdest = r2_mul_pdest_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :454:29
-  assign io_dcache_req_valid = _sq_io_drain_valid | _load_q_io_deq_valid;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :107:18, :1657:22, :1664:27, :1665:25, :1673:25
+  assign io_dcache_req_valid = _sq_io_drain_valid | _load_q_io_deq_valid;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :107:18, :1658:22, :1665:27, :1666:25, :1674:25
   assign io_dcache_req_bits_addr =
-    _sq_io_drain_valid ? _sq_io_drain_paddr : _load_q_io_deq_bits_addr;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :107:18, :1657:22, :1664:27, :1666:29, :1674:24
-  assign io_dcache_req_bits_is_write = _sq_io_drain_valid | _load_q_io_deq_bits_is_write;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :107:18, :1657:22, :1664:27, :1668:33, :1674:24
-  assign io_pf_train_valid = io_exuWriteback_4_valid_0 & _io_pf_train_valid_T_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :481:35, :707:89, :1680:57
+    _sq_io_drain_valid ? _sq_io_drain_paddr : _load_q_io_deq_bits_addr;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :107:18, :1658:22, :1665:27, :1667:29, :1675:24
+  assign io_dcache_req_bits_is_write = _sq_io_drain_valid | _load_q_io_deq_bits_is_write;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :107:18, :1658:22, :1665:27, :1669:33, :1675:24
+  assign io_pf_train_valid = io_exuWriteback_4_valid_0 & _io_pf_train_valid_T_1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :481:35, :707:89, :1681:57
   assign io_pf_train_bits_pc = r_agu_uop_0_uop_pc;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :139:26
   assign io_pf_train_bits_addr = _lsu_0_io_mem_addr;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :90:32
-  assign io_store_resolved_valid = (|_has_active_store_T) & ~(|_is_store_pmp_fault_T);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :720:{44,51}, :1555:{40,47}, :1561:45, :1573:48
-  assign io_store_resolved_bits = _GEN_20[active_store_port];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :820:28, :1562:22, src/main/scala/chisel3/util/Mux.scala:50:70
+  assign io_store_resolved_valid = (|_has_active_store_T) & ~(|_is_store_pmp_fault_T);	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :720:{44,51}, :1556:{40,47}, :1562:45, :1574:48
+  assign io_store_resolved_bits = _GEN_20[active_store_port];	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :820:28, :1563:22, src/main/scala/chisel3/util/Mux.scala:50:70
   assign io_translation_enabled = translation_enabled;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :681:56
   assign io_priv_mode = _csr_io_priv_mode;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :98:20
-  assign io_tlb_flush = io_tlb_flush_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1102:40
+  assign io_tlb_flush = io_tlb_flush_0;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :1103:40
   assign io_csr_commit_only = csr_flush_stage1;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :406:33
-  assign io_itlb_ptw_req_ready = ~ptw_busy & ~dtlb_wants_ptw & _ptw_io_req_ready;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :99:20, :1302:27, :1305:57, :1306:34, :1312:{47,63}
+  assign io_itlb_ptw_req_ready = ~ptw_busy & ~dtlb_wants_ptw & _ptw_io_req_ready;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :99:20, :1303:27, :1306:57, :1307:34, :1313:{47,63}
   assign io_itlb_ptw_resp_valid =
-    _ptw_io_resp_valid & ptw_client == 2'h2 & ~ptw_flush_cond;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :99:20, :382:51, :1260:114, :1303:27, :1314:{74,83,86}
+    _ptw_io_resp_valid & ptw_client == 2'h2 & ~ptw_flush_cond;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :99:20, :382:51, :1261:114, :1304:27, :1315:{74,83,86}
   assign io_itlb_ptw_resp_bits_vaddr = _ptw_io_resp_bits_vaddr;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :99:20
   assign io_itlb_ptw_resp_bits_paddr = _ptw_io_resp_bits_paddr;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :99:20
   assign io_itlb_ptw_resp_bits_pte = _ptw_io_resp_bits_pte;	// backend/src/zaqal/backend/exu/Execute.scala:11:7, :99:20

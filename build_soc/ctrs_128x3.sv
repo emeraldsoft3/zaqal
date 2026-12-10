@@ -67,7 +67,7 @@
 `endif // not def PRINTF_COND_
 
 // VCS coverage exclude_file
-module ctrs_128x3(	// frontend/src/zaqal/frontend/Tage.scala:67:17
+module ctrs_128x3(	// frontend/src/zaqal/frontend/Tage.scala:71:25
   input  [6:0] R0_addr,
   input        R0_en,
                R0_clk,
@@ -82,25 +82,39 @@ module ctrs_128x3(	// frontend/src/zaqal/frontend/Tage.scala:67:17
   input  [2:0] W1_data
 );
 
-  reg [2:0] Memory[0:127];	// frontend/src/zaqal/frontend/Tage.scala:67:17
-  always @(posedge W0_clk) begin	// frontend/src/zaqal/frontend/Tage.scala:67:17
-    if (W0_en & 1'h1)	// frontend/src/zaqal/frontend/Tage.scala:67:17
-      Memory[W0_addr] <= W0_data;	// frontend/src/zaqal/frontend/Tage.scala:67:17
-    if (W1_en & 1'h1)	// frontend/src/zaqal/frontend/Tage.scala:67:17
-      Memory[W1_addr] <= W1_data;	// frontend/src/zaqal/frontend/Tage.scala:67:17
+  reg [2:0] Memory[0:127];	// frontend/src/zaqal/frontend/Tage.scala:71:25
+  reg       _R0_en_d0;	// frontend/src/zaqal/frontend/Tage.scala:71:25
+  reg [6:0] _R0_addr_d0;	// frontend/src/zaqal/frontend/Tage.scala:71:25
+  always @(posedge R0_clk) begin	// frontend/src/zaqal/frontend/Tage.scala:71:25
+    _R0_en_d0 <= R0_en;	// frontend/src/zaqal/frontend/Tage.scala:71:25
+    _R0_addr_d0 <= R0_addr;	// frontend/src/zaqal/frontend/Tage.scala:71:25
   end // always @(posedge)
-  `ifdef ENABLE_INITIAL_MEM_	// frontend/src/zaqal/frontend/Tage.scala:67:17
-    reg [31:0] _RANDOM_MEM;	// frontend/src/zaqal/frontend/Tage.scala:67:17
-    initial begin	// frontend/src/zaqal/frontend/Tage.scala:67:17
-      `INIT_RANDOM_PROLOG_	// frontend/src/zaqal/frontend/Tage.scala:67:17
-      `ifdef RANDOMIZE_MEM_INIT	// frontend/src/zaqal/frontend/Tage.scala:67:17
+  always @(posedge W0_clk) begin	// frontend/src/zaqal/frontend/Tage.scala:71:25
+    if (W0_en & 1'h1)	// frontend/src/zaqal/frontend/Tage.scala:71:25
+      Memory[W0_addr] <= W0_data;	// frontend/src/zaqal/frontend/Tage.scala:71:25
+    if (W1_en & 1'h1)	// frontend/src/zaqal/frontend/Tage.scala:71:25
+      Memory[W1_addr] <= W1_data;	// frontend/src/zaqal/frontend/Tage.scala:71:25
+  end // always @(posedge)
+  `ifdef ENABLE_INITIAL_MEM_	// frontend/src/zaqal/frontend/Tage.scala:71:25
+    `ifdef RANDOMIZE_REG_INIT	// frontend/src/zaqal/frontend/Tage.scala:71:25
+      reg [31:0] _RANDOM;	// frontend/src/zaqal/frontend/Tage.scala:71:25
+    `endif // RANDOMIZE_REG_INIT
+    reg [31:0] _RANDOM_MEM;	// frontend/src/zaqal/frontend/Tage.scala:71:25
+    initial begin	// frontend/src/zaqal/frontend/Tage.scala:71:25
+      `INIT_RANDOM_PROLOG_	// frontend/src/zaqal/frontend/Tage.scala:71:25
+      `ifdef RANDOMIZE_MEM_INIT	// frontend/src/zaqal/frontend/Tage.scala:71:25
         for (logic [7:0] i = 8'h0; i < 8'h80; i += 8'h1) begin
-          _RANDOM_MEM = `RANDOM;	// frontend/src/zaqal/frontend/Tage.scala:67:17
-          Memory[i[6:0]] = _RANDOM_MEM[2:0];	// frontend/src/zaqal/frontend/Tage.scala:67:17
-        end	// frontend/src/zaqal/frontend/Tage.scala:67:17
+          _RANDOM_MEM = `RANDOM;	// frontend/src/zaqal/frontend/Tage.scala:71:25
+          Memory[i[6:0]] = _RANDOM_MEM[2:0];	// frontend/src/zaqal/frontend/Tage.scala:71:25
+        end	// frontend/src/zaqal/frontend/Tage.scala:71:25
       `endif // RANDOMIZE_MEM_INIT
+      `ifdef RANDOMIZE_REG_INIT	// frontend/src/zaqal/frontend/Tage.scala:71:25
+        _RANDOM = {`RANDOM};	// frontend/src/zaqal/frontend/Tage.scala:71:25
+        _R0_en_d0 = _RANDOM[0];	// frontend/src/zaqal/frontend/Tage.scala:71:25
+        _R0_addr_d0 = _RANDOM[7:1];	// frontend/src/zaqal/frontend/Tage.scala:71:25
+      `endif // RANDOMIZE_REG_INIT
     end // initial
   `endif // ENABLE_INITIAL_MEM_
-  assign R0_data = R0_en ? Memory[R0_addr] : 3'bx;	// frontend/src/zaqal/frontend/Tage.scala:67:17
+  assign R0_data = _R0_en_d0 ? Memory[_R0_addr_d0] : 3'bx;	// frontend/src/zaqal/frontend/Tage.scala:71:25
 endmodule
 

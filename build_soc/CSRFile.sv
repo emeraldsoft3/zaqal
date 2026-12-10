@@ -86,6 +86,7 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
   output [63:0] io_trap_target,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
                 io_mepc_val,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
                 io_sepc_val,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
+  input  [3:0]  io_instret_inc,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   output [1:0]  io_priv_mode,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   output [3:0]  io_satp_mode,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   output [43:0] io_satp_ppn,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
@@ -201,21 +202,21 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
                 io_vec_vtype	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
 );
 
-  reg  [1:0]  priv_mode;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26
-  reg  [63:0] r_vstart;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25
-  reg         r_vxsat;	// backend/src/zaqal/backend/csr/CSRFile.scala:158:25
-  reg  [1:0]  r_vxrm;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25
-  reg  [63:0] r_vl;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25
-  reg  [63:0] r_vtype;	// backend/src/zaqal/backend/csr/CSRFile.scala:161:25
-  reg         r_mstatus_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:173:31
-  reg         r_mstatus_mpie;	// backend/src/zaqal/backend/csr/CSRFile.scala:174:31
-  reg  [1:0]  r_mstatus_mpp;	// backend/src/zaqal/backend/csr/CSRFile.scala:175:31
-  reg         r_mstatus_sie;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31
-  reg         r_mstatus_spie;	// backend/src/zaqal/backend/csr/CSRFile.scala:177:31
-  reg         r_mstatus_spp;	// backend/src/zaqal/backend/csr/CSRFile.scala:178:31
-  reg  [1:0]  r_mstatus_fs;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31
-  reg         r_mstatus_sum;	// backend/src/zaqal/backend/csr/CSRFile.scala:180:31
-  reg         r_mstatus_mxr;	// backend/src/zaqal/backend/csr/CSRFile.scala:181:31
+  reg  [1:0]  priv_mode;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26
+  reg  [63:0] r_vstart;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25
+  reg         r_vxsat;	// backend/src/zaqal/backend/csr/CSRFile.scala:161:25
+  reg  [1:0]  r_vxrm;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25
+  reg  [63:0] r_vl;	// backend/src/zaqal/backend/csr/CSRFile.scala:163:25
+  reg  [63:0] r_vtype;	// backend/src/zaqal/backend/csr/CSRFile.scala:164:25
+  reg         r_mstatus_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31
+  reg         r_mstatus_mpie;	// backend/src/zaqal/backend/csr/CSRFile.scala:177:31
+  reg  [1:0]  r_mstatus_mpp;	// backend/src/zaqal/backend/csr/CSRFile.scala:178:31
+  reg         r_mstatus_sie;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31
+  reg         r_mstatus_spie;	// backend/src/zaqal/backend/csr/CSRFile.scala:180:31
+  reg         r_mstatus_spp;	// backend/src/zaqal/backend/csr/CSRFile.scala:181:31
+  reg  [1:0]  r_mstatus_fs;	// backend/src/zaqal/backend/csr/CSRFile.scala:182:31
+  reg         r_mstatus_sum;	// backend/src/zaqal/backend/csr/CSRFile.scala:183:31
+  reg         r_mstatus_mxr;	// backend/src/zaqal/backend/csr/CSRFile.scala:184:31
   wire [63:0] mstatus =
     {&r_mstatus_fs,
      43'hA000,
@@ -233,142 +234,142 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
      r_mstatus_mie,
      1'h0,
      r_mstatus_sie,
-     1'h0};	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :159:25, :173:31, :174:31, :175:31, :176:31, :177:31, :178:31, :179:31, :180:31, :181:31, :188:34, :189:20
-  reg  [63:0] r_mtvec;	// backend/src/zaqal/backend/csr/CSRFile.scala:241:24
-  reg  [63:0] r_stvec;	// backend/src/zaqal/backend/csr/CSRFile.scala:242:24
-  reg  [63:0] r_medeleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:245:26
-  reg  [63:0] r_mideleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:246:26
-  reg  [63:0] r_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:22
-  reg  [63:0] r_mip;	// backend/src/zaqal/backend/csr/CSRFile.scala:250:22
-  reg  [63:0] r_mscratch;	// backend/src/zaqal/backend/csr/CSRFile.scala:253:27
-  reg  [63:0] r_sscratch;	// backend/src/zaqal/backend/csr/CSRFile.scala:254:27
-  reg  [63:0] r_mepc;	// backend/src/zaqal/backend/csr/CSRFile.scala:257:23
-  reg  [63:0] r_sepc;	// backend/src/zaqal/backend/csr/CSRFile.scala:258:23
-  reg  [63:0] r_mcause;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:25
-  reg  [63:0] r_scause;	// backend/src/zaqal/backend/csr/CSRFile.scala:262:25
-  reg  [63:0] r_mtval;	// backend/src/zaqal/backend/csr/CSRFile.scala:263:25
-  reg  [63:0] r_stval;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25
-  reg  [63:0] r_satp;	// backend/src/zaqal/backend/csr/CSRFile.scala:267:23
-  reg         r_pmpcfg_0_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_0_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_0_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_0_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_0_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_0_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_1_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_1_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_1_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_1_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_1_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_1_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_2_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_2_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_2_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_2_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_2_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_2_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_3_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_3_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_3_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_3_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_3_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_3_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_4_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_4_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_4_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_4_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_4_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_4_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_5_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_5_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_5_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_5_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_5_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_5_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_6_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_6_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_6_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_6_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_6_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_6_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_7_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_7_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_7_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_7_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_7_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_7_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_8_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_8_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_8_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_8_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_8_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_8_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_9_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_9_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_9_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_9_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_9_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_9_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_10_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_10_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_10_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_10_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_10_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_10_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_11_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_11_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_11_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_11_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_11_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_11_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_12_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_12_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_12_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_12_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_12_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_12_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_13_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_13_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_13_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_13_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_13_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_13_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_14_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_14_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_14_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_14_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_14_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_14_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_15_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_15_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [1:0]  r_pmpcfg_15_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_15_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_15_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg         r_pmpcfg_15_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26
-  reg  [63:0] r_pmpaddr_0;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_1;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_3;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_4;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_5;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_6;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_7;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_8;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_9;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_10;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_11;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_12;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_13;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_14;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [63:0] r_pmpaddr_15;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-  reg  [2:0]  r_frm;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25
-  reg  [4:0]  r_fflags;	// backend/src/zaqal/backend/csr/CSRFile.scala:275:25
-  reg  [63:0] r_mcycle;	// backend/src/zaqal/backend/csr/CSRFile.scala:278:27
-  reg  [63:0] r_minstret;	// backend/src/zaqal/backend/csr/CSRFile.scala:279:27
-  reg  [31:0] r_mcounteren;	// backend/src/zaqal/backend/csr/CSRFile.scala:280:32
-  reg  [31:0] r_mcountinhibit;	// backend/src/zaqal/backend/csr/CSRFile.scala:281:32
-  reg  [31:0] r_scounteren;	// backend/src/zaqal/backend/csr/CSRFile.scala:282:32
-  wire        _mip_wire_T_3 = r_mip[9] | io_plic_seip;	// backend/src/zaqal/backend/csr/CSRFile.scala:250:22, :299:{11,15}
+     1'h0};	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :162:25, :176:31, :177:31, :178:31, :179:31, :180:31, :181:31, :182:31, :183:31, :184:31, :191:34, :192:20
+  reg  [63:0] r_mtvec;	// backend/src/zaqal/backend/csr/CSRFile.scala:244:24
+  reg  [63:0] r_stvec;	// backend/src/zaqal/backend/csr/CSRFile.scala:245:24
+  reg  [63:0] r_medeleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:248:26
+  reg  [63:0] r_mideleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26
+  reg  [63:0] r_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:252:22
+  reg  [63:0] r_mip;	// backend/src/zaqal/backend/csr/CSRFile.scala:253:22
+  reg  [63:0] r_mscratch;	// backend/src/zaqal/backend/csr/CSRFile.scala:256:27
+  reg  [63:0] r_sscratch;	// backend/src/zaqal/backend/csr/CSRFile.scala:257:27
+  reg  [63:0] r_mepc;	// backend/src/zaqal/backend/csr/CSRFile.scala:260:23
+  reg  [63:0] r_sepc;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:23
+  reg  [63:0] r_mcause;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25
+  reg  [63:0] r_scause;	// backend/src/zaqal/backend/csr/CSRFile.scala:265:25
+  reg  [63:0] r_mtval;	// backend/src/zaqal/backend/csr/CSRFile.scala:266:25
+  reg  [63:0] r_stval;	// backend/src/zaqal/backend/csr/CSRFile.scala:267:25
+  reg  [63:0] r_satp;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:23
+  reg         r_pmpcfg_0_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_0_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_0_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_0_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_0_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_0_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_1_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_1_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_1_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_1_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_1_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_1_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_2_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_2_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_2_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_2_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_2_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_2_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_3_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_3_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_3_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_3_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_3_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_3_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_4_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_4_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_4_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_4_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_4_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_4_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_5_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_5_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_5_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_5_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_5_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_5_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_6_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_6_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_6_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_6_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_6_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_6_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_7_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_7_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_7_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_7_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_7_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_7_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_8_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_8_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_8_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_8_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_8_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_8_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_9_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_9_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_9_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_9_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_9_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_9_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_10_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_10_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_10_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_10_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_10_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_10_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_11_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_11_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_11_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_11_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_11_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_11_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_12_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_12_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_12_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_12_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_12_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_12_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_13_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_13_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_13_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_13_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_13_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_13_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_14_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_14_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_14_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_14_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_14_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_14_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_15_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_15_reserved;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [1:0]  r_pmpcfg_15_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_15_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_15_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg         r_pmpcfg_15_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26
+  reg  [63:0] r_pmpaddr_0;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_1;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_3;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_4;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_5;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_6;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_7;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_8;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_9;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_10;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_11;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_12;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_13;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_14;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [63:0] r_pmpaddr_15;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+  reg  [2:0]  r_frm;	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25
+  reg  [4:0]  r_fflags;	// backend/src/zaqal/backend/csr/CSRFile.scala:278:25
+  reg  [63:0] r_mcycle;	// backend/src/zaqal/backend/csr/CSRFile.scala:281:27
+  reg  [63:0] r_minstret;	// backend/src/zaqal/backend/csr/CSRFile.scala:282:27
+  reg  [31:0] r_mcounteren;	// backend/src/zaqal/backend/csr/CSRFile.scala:283:32
+  reg  [31:0] r_mcountinhibit;	// backend/src/zaqal/backend/csr/CSRFile.scala:284:32
+  reg  [31:0] r_scounteren;	// backend/src/zaqal/backend/csr/CSRFile.scala:285:32
+  wire        _mip_wire_T_3 = r_mip[9] | io_plic_seip;	// backend/src/zaqal/backend/csr/CSRFile.scala:253:22, :303:{11,15}
   wire [63:0] mip_wire =
     {r_mip[63:12],
      io_plic_meip,
@@ -378,62 +379,62 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
      io_clint_mtip,
      r_mip[6:4],
      io_clint_msip,
-     r_mip[2:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:250:22, :295:21, :296:10, :298:10, :299:15, :300:10, :306:10
-  wire        _is_illegal_ret_T = priv_mode != 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :309:36
-  wire        m_int_global_en = _is_illegal_ret_T | (&priv_mode) & r_mstatus_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :173:31, :309:{36,50,64,79}
-  wire [63:0] _io_wfi_wake_T = mip_wire & r_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:22, :295:21, :310:26
-  wire [63:0] _r_mip_T = ~r_mideleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:246:26, :310:36
-  wire        _is_illegal_ret_T_2 = priv_mode == 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :159:25, :312:36
-  wire        s_int_global_en = _is_illegal_ret_T_2 | priv_mode == 2'h1 & r_mstatus_sie;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :176:31, :179:31, :312:{36,50,64,79}
-  wire        _GEN = io_csr_addr == 12'h1;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_0 = io_csr_addr == 12'h2;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_1 = io_csr_addr == 12'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_2 = io_csr_addr == 12'h8;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_3 = io_csr_addr == 12'h9;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_4 = io_csr_addr == 12'hA;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_5 = io_csr_addr == 12'hF;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_6 = io_csr_addr == 12'h100;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_7 = io_csr_addr == 12'h104;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_8 = io_csr_addr == 12'h105;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_9 = io_csr_addr == 12'h140;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_10 = io_csr_addr == 12'h141;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_11 = io_csr_addr == 12'h142;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_12 = io_csr_addr == 12'h143;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_13 = io_csr_addr == 12'h144;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_14 = io_csr_addr == 12'h180;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_15 = io_csr_addr == 12'h106;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_16 = io_csr_addr == 12'h300;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_17 = io_csr_addr == 12'h302;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_18 = io_csr_addr == 12'h303;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_19 = io_csr_addr == 12'h304;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_20 = io_csr_addr == 12'h305;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_21 = io_csr_addr == 12'h306;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_22 = io_csr_addr == 12'h320;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_23 = io_csr_addr == 12'h340;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_24 = io_csr_addr == 12'h341;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_25 = io_csr_addr == 12'h342;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_26 = io_csr_addr == 12'h343;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_27 = io_csr_addr == 12'h344;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_28 = io_csr_addr == 12'hB00;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_29 = io_csr_addr == 12'hB02;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_30 = io_csr_addr == 12'h3A0;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_31 = io_csr_addr == 12'h3A2;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_32 = io_csr_addr == 12'h3B0;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_33 = io_csr_addr == 12'h3B1;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_34 = io_csr_addr == 12'h3B2;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_35 = io_csr_addr == 12'h3B3;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_36 = io_csr_addr == 12'h3B4;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_37 = io_csr_addr == 12'h3B5;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_38 = io_csr_addr == 12'h3B6;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_39 = io_csr_addr == 12'h3B7;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_40 = io_csr_addr == 12'h3B8;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_41 = io_csr_addr == 12'h3B9;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_42 = io_csr_addr == 12'h3BA;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_43 = io_csr_addr == 12'h3BB;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_44 = io_csr_addr == 12'h3BC;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_45 = io_csr_addr == 12'h3BD;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_46 = io_csr_addr == 12'h3BE;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-  wire        _GEN_47 = io_csr_addr == 12'h3BF;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
+     r_mip[2:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:253:22, :299:21, :300:10, :302:10, :303:15, :304:10, :310:10
+  wire        _is_illegal_ret_T = priv_mode != 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :313:36
+  wire        m_int_global_en = _is_illegal_ret_T | (&priv_mode) & r_mstatus_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :176:31, :313:{36,50,64,79}
+  wire [63:0] _io_wfi_wake_T = mip_wire & r_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:252:22, :299:21, :314:26
+  wire [63:0] _r_mip_T = ~r_mideleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26, :314:36
+  wire        _is_illegal_ret_T_2 = priv_mode == 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :162:25, :316:36
+  wire        s_int_global_en = _is_illegal_ret_T_2 | priv_mode == 2'h1 & r_mstatus_sie;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :179:31, :182:31, :316:{36,50,64,79}
+  wire        _GEN = io_csr_addr == 12'h1;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_0 = io_csr_addr == 12'h2;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_1 = io_csr_addr == 12'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_2 = io_csr_addr == 12'h8;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_3 = io_csr_addr == 12'h9;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_4 = io_csr_addr == 12'hA;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_5 = io_csr_addr == 12'hF;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_6 = io_csr_addr == 12'h100;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_7 = io_csr_addr == 12'h104;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_8 = io_csr_addr == 12'h105;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_9 = io_csr_addr == 12'h140;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_10 = io_csr_addr == 12'h141;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_11 = io_csr_addr == 12'h142;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_12 = io_csr_addr == 12'h143;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_13 = io_csr_addr == 12'h144;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_14 = io_csr_addr == 12'h180;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_15 = io_csr_addr == 12'h106;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_16 = io_csr_addr == 12'h300;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_17 = io_csr_addr == 12'h302;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_18 = io_csr_addr == 12'h303;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_19 = io_csr_addr == 12'h304;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_20 = io_csr_addr == 12'h305;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_21 = io_csr_addr == 12'h306;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_22 = io_csr_addr == 12'h320;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_23 = io_csr_addr == 12'h340;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_24 = io_csr_addr == 12'h341;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_25 = io_csr_addr == 12'h342;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_26 = io_csr_addr == 12'h343;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_27 = io_csr_addr == 12'h344;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_28 = io_csr_addr == 12'hB00;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_29 = io_csr_addr == 12'hB02;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_30 = io_csr_addr == 12'h3A0;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_31 = io_csr_addr == 12'h3A2;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_32 = io_csr_addr == 12'h3B0;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_33 = io_csr_addr == 12'h3B1;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_34 = io_csr_addr == 12'h3B2;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_35 = io_csr_addr == 12'h3B3;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_36 = io_csr_addr == 12'h3B4;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_37 = io_csr_addr == 12'h3B5;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_38 = io_csr_addr == 12'h3B6;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_39 = io_csr_addr == 12'h3B7;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_40 = io_csr_addr == 12'h3B8;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_41 = io_csr_addr == 12'h3B9;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_42 = io_csr_addr == 12'h3BA;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_43 = io_csr_addr == 12'h3BB;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_44 = io_csr_addr == 12'h3BC;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_45 = io_csr_addr == 12'h3BD;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_46 = io_csr_addr == 12'h3BE;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+  wire        _GEN_47 = io_csr_addr == 12'h3BF;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
   wire [63:0] rdata =
     _GEN
       ? {59'h0, r_fflags}
@@ -662,28 +663,28 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
                                                                                                                                                                                                                                   ? r_pmpaddr_14
                                                                                                                                                                                                                                   : _GEN_47
                                                                                                                                                                                                                                       ? r_pmpaddr_15
-                                                                                                                                                                                                                                      : 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :157:25, :158:25, :159:25, :160:25, :161:25, :170:16, :176:31, :177:31, :178:31, :179:31, :180:31, :181:31, :188:34, :189:20, :213:20, :241:24, :242:24, :245:26, :246:26, :249:22, :253:27, :254:27, :257:23, :258:23, :261:25, :262:25, :263:25, :264:25, :267:23, :270:26, :271:26, :274:25, :275:25, :278:27, :279:27, :280:32, :281:32, :282:32, :295:21, :339:26, :341:23, :343:35, :344:35, :345:35, :346:35, :347:35, :348:35, :349:35, :350:35, :351:35, :352:35, :353:35, :354:35, :355:35, :358:35, :359:{35,44}, :360:35, :361:35, :362:35, :363:35, :364:35, :365:{35,47}, :366:35, :367:35, :370:35, :371:35, :372:35, :373:35, :374:35, :375:35, :376:35, :377:39, :378:35, :379:35, :380:35, :381:35, :382:35, :383:35, :384:35, :385:35, :386:35, :387:35, :388:35, :391:{35,41}, :392:{35,41}, :393:35, :394:35, :395:35, :396:35, :397:35, :398:35, :399:35, :400:35, :401:35, :402:35, :403:35, :404:35, :405:35, :406:35, :407:35, :408:35
-  wire [63:0] _GEN_48 = {58'h0, io_trap_in_cause[5:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:425:39, :426:33, :428:32
-  wire [63:0] _delegate_to_s_T_1 = r_mideleg >> _GEN_48;	// backend/src/zaqal/backend/csr/CSRFile.scala:246:26, :428:32
-  wire [63:0] _delegate_to_s_T_3 = r_medeleg >> _GEN_48;	// backend/src/zaqal/backend/csr/CSRFile.scala:245:26, :428:32, :429:32
+                                                                                                                                                                                                                                      : 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :160:25, :161:25, :162:25, :163:25, :164:25, :173:16, :179:31, :180:31, :181:31, :182:31, :183:31, :184:31, :191:34, :192:20, :216:20, :244:24, :245:24, :248:26, :249:26, :252:22, :256:27, :257:27, :260:23, :261:23, :264:25, :265:25, :266:25, :267:25, :270:23, :273:26, :274:26, :277:25, :278:25, :281:27, :282:27, :283:32, :284:32, :285:32, :288:28, :299:21, :343:26, :345:23, :347:35, :348:35, :349:35, :350:35, :351:35, :352:35, :353:35, :354:35, :355:35, :356:35, :357:35, :358:35, :359:35, :362:35, :363:{35,44}, :364:35, :365:35, :366:35, :367:35, :368:35, :369:{35,47}, :370:35, :371:35, :374:35, :375:35, :376:35, :377:35, :378:35, :379:35, :380:35, :381:39, :382:35, :383:35, :384:35, :385:35, :386:35, :387:35, :388:35, :389:35, :390:35, :391:35, :392:35, :395:{35,41}, :396:{35,41}, :397:35, :398:35, :399:35, :400:35, :401:35, :402:35, :403:35, :404:35, :405:35, :406:35, :407:35, :408:35, :409:35, :410:35, :411:35, :412:35
+  wire [63:0] _GEN_48 = {58'h0, io_trap_in_cause[5:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:429:39, :430:33, :432:32
+  wire [63:0] _delegate_to_s_T_1 = r_mideleg >> _GEN_48;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26, :432:32
+  wire [63:0] _delegate_to_s_T_3 = r_medeleg >> _GEN_48;	// backend/src/zaqal/backend/csr/CSRFile.scala:248:26, :432:32, :433:32
   wire        delegate_to_s =
     _is_illegal_ret_T
-    & (io_trap_in_cause[63] ? _delegate_to_s_T_1[0] : _delegate_to_s_T_3[0]);	// backend/src/zaqal/backend/csr/CSRFile.scala:309:36, :424:39, :427:48, :428:{8,32}, :429:32
-  wire [63:0] _GEN_49 = {r_stvec[63:2], 2'h0};	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :242:24, :419:26, :421:38
-  wire [63:0] _GEN_50 = {io_trap_in_cause[61:0], 2'h0};	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :421:38
-  wire [63:0] _GEN_51 = {r_mtvec[63:2], 2'h0};	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :241:24, :419:26, :421:38
-  wire        is_set = io_csr_cmd == 3'h2 | io_csr_cmd == 3'h6;	// backend/src/zaqal/backend/csr/CSRFile.scala:440:{30,38,52}
-  wire        is_clear = io_csr_cmd == 3'h3 | (&io_csr_cmd);	// backend/src/zaqal/backend/csr/CSRFile.scala:441:{30,38,52}
-  wire [63:0] _wdata_eff_T = rdata | io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23, :343:35, :444:39
-  wire [63:0] _wdata_eff_T_2 = rdata & ~io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23, :343:35, :445:{39,42}
+    & (io_trap_in_cause[63] ? _delegate_to_s_T_1[0] : _delegate_to_s_T_3[0]);	// backend/src/zaqal/backend/csr/CSRFile.scala:313:36, :428:39, :431:48, :432:{8,32}, :433:32
+  wire [63:0] _GEN_49 = {r_stvec[63:2], 2'h0};	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :245:24, :423:26, :425:38
+  wire [63:0] _GEN_50 = {io_trap_in_cause[61:0], 2'h0};	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :425:38
+  wire [63:0] _GEN_51 = {r_mtvec[63:2], 2'h0};	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :244:24, :423:26, :425:38
+  wire        is_set = io_csr_cmd == 3'h2 | io_csr_cmd == 3'h6;	// backend/src/zaqal/backend/csr/CSRFile.scala:444:{30,38,52}
+  wire        is_clear = io_csr_cmd == 3'h3 | (&io_csr_cmd);	// backend/src/zaqal/backend/csr/CSRFile.scala:445:{30,38,52}
+  wire [63:0] _wdata_eff_T = rdata | io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :347:35, :448:39
+  wire [63:0] _wdata_eff_T_2 = rdata & ~io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :347:35, :449:{39,42}
   wire [63:0] wdata_eff =
-    is_set ? _wdata_eff_T : is_clear ? _wdata_eff_T_2 : io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38, :441:38, :444:{22,39}, :445:{22,39}
-  wire        is_writing = io_csr_wen & ~((is_set | is_clear) & io_csr_wdata == 64'h0);	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :440:38, :441:38, :449:{34,47,64}, :450:{37,40}
-  wire        _status_perm_changed_T = io_csr_addr == 12'h100;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23, :475:17
-  wire        _is_tlb_flush_csr_T = io_csr_addr == 12'h180;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23, :483:17
-  wire        _status_perm_changed_T_1 = io_csr_addr == 12'h300;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23, :487:17
-  wire        _is_tlb_flush_csr_T_1 = io_csr_addr == 12'h3A0;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23, :508:17
-  wire        _is_tlb_flush_csr_T_3 = io_csr_addr == 12'h3A2;	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23, :509:17
+    is_set ? _wdata_eff_T : is_clear ? _wdata_eff_T_2 : io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38, :445:38, :448:{22,39}, :449:{22,39}
+  wire        is_writing = io_csr_wen & ~((is_set | is_clear) & io_csr_wdata == 64'h0);	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :444:38, :445:38, :453:{34,47,64}, :454:{37,40}
+  wire        _status_perm_changed_T = io_csr_addr == 12'h100;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :479:17
+  wire        _is_tlb_flush_csr_T = io_csr_addr == 12'h180;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :487:17
+  wire        _status_perm_changed_T_1 = io_csr_addr == 12'h300;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :491:17
+  wire        _is_tlb_flush_csr_T_1 = io_csr_addr == 12'h3A0;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :512:17
+  wire        _is_tlb_flush_csr_T_3 = io_csr_addr == 12'h3A2;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :513:17
   wire        io_is_illegal_0 =
     (|io_csr_cmd)
     & ~(io_csr_addr == 12'h1 | io_csr_addr == 12'h2 | io_csr_addr == 12'h3
@@ -703,871 +704,871 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
         | _is_tlb_flush_csr_T_1 | _is_tlb_flush_csr_T_3 | io_csr_addr > 12'h3AF
         & io_csr_addr < 12'h3C0) | (is_writing | (|io_csr_cmd))
     & priv_mode < io_csr_addr[9:8] | is_writing & (&(io_csr_addr[11:10])) | io_mret_valid
-    & _is_illegal_ret_T | io_sret_valid & _is_illegal_ret_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :309:36, :312:36, :341:23, :450:37, :455:34, :456:{34,43}, :460:17, :461:17, :462:17, :463:17, :464:17, :465:17, :466:17, :467:17, :468:17, :469:17, :470:17, :471:17, :472:17, :475:17, :476:17, :477:17, :478:17, :479:17, :480:17, :481:17, :482:17, :483:17, :484:17, :487:17, :488:17, :489:17, :490:17, :491:17, :492:17, :493:17, :494:17, :495:17, :496:17, :497:17, :498:17, :499:17, :500:17, :501:17, :502:17, :503:17, :504:17, :505:17, :508:17, :509:{17,37}, :510:{18,38,53}, :514:{41,50,53}, :516:{41,64,78}, :517:40, :518:44, :519:44, :520:79
-  wire        do_write = is_writing & ~io_is_illegal_0;	// backend/src/zaqal/backend/csr/CSRFile.scala:450:37, :520:79, :522:{29,32}
+    & _is_illegal_ret_T | io_sret_valid & _is_illegal_ret_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :313:36, :316:36, :345:23, :454:37, :459:34, :460:{34,43}, :464:17, :465:17, :466:17, :467:17, :468:17, :469:17, :470:17, :471:17, :472:17, :473:17, :474:17, :475:17, :476:17, :479:17, :480:17, :481:17, :482:17, :483:17, :484:17, :485:17, :486:17, :487:17, :488:17, :491:17, :492:17, :493:17, :494:17, :495:17, :496:17, :497:17, :498:17, :499:17, :500:17, :501:17, :502:17, :503:17, :504:17, :505:17, :506:17, :507:17, :508:17, :509:17, :512:17, :513:{17,37}, :514:{18,38,53}, :518:{41,50,53}, :520:{41,64,78}, :521:40, :522:44, :523:44, :524:79
+  wire        do_write = is_writing & ~io_is_illegal_0;	// backend/src/zaqal/backend/csr/CSRFile.scala:454:37, :524:79, :526:{29,32}
   wire        is_tlb_flush_csr =
-    _is_tlb_flush_csr_T | _is_tlb_flush_csr_T_1 | _is_tlb_flush_csr_T_3;	// backend/src/zaqal/backend/csr/CSRFile.scala:483:17, :508:17, :509:17, :528:60
-  wire        _GEN_52 = io_mret_valid & (&priv_mode);	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :555:{29,42}
-  wire        _GEN_53 = io_sret_valid & (|priv_mode);	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :560:{29,42}
-  wire        _GEN_54 = _GEN_52 | _GEN_53;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :555:{29,57}, :560:{29,57}, :565:25
-  wire        _GEN_55 = io_trap_in_valid | _GEN_54;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :537:26, :555:57, :560:57, :565:25
-  wire        _GEN_56 = _GEN_55 | ~do_write;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :287:22, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
-  wire        _GEN_57 = _GEN | _GEN_0 | _GEN_1;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :341:23, :566:25
+    _is_tlb_flush_csr_T | _is_tlb_flush_csr_T_1 | _is_tlb_flush_csr_T_3;	// backend/src/zaqal/backend/csr/CSRFile.scala:487:17, :512:17, :513:17, :532:60
+  wire        _GEN_52 = io_mret_valid & (&priv_mode);	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :559:{29,42}
+  wire        _GEN_53 = io_sret_valid & (|priv_mode);	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :564:{29,42}
+  wire        _GEN_54 = _GEN_52 | _GEN_53;	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :559:{29,57}, :564:{29,57}, :569:25
+  wire        _GEN_55 = io_trap_in_valid | _GEN_54;	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :541:26, :559:57, :564:57, :569:25
+  wire        _GEN_56 = _GEN_55 | ~do_write;	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :291:22, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
+  wire        _GEN_57 = _GEN | _GEN_0 | _GEN_1;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :345:23, :570:25
   wire        _GEN_58 =
-    _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13 | _GEN_14 | _GEN_15;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :341:23, :566:25
-  wire        _GEN_59 = _GEN_58 | ~_GEN_16;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :341:23, :566:25
-  wire        _GEN_60 = _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :341:23, :566:25
-  wire        _GEN_61 = _GEN | _GEN_0 | _GEN_1 | _GEN_60;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :341:23, :566:25
+    _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13 | _GEN_14 | _GEN_15;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :345:23, :570:25
+  wire        _GEN_59 = _GEN_58 | ~_GEN_16;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :345:23, :570:25
+  wire        _GEN_60 = _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :345:23, :570:25
+  wire        _GEN_61 = _GEN | _GEN_0 | _GEN_1 | _GEN_60;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :345:23, :570:25
   wire        _GEN_62 =
     _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8
     | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13 | _GEN_14 | _GEN_15 | _GEN_16
     | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21 | _GEN_22 | _GEN_23 | _GEN_24
-    | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :341:23, :566:25
+    | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :345:23, :570:25
   wire        _GEN_63 =
     _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8
     | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13 | _GEN_14 | _GEN_15 | _GEN_16
     | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21 | _GEN_22 | _GEN_23 | _GEN_24
-    | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29 | _GEN_30;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :341:23, :566:25
+    | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29 | _GEN_30;	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :345:23, :570:25
   wire        _GEN_64 =
     _GEN_53 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
-    | _GEN_6 | _GEN_58 | ~_GEN_16;	// backend/src/zaqal/backend/csr/CSRFile.scala:173:31, :176:31, :274:25, :341:23, :522:29, :560:{29,57}, :565:25, :566:25
-  wire        _GEN_65 = ~do_write | _GEN_61;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :274:25, :522:29, :565:25, :566:25
+    | _GEN_6 | _GEN_58 | ~_GEN_16;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :179:31, :277:25, :345:23, :526:29, :564:{29,57}, :569:25, :570:25
+  wire        _GEN_65 = ~do_write | _GEN_61;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :277:25, :526:29, :569:25, :570:25
   always @(posedge clock) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
     if (reset) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
-      priv_mode <= 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26
-      r_vstart <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25
-      r_vxsat <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :158:25
-      r_vxrm <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25
-      r_vl <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :160:25
-      r_vtype <= 64'h8000000000000000;	// backend/src/zaqal/backend/csr/CSRFile.scala:161:{25,29}
-      r_mstatus_mie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :173:31
-      r_mstatus_mpie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :174:31
-      r_mstatus_mpp <= 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :175:31
-      r_mstatus_sie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :176:31
-      r_mstatus_spie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :177:31
-      r_mstatus_spp <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :178:31
-      r_mstatus_fs <= 2'h1;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31
-      r_mstatus_sum <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :180:31
-      r_mstatus_mxr <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :181:31
-      r_mtvec <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :241:24
-      r_stvec <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :242:24
-      r_medeleg <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :245:26
-      r_mideleg <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :246:26
-      r_mie <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :249:22
-      r_mip <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :250:22
-      r_mscratch <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :253:27
-      r_sscratch <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :254:27
-      r_mepc <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :257:23
-      r_sepc <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :258:23
-      r_mcause <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :261:25
-      r_scause <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :262:25
-      r_mtval <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :263:25
-      r_stval <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :264:25
-      r_satp <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :267:23
-      r_pmpcfg_0_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_0_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_0_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_0_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_0_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_0_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_1_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_1_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_1_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_1_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_1_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_1_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_2_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_2_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_2_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_2_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_2_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_2_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_3_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_3_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_3_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_3_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_3_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_3_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_4_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_4_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_4_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_4_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_4_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_4_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_5_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_5_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_5_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_5_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_5_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_5_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_6_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_6_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_6_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_6_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_6_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_6_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_7_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_7_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_7_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_7_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_7_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_7_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_8_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_8_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_8_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_8_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_8_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_8_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_9_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_9_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_9_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_9_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_9_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_9_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_10_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_10_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_10_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_10_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_10_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_10_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_11_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_11_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_11_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_11_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_11_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_11_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_12_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_12_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_12_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_12_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_12_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_12_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_13_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_13_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_13_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_13_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_13_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_13_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_14_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_14_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_14_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_14_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_14_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_14_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_15_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_15_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_15_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :270:26
-      r_pmpcfg_15_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_15_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpcfg_15_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:26
-      r_pmpaddr_0 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_1 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_2 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_3 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_4 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_5 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_6 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_7 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_8 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_9 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_10 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_11 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_12 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_13 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_14 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_pmpaddr_15 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :271:26
-      r_frm <= 3'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:189:20, :274:25
-      r_fflags <= 5'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :275:25
-      r_mcycle <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :278:27
-      r_minstret <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :279:27
-      r_mcounteren <= 32'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:280:32
-      r_mcountinhibit <= 32'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:280:32, :281:32
-      r_scounteren <= 32'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:280:32, :282:32
+      priv_mode <= 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26
+      r_vstart <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25
+      r_vxsat <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :161:25
+      r_vxrm <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25
+      r_vl <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :163:25
+      r_vtype <= 64'h8000000000000000;	// backend/src/zaqal/backend/csr/CSRFile.scala:164:{25,29}
+      r_mstatus_mie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :176:31
+      r_mstatus_mpie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :177:31
+      r_mstatus_mpp <= 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :178:31
+      r_mstatus_sie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :179:31
+      r_mstatus_spie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :180:31
+      r_mstatus_spp <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :181:31
+      r_mstatus_fs <= 2'h1;	// backend/src/zaqal/backend/csr/CSRFile.scala:182:31
+      r_mstatus_sum <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :183:31
+      r_mstatus_mxr <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :184:31
+      r_mtvec <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :244:24
+      r_stvec <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :245:24
+      r_medeleg <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :248:26
+      r_mideleg <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :249:26
+      r_mie <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :252:22
+      r_mip <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :253:22
+      r_mscratch <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :256:27
+      r_sscratch <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :257:27
+      r_mepc <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :260:23
+      r_sepc <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :261:23
+      r_mcause <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :264:25
+      r_scause <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :265:25
+      r_mtval <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :266:25
+      r_stval <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :267:25
+      r_satp <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :270:23
+      r_pmpcfg_0_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_0_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_0_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_0_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_0_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_0_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_1_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_1_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_1_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_1_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_1_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_1_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_2_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_2_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_2_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_2_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_2_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_2_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_3_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_3_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_3_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_3_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_3_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_3_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_4_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_4_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_4_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_4_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_4_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_4_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_5_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_5_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_5_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_5_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_5_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_5_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_6_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_6_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_6_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_6_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_6_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_6_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_7_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_7_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_7_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_7_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_7_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_7_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_8_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_8_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_8_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_8_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_8_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_8_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_9_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_9_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_9_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_9_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_9_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_9_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_10_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_10_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_10_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_10_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_10_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_10_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_11_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_11_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_11_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_11_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_11_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_11_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_12_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_12_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_12_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_12_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_12_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_12_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_13_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_13_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_13_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_13_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_13_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_13_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_14_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_14_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_14_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_14_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_14_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_14_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_15_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_15_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_15_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
+      r_pmpcfg_15_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_15_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpcfg_15_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
+      r_pmpaddr_0 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_1 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_2 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_3 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_4 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_5 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_6 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_7 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_8 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_9 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_10 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_11 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_12 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_13 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_14 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_15 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_frm <= 3'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:192:20, :277:25
+      r_fflags <= 5'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :278:25
+      r_mcycle <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :281:27
+      r_minstret <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :282:27
+      r_mcounteren <= 32'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:283:32
+      r_mcountinhibit <= 32'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:283:32, :284:32
+      r_scounteren <= 32'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:283:32, :285:32
     end
     else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
       if (io_trap_in_valid) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-        priv_mode <= {~delegate_to_s, 1'h1};	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :161:29, :176:31, :427:48, :538:25, :544:22, :545:22, :553:22
-        r_mstatus_mie <= delegate_to_s & r_mstatus_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:173:31, :427:48, :538:25, :552:22
-        if (delegate_to_s) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:427:48
-          r_mstatus_spie <= r_mstatus_sie;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :177:31
-          r_mstatus_spp <= priv_mode[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :178:31, :542:34
-          r_sepc <= io_trap_in_epc;	// backend/src/zaqal/backend/csr/CSRFile.scala:258:23
-          r_scause <= io_trap_in_cause;	// backend/src/zaqal/backend/csr/CSRFile.scala:262:25
-          r_stval <= io_trap_in_tval;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25
+        priv_mode <= {~delegate_to_s, 1'h1};	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :164:29, :179:31, :431:48, :542:25, :548:22, :549:22, :557:22
+        r_mstatus_mie <= delegate_to_s & r_mstatus_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :431:48, :542:25, :556:22
+        if (delegate_to_s) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:431:48
+          r_mstatus_spie <= r_mstatus_sie;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :180:31
+          r_mstatus_spp <= priv_mode[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :181:31, :546:34
+          r_sepc <= io_trap_in_epc;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:23
+          r_scause <= io_trap_in_cause;	// backend/src/zaqal/backend/csr/CSRFile.scala:265:25
+          r_stval <= io_trap_in_tval;	// backend/src/zaqal/backend/csr/CSRFile.scala:267:25
         end
-        else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:427:48
-          r_mstatus_mpie <= r_mstatus_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:173:31, :174:31
-          r_mstatus_mpp <= priv_mode;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :175:31
-          r_mepc <= io_trap_in_epc;	// backend/src/zaqal/backend/csr/CSRFile.scala:257:23
-          r_mcause <= io_trap_in_cause;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:25
-          r_mtval <= io_trap_in_tval;	// backend/src/zaqal/backend/csr/CSRFile.scala:263:25
+        else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:431:48
+          r_mstatus_mpie <= r_mstatus_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :177:31
+          r_mstatus_mpp <= priv_mode;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :178:31
+          r_mepc <= io_trap_in_epc;	// backend/src/zaqal/backend/csr/CSRFile.scala:260:23
+          r_mcause <= io_trap_in_cause;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25
+          r_mtval <= io_trap_in_tval;	// backend/src/zaqal/backend/csr/CSRFile.scala:266:25
         end
-        r_mstatus_sie <= ~delegate_to_s & r_mstatus_sie;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :427:48, :538:25, :544:22
+        r_mstatus_sie <= ~delegate_to_s & r_mstatus_sie;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :431:48, :542:25, :548:22
       end
       else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-        if (_GEN_52) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:555:29
-          priv_mode <= r_mstatus_mpp;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :175:31
-          r_mstatus_mie <= r_mstatus_mpie;	// backend/src/zaqal/backend/csr/CSRFile.scala:173:31, :174:31
-          r_mstatus_mpp <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :175:31
+        if (_GEN_52) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:559:29
+          priv_mode <= r_mstatus_mpp;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :178:31
+          r_mstatus_mie <= r_mstatus_mpie;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :177:31
+          r_mstatus_mpp <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :178:31
         end
-        else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:555:29
-          if (_GEN_53) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:560:29
-            priv_mode <= {1'h0, r_mstatus_spp};	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :154:26, :178:31, :561:26
-            r_mstatus_sie <= r_mstatus_spie;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :177:31
+        else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:559:29
+          if (_GEN_53) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:564:29
+            priv_mode <= {1'h0, r_mstatus_spp};	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :157:26, :181:31, :565:26
+            r_mstatus_sie <= r_mstatus_spie;	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :180:31
           end
-          else if (_GEN_65) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :565:25, :566:25
+          else if (_GEN_65) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :569:25, :570:25
           end
-          else if (_GEN_6)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-            r_mstatus_sie <= wdata_eff[1];	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :444:22, :585:36
-          else if (_GEN_59) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :566:25
+          else if (_GEN_6)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+            r_mstatus_sie <= wdata_eff[1];	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :448:22, :589:36
+          else if (_GEN_59) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :570:25
           end
-          else	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :566:25
-            r_mstatus_sie <= wdata_eff[1];	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :444:22, :609:36
-          if (_GEN_64) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:173:31, :175:31, :560:57, :565:25
+          else	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :570:25
+            r_mstatus_sie <= wdata_eff[1];	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :448:22, :613:36
+          if (_GEN_64) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :178:31, :564:57, :569:25
           end
-          else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:175:31, :560:57, :565:25
-            r_mstatus_mie <= wdata_eff[3];	// backend/src/zaqal/backend/csr/CSRFile.scala:173:31, :444:22, :610:36
-            r_mstatus_mpp <= wdata_eff[12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:175:31, :444:22, :614:36
+          else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:178:31, :564:57, :569:25
+            r_mstatus_mie <= wdata_eff[3];	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :448:22, :614:36
+            r_mstatus_mpp <= wdata_eff[12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:178:31, :448:22, :618:36
           end
           r_mstatus_spie <=
             _GEN_53
             | (_GEN_65
                  ? r_mstatus_spie
-                 : _GEN_6 ? wdata_eff[5] : _GEN_59 ? r_mstatus_spie : wdata_eff[5]);	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :177:31, :341:23, :444:22, :560:{29,57}, :563:20, :565:25, :566:25, :586:{24,36}, :611:36
+                 : _GEN_6 ? wdata_eff[5] : _GEN_59 ? r_mstatus_spie : wdata_eff[5]);	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :180:31, :345:23, :448:22, :564:{29,57}, :567:20, :569:25, :570:25, :590:{24,36}, :615:36
           r_mstatus_spp <=
             ~_GEN_53
             & (_GEN_65
                  ? r_mstatus_spp
-                 : _GEN_6 ? wdata_eff[8] : _GEN_59 ? r_mstatus_spp : wdata_eff[8]);	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :178:31, :341:23, :444:22, :560:{29,57}, :564:20, :565:25, :566:25, :587:{24,36}, :613:36
+                 : _GEN_6 ? wdata_eff[8] : _GEN_59 ? r_mstatus_spp : wdata_eff[8]);	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :181:31, :345:23, :448:22, :564:{29,57}, :568:20, :569:25, :570:25, :591:{24,36}, :617:36
         end
-        r_mstatus_mpie <= _GEN_52 | (_GEN_64 ? r_mstatus_mpie : wdata_eff[7]);	// backend/src/zaqal/backend/csr/CSRFile.scala:173:31, :174:31, :444:22, :555:{29,57}, :558:20, :560:57, :565:25, :612:36
+        r_mstatus_mpie <= _GEN_52 | (_GEN_64 ? r_mstatus_mpie : wdata_eff[7]);	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :177:31, :448:22, :559:{29,57}, :562:20, :564:57, :569:25, :616:36
         if (_GEN_54 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4
             | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12
             | _GEN_13 | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19
-            | _GEN_20 | _GEN_21 | _GEN_22 | _GEN_23 | ~_GEN_24) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:257:23, :274:25, :341:23, :522:29, :555:57, :560:57, :565:25, :566:25
+            | _GEN_20 | _GEN_21 | _GEN_22 | _GEN_23 | ~_GEN_24) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:260:23, :277:25, :345:23, :526:29, :559:57, :564:57, :569:25, :570:25
         end
-        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-          r_mepc <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:257:23, :444:39
-        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_mepc <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:257:23, :445:39
-        else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_mepc <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:257:23
+        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+          r_mepc <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:260:23, :448:39
+        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_mepc <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:260:23, :449:39
+        else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_mepc <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:260:23
         if (_GEN_54 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4
-            | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | ~_GEN_10) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:258:23, :274:25, :341:23, :522:29, :555:57, :560:57, :565:25, :566:25
+            | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | ~_GEN_10) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:261:23, :277:25, :345:23, :526:29, :559:57, :564:57, :569:25, :570:25
         end
-        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-          r_sepc <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:258:23, :444:39
-        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_sepc <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:258:23, :445:39
-        else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_sepc <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:258:23
-        if (_GEN_54 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4
-            | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12
-            | _GEN_13 | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19
-            | _GEN_20 | _GEN_21 | _GEN_22 | _GEN_23 | _GEN_24 | ~_GEN_25) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:261:25, :274:25, :341:23, :522:29, :555:57, :560:57, :565:25, :566:25
-        end
-        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-          r_mcause <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:25, :444:39
-        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_mcause <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:25, :445:39
-        else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_mcause <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:25
-        if (_GEN_54 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4
-            | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | ~_GEN_11) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:262:25, :274:25, :341:23, :522:29, :555:57, :560:57, :565:25, :566:25
-        end
-        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-          r_scause <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:262:25, :444:39
-        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_scause <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:262:25, :445:39
-        else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_scause <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:262:25
+        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+          r_sepc <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:23, :448:39
+        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_sepc <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:23, :449:39
+        else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_sepc <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:261:23
         if (_GEN_54 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4
             | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12
             | _GEN_13 | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19
-            | _GEN_20 | _GEN_21 | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | ~_GEN_26) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:263:25, :274:25, :341:23, :522:29, :555:57, :560:57, :565:25, :566:25
+            | _GEN_20 | _GEN_21 | _GEN_22 | _GEN_23 | _GEN_24 | ~_GEN_25) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25, :277:25, :345:23, :526:29, :559:57, :564:57, :569:25, :570:25
         end
-        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-          r_mtval <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:263:25, :444:39
-        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_mtval <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:263:25, :445:39
-        else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_mtval <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:263:25
+        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+          r_mcause <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25, :448:39
+        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_mcause <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25, :449:39
+        else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_mcause <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25
+        if (_GEN_54 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4
+            | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | ~_GEN_11) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:265:25, :277:25, :345:23, :526:29, :559:57, :564:57, :569:25, :570:25
+        end
+        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+          r_scause <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:265:25, :448:39
+        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_scause <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:265:25, :449:39
+        else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_scause <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:265:25
+        if (_GEN_54 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4
+            | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12
+            | _GEN_13 | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19
+            | _GEN_20 | _GEN_21 | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | ~_GEN_26) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:266:25, :277:25, :345:23, :526:29, :559:57, :564:57, :569:25, :570:25
+        end
+        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+          r_mtval <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:266:25, :448:39
+        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_mtval <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:266:25, :449:39
+        else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_mtval <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:266:25
         if (_GEN_54 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4
             | _GEN_5 | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11
-            | ~_GEN_12) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25, :274:25, :341:23, :522:29, :555:57, :560:57, :565:25, :566:25
+            | ~_GEN_12) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:267:25, :277:25, :345:23, :526:29, :559:57, :564:57, :569:25, :570:25
         end
-        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-          r_stval <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25, :444:39
-        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_stval <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25, :445:39
-        else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-          r_stval <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:264:25
+        else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+          r_stval <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:267:25, :448:39
+        else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_stval <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:267:25, :449:39
+        else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+          r_stval <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:267:25
       end
-      if (_GEN_55 | ~do_write | _GEN_57 | ~_GEN_2) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+      if (_GEN_55 | ~do_write | _GEN_57 | ~_GEN_2) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_vstart <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_vstart <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_vstart <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25
-      if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:158:25, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_vstart <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_vstart <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_vstart <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25
+      if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:161:25, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (_GEN_3)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-        r_vxsat <= wdata_eff[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:158:25, :444:22, :576:51
-      else if (_GEN_4 | ~_GEN_5) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:158:25, :341:23, :566:25
+      else if (_GEN_3)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+        r_vxsat <= wdata_eff[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:161:25, :448:22, :580:51
+      else if (_GEN_4 | ~_GEN_5) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:161:25, :345:23, :570:25
       end
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:158:25, :566:25
-        r_vxsat <= wdata_eff[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:158:25, :444:22, :580:29
-      if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:161:25, :570:25
+        r_vxsat <= wdata_eff[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:161:25, :448:22, :584:29
+      if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (_GEN_4)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-        r_vxrm <= wdata_eff[1:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :444:22, :577:51
-      else if (_GEN_5)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-        r_vxrm <= wdata_eff[2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:159:25, :444:22, :579:29
+      else if (_GEN_4)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+        r_vxrm <= wdata_eff[1:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :448:22, :581:51
+      else if (_GEN_5)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+        r_vxrm <= wdata_eff[2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :448:22, :583:29
       if (io_vec_vl_upd) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-        r_vl <= io_vec_vl_val;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25
-        r_vtype <= io_vec_vtype_val;	// backend/src/zaqal/backend/csr/CSRFile.scala:161:25
+        r_vl <= io_vec_vl_val;	// backend/src/zaqal/backend/csr/CSRFile.scala:163:25
+        r_vtype <= io_vec_vtype_val;	// backend/src/zaqal/backend/csr/CSRFile.scala:164:25
       end
-      if (_GEN_56) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:287:22, :537:26, :555:57, :560:57, :565:25
+      if (_GEN_56) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:291:22, :541:26, :559:57, :564:57, :569:25
       end
-      else if (_GEN_57)	// backend/src/zaqal/backend/csr/CSRFile.scala:157:25, :566:25
-        r_mstatus_fs <= 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:154:26, :179:31
-      else if (~_GEN_60) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :566:25
-        if (_GEN_6)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-          r_mstatus_fs <= wdata_eff[14:13];	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :444:22, :588:36
-        else if (_GEN_59) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :287:22, :566:25
+      else if (_GEN_57)	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :570:25
+        r_mstatus_fs <= 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :182:31
+      else if (~_GEN_60) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :570:25
+        if (_GEN_6)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+          r_mstatus_fs <= wdata_eff[14:13];	// backend/src/zaqal/backend/csr/CSRFile.scala:182:31, :448:22, :592:36
+        else if (_GEN_59) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :291:22, :570:25
         end
-        else	// backend/src/zaqal/backend/csr/CSRFile.scala:287:22, :566:25
-          r_mstatus_fs <= wdata_eff[14:13];	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :444:22, :615:36
+        else	// backend/src/zaqal/backend/csr/CSRFile.scala:291:22, :570:25
+          r_mstatus_fs <= wdata_eff[14:13];	// backend/src/zaqal/backend/csr/CSRFile.scala:182:31, :448:22, :619:36
       end
-      if (_GEN_55 | ~do_write | _GEN_61 | ~(_GEN_6 | ~_GEN_59)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31, :180:31, :181:31, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :589:24
+      if (_GEN_55 | ~do_write | _GEN_61 | ~(_GEN_6 | ~_GEN_59)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:179:31, :183:31, :184:31, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :593:24
       end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:181:31, :537:26, :555:57, :560:57, :565:25
-        r_mstatus_sum <= wdata_eff[18];	// backend/src/zaqal/backend/csr/CSRFile.scala:180:31, :444:22, :526:40
-        r_mstatus_mxr <= wdata_eff[19];	// backend/src/zaqal/backend/csr/CSRFile.scala:181:31, :444:22, :526:77
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:184:31, :541:26, :559:57, :564:57, :569:25
+        r_mstatus_sum <= wdata_eff[18];	// backend/src/zaqal/backend/csr/CSRFile.scala:183:31, :448:22, :530:40
+        r_mstatus_mxr <= wdata_eff[19];	// backend/src/zaqal/backend/csr/CSRFile.scala:184:31, :448:22, :530:77
       end
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
-          | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | ~_GEN_20) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:241:24, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | ~_GEN_20) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:244:24, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_mtvec <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:241:24, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mtvec <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:241:24, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mtvec <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:241:24
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_mtvec <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:244:24, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mtvec <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:244:24, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mtvec <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:244:24
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
-          | _GEN_6 | _GEN_7 | ~_GEN_8) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:242:24, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | _GEN_6 | _GEN_7 | ~_GEN_8) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:245:24, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_stvec <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:242:24, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_stvec <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:242:24, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_stvec <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:242:24
-      if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
-          | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
-          | _GEN_14 | _GEN_15 | _GEN_16 | ~_GEN_17) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:245:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
-      end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_medeleg <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:245:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_medeleg <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:245:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_medeleg <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:245:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_stvec <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:245:24, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_stvec <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:245:24, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_stvec <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:245:24
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
-          | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | ~_GEN_18) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:246:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | _GEN_14 | _GEN_15 | _GEN_16 | ~_GEN_17) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:248:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_mideleg <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:246:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mideleg <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:246:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mideleg <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:246:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_medeleg <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:248:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_medeleg <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:248:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_medeleg <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:248:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
-          | _GEN_6) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:249:22, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
+          | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | ~_GEN_18) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (_GEN_7)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-        r_mie <= r_mie & _r_mip_T | wdata_eff & r_mideleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:246:26, :249:22, :310:36, :444:22, :592:{46,60,73}
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_mideleg <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mideleg <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mideleg <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26
+      if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
+          | _GEN_6) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:252:22, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
+      end
+      else if (_GEN_7)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+        r_mie <= r_mie & _r_mip_T | wdata_eff & r_mideleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26, :252:22, :314:36, :448:22, :596:{46,60,73}
       else if (_GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13 | _GEN_14 | _GEN_15
-               | _GEN_16 | _GEN_17 | _GEN_18 | ~_GEN_19) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:249:22, :341:23, :566:25
+               | _GEN_16 | _GEN_17 | _GEN_18 | ~_GEN_19) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:252:22, :345:23, :570:25
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_mie <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:22, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mie <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:22, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mie <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:22
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_mie <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:252:22, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mie <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:252:22, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mie <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:252:22
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
-          | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:250:22, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:253:22, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (_GEN_13)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-        r_mip <= r_mip & _r_mip_T | wdata_eff & r_mideleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:246:26, :250:22, :310:36, :444:22, :598:{46,60,73}
+      else if (_GEN_13)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+        r_mip <= r_mip & _r_mip_T | wdata_eff & r_mideleg;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26, :253:22, :314:36, :448:22, :602:{46,60,73}
       else if (_GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20
                | _GEN_21 | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26
-               | ~_GEN_27) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:250:22, :341:23, :566:25
+               | ~_GEN_27) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:253:22, :345:23, :570:25
       end
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:250:22, :566:25
-        r_mip <= wdata_eff & 64'h222;	// backend/src/zaqal/backend/csr/CSRFile.scala:250:22, :444:22, :629:49
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:253:22, :570:25
+        r_mip <= wdata_eff & 64'h222;	// backend/src/zaqal/backend/csr/CSRFile.scala:253:22, :448:22, :633:49
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
-          | _GEN_22 | ~_GEN_23) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:253:27, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | _GEN_22 | ~_GEN_23) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:256:27, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_mscratch <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:253:27, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mscratch <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:253:27, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mscratch <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:253:27
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_mscratch <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:256:27, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mscratch <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:256:27, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mscratch <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:256:27
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
-          | _GEN_6 | _GEN_7 | _GEN_8 | ~_GEN_9) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:254:27, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | _GEN_6 | _GEN_7 | _GEN_8 | ~_GEN_9) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:257:27, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_sscratch <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:254:27, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_sscratch <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:254:27, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_sscratch <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:254:27
-      if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
-          | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
-          | ~(_GEN_14 & (wdata_eff[63:60] == 4'h0 | wdata_eff[63:60] == 4'h8))) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:213:20, :267:23, :274:25, :341:23, :444:22, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :601:{23,32,40,61,70}, :602:18
-      end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_satp <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:267:23, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_satp <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:267:23, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_satp <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:267:23
-      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_0_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:{16,32}, :637:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_0_l <= wdata_eff[7];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_0_reserved <= wdata_eff[6:5];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_0_a <= wdata_eff[4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_0_x <= wdata_eff[2];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_0_w <= wdata_eff[1];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_0_r <= wdata_eff[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-      end
-      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_1_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:{16,32}, :637:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_1_l <= wdata_eff[15];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_1_reserved <= wdata_eff[14:13];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_1_a <= wdata_eff[12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_1_x <= wdata_eff[10];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_1_w <= wdata_eff[9];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_1_r <= wdata_eff[8];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-      end
-      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_2_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:{16,32}, :637:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_2_l <= wdata_eff[23];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_2_reserved <= wdata_eff[22:21];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_2_a <= wdata_eff[20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_2_x <= wdata_eff[18];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_2_w <= wdata_eff[17];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_2_r <= wdata_eff[16];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-      end
-      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_3_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:{16,32}, :637:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_3_l <= wdata_eff[31];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_3_reserved <= wdata_eff[30:29];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_3_a <= wdata_eff[28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_3_x <= wdata_eff[26];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_3_w <= wdata_eff[25];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_3_r <= wdata_eff[24];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-      end
-      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_4_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:{16,32}, :637:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_4_l <= wdata_eff[39];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_4_reserved <= wdata_eff[38:37];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_4_a <= wdata_eff[36:35];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_4_x <= wdata_eff[34];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_4_w <= wdata_eff[33];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_4_r <= wdata_eff[32];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-      end
-      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_5_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:{16,32}, :637:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_5_l <= wdata_eff[47];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_5_reserved <= wdata_eff[46:45];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_5_a <= wdata_eff[44:43];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_5_x <= wdata_eff[42];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_5_w <= wdata_eff[41];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_5_r <= wdata_eff[40];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-      end
-      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_6_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:{16,32}, :637:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_6_l <= wdata_eff[55];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_6_reserved <= wdata_eff[54:53];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_6_a <= wdata_eff[52:51];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_6_x <= wdata_eff[50];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_6_w <= wdata_eff[49];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_6_r <= wdata_eff[48];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-      end
-      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_7_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:{16,32}, :637:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_7_l <= wdata_eff[63];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_7_reserved <= wdata_eff[62:61];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_7_a <= wdata_eff[60:59];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_7_x <= wdata_eff[58];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_7_w <= wdata_eff[57];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-        r_pmpcfg_7_r <= wdata_eff[56];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :637:64
-      end
-      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_8_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:{16,32}, :644:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_8_l <= wdata_eff[7];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_8_reserved <= wdata_eff[6:5];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_8_a <= wdata_eff[4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_8_x <= wdata_eff[2];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_8_w <= wdata_eff[1];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_8_r <= wdata_eff[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-      end
-      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_9_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:{16,32}, :644:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_9_l <= wdata_eff[15];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_9_reserved <= wdata_eff[14:13];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_9_a <= wdata_eff[12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_9_x <= wdata_eff[10];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_9_w <= wdata_eff[9];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_9_r <= wdata_eff[8];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-      end
-      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_10_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:{16,32}, :644:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_10_l <= wdata_eff[23];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_10_reserved <= wdata_eff[22:21];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_10_a <= wdata_eff[20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_10_x <= wdata_eff[18];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_10_w <= wdata_eff[17];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_10_r <= wdata_eff[16];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-      end
-      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_11_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:{16,32}, :644:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_11_l <= wdata_eff[31];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_11_reserved <= wdata_eff[30:29];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_11_a <= wdata_eff[28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_11_x <= wdata_eff[26];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_11_w <= wdata_eff[25];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_11_r <= wdata_eff[24];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-      end
-      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_12_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:{16,32}, :644:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_12_l <= wdata_eff[39];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_12_reserved <= wdata_eff[38:37];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_12_a <= wdata_eff[36:35];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_12_x <= wdata_eff[34];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_12_w <= wdata_eff[33];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_12_r <= wdata_eff[32];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-      end
-      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_13_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:{16,32}, :644:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_13_l <= wdata_eff[47];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_13_reserved <= wdata_eff[46:45];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_13_a <= wdata_eff[44:43];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_13_x <= wdata_eff[42];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_13_w <= wdata_eff[41];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_13_r <= wdata_eff[40];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-      end
-      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_14_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:{16,32}, :644:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_14_l <= wdata_eff[55];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_14_reserved <= wdata_eff[54:53];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_14_a <= wdata_eff[52:51];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_14_x <= wdata_eff[50];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_14_w <= wdata_eff[49];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_14_r <= wdata_eff[48];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-      end
-      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_15_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:{16,32}, :644:25
-      end
-      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :537:26, :555:57, :560:57, :565:25
-        r_pmpcfg_15_l <= wdata_eff[63];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_15_reserved <= wdata_eff[62:61];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_15_a <= wdata_eff[60:59];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_15_x <= wdata_eff[58];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_15_w <= wdata_eff[57];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-        r_pmpcfg_15_r <= wdata_eff[56];	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :444:22, :644:76
-      end
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_sscratch <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:257:27, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_sscratch <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:257:27, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_sscratch <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:257:27
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
-          | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
-          | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
-          | _GEN_30 | _GEN_31 | ~(_GEN_32 & ~r_pmpcfg_0_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:16, :648:{53,69}
+          | ~(_GEN_14 & (wdata_eff[63:60] == 4'h0 | wdata_eff[63:60] == 4'h8))) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:216:20, :270:23, :277:25, :345:23, :448:22, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :605:{23,32,40,61,70}, :606:18
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_0 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_0 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_0 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_satp <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:23, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_satp <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:23, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_satp <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:270:23
+      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_0_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:{16,32}, :641:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_0_l <= wdata_eff[7];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_0_reserved <= wdata_eff[6:5];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_0_a <= wdata_eff[4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_0_x <= wdata_eff[2];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_0_w <= wdata_eff[1];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_0_r <= wdata_eff[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+      end
+      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_1_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:{16,32}, :641:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_1_l <= wdata_eff[15];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_1_reserved <= wdata_eff[14:13];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_1_a <= wdata_eff[12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_1_x <= wdata_eff[10];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_1_w <= wdata_eff[9];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_1_r <= wdata_eff[8];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+      end
+      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_2_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:{16,32}, :641:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_2_l <= wdata_eff[23];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_2_reserved <= wdata_eff[22:21];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_2_a <= wdata_eff[20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_2_x <= wdata_eff[18];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_2_w <= wdata_eff[17];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_2_r <= wdata_eff[16];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+      end
+      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_3_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:{16,32}, :641:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_3_l <= wdata_eff[31];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_3_reserved <= wdata_eff[30:29];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_3_a <= wdata_eff[28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_3_x <= wdata_eff[26];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_3_w <= wdata_eff[25];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_3_r <= wdata_eff[24];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+      end
+      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_4_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:{16,32}, :641:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_4_l <= wdata_eff[39];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_4_reserved <= wdata_eff[38:37];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_4_a <= wdata_eff[36:35];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_4_x <= wdata_eff[34];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_4_w <= wdata_eff[33];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_4_r <= wdata_eff[32];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+      end
+      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_5_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:{16,32}, :641:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_5_l <= wdata_eff[47];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_5_reserved <= wdata_eff[46:45];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_5_a <= wdata_eff[44:43];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_5_x <= wdata_eff[42];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_5_w <= wdata_eff[41];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_5_r <= wdata_eff[40];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+      end
+      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_6_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:{16,32}, :641:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_6_l <= wdata_eff[55];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_6_reserved <= wdata_eff[54:53];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_6_a <= wdata_eff[52:51];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_6_x <= wdata_eff[50];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_6_w <= wdata_eff[49];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_6_r <= wdata_eff[48];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+      end
+      if (_GEN_55 | ~do_write | _GEN_62 | ~(_GEN_30 & ~r_pmpcfg_7_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:{16,32}, :641:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_7_l <= wdata_eff[63];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_7_reserved <= wdata_eff[62:61];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_7_a <= wdata_eff[60:59];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_7_x <= wdata_eff[58];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_7_w <= wdata_eff[57];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+        r_pmpcfg_7_r <= wdata_eff[56];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :641:64
+      end
+      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_8_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:{16,32}, :648:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_8_l <= wdata_eff[7];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_8_reserved <= wdata_eff[6:5];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_8_a <= wdata_eff[4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_8_x <= wdata_eff[2];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_8_w <= wdata_eff[1];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_8_r <= wdata_eff[0];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+      end
+      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_9_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:{16,32}, :648:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_9_l <= wdata_eff[15];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_9_reserved <= wdata_eff[14:13];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_9_a <= wdata_eff[12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_9_x <= wdata_eff[10];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_9_w <= wdata_eff[9];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_9_r <= wdata_eff[8];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+      end
+      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_10_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:{16,32}, :648:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_10_l <= wdata_eff[23];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_10_reserved <= wdata_eff[22:21];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_10_a <= wdata_eff[20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_10_x <= wdata_eff[18];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_10_w <= wdata_eff[17];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_10_r <= wdata_eff[16];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+      end
+      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_11_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:{16,32}, :648:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_11_l <= wdata_eff[31];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_11_reserved <= wdata_eff[30:29];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_11_a <= wdata_eff[28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_11_x <= wdata_eff[26];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_11_w <= wdata_eff[25];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_11_r <= wdata_eff[24];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+      end
+      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_12_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:{16,32}, :648:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_12_l <= wdata_eff[39];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_12_reserved <= wdata_eff[38:37];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_12_a <= wdata_eff[36:35];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_12_x <= wdata_eff[34];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_12_w <= wdata_eff[33];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_12_r <= wdata_eff[32];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+      end
+      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_13_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:{16,32}, :648:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_13_l <= wdata_eff[47];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_13_reserved <= wdata_eff[46:45];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_13_a <= wdata_eff[44:43];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_13_x <= wdata_eff[42];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_13_w <= wdata_eff[41];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_13_r <= wdata_eff[40];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+      end
+      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_14_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:{16,32}, :648:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_14_l <= wdata_eff[55];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_14_reserved <= wdata_eff[54:53];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_14_a <= wdata_eff[52:51];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_14_x <= wdata_eff[50];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_14_w <= wdata_eff[49];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_14_r <= wdata_eff[48];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+      end
+      if (_GEN_55 | ~do_write | _GEN_63 | ~(_GEN_31 & ~r_pmpcfg_15_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:{16,32}, :648:25
+      end
+      else begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :541:26, :559:57, :564:57, :569:25
+        r_pmpcfg_15_l <= wdata_eff[63];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_15_reserved <= wdata_eff[62:61];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_15_a <= wdata_eff[60:59];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_15_x <= wdata_eff[58];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_15_w <= wdata_eff[57];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+        r_pmpcfg_15_r <= wdata_eff[56];	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :448:22, :648:76
+      end
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
-          | _GEN_30 | _GEN_31 | _GEN_32 | ~(_GEN_33 & ~r_pmpcfg_1_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:16, :649:{53,69}
+          | _GEN_30 | _GEN_31 | ~(_GEN_32 & ~r_pmpcfg_0_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:16, :652:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_1 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_1 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_1 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_0 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_0 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_0 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
-          | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | ~(_GEN_34 & ~r_pmpcfg_2_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:16, :650:{53,69}
+          | _GEN_30 | _GEN_31 | _GEN_32 | ~(_GEN_33 & ~r_pmpcfg_1_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:16, :653:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_2 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_2 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_2 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_1 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_1 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_1 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+      if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
+          | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
+          | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
+          | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
+          | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | ~(_GEN_34 & ~r_pmpcfg_2_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:16, :654:{53,69}
+      end
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_2 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_2 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_2 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34
-          | ~(_GEN_35 & ~r_pmpcfg_3_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:16, :651:{53,69}
+          | ~(_GEN_35 & ~r_pmpcfg_3_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:16, :655:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_3 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_3 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_3 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_3 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_3 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_3 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35
-          | ~(_GEN_36 & ~r_pmpcfg_4_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:16, :652:{53,69}
+          | ~(_GEN_36 & ~r_pmpcfg_4_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:16, :656:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_4 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_4 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_4 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_4 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_4 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_4 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36
-          | ~(_GEN_37 & ~r_pmpcfg_5_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:16, :653:{53,69}
+          | ~(_GEN_37 & ~r_pmpcfg_5_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:16, :657:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_5 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_5 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_5 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_5 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_5 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_5 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
-          | ~(_GEN_38 & ~r_pmpcfg_6_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:16, :654:{53,69}
+          | ~(_GEN_38 & ~r_pmpcfg_6_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:16, :658:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_6 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_6 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_6 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_6 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_6 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_6 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
-          | _GEN_38 | ~(_GEN_39 & ~r_pmpcfg_7_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :636:16, :655:{53,69}
+          | _GEN_38 | ~(_GEN_39 & ~r_pmpcfg_7_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :640:16, :659:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_7 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_7 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_7 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_7 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_7 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_7 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
-          | _GEN_38 | _GEN_39 | ~(_GEN_40 & ~r_pmpcfg_8_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:16, :656:{53,69}
+          | _GEN_38 | _GEN_39 | ~(_GEN_40 & ~r_pmpcfg_8_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:16, :660:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_8 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_8 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_8 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_8 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_8 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_8 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
-          | _GEN_38 | _GEN_39 | _GEN_40 | ~(_GEN_41 & ~r_pmpcfg_9_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:16, :657:{53,69}
+          | _GEN_38 | _GEN_39 | _GEN_40 | ~(_GEN_41 & ~r_pmpcfg_9_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:16, :661:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_9 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_9 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_9 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_9 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_9 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_9 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
-          | _GEN_38 | _GEN_39 | _GEN_40 | _GEN_41 | ~(_GEN_42 & ~r_pmpcfg_10_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:16, :658:{53,69}
+          | _GEN_38 | _GEN_39 | _GEN_40 | _GEN_41 | ~(_GEN_42 & ~r_pmpcfg_10_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:16, :662:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_10 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_10 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_10 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_10 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_10 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_10 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
           | _GEN_38 | _GEN_39 | _GEN_40 | _GEN_41 | _GEN_42
-          | ~(_GEN_43 & ~r_pmpcfg_11_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:16, :659:{53,69}
+          | ~(_GEN_43 & ~r_pmpcfg_11_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:16, :663:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_11 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_11 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_11 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_11 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_11 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_11 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
           | _GEN_38 | _GEN_39 | _GEN_40 | _GEN_41 | _GEN_42 | _GEN_43
-          | ~(_GEN_44 & ~r_pmpcfg_12_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:16, :660:{53,69}
+          | ~(_GEN_44 & ~r_pmpcfg_12_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:16, :664:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_12 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_12 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_12 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_12 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_12 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_12 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
           | _GEN_38 | _GEN_39 | _GEN_40 | _GEN_41 | _GEN_42 | _GEN_43 | _GEN_44
-          | ~(_GEN_45 & ~r_pmpcfg_13_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:16, :661:{53,69}
+          | ~(_GEN_45 & ~r_pmpcfg_13_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:16, :665:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_13 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_13 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_13 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_13 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_13 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_13 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
           | _GEN_38 | _GEN_39 | _GEN_40 | _GEN_41 | _GEN_42 | _GEN_43 | _GEN_44 | _GEN_45
-          | ~(_GEN_46 & ~r_pmpcfg_14_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:16, :662:{53,69}
+          | ~(_GEN_46 & ~r_pmpcfg_14_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:16, :666:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_14 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_14 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_14 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_14 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_14 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_14 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28 | _GEN_29
           | _GEN_30 | _GEN_31 | _GEN_32 | _GEN_33 | _GEN_34 | _GEN_35 | _GEN_36 | _GEN_37
           | _GEN_38 | _GEN_39 | _GEN_40 | _GEN_41 | _GEN_42 | _GEN_43 | _GEN_44 | _GEN_45
-          | _GEN_46 | ~(_GEN_47 & ~r_pmpcfg_15_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:270:26, :271:26, :274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25, :643:16, :663:{53,69}
+          | _GEN_46 | ~(_GEN_47 & ~r_pmpcfg_15_l)) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:273:26, :274:26, :277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25, :647:16, :667:{53,69}
       end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_pmpaddr_15 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_15 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_pmpaddr_15 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:271:26
-      if (_GEN_55 | ~do_write | _GEN) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_pmpaddr_15 <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_15 <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_pmpaddr_15 <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:274:26
+      if (_GEN_55 | ~do_write | _GEN) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else if (_GEN_0)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-        r_frm <= wdata_eff[2:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :444:22, :569:51
-      else if (_GEN_1)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-        r_frm <= wdata_eff[7:5];	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :444:22, :571:30
-      if (_GEN_56) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:287:22, :537:26, :555:57, :560:57, :565:25
+      else if (_GEN_0)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+        r_frm <= wdata_eff[2:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :448:22, :573:51
+      else if (_GEN_1)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+        r_frm <= wdata_eff[7:5];	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :448:22, :575:30
+      if (_GEN_56) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:291:22, :541:26, :559:57, :564:57, :569:25
       end
-      else if (_GEN)	// backend/src/zaqal/backend/csr/CSRFile.scala:341:23
-        r_fflags <= wdata_eff[4:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:275:25, :444:22, :568:51
-      else if (_GEN_0 | ~_GEN_1) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:287:22, :341:23, :566:25
+      else if (_GEN)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
+        r_fflags <= wdata_eff[4:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:278:25, :448:22, :572:51
+      else if (_GEN_0 | ~_GEN_1) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:291:22, :345:23, :570:25
       end
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:287:22, :566:25
-        r_fflags <= wdata_eff[4:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:275:25, :444:22, :572:30
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:291:22, :570:25
+        r_fflags <= wdata_eff[4:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:278:25, :448:22, :576:30
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
-          | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | ~_GEN_28)	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :284:12, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
-        r_mcycle <= r_mcycle + 64'h1;	// backend/src/zaqal/backend/csr/CSRFile.scala:278:27, :284:24
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_mcycle <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:278:27, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mcycle <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:278:27, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_mcycle <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:278:27
+          | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | ~_GEN_28)	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :287:12, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
+        r_mcycle <= r_mcycle + 64'h1;	// backend/src/zaqal/backend/csr/CSRFile.scala:281:27, :287:24
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_mcycle <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:281:27, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mcycle <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:281:27, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_mcycle <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:281:27
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
           | _GEN_22 | _GEN_23 | _GEN_24 | _GEN_25 | _GEN_26 | _GEN_27 | _GEN_28
-          | ~_GEN_29) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :279:27, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
-      end
-      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:440:38
-        r_minstret <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:279:27, :444:39
-      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_minstret <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:279:27, :445:39
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:441:38
-        r_minstret <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:279:27
+          | ~_GEN_29)	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :288:14, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
+        r_minstret <= r_minstret + {60'h0, io_instret_inc};	// backend/src/zaqal/backend/csr/CSRFile.scala:282:27, :288:28
+      else if (is_set)	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38
+        r_minstret <= _wdata_eff_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:282:27, :448:39
+      else if (is_clear)	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_minstret <= _wdata_eff_T_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:282:27, :449:39
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:445:38
+        r_minstret <= io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:282:27
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20
-          | ~_GEN_21) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :280:32, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | ~_GEN_21) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :283:32, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:280:32, :537:26, :555:57, :560:57, :565:25
-        r_mcounteren <= wdata_eff[31:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:280:32, :444:22, :623:56
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:283:32, :541:26, :559:57, :564:57, :569:25
+        r_mcounteren <= wdata_eff[31:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:283:32, :448:22, :627:56
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
           | _GEN_14 | _GEN_15 | _GEN_16 | _GEN_17 | _GEN_18 | _GEN_19 | _GEN_20 | _GEN_21
-          | ~_GEN_22) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :281:32, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | ~_GEN_22) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :284:32, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:281:32, :537:26, :555:57, :560:57, :565:25
-        r_mcountinhibit <= wdata_eff[31:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:281:32, :444:22, :624:62
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:284:32, :541:26, :559:57, :564:57, :569:25
+        r_mcountinhibit <= wdata_eff[31:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:284:32, :448:22, :628:62
       if (_GEN_55 | ~do_write | _GEN | _GEN_0 | _GEN_1 | _GEN_2 | _GEN_3 | _GEN_4 | _GEN_5
           | _GEN_6 | _GEN_7 | _GEN_8 | _GEN_9 | _GEN_10 | _GEN_11 | _GEN_12 | _GEN_13
-          | _GEN_14 | ~_GEN_15) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:274:25, :282:32, :341:23, :522:29, :537:26, :555:57, :560:57, :565:25, :566:25
+          | _GEN_14 | ~_GEN_15) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:277:25, :285:32, :345:23, :526:29, :541:26, :559:57, :564:57, :569:25, :570:25
       end
-      else	// backend/src/zaqal/backend/csr/CSRFile.scala:282:32, :537:26, :555:57, :560:57, :565:25
-        r_scounteren <= wdata_eff[31:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:282:32, :444:22, :605:56
+      else	// backend/src/zaqal/backend/csr/CSRFile.scala:285:32, :541:26, :559:57, :564:57, :569:25
+        r_scounteren <= wdata_eff[31:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:285:32, :448:22, :609:56
     end
   end // always @(posedge)
   `ifdef ENABLE_INITIAL_REG_	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
@@ -1583,277 +1584,277 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
         for (logic [6:0] i = 7'h0; i < 7'h50; i += 7'h1) begin
           _RANDOM[i] = `RANDOM;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
         end	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
-        priv_mode = _RANDOM[7'h0][1:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :154:26
-        r_vstart = {_RANDOM[7'h0][31:2], _RANDOM[7'h1], _RANDOM[7'h2][1:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :154:26, :157:25
-        r_vxsat = _RANDOM[7'h2][2];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :157:25, :158:25
-        r_vxrm = _RANDOM[7'h2][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :157:25, :159:25
-        r_vl = {_RANDOM[7'h2][31:5], _RANDOM[7'h3], _RANDOM[7'h4][4:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :157:25, :160:25
-        r_vtype = {_RANDOM[7'h4][31:5], _RANDOM[7'h5], _RANDOM[7'h6][4:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25, :161:25
-        r_mstatus_mie = _RANDOM[7'h6][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :173:31
-        r_mstatus_mpie = _RANDOM[7'h6][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :174:31
-        r_mstatus_mpp = _RANDOM[7'h6][8:7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :175:31
-        r_mstatus_sie = _RANDOM[7'h6][9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :176:31
-        r_mstatus_spie = _RANDOM[7'h6][10];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :177:31
-        r_mstatus_spp = _RANDOM[7'h6][11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :178:31
-        r_mstatus_fs = _RANDOM[7'h6][13:12];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :179:31
-        r_mstatus_sum = _RANDOM[7'h6][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :180:31
-        r_mstatus_mxr = _RANDOM[7'h6][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :181:31
-        r_mtvec = {_RANDOM[7'h6][31:16], _RANDOM[7'h7], _RANDOM[7'h8][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25, :241:24
-        r_stvec = {_RANDOM[7'h8][31:16], _RANDOM[7'h9], _RANDOM[7'hA][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :241:24, :242:24
-        r_medeleg = {_RANDOM[7'hA][31:16], _RANDOM[7'hB], _RANDOM[7'hC][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :242:24, :245:26
-        r_mideleg = {_RANDOM[7'hC][31:16], _RANDOM[7'hD], _RANDOM[7'hE][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :245:26, :246:26
-        r_mie = {_RANDOM[7'hE][31:16], _RANDOM[7'hF], _RANDOM[7'h10][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :246:26, :249:22
-        r_mip = {_RANDOM[7'h10][31:16], _RANDOM[7'h11], _RANDOM[7'h12][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :249:22, :250:22
-        r_mscratch = {_RANDOM[7'h12][31:16], _RANDOM[7'h13], _RANDOM[7'h14][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :250:22, :253:27
-        r_sscratch = {_RANDOM[7'h14][31:16], _RANDOM[7'h15], _RANDOM[7'h16][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :253:27, :254:27
-        r_mepc = {_RANDOM[7'h16][31:16], _RANDOM[7'h17], _RANDOM[7'h18][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :254:27, :257:23
-        r_sepc = {_RANDOM[7'h18][31:16], _RANDOM[7'h19], _RANDOM[7'h1A][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :257:23, :258:23
-        r_mcause = {_RANDOM[7'h1A][31:16], _RANDOM[7'h1B], _RANDOM[7'h1C][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :258:23, :261:25
-        r_scause = {_RANDOM[7'h1C][31:16], _RANDOM[7'h1D], _RANDOM[7'h1E][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :261:25, :262:25
-        r_mtval = {_RANDOM[7'h1E][31:16], _RANDOM[7'h1F], _RANDOM[7'h20][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :262:25, :263:25
-        r_stval = {_RANDOM[7'h20][31:16], _RANDOM[7'h21], _RANDOM[7'h22][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :263:25, :264:25
-        r_satp = {_RANDOM[7'h22][31:16], _RANDOM[7'h23], _RANDOM[7'h24][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :264:25, :267:23
-        r_pmpcfg_0_l = _RANDOM[7'h24][16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_0_reserved = _RANDOM[7'h24][18:17];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_0_a = _RANDOM[7'h24][20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_0_x = _RANDOM[7'h24][21];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_0_w = _RANDOM[7'h24][22];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_0_r = _RANDOM[7'h24][23];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_1_l = _RANDOM[7'h24][24];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_1_reserved = _RANDOM[7'h24][26:25];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_1_a = _RANDOM[7'h24][28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_1_x = _RANDOM[7'h24][29];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_1_w = _RANDOM[7'h24][30];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_1_r = _RANDOM[7'h24][31];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :270:26
-        r_pmpcfg_2_l = _RANDOM[7'h25][0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_2_reserved = _RANDOM[7'h25][2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_2_a = _RANDOM[7'h25][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_2_x = _RANDOM[7'h25][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_2_w = _RANDOM[7'h25][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_2_r = _RANDOM[7'h25][7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_3_l = _RANDOM[7'h25][8];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_3_reserved = _RANDOM[7'h25][10:9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_3_a = _RANDOM[7'h25][12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_3_x = _RANDOM[7'h25][13];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_3_w = _RANDOM[7'h25][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_3_r = _RANDOM[7'h25][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_4_l = _RANDOM[7'h25][16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_4_reserved = _RANDOM[7'h25][18:17];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_4_a = _RANDOM[7'h25][20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_4_x = _RANDOM[7'h25][21];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_4_w = _RANDOM[7'h25][22];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_4_r = _RANDOM[7'h25][23];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_5_l = _RANDOM[7'h25][24];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_5_reserved = _RANDOM[7'h25][26:25];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_5_a = _RANDOM[7'h25][28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_5_x = _RANDOM[7'h25][29];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_5_w = _RANDOM[7'h25][30];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_5_r = _RANDOM[7'h25][31];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_6_l = _RANDOM[7'h26][0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_6_reserved = _RANDOM[7'h26][2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_6_a = _RANDOM[7'h26][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_6_x = _RANDOM[7'h26][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_6_w = _RANDOM[7'h26][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_6_r = _RANDOM[7'h26][7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_7_l = _RANDOM[7'h26][8];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_7_reserved = _RANDOM[7'h26][10:9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_7_a = _RANDOM[7'h26][12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_7_x = _RANDOM[7'h26][13];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_7_w = _RANDOM[7'h26][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_7_r = _RANDOM[7'h26][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_8_l = _RANDOM[7'h26][16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_8_reserved = _RANDOM[7'h26][18:17];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_8_a = _RANDOM[7'h26][20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_8_x = _RANDOM[7'h26][21];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_8_w = _RANDOM[7'h26][22];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_8_r = _RANDOM[7'h26][23];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_9_l = _RANDOM[7'h26][24];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_9_reserved = _RANDOM[7'h26][26:25];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_9_a = _RANDOM[7'h26][28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_9_x = _RANDOM[7'h26][29];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_9_w = _RANDOM[7'h26][30];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_9_r = _RANDOM[7'h26][31];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_10_l = _RANDOM[7'h27][0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_10_reserved = _RANDOM[7'h27][2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_10_a = _RANDOM[7'h27][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_10_x = _RANDOM[7'h27][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_10_w = _RANDOM[7'h27][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_10_r = _RANDOM[7'h27][7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_11_l = _RANDOM[7'h27][8];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_11_reserved = _RANDOM[7'h27][10:9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_11_a = _RANDOM[7'h27][12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_11_x = _RANDOM[7'h27][13];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_11_w = _RANDOM[7'h27][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_11_r = _RANDOM[7'h27][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_12_l = _RANDOM[7'h27][16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_12_reserved = _RANDOM[7'h27][18:17];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_12_a = _RANDOM[7'h27][20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_12_x = _RANDOM[7'h27][21];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_12_w = _RANDOM[7'h27][22];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_12_r = _RANDOM[7'h27][23];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_13_l = _RANDOM[7'h27][24];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_13_reserved = _RANDOM[7'h27][26:25];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_13_a = _RANDOM[7'h27][28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_13_x = _RANDOM[7'h27][29];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_13_w = _RANDOM[7'h27][30];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_13_r = _RANDOM[7'h27][31];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_14_l = _RANDOM[7'h28][0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_14_reserved = _RANDOM[7'h28][2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_14_a = _RANDOM[7'h28][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_14_x = _RANDOM[7'h28][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_14_w = _RANDOM[7'h28][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_14_r = _RANDOM[7'h28][7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_15_l = _RANDOM[7'h28][8];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_15_reserved = _RANDOM[7'h28][10:9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_15_a = _RANDOM[7'h28][12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_15_x = _RANDOM[7'h28][13];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_15_w = _RANDOM[7'h28][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpcfg_15_r = _RANDOM[7'h28][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-        r_pmpaddr_0 = {_RANDOM[7'h28][31:16], _RANDOM[7'h29], _RANDOM[7'h2A][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26, :271:26
-        r_pmpaddr_1 = {_RANDOM[7'h2A][31:16], _RANDOM[7'h2B], _RANDOM[7'h2C][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_2 = {_RANDOM[7'h2C][31:16], _RANDOM[7'h2D], _RANDOM[7'h2E][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_3 = {_RANDOM[7'h2E][31:16], _RANDOM[7'h2F], _RANDOM[7'h30][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_4 = {_RANDOM[7'h30][31:16], _RANDOM[7'h31], _RANDOM[7'h32][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_5 = {_RANDOM[7'h32][31:16], _RANDOM[7'h33], _RANDOM[7'h34][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_6 = {_RANDOM[7'h34][31:16], _RANDOM[7'h35], _RANDOM[7'h36][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_7 = {_RANDOM[7'h36][31:16], _RANDOM[7'h37], _RANDOM[7'h38][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_8 = {_RANDOM[7'h38][31:16], _RANDOM[7'h39], _RANDOM[7'h3A][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_9 = {_RANDOM[7'h3A][31:16], _RANDOM[7'h3B], _RANDOM[7'h3C][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_10 = {_RANDOM[7'h3C][31:16], _RANDOM[7'h3D], _RANDOM[7'h3E][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_11 = {_RANDOM[7'h3E][31:16], _RANDOM[7'h3F], _RANDOM[7'h40][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_12 = {_RANDOM[7'h40][31:16], _RANDOM[7'h41], _RANDOM[7'h42][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_13 = {_RANDOM[7'h42][31:16], _RANDOM[7'h43], _RANDOM[7'h44][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_14 = {_RANDOM[7'h44][31:16], _RANDOM[7'h45], _RANDOM[7'h46][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_pmpaddr_15 = {_RANDOM[7'h46][31:16], _RANDOM[7'h47], _RANDOM[7'h48][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-        r_frm = _RANDOM[7'h48][18:16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26, :274:25
-        r_fflags = _RANDOM[7'h48][23:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26, :275:25
-        r_mcycle = {_RANDOM[7'h48][31:24], _RANDOM[7'h49], _RANDOM[7'h4A][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26, :278:27
-        r_minstret = {_RANDOM[7'h4A][31:24], _RANDOM[7'h4B], _RANDOM[7'h4C][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :278:27, :279:27
-        r_mcounteren = {_RANDOM[7'h4C][31:24], _RANDOM[7'h4D][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :279:27, :280:32
-        r_mcountinhibit = {_RANDOM[7'h4D][31:24], _RANDOM[7'h4E][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :280:32, :281:32
-        r_scounteren = {_RANDOM[7'h4E][31:24], _RANDOM[7'h4F][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :281:32, :282:32
+        priv_mode = _RANDOM[7'h0][1:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :157:26
+        r_vstart = {_RANDOM[7'h0][31:2], _RANDOM[7'h1], _RANDOM[7'h2][1:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :157:26, :160:25
+        r_vxsat = _RANDOM[7'h2][2];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25, :161:25
+        r_vxrm = _RANDOM[7'h2][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25, :162:25
+        r_vl = {_RANDOM[7'h2][31:5], _RANDOM[7'h3], _RANDOM[7'h4][4:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25, :163:25
+        r_vtype = {_RANDOM[7'h4][31:5], _RANDOM[7'h5], _RANDOM[7'h6][4:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :163:25, :164:25
+        r_mstatus_mie = _RANDOM[7'h6][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :176:31
+        r_mstatus_mpie = _RANDOM[7'h6][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :177:31
+        r_mstatus_mpp = _RANDOM[7'h6][8:7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :178:31
+        r_mstatus_sie = _RANDOM[7'h6][9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :179:31
+        r_mstatus_spie = _RANDOM[7'h6][10];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :180:31
+        r_mstatus_spp = _RANDOM[7'h6][11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :181:31
+        r_mstatus_fs = _RANDOM[7'h6][13:12];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :182:31
+        r_mstatus_sum = _RANDOM[7'h6][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :183:31
+        r_mstatus_mxr = _RANDOM[7'h6][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :184:31
+        r_mtvec = {_RANDOM[7'h6][31:16], _RANDOM[7'h7], _RANDOM[7'h8][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :244:24
+        r_stvec = {_RANDOM[7'h8][31:16], _RANDOM[7'h9], _RANDOM[7'hA][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :244:24, :245:24
+        r_medeleg = {_RANDOM[7'hA][31:16], _RANDOM[7'hB], _RANDOM[7'hC][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :245:24, :248:26
+        r_mideleg = {_RANDOM[7'hC][31:16], _RANDOM[7'hD], _RANDOM[7'hE][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :248:26, :249:26
+        r_mie = {_RANDOM[7'hE][31:16], _RANDOM[7'hF], _RANDOM[7'h10][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :249:26, :252:22
+        r_mip = {_RANDOM[7'h10][31:16], _RANDOM[7'h11], _RANDOM[7'h12][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :252:22, :253:22
+        r_mscratch = {_RANDOM[7'h12][31:16], _RANDOM[7'h13], _RANDOM[7'h14][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :253:22, :256:27
+        r_sscratch = {_RANDOM[7'h14][31:16], _RANDOM[7'h15], _RANDOM[7'h16][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :256:27, :257:27
+        r_mepc = {_RANDOM[7'h16][31:16], _RANDOM[7'h17], _RANDOM[7'h18][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :257:27, :260:23
+        r_sepc = {_RANDOM[7'h18][31:16], _RANDOM[7'h19], _RANDOM[7'h1A][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :260:23, :261:23
+        r_mcause = {_RANDOM[7'h1A][31:16], _RANDOM[7'h1B], _RANDOM[7'h1C][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :261:23, :264:25
+        r_scause = {_RANDOM[7'h1C][31:16], _RANDOM[7'h1D], _RANDOM[7'h1E][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :264:25, :265:25
+        r_mtval = {_RANDOM[7'h1E][31:16], _RANDOM[7'h1F], _RANDOM[7'h20][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :265:25, :266:25
+        r_stval = {_RANDOM[7'h20][31:16], _RANDOM[7'h21], _RANDOM[7'h22][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :266:25, :267:25
+        r_satp = {_RANDOM[7'h22][31:16], _RANDOM[7'h23], _RANDOM[7'h24][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:25, :270:23
+        r_pmpcfg_0_l = _RANDOM[7'h24][16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_0_reserved = _RANDOM[7'h24][18:17];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_0_a = _RANDOM[7'h24][20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_0_x = _RANDOM[7'h24][21];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_0_w = _RANDOM[7'h24][22];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_0_r = _RANDOM[7'h24][23];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_1_l = _RANDOM[7'h24][24];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_1_reserved = _RANDOM[7'h24][26:25];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_1_a = _RANDOM[7'h24][28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_1_x = _RANDOM[7'h24][29];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_1_w = _RANDOM[7'h24][30];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_1_r = _RANDOM[7'h24][31];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :273:26
+        r_pmpcfg_2_l = _RANDOM[7'h25][0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_2_reserved = _RANDOM[7'h25][2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_2_a = _RANDOM[7'h25][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_2_x = _RANDOM[7'h25][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_2_w = _RANDOM[7'h25][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_2_r = _RANDOM[7'h25][7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_3_l = _RANDOM[7'h25][8];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_3_reserved = _RANDOM[7'h25][10:9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_3_a = _RANDOM[7'h25][12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_3_x = _RANDOM[7'h25][13];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_3_w = _RANDOM[7'h25][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_3_r = _RANDOM[7'h25][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_4_l = _RANDOM[7'h25][16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_4_reserved = _RANDOM[7'h25][18:17];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_4_a = _RANDOM[7'h25][20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_4_x = _RANDOM[7'h25][21];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_4_w = _RANDOM[7'h25][22];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_4_r = _RANDOM[7'h25][23];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_5_l = _RANDOM[7'h25][24];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_5_reserved = _RANDOM[7'h25][26:25];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_5_a = _RANDOM[7'h25][28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_5_x = _RANDOM[7'h25][29];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_5_w = _RANDOM[7'h25][30];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_5_r = _RANDOM[7'h25][31];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_6_l = _RANDOM[7'h26][0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_6_reserved = _RANDOM[7'h26][2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_6_a = _RANDOM[7'h26][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_6_x = _RANDOM[7'h26][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_6_w = _RANDOM[7'h26][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_6_r = _RANDOM[7'h26][7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_7_l = _RANDOM[7'h26][8];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_7_reserved = _RANDOM[7'h26][10:9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_7_a = _RANDOM[7'h26][12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_7_x = _RANDOM[7'h26][13];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_7_w = _RANDOM[7'h26][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_7_r = _RANDOM[7'h26][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_8_l = _RANDOM[7'h26][16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_8_reserved = _RANDOM[7'h26][18:17];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_8_a = _RANDOM[7'h26][20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_8_x = _RANDOM[7'h26][21];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_8_w = _RANDOM[7'h26][22];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_8_r = _RANDOM[7'h26][23];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_9_l = _RANDOM[7'h26][24];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_9_reserved = _RANDOM[7'h26][26:25];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_9_a = _RANDOM[7'h26][28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_9_x = _RANDOM[7'h26][29];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_9_w = _RANDOM[7'h26][30];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_9_r = _RANDOM[7'h26][31];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_10_l = _RANDOM[7'h27][0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_10_reserved = _RANDOM[7'h27][2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_10_a = _RANDOM[7'h27][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_10_x = _RANDOM[7'h27][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_10_w = _RANDOM[7'h27][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_10_r = _RANDOM[7'h27][7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_11_l = _RANDOM[7'h27][8];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_11_reserved = _RANDOM[7'h27][10:9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_11_a = _RANDOM[7'h27][12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_11_x = _RANDOM[7'h27][13];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_11_w = _RANDOM[7'h27][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_11_r = _RANDOM[7'h27][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_12_l = _RANDOM[7'h27][16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_12_reserved = _RANDOM[7'h27][18:17];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_12_a = _RANDOM[7'h27][20:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_12_x = _RANDOM[7'h27][21];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_12_w = _RANDOM[7'h27][22];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_12_r = _RANDOM[7'h27][23];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_13_l = _RANDOM[7'h27][24];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_13_reserved = _RANDOM[7'h27][26:25];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_13_a = _RANDOM[7'h27][28:27];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_13_x = _RANDOM[7'h27][29];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_13_w = _RANDOM[7'h27][30];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_13_r = _RANDOM[7'h27][31];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_14_l = _RANDOM[7'h28][0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_14_reserved = _RANDOM[7'h28][2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_14_a = _RANDOM[7'h28][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_14_x = _RANDOM[7'h28][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_14_w = _RANDOM[7'h28][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_14_r = _RANDOM[7'h28][7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_15_l = _RANDOM[7'h28][8];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_15_reserved = _RANDOM[7'h28][10:9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_15_a = _RANDOM[7'h28][12:11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_15_x = _RANDOM[7'h28][13];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_15_w = _RANDOM[7'h28][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpcfg_15_r = _RANDOM[7'h28][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+        r_pmpaddr_0 = {_RANDOM[7'h28][31:16], _RANDOM[7'h29], _RANDOM[7'h2A][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26, :274:26
+        r_pmpaddr_1 = {_RANDOM[7'h2A][31:16], _RANDOM[7'h2B], _RANDOM[7'h2C][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_2 = {_RANDOM[7'h2C][31:16], _RANDOM[7'h2D], _RANDOM[7'h2E][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_3 = {_RANDOM[7'h2E][31:16], _RANDOM[7'h2F], _RANDOM[7'h30][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_4 = {_RANDOM[7'h30][31:16], _RANDOM[7'h31], _RANDOM[7'h32][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_5 = {_RANDOM[7'h32][31:16], _RANDOM[7'h33], _RANDOM[7'h34][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_6 = {_RANDOM[7'h34][31:16], _RANDOM[7'h35], _RANDOM[7'h36][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_7 = {_RANDOM[7'h36][31:16], _RANDOM[7'h37], _RANDOM[7'h38][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_8 = {_RANDOM[7'h38][31:16], _RANDOM[7'h39], _RANDOM[7'h3A][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_9 = {_RANDOM[7'h3A][31:16], _RANDOM[7'h3B], _RANDOM[7'h3C][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_10 = {_RANDOM[7'h3C][31:16], _RANDOM[7'h3D], _RANDOM[7'h3E][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_11 = {_RANDOM[7'h3E][31:16], _RANDOM[7'h3F], _RANDOM[7'h40][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_12 = {_RANDOM[7'h40][31:16], _RANDOM[7'h41], _RANDOM[7'h42][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_13 = {_RANDOM[7'h42][31:16], _RANDOM[7'h43], _RANDOM[7'h44][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_14 = {_RANDOM[7'h44][31:16], _RANDOM[7'h45], _RANDOM[7'h46][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_pmpaddr_15 = {_RANDOM[7'h46][31:16], _RANDOM[7'h47], _RANDOM[7'h48][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+        r_frm = _RANDOM[7'h48][18:16];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26, :277:25
+        r_fflags = _RANDOM[7'h48][23:19];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26, :278:25
+        r_mcycle = {_RANDOM[7'h48][31:24], _RANDOM[7'h49], _RANDOM[7'h4A][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26, :281:27
+        r_minstret = {_RANDOM[7'h4A][31:24], _RANDOM[7'h4B], _RANDOM[7'h4C][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :281:27, :282:27
+        r_mcounteren = {_RANDOM[7'h4C][31:24], _RANDOM[7'h4D][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :282:27, :283:32
+        r_mcountinhibit = {_RANDOM[7'h4D][31:24], _RANDOM[7'h4E][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :283:32, :284:32
+        r_scounteren = {_RANDOM[7'h4E][31:24], _RANDOM[7'h4F][23:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :284:32, :285:32
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
       `FIRRTL_AFTER_INITIAL	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
-  assign io_csr_rdata = rdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :341:23, :343:35
-  assign io_is_illegal = io_is_illegal_0;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :520:79
+  assign io_csr_rdata = rdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :345:23, :347:35
+  assign io_is_illegal = io_is_illegal_0;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :524:79
   assign io_flush_pipe =
     do_write
     & (is_tlb_flush_csr | (_status_perm_changed_T | _status_perm_changed_T_1)
-       & (wdata_eff[18] != r_mstatus_sum | wdata_eff[19] != r_mstatus_mxr));	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :180:31, :181:31, :444:22, :475:17, :487:17, :522:29, :525:{64,102}, :526:{40,45,64,77,82}, :528:60, :530:39, :531:29
-  assign io_tlb_flush = do_write & is_tlb_flush_csr;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :522:29, :528:60, :532:29
+       & (wdata_eff[18] != r_mstatus_sum | wdata_eff[19] != r_mstatus_mxr));	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :183:31, :184:31, :448:22, :479:17, :491:17, :526:29, :529:{64,102}, :530:{40,45,64,77,82}, :532:60, :534:39, :535:29
+  assign io_tlb_flush = do_write & is_tlb_flush_csr;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :526:29, :532:60, :536:29
   assign io_trap_target =
     delegate_to_s
       ? (r_stvec[1:0] == 2'h1 & io_trap_in_cause[63] ? _GEN_49 + _GEN_50 : _GEN_49)
-      : r_mtvec[1:0] == 2'h1 & io_trap_in_cause[63] ? _GEN_51 + _GEN_50 : _GEN_51;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :179:31, :241:24, :242:24, :420:22, :421:{8,14,22,38}, :424:39, :427:48, :431:24
-  assign io_mepc_val = r_mepc;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :257:23
-  assign io_sepc_val = r_sepc;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :258:23
-  assign io_priv_mode = priv_mode;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :154:26
-  assign io_satp_mode = r_satp[63:60];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :674:27
-  assign io_satp_ppn = r_satp[43:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :267:23, :676:27
-  assign io_mstatus_val = mstatus;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :189:20
-  assign io_pmpcfg_out_0_l = r_pmpcfg_0_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_0_a = r_pmpcfg_0_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_0_x = r_pmpcfg_0_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_0_w = r_pmpcfg_0_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_0_r = r_pmpcfg_0_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_1_l = r_pmpcfg_1_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_1_a = r_pmpcfg_1_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_1_x = r_pmpcfg_1_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_1_w = r_pmpcfg_1_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_1_r = r_pmpcfg_1_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_2_l = r_pmpcfg_2_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_2_a = r_pmpcfg_2_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_2_x = r_pmpcfg_2_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_2_w = r_pmpcfg_2_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_2_r = r_pmpcfg_2_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_3_l = r_pmpcfg_3_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_3_a = r_pmpcfg_3_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_3_x = r_pmpcfg_3_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_3_w = r_pmpcfg_3_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_3_r = r_pmpcfg_3_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_4_l = r_pmpcfg_4_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_4_a = r_pmpcfg_4_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_4_x = r_pmpcfg_4_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_4_w = r_pmpcfg_4_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_4_r = r_pmpcfg_4_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_5_l = r_pmpcfg_5_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_5_a = r_pmpcfg_5_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_5_x = r_pmpcfg_5_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_5_w = r_pmpcfg_5_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_5_r = r_pmpcfg_5_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_6_l = r_pmpcfg_6_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_6_a = r_pmpcfg_6_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_6_x = r_pmpcfg_6_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_6_w = r_pmpcfg_6_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_6_r = r_pmpcfg_6_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_7_l = r_pmpcfg_7_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_7_a = r_pmpcfg_7_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_7_x = r_pmpcfg_7_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_7_w = r_pmpcfg_7_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_7_r = r_pmpcfg_7_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_8_l = r_pmpcfg_8_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_8_a = r_pmpcfg_8_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_8_x = r_pmpcfg_8_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_8_w = r_pmpcfg_8_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_8_r = r_pmpcfg_8_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_9_l = r_pmpcfg_9_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_9_a = r_pmpcfg_9_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_9_x = r_pmpcfg_9_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_9_w = r_pmpcfg_9_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_9_r = r_pmpcfg_9_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_10_l = r_pmpcfg_10_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_10_a = r_pmpcfg_10_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_10_x = r_pmpcfg_10_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_10_w = r_pmpcfg_10_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_10_r = r_pmpcfg_10_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_11_l = r_pmpcfg_11_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_11_a = r_pmpcfg_11_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_11_x = r_pmpcfg_11_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_11_w = r_pmpcfg_11_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_11_r = r_pmpcfg_11_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_12_l = r_pmpcfg_12_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_12_a = r_pmpcfg_12_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_12_x = r_pmpcfg_12_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_12_w = r_pmpcfg_12_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_12_r = r_pmpcfg_12_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_13_l = r_pmpcfg_13_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_13_a = r_pmpcfg_13_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_13_x = r_pmpcfg_13_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_13_w = r_pmpcfg_13_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_13_r = r_pmpcfg_13_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_14_l = r_pmpcfg_14_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_14_a = r_pmpcfg_14_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_14_x = r_pmpcfg_14_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_14_w = r_pmpcfg_14_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_14_r = r_pmpcfg_14_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_15_l = r_pmpcfg_15_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_15_a = r_pmpcfg_15_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_15_x = r_pmpcfg_15_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_15_w = r_pmpcfg_15_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpcfg_out_15_r = r_pmpcfg_15_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:26
-  assign io_pmpaddr_out_0 = r_pmpaddr_0;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_1 = r_pmpaddr_1;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_2 = r_pmpaddr_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_3 = r_pmpaddr_3;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_4 = r_pmpaddr_4;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_5 = r_pmpaddr_5;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_6 = r_pmpaddr_6;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_7 = r_pmpaddr_7;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_8 = r_pmpaddr_8;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_9 = r_pmpaddr_9;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_10 = r_pmpaddr_10;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_11 = r_pmpaddr_11;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_12 = r_pmpaddr_12;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_13 = r_pmpaddr_13;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_14 = r_pmpaddr_14;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
-  assign io_pmpaddr_out_15 = r_pmpaddr_15;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :271:26
+      : r_mtvec[1:0] == 2'h1 & io_trap_in_cause[63] ? _GEN_51 + _GEN_50 : _GEN_51;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :182:31, :244:24, :245:24, :424:22, :425:{8,14,22,38}, :428:39, :431:48, :435:24
+  assign io_mepc_val = r_mepc;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :260:23
+  assign io_sepc_val = r_sepc;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :261:23
+  assign io_priv_mode = priv_mode;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :157:26
+  assign io_satp_mode = r_satp[63:60];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :678:27
+  assign io_satp_ppn = r_satp[43:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :680:27
+  assign io_mstatus_val = mstatus;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :192:20
+  assign io_pmpcfg_out_0_l = r_pmpcfg_0_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_0_a = r_pmpcfg_0_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_0_x = r_pmpcfg_0_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_0_w = r_pmpcfg_0_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_0_r = r_pmpcfg_0_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_1_l = r_pmpcfg_1_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_1_a = r_pmpcfg_1_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_1_x = r_pmpcfg_1_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_1_w = r_pmpcfg_1_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_1_r = r_pmpcfg_1_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_2_l = r_pmpcfg_2_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_2_a = r_pmpcfg_2_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_2_x = r_pmpcfg_2_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_2_w = r_pmpcfg_2_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_2_r = r_pmpcfg_2_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_3_l = r_pmpcfg_3_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_3_a = r_pmpcfg_3_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_3_x = r_pmpcfg_3_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_3_w = r_pmpcfg_3_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_3_r = r_pmpcfg_3_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_4_l = r_pmpcfg_4_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_4_a = r_pmpcfg_4_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_4_x = r_pmpcfg_4_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_4_w = r_pmpcfg_4_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_4_r = r_pmpcfg_4_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_5_l = r_pmpcfg_5_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_5_a = r_pmpcfg_5_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_5_x = r_pmpcfg_5_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_5_w = r_pmpcfg_5_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_5_r = r_pmpcfg_5_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_6_l = r_pmpcfg_6_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_6_a = r_pmpcfg_6_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_6_x = r_pmpcfg_6_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_6_w = r_pmpcfg_6_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_6_r = r_pmpcfg_6_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_7_l = r_pmpcfg_7_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_7_a = r_pmpcfg_7_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_7_x = r_pmpcfg_7_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_7_w = r_pmpcfg_7_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_7_r = r_pmpcfg_7_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_8_l = r_pmpcfg_8_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_8_a = r_pmpcfg_8_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_8_x = r_pmpcfg_8_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_8_w = r_pmpcfg_8_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_8_r = r_pmpcfg_8_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_9_l = r_pmpcfg_9_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_9_a = r_pmpcfg_9_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_9_x = r_pmpcfg_9_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_9_w = r_pmpcfg_9_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_9_r = r_pmpcfg_9_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_10_l = r_pmpcfg_10_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_10_a = r_pmpcfg_10_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_10_x = r_pmpcfg_10_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_10_w = r_pmpcfg_10_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_10_r = r_pmpcfg_10_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_11_l = r_pmpcfg_11_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_11_a = r_pmpcfg_11_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_11_x = r_pmpcfg_11_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_11_w = r_pmpcfg_11_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_11_r = r_pmpcfg_11_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_12_l = r_pmpcfg_12_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_12_a = r_pmpcfg_12_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_12_x = r_pmpcfg_12_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_12_w = r_pmpcfg_12_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_12_r = r_pmpcfg_12_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_13_l = r_pmpcfg_13_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_13_a = r_pmpcfg_13_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_13_x = r_pmpcfg_13_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_13_w = r_pmpcfg_13_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_13_r = r_pmpcfg_13_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_14_l = r_pmpcfg_14_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_14_a = r_pmpcfg_14_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_14_x = r_pmpcfg_14_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_14_w = r_pmpcfg_14_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_14_r = r_pmpcfg_14_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_15_l = r_pmpcfg_15_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_15_a = r_pmpcfg_15_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_15_x = r_pmpcfg_15_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_15_w = r_pmpcfg_15_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpcfg_out_15_r = r_pmpcfg_15_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
+  assign io_pmpaddr_out_0 = r_pmpaddr_0;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_1 = r_pmpaddr_1;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_2 = r_pmpaddr_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_3 = r_pmpaddr_3;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_4 = r_pmpaddr_4;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_5 = r_pmpaddr_5;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_6 = r_pmpaddr_6;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_7 = r_pmpaddr_7;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_8 = r_pmpaddr_8;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_9 = r_pmpaddr_9;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_10 = r_pmpaddr_10;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_11 = r_pmpaddr_11;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_12 = r_pmpaddr_12;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_13 = r_pmpaddr_13;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_14 = r_pmpaddr_14;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
+  assign io_pmpaddr_out_15 = r_pmpaddr_15;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
   assign io_interrupt_pending =
     (|(_io_wfi_wake_T & _r_mip_T & {64{m_int_global_en}}))
-    | (|(_io_wfi_wake_T & r_mideleg & {64{s_int_global_en}}));	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :246:26, :309:50, :310:{26,36,48,54}, :312:50, :313:{47,53}, :332:{35,44,55}
+    | (|(_io_wfi_wake_T & r_mideleg & {64{s_int_global_en}}));	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :249:26, :313:50, :314:{26,36,48,54}, :316:50, :317:{47,53}, :336:{35,44,55}
   assign io_interrupt_cause =
     io_plic_meip & r_mie[11] & _r_mip_T[11] & m_int_global_en
       ? 64'h800000000000000B
@@ -1867,9 +1868,9 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
                       ? 64'h8000000000000001
                       : r_mip[5] & r_mie[5] & r_mideleg[5] & s_int_global_en
                           ? 64'h8000000000000005
-                          : 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :157:25, :246:26, :249:22, :250:22, :299:15, :309:50, :310:{26,34,36,48}, :312:50, :313:{34,47}, :315:30, :318:{14,20}, :319:{15,26}, :320:{21,26}, :321:{15,26}, :322:{21,26}, :323:{15,26}, :324:{21,26}, :325:{15,26}, :326:{21,26}, :327:{15,26}, :328:{21,26}, :329:{15,26}
-  assign io_wfi_wake = |_io_wfi_wake_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :310:26, :334:46
-  assign io_vec_vl = r_vl;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25
-  assign io_vec_vtype = r_vtype;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :161:25
+                          : 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25, :249:26, :252:22, :253:22, :303:15, :313:50, :314:{26,34,36,48}, :316:50, :317:{34,47}, :319:30, :322:{14,20}, :323:{15,26}, :324:{21,26}, :325:{15,26}, :326:{21,26}, :327:{15,26}, :328:{21,26}, :329:{15,26}, :330:{21,26}, :331:{15,26}, :332:{21,26}, :333:{15,26}
+  assign io_wfi_wake = |_io_wfi_wake_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :314:26, :338:46
+  assign io_vec_vl = r_vl;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :163:25
+  assign io_vec_vtype = r_vtype;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25
 endmodule
 
