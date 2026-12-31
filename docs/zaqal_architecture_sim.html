@@ -1,0 +1,2410 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zaqal — 6-Wide Out-of-Order RISC-V Processor Interactive Simulator</title>
+<style>
+  :root, [data-theme="dark"] {
+    --bg: #090d16;
+    --bg-elev: #0f1624;
+    --card: #131c2e;
+    --card-2: #182338;
+    --border: #253451;
+    --border-bright: #3b5380;
+    --fg: #e8eefc;
+    --muted: #8ea1c7;
+    --dim: #5e7299;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --fe: #38bdf8;
+    --de: #a78bfa;
+    --rn: #c084fc;
+    --iq: #fbbf24;
+    --ex: #34d399;
+    --wb: #2dd4bf;
+    --cm: #4ade80;
+    --fl: #fb7185;
+    --mem: #fb923c;
+    --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --svg-bg: #0b111e;
+    --zone-bg: rgba(20, 30, 50, 0.72);
+    --block-bg: #141e33;
+    --block-stroke: #2c3f63;
+    --wire: #2b3c5e;
+  }
+  [data-theme="light"] {
+    --bg: #f3f6fb;
+    --bg-elev: #ffffff;
+    --card: #ffffff;
+    --card-2: #f1f5fb;
+    --border: #d5dfee;
+    --border-bright: #9bb1d4;
+    --fg: #0f172a;
+    --muted: #475569;
+    --dim: #64748b;
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.12);
+    --fe: #0284c7;
+    --de: #7c3aed;
+    --rn: #9333ea;
+    --iq: #d97706;
+    --ex: #059669;
+    --wb: #0d9488;
+    --cm: #16a34a;
+    --fl: #e11d48;
+    --mem: #ea580c;
+    --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    --svg-bg: #f8fafd;
+    --zone-bg: rgba(241, 245, 251, 0.85);
+    --block-bg: #ffffff;
+    --block-stroke: #bfd0e6;
+    --wire: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  code, pre, .mono {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+  }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 34px; height: 34px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--fe), var(--de));
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 16px; color: #fff;
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+  }
+  .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+  .brand .sub { font-size: 11.5px; color: var(--muted); }
+
+  .controls {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  }
+  select, button {
+    background: var(--card-2);
+    color: var(--fg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  select:hover, button:hover { border-color: var(--accent); }
+  button.primary {
+    background: var(--accent); color: #fff; border-color: var(--accent); font-weight: 600;
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-group { display: inline-flex; gap: 4px; align-items: center; }
+
+  .scrubber-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--card-2); border: 1px solid var(--border);
+    border-radius: 7px; padding: 4px 10px;
+  }
+  .scrubber-wrap input[type="range"] {
+    width: 130px; accent-color: var(--accent); cursor: pointer;
+  }
+
+  /* Telemetry bar */
+  .telemetry {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    padding: 10px 18px 0;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 11px;
+    display: flex; flex-direction: column; gap: 2px;
+  }
+  .stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat .val { font-size: 17px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat .val.fe { color: var(--fe); }
+  .stat .val.cm { color: var(--cm); }
+  .stat .val.fl { color: var(--fl); }
+  .stat .val.iq { color: var(--iq); }
+  .stat .val.de { color: var(--de); }
+
+  /* Main layout */
+  main {
+    padding: 12px 18px 28px;
+    display: flex; flex-direction: column; gap: 14px;
+    max-width: 1680px; margin: 0 auto;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .card-hdr {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    background: var(--card-2);
+  }
+  .card-hdr h2 { margin: 0; font-size: 13.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 11.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  /* Architecture SVG stage */
+  .arch-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--svg-bg);
+    padding: 8px;
+  }
+  svg#archSvg {
+    width: 100%;
+    min-width: 1060px;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .zone-rect {
+    fill: var(--zone-bg);
+    stroke: var(--border);
+    stroke-width: 1.2;
+    rx: 10;
+  }
+  .zone-title {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    fill: var(--muted);
+    text-transform: uppercase;
+  }
+  .mod-group { cursor: pointer; }
+  .mod-box {
+    fill: var(--block-bg);
+    stroke: var(--block-stroke);
+    stroke-width: 1.4;
+    rx: 7;
+    transition: stroke 0.2s, filter 0.2s, fill 0.2s;
+  }
+  .mod-group:hover .mod-box {
+    stroke: var(--accent);
+    stroke-width: 2;
+  }
+  .mod-group.selected .mod-box {
+    stroke: var(--accent);
+    stroke-width: 2.4;
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45));
+  }
+  .mod-group.active-fe .mod-box { stroke: var(--fe); stroke-width: 2.2; filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.45)); }
+  .mod-group.active-de .mod-box { stroke: var(--de); stroke-width: 2.2; filter: drop-shadow(0 0 7px rgba(167, 139, 250, 0.45)); }
+  .mod-group.active-rn .mod-box { stroke: var(--rn); stroke-width: 2.2; filter: drop-shadow(0 0 7px rgba(192, 132, 252, 0.45)); }
+  .mod-group.active-iq .mod-box { stroke: var(--iq); stroke-width: 2.2; filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.45)); }
+  .mod-group.active-ex .mod-box { stroke: var(--ex); stroke-width: 2.2; filter: drop-shadow(0 0 7px rgba(52, 211, 153, 0.45)); }
+  .mod-group.active-cm .mod-box { stroke: var(--cm); stroke-width: 2.2; filter: drop-shadow(0 0 7px rgba(74, 222, 128, 0.5)); }
+  .mod-group.active-mem .mod-box { stroke: var(--mem); stroke-width: 2.2; filter: drop-shadow(0 0 7px rgba(251, 146, 60, 0.5)); }
+  .mod-group.active-fl .mod-box { stroke: var(--fl); stroke-width: 2.6; filter: drop-shadow(0 0 10px rgba(251, 113, 133, 0.7)); }
+
+  .mod-title { font-size: 11.5px; font-weight: 700; fill: var(--fg); }
+  .mod-sub { font-size: 9.8px; fill: var(--muted); }
+
+  .wire {
+    fill: none;
+    stroke: var(--wire);
+    stroke-width: 1.6;
+    transition: stroke 0.2s, stroke-width 0.2s;
+  }
+  .wire.active {
+    stroke-width: 2.6;
+    stroke-dasharray: 6 4;
+    animation: flow 0.7s linear infinite;
+  }
+  .wire.active-fe { stroke: var(--fe); }
+  .wire.active-de { stroke: var(--de); }
+  .wire.active-rn { stroke: var(--rn); }
+  .wire.active-iq { stroke: var(--iq); }
+  .wire.active-ex { stroke: var(--ex); }
+  .wire.active-cm { stroke: var(--cm); }
+  .wire.active-mem { stroke: var(--mem); }
+  .wire.active-fl { stroke: var(--fl); stroke-width: 3.2; }
+
+  @keyframes flow {
+    from { stroke-dashoffset: 20; }
+    to { stroke-dashoffset: 0; }
+  }
+
+  .token {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+    cursor: pointer;
+  }
+  .token rect {
+    rx: 5;
+    stroke: rgba(255,255,255,0.4);
+    stroke-width: 1;
+  }
+  .token text {
+    font-size: 9.6px;
+    font-weight: 700;
+    fill: #07101f;
+    pointer-events: none;
+  }
+  .token.dimmed { opacity: 0.25; }
+  .token.highlighted rect {
+    stroke: #ffffff;
+    stroke-width: 2.2;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.8));
+  }
+
+  /* Lower deck */
+  .lower-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  @media (max-width: 1100px) {
+    .lower-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Narrator */
+  .narrator {
+    padding: 10px 14px;
+    display: flex; flex-direction: column; gap: 6px;
+    max-height: 205px; overflow-y: auto;
+  }
+  .event-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 12.5px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    background: var(--card-2);
+    border-left: 3px solid var(--accent);
+  }
+  .event-item.fe { border-left-color: var(--fe); }
+  .event-item.de { border-left-color: var(--de); }
+  .event-item.rn { border-left-color: var(--rn); }
+  .event-item.iq { border-left-color: var(--iq); }
+  .event-item.ex { border-left-color: var(--ex); }
+  .event-item.wb { border-left-color: var(--wb); }
+  .event-item.cm { border-left-color: var(--cm); }
+  .event-item.fl { border-left-color: var(--fl); background: rgba(251, 113, 133, 0.12); }
+  .event-item.mem { border-left-color: var(--mem); }
+
+  .pill {
+    display: inline-block; padding: 1px 6px; border-radius: 5px;
+    font-size: 10.5px; font-weight: 700; white-space: nowrap;
+  }
+  .pill-fe { background: rgba(56,189,248,0.18); color: var(--fe); }
+  .pill-de { background: rgba(167,139,250,0.18); color: var(--de); }
+  .pill-rn { background: rgba(192,132,252,0.18); color: var(--rn); }
+  .pill-iq { background: rgba(251,191,36,0.18); color: var(--iq); }
+  .pill-ex { background: rgba(52,211,153,0.18); color: var(--ex); }
+  .pill-wb { background: rgba(45,212,191,0.18); color: var(--wb); }
+  .pill-cm { background: rgba(74,222,128,0.2); color: var(--cm); }
+  .pill-fl { background: rgba(251,113,133,0.22); color: var(--fl); }
+  .pill-mem { background: rgba(251,146,60,0.2); color: var(--mem); }
+
+  /* Gantt table */
+  .gantt-wrap {
+    overflow-x: auto;
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  table.gantt {
+    width: 100%; border-collapse: collapse; font-size: 11.5px;
+  }
+  table.gantt th, table.gantt td {
+    border: 1px solid var(--border);
+    padding: 4px 6px;
+    text-align: center;
+    white-space: nowrap;
+  }
+  table.gantt th {
+    background: var(--card-2); color: var(--muted); position: sticky; top: 0; z-index: 5;
+  }
+  table.gantt th.cur-cyc {
+    background: var(--accent); color: #fff;
+  }
+  table.gantt td.asm-col {
+    text-align: left; position: sticky; left: 0; background: var(--card); z-index: 3;
+    border-right: 2px solid var(--border-bright);
+    cursor: pointer;
+  }
+  table.gantt tr.selected-row td.asm-col {
+    background: var(--accent-soft);
+  }
+  table.gantt td.cyc-cell { min-width: 30px; cursor: pointer; font-weight: 700; font-size: 10.5px; }
+  table.gantt td.cur-col { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .st-FE { background: rgba(56,189,248,0.22); color: var(--fe); }
+  .st-DE { background: rgba(167,139,250,0.22); color: var(--de); }
+  .st-RN { background: rgba(192,132,252,0.25); color: var(--rn); }
+  .st-IQ { background: rgba(251,191,36,0.22); color: var(--iq); }
+  .st-EX { background: rgba(52,211,153,0.24); color: var(--ex); }
+  .st-WB { background: rgba(45,212,191,0.24); color: var(--wb); }
+  .st-CM { background: rgba(74,222,128,0.28); color: var(--cm); }
+  .st-FL { background: rgba(251,113,133,0.28); color: var(--fl); text-decoration: line-through; }
+
+  /* Tabs */
+  .tabs {
+    display: flex; overflow-x: auto; gap: 2px;
+    background: var(--card-2); border-bottom: 1px solid var(--border);
+    padding: 6px 10px 0;
+  }
+  .tab-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 7px 12px; border-radius: 7px 7px 0 0; font-weight: 600; font-size: 12px;
+    border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  .tab-btn.active {
+    color: var(--accent); border-bottom-color: var(--accent); background: var(--card);
+  }
+  .tab-body { padding: 12px 14px; max-height: 550px; overflow-y: auto; }
+
+  /* Register grids */
+  .reg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 6px;
+  }
+  .reg-cell {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 6px 8px;
+    display: flex; flex-direction: column; gap: 2px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .reg-cell.changed {
+    border-color: var(--cm);
+    background: rgba(74, 222, 128, 0.14);
+  }
+  .reg-cell.renamed {
+    border-color: var(--rn);
+  }
+  .reg-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; }
+  .reg-name { font-weight: 700; color: var(--fg); }
+  .reg-phy { font-size: 10.5px; color: var(--rn); font-weight: 600; }
+  .reg-val { font-size: 12px; font-weight: 600; color: var(--accent); }
+  .reg-hex { font-size: 10px; color: var(--muted); }
+
+  /* Generic data tables */
+  table.data {
+    width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px;
+  }
+  table.data th, table.data td {
+    border-bottom: 1px solid var(--border);
+    padding: 6px 8px; text-align: left;
+  }
+  table.data th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; background: var(--card-2); }
+  table.data tr.head-row { background: rgba(74, 222, 128, 0.09); }
+  table.data tr.flushed-row { opacity: 0.55; text-decoration: line-through; }
+
+  /* UART Console */
+  .uart-box {
+    background: #060a10; color: #4ade80;
+    border: 1px solid #1e3a2f; border-radius: 8px;
+    padding: 12px; font-size: 14px; min-height: 76px;
+    font-family: "JetBrains Mono", Consolas, monospace;
+    white-space: pre-wrap;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+  }
+  .uart-cursor {
+    display: inline-block; width: 8px; height: 15px; background: #4ade80;
+    vertical-align: middle; animation: blink 1s step-end infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Assembly editor */
+  textarea.asm-editor {
+    width: 100%; min-height: 230px;
+    background: var(--bg); color: var(--fg);
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px; font-size: 12.5px; line-height: 1.5;
+    resize: vertical;
+  }
+  .inspector-box {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .spec-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .spec-chip {
+    background: var(--card-2); border: 1px solid var(--border);
+    border-radius: 6px; padding: 3px 8px; font-size: 11.5px;
+  }
+  .section-lbl {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--muted); font-weight: 700; margin: 10px 0 6px;
+  }
+  .error-banner {
+    background: rgba(251, 113, 133, 0.16); color: var(--fl);
+    border: 1px solid var(--fl); border-radius: 7px; padding: 8px 10px;
+    font-size: 12px; margin-top: 8px; display: none;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">Z</div>
+    <div>
+      <h1>ZAQAL Processor — Interactive Architecture Simulator</h1>
+      <div class="sub">6-Wide Out-of-Order RV64GCV + AMX • Kunminghu-Class RTL Topology (<span class="mono">Core.scala</span> &amp; <span class="mono">ZaqalSoCTop.scala</span>)</div>
+    </div>
+  </div>
+  <div class="controls">
+    <select id="progSelect" title="Choose sample RISC-V assembly program">
+      <option value="ooo_rename">Demo 1: OoO Execution &amp; Register Renaming (RAW/WAW)</option>
+      <option value="branch_mispred">Demo 2: Loop, TAGE Prediction &amp; Snapshot Flush</option>
+      <option value="soc_uart">Demo 3: Store-to-Load Forward &amp; Live UART ("ZAQAL")</option>
+      <option value="hetero_rvv_fp">Demo 4: 6-Wide Int + MUL + FPU + RVV 1.0 Vector + CSR</option>
+    </select>
+    <div class="btn-group">
+      <button id="btnReset" title="Reset to Cycle 0">⏮ Reset</button>
+      <button id="btnPrev" title="Step Backward 1 Cycle">◀ Prev</button>
+      <button id="btnPlay" class="primary" title="Play / Pause Simulation">▶ Play</button>
+      <button id="btnNext" title="Step Forward 1 Cycle">Next ▶</button>
+    </div>
+    <select id="speedSelect" title="Playback speed">
+      <option value="1300">0.5× Slow</option>
+      <option value="800" selected>1× Normal</option>
+      <option value="380">2× Fast</option>
+    </select>
+    <div class="scrubber-wrap">
+      <span class="mono" style="font-size:12px" id="cycleLabel">C0 / 0</span>
+      <input type="range" id="cycleSlider" min="0" max="0" value="0" />
+    </div>
+    <button id="btnTheme" title="Toggle Light / Dark Theme">☀ Light</button>
+  </div>
+</header>
+
+<section class="telemetry">
+  <div class="stat"><span class="lbl">Clock Cycle</span><span class="val fe mono" id="stCycle">0</span></div>
+  <div class="stat"><span class="lbl">Committed Insts</span><span class="val cm mono" id="stCommitted">0</span></div>
+  <div class="stat"><span class="lbl">Effective IPC</span><span class="val mono" id="stIpc">0.00</span></div>
+  <div class="stat"><span class="lbl">ROB Occupancy</span><span class="val iq mono" id="stRob">0 / 128</span></div>
+  <div class="stat"><span class="lbl">Free Int PhysRegs</span><span class="val de mono" id="stFree">160 / 192</span></div>
+  <div class="stat"><span class="lbl">Branch Mispredicts</span><span class="val fl mono" id="stMispred">0</span></div>
+  <div class="stat"><span class="lbl">UART TX Output</span><span class="val cm mono" id="stUart">—</span></div>
+</section>
+
+<main>
+  <!-- HERO ARCHITECTURE DIAGRAM -->
+  <section class="card">
+    <div class="card-hdr">
+      <h2>
+        <span>Full Zaqal SoC Microarchitecture — Live Instruction Flow</span>
+        <span style="font-size:11.5px; font-weight:400; color:var(--muted)">(Click any module to inspect its real Chisel RTL specs &amp; live contents)</span>
+      </h2>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--fe)"></i> Fetch (FE)</span>
+        <span><i class="dot" style="background:var(--de)"></i> Decode (DE)</span>
+        <span><i class="dot" style="background:var(--rn)"></i> Rename (RN)</span>
+        <span><i class="dot" style="background:var(--iq)"></i> Issue Queue (IQ)</span>
+        <span><i class="dot" style="background:var(--ex)"></i> Execute (EX)</span>
+        <span><i class="dot" style="background:var(--cm)"></i> Commit (CM)</span>
+        <span><i class="dot" style="background:var(--mem)"></i> SoC / AXI4 / UART</span>
+        <span><i class="dot" style="background:var(--fl)"></i> Redirect / Flush</span>
+      </div>
+    </div>
+
+    <div class="arch-wrap">
+      <svg id="archSvg" viewBox="0 0 1240 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--wire)" />
+          </marker>
+          <marker id="arr-fe" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--fe)" /></marker>
+          <marker id="arr-de" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--de)" /></marker>
+          <marker id="arr-rn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--rn)" /></marker>
+          <marker id="arr-iq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--iq)" /></marker>
+          <marker id="arr-ex" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--ex)" /></marker>
+          <marker id="arr-cm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--cm)" /></marker>
+          <marker id="arr-mem" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--mem)" /></marker>
+          <marker id="arr-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--fl)" /></marker>
+        </defs>
+
+        <!-- ZONES -->
+        <rect class="zone-rect" x="12" y="12" width="232" height="448" />
+        <text class="zone-title" x="24" y="31">1. FRONTEND (8-WIDE FETCH)</text>
+
+        <rect class="zone-rect" x="258" y="12" width="224" height="448" />
+        <text class="zone-title" x="270" y="31">2. DECODE &amp; RENAME (6-WIDE)</text>
+
+        <rect class="zone-rect" x="496" y="12" width="268" height="448" />
+        <text class="zone-title" x="508" y="31">3. OoO SCHEDULING, PRF &amp; ROB</text>
+
+        <rect class="zone-rect" x="778" y="12" width="246" height="448" />
+        <text class="zone-title" x="790" y="31">4. EXECUTION ENGINE (14 WB)</text>
+
+        <rect class="zone-rect" x="1038" y="12" width="190" height="448" />
+        <text class="zone-title" x="1050" y="31">5. MEMORY &amp; AXI4 SoC</text>
+
+        <!-- BOTTOM BUS ZONE -->
+        <rect class="zone-rect" x="12" y="472" width="1216" height="116" />
+        <text class="zone-title" x="24" y="491">LIVE FEEDBACK BUSES — 14-PORT WAKEUP / BYPASS • BRANCH REDIRECT &amp; SNAPSHOT RESTORE • IN-ORDER ARCHITECTURAL COMMIT</text>
+
+        <!-- INTERCONNECT WIRES -->
+        <g id="wireLayer">
+          <!-- Frontend internal -->
+          <path id="w-bpu-ftq" class="wire" d="M 128 110 L 128 134" marker-end="url(#arr)" />
+          <path id="w-ftq-ic"  class="wire" d="M 128 192 L 128 216" marker-end="url(#arr)" />
+          <path id="w-ic-ifu"  class="wire" d="M 128 286 L 128 310" marker-end="url(#arr)" />
+          <path id="w-ifu-ibuf" class="wire" d="M 128 370 L 128 394" marker-end="url(#arr)" />
+
+          <!-- Frontend -> Decode -->
+          <path id="w-ibuf-dec" class="wire" d="M 232 420 L 250 420 L 250 86 L 270 86" marker-end="url(#arr)" />
+
+          <!-- Decode -> Rename -> Dispatch -->
+          <path id="w-dec-ren" class="wire" d="M 370 132 L 370 162" marker-end="url(#arr)" />
+          <path id="w-ren-snap" class="wire" d="M 370 250 L 370 278" marker-end="url(#arr)" />
+          <path id="w-ren-disp" class="wire" d="M 370 340 L 370 374" marker-end="url(#arr)" />
+
+          <!-- Dispatch -> ROB & IQs -->
+          <path id="w-disp-rob" class="wire" d="M 470 406 L 488 406 L 488 82 L 508 82" marker-end="url(#arr)" />
+          <path id="w-disp-iiq" class="wire" d="M 470 406 L 488 406 L 488 166 L 508 166" marker-end="url(#arr)" />
+          <path id="w-disp-miq" class="wire" d="M 470 406 L 488 406 L 488 232 L 508 232" marker-end="url(#arr)" />
+          <path id="w-disp-fiq" class="wire" d="M 470 406 L 488 406 L 488 298 L 508 298" marker-end="url(#arr)" />
+
+          <!-- IQs -> PRF -> EXUs -->
+          <path id="w-iq-prf" class="wire" d="M 630 330 L 630 356" marker-end="url(#arr)" />
+          <path id="w-iiq-alu" class="wire" d="M 752 162 L 790 78" marker-end="url(#arr)" />
+          <path id="w-iiq-bru" class="wire" d="M 752 172 L 790 144" marker-end="url(#arr)" />
+          <path id="w-iiq-mul" class="wire" d="M 752 182 L 790 210" marker-end="url(#arr)" />
+          <path id="w-miq-lsu" class="wire" d="M 752 232 L 790 278" marker-end="url(#arr)" />
+          <path id="w-fiq-fpu" class="wire" d="M 752 296 L 790 344" marker-end="url(#arr)" />
+          <path id="w-fiq-vec" class="wire" d="M 752 310 L 790 410" marker-end="url(#arr)" />
+
+          <!-- LSU -> DCache -> AXI4 -> Peripherals -->
+          <path id="w-lsu-dc"  class="wire" d="M 1012 278 L 1050 112" marker-end="url(#arr)" />
+          <path id="w-dc-axi"  class="wire" d="M 1133 152 L 1133 182" marker-end="url(#arr)" />
+          <path id="w-axi-dram" class="wire" d="M 1133 242 L 1133 272" marker-end="url(#arr)" />
+          <path id="w-axi-uart" class="wire" d="M 1133 330 L 1133 356" marker-end="url(#arr)" />
+
+          <!-- Bottom Feedback Buses -->
+          <!-- Wakeup & Writeback Bus (EXU -> PRF & ROB & IQs) -->
+          <path id="w-wb-bus" class="wire" d="M 900 448 L 900 518 L 630 518 L 630 448" marker-end="url(#arr)" />
+          <!-- Branch Redirect Bus (BRU -> BPU & Rename Snapshots & ROB) -->
+          <path id="w-redirect" class="wire" d="M 1012 144 L 1026 144 L 1026 544 L 128 544 L 128 454" marker-end="url(#arr)" />
+          <path id="w-redirect-ren" class="wire" d="M 370 544 L 370 454" marker-end="url(#arr)" />
+          <!-- Commit Bus (ROB -> ArchRAT / FreeList / StoreQueue Drain) -->
+          <path id="w-commit" class="wire" d="M 630 52 L 630 22 L 370 22 L 370 46" marker-end="url(#arr)" />
+        </g>
+
+        <!-- MODULE BLOCKS -->
+        <!-- Zone 1: Frontend -->
+        <g class="mod-group" id="mod-bpu" data-mod="bpu">
+          <rect class="mod-box" x="24" y="44" width="208" height="66" />
+          <text class="mod-title" x="34" y="63">BPU (Branch Predictor)</text>
+          <text class="mod-sub" x="34" y="78">uFTB • FTB(64) • TAGE(4T,128b GHR)</text>
+          <text class="mod-sub" x="34" y="92">SC • Composer • ITTAGE • RAS(16)</text>
+        </g>
+        <g class="mod-group" id="mod-ftq" data-mod="ftq">
+          <rect class="mod-box" x="24" y="134" width="208" height="58" />
+          <text class="mod-title" x="34" y="153">FTQ (Fetch Target Queue)</text>
+          <text class="mod-sub" x="34" y="168">64 entries • Pred target &amp; epoch</text>
+          <text class="mod-sub" x="34" y="182">Decouples BPU from I-Cache</text>
+        </g>
+        <g class="mod-group" id="mod-icache" data-mod="icache">
+          <rect class="mod-box" x="24" y="216" width="208" height="70" />
+          <text class="mod-title" x="34" y="235">iTLB (Sv39) + L1 I-Cache</text>
+          <text class="mod-sub" x="34" y="250">FastTLB(16) • 64 lines × 256-bit</text>
+          <text class="mod-sub" x="34" y="264">Fetches up to 8 insts / cycle</text>
+        </g>
+        <g class="mod-group" id="mod-ifu" data-mod="ifu">
+          <rect class="mod-box" x="24" y="310" width="208" height="60" />
+          <text class="mod-title" x="34" y="329">IFU + Predecoder + RVC</text>
+          <text class="mod-sub" x="34" y="344">Expands 16b RVC → 32b insts</text>
+          <text class="mod-sub" x="34" y="358">Optional UOpCache (64×8)</text>
+        </g>
+        <g class="mod-group" id="mod-ibuf" data-mod="ibuf">
+          <rect class="mod-box" x="24" y="394" width="208" height="54" />
+          <text class="mod-title" x="34" y="413">IBUF (Instruction Buffer)</text>
+          <text class="mod-sub" x="34" y="428">48 entries → 6-wide to Backend</text>
+        </g>
+
+        <!-- Zone 2: Decode & Rename -->
+        <g class="mod-group" id="mod-decode" data-mod="decode">
+          <rect class="mod-box" x="270" y="46" width="200" height="86" />
+          <text class="mod-title" x="280" y="66">6× Decoder + Fusion</text>
+          <text class="mod-sub" x="280" y="81">RV64GC + RVV 1.0 + AMX + Zb</text>
+          <text class="mod-sub" x="280" y="96">FusionDecoder (macro-op fusion)</text>
+          <text class="mod-sub" x="280" y="111">StoreSet MDP (SSIT 256 / LFST 64)</text>
+        </g>
+        <g class="mod-group" id="mod-rename" data-mod="rename">
+          <rect class="mod-box" x="270" y="162" width="200" height="88" />
+          <text class="mod-title" x="280" y="182">Rename (RAT + FreeList)</text>
+          <text class="mod-sub" x="280" y="197">Int/FP/Vec Spec + Arch RAT</text>
+          <text class="mod-sub" x="280" y="212">FreeList: 192 Int / 192 FP / 128 V</text>
+          <text class="mod-sub" x="280" y="227">Eliminates WAR &amp; WAW hazards</text>
+        </g>
+        <g class="mod-group" id="mod-snap" data-mod="snap">
+          <rect class="mod-box" x="270" y="278" width="200" height="62" />
+          <text class="mod-title" x="280" y="297">SnapshotGen + BusyTable</text>
+          <text class="mod-sub" x="280" y="312">256 branch checkpoints (1-cyc rec)</text>
+          <text class="mod-sub" x="280" y="326">14-port Wakeup Readiness Matrix</text>
+        </g>
+        <g class="mod-group" id="mod-dispatch" data-mod="dispatch">
+          <rect class="mod-box" x="270" y="374" width="200" height="74" />
+          <text class="mod-title" x="280" y="394">6-Wide Dispatch</text>
+          <text class="mod-sub" x="280" y="409">Routes µOps → ROB + IQs + LSQ</text>
+          <text class="mod-sub" x="280" y="424">1 CFI/cycle snapshot boundary</text>
+        </g>
+
+        <!-- Zone 3: OoO Scheduling, PRF & ROB -->
+        <g class="mod-group" id="mod-rob" data-mod="rob">
+          <rect class="mod-box" x="508" y="46" width="244" height="74" />
+          <text class="mod-title" x="518" y="65">ROB (Reorder Buffer) — 128 Entries</text>
+          <text class="mod-sub" x="518" y="80">In-order allocation &amp; 6-wide commit</text>
+          <text class="mod-sub" x="518" y="95">Precise exceptions • Frees old_pdest</text>
+        </g>
+        <g class="mod-group" id="mod-intiq" data-mod="intiq">
+          <rect class="mod-box" x="508" y="136" width="244" height="58" />
+          <text class="mod-title" x="518" y="155">Int IssueQueue (16 entries)</text>
+          <text class="mod-sub" x="518" y="170">Age-matrix OoO select • 4 issue ports</text>
+        </g>
+        <g class="mod-group" id="mod-memiq" data-mod="memiq">
+          <rect class="mod-box" x="508" y="204" width="244" height="58" />
+          <text class="mod-title" x="518" y="223">Mem IssueQueue (16 entries)</text>
+          <text class="mod-sub" x="518" y="238">MDP-aware issue • 3 LSU issue ports</text>
+        </g>
+        <g class="mod-group" id="mod-fpiq" data-mod="fpiq">
+          <rect class="mod-box" x="508" y="272" width="244" height="58" />
+          <text class="mod-title" x="518" y="291">FP / Vec / AMX IssueQueue (16)</text>
+          <text class="mod-sub" x="518" y="306">4 FP/Vec/Matrix issue ports</text>
+        </g>
+        <g class="mod-group" id="mod-prf" data-mod="prf">
+          <rect class="mod-box" x="508" y="356" width="244" height="92" />
+          <text class="mod-title" x="518" y="376">Physical RegFiles + RegCache</text>
+          <text class="mod-sub" x="518" y="391">Int PRF: 192×64b + RegisterCache</text>
+          <text class="mod-sub" x="518" y="406">FP PRF: 192×64b • Vec: 128×128b</text>
+          <text class="mod-sub" x="518" y="421">AMX TileRegFile: 8×(16×16)</text>
+        </g>
+
+        <!-- Zone 4: Execution Engine -->
+        <g class="mod-group" id="mod-alu" data-mod="alu">
+          <rect class="mod-box" x="790" y="46" width="222" height="56" />
+          <text class="mod-title" x="800" y="65">4× ALU (Int + Bitmanip)</text>
+          <text class="mod-sub" x="800" y="80">Adder • Logical • Shifter • Zba/Zbb</text>
+        </g>
+        <g class="mod-group" id="mod-bru" data-mod="bru">
+          <rect class="mod-box" x="790" y="112" width="222" height="56" />
+          <text class="mod-title" x="800" y="131">2× BRU (Branch Resolution)</text>
+          <text class="mod-sub" x="800" y="146">Verifies pred • Triggers Redirect/Train</text>
+        </g>
+        <g class="mod-group" id="mod-mul" data-mod="mul">
+          <rect class="mod-box" x="790" y="178" width="222" height="56" />
+          <text class="mod-title" x="800" y="197">2× Multiplier + 2× Divider</text>
+          <text class="mod-sub" x="800" y="212">64×64 MUL • Multi-cycle DIV/REM</text>
+        </g>
+        <g class="mod-group" id="mod-lsu" data-mod="lsu">
+          <rect class="mod-box" x="790" y="244" width="222" height="62" />
+          <text class="mod-title" x="800" y="263">3× LSU + SQ(16) + LQ(16)</text>
+          <text class="mod-sub" x="800" y="278">AGU • dTLB(16)/PTW • Store-to-Load Fwd</text>
+        </g>
+        <g class="mod-group" id="mod-fpu" data-mod="fpu">
+          <rect class="mod-box" x="790" y="316" width="222" height="56" />
+          <text class="mod-title" x="800" y="335">4× FPU + FPDivider + FPMisc</text>
+          <text class="mod-sub" x="800" y="350">IEEE-754 RV64FD • FMA • FCSR</text>
+        </g>
+        <g class="mod-group" id="mod-vec" data-mod="vec">
+          <rect class="mod-box" x="790" y="382" width="222" height="66" />
+          <text class="mod-title" x="800" y="401">RVV 1.0 + AMX + CSRFile</text>
+          <text class="mod-sub" x="800" y="416">VectorAlu/VConfig • MMAEngine</text>
+          <text class="mod-sub" x="800" y="431">CSRFile • PMP/PMA • CLINT • PLIC</text>
+        </g>
+
+        <!-- Zone 5: Memory & SoC -->
+        <g class="mod-group" id="mod-dcache" data-mod="dcache">
+          <rect class="mod-box" x="1050" y="46" width="166" height="106" />
+          <text class="mod-title" x="1060" y="66">L1 D-Cache &amp; L2/L3</text>
+          <text class="mod-sub" x="1060" y="81">64 sets • TileLink-C</text>
+          <text class="mod-sub" x="1060" y="96">Prefetch: Stride/SMS/FDP</text>
+          <text class="mod-sub" x="1060" y="111">MSHR + TLCoherenceHub</text>
+        </g>
+        <g class="mod-group" id="mod-axi" data-mod="axi">
+          <rect class="mod-box" x="1050" y="182" width="166" height="60" />
+          <text class="mod-title" x="1060" y="201">AXI4 Crossbar</text>
+          <text class="mod-sub" x="1060" y="216">2 Masters × 4 Slaves</text>
+          <text class="mod-sub" x="1060" y="230">64-bit Burst Interconnect</text>
+        </g>
+        <g class="mod-group" id="mod-dram" data-mod="dram">
+          <rect class="mod-box" x="1050" y="272" width="166" height="58" />
+          <text class="mod-title" x="1060" y="291">DRAM (AXI4RAM)</text>
+          <text class="mod-sub" x="1060" y="306">Base 0x80000000 (256MB)</text>
+        </g>
+        <g class="mod-group" id="mod-uart" data-mod="uart">
+          <rect class="mod-box" x="1050" y="356" width="166" height="92" />
+          <text class="mod-title" x="1060" y="376">Peripherals (MMIO)</text>
+          <text class="mod-sub" x="1060" y="392">UART 16550: 0x10000000</text>
+          <text class="mod-sub" x="1060" y="408">SPI Flash:  0x10040000</text>
+          <text class="mod-sub" x="1060" y="424">Boot ROM:   0x00010000</text>
+        </g>
+
+        <!-- Feedback Bus Callout Badges -->
+        <g id="busStatusBadges">
+          <rect x="26" y="502" width="320" height="28" rx="6" fill="var(--card-2)" stroke="var(--border)" />
+          <text id="badgeRedirect" x="38" y="520" class="mod-sub" style="font-weight:600">Redirect Bus: Idle (Speculative path on-track)</text>
+
+          <rect x="362" y="502" width="410" height="28" rx="6" fill="var(--card-2)" stroke="var(--border)" />
+          <text id="badgeWakeup" x="374" y="520" class="mod-sub" style="font-weight:600">14-Port Wakeup / WB Bus: Idle</text>
+
+          <rect x="788" y="502" width="426" height="28" rx="6" fill="var(--card-2)" stroke="var(--border)" />
+          <text id="badgeCommit" x="800" y="520" class="mod-sub" style="font-weight:600">6-Wide In-Order Commit Bus: Idle</text>
+
+          <text x="28" y="572" class="mod-sub">Tip: Click any colored instruction pill (I0, I1...) to highlight its full path &amp; dependencies across the processor and Gantt timeline.</text>
+        </g>
+
+        <!-- ANIMATED INSTRUCTION TOKENS LAYER -->
+        <g id="tokenLayer"></g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- LOWER DECK -->
+  <section class="lower-grid">
+    <!-- LEFT COLUMN: Narrator + Gantt Pipeline Timeline -->
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Cycle Narrator — What Happened in Cycle <span id="narrCycle" class="mono">0</span>?</h2>
+          <span id="selectedInstHint" style="font-size:11.5px; color:var(--muted)">Showing all instructions</span>
+        </div>
+        <div class="narrator" id="narratorBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-hdr">
+          <h2>Pipeline Journey (Konata-Style Cycle Trace)</h2>
+          <span style="font-size:11.5px; color:var(--muted)">Click any cycle column to time-travel • Click a row to trace</span>
+        </div>
+        <div class="gantt-wrap" id="ganttWrap"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: Tabbed Live Hardware State -->
+    <div class="card">
+      <div class="tabs" id="tabBar">
+        <button class="tab-btn active" data-tab="regs">Registers &amp; RAT</button>
+        <button class="tab-btn" data-tab="rob">ROB, IQs &amp; LSQ</button>
+        <button class="tab-btn" data-tab="soc">UART, DRAM &amp; BPU</button>
+        <button class="tab-btn" data-tab="inspect">Module Inspector</button>
+        <button class="tab-btn" data-tab="asm">Assembly Editor</button>
+      </div>
+      <div class="tab-body" id="tabBody"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ============================================================================
+ * ZAQAL 6-WIDE OUT-OF-ORDER RISC-V MICROARCHITECTURAL SIMULATOR ENGINE
+ * Faithfully models Zaqal's real Chisel RTL pipeline stages, renaming,
+ * snapshot misprediction recovery, out-of-order issue, store-to-load
+ * forwarding, in-order ROB commit, and AXI4 UART/DRAM peripherals.
+ * ========================================================================== */
+
+const MODULE_DOCS = {
+  bpu: {
+    name: "Branch Prediction Unit (BPU)",
+    file: "frontend/src/zaqal/frontend/BPU.scala",
+    specs: ["uFTB (Stage-0)", "FTB (64 entries)", "TAGE (4 tables, hist 4/12/36/108)", "128-bit GHR", "SC (Statistical Corrector)", "BPUComposer", "ITTAGE (32-bit PHR)", "RAS (16 entries)"],
+    desc: "Predicts the next fetch PC every cycle before instructions are even decoded. Uses a tournament BPUComposer combining a 4-table TAGE predictor (with 128-bit Global History Register) and a Statistical Corrector (SC), plus ITTAGE for indirect jumps and a 16-entry Return Address Stack."
+  },
+  ftq: {
+    name: "Fetch Target Queue (FTQ)",
+    file: "frontend/src/zaqal/frontend/FTQ.scala",
+    specs: ["64 entries", "6-bit ftqPtr", "Epoch tagging", "Decoupled BPU↔IFU"],
+    desc: "Stores predicted fetch blocks and prediction metadata (GHR/PHR/RAS snapshots) so the BPU can run ahead of the I-Cache, and so the Backend can train or redirect the exact FTQ entry on a branch resolution."
+  },
+  icache: {
+    name: "Sv39 iTLB + L1 Instruction Cache",
+    file: "cache/src/zaqal/cache/ICache.scala & common/FastTLB.scala",
+    specs: ["16-entry FastTLB (Sv39)", "64 cache lines", "256-bit fetch line (8 insts)", "PageTableWalker shared"],
+    desc: "Translates virtual fetch PCs via the 16-entry Sv39 iTLB and fetches a 256-bit instruction cache line (up to 8 × 32-bit instructions or 16 compressed RVC parcels) per cycle."
+  },
+  ifu: {
+    name: "Instruction Fetch Unit, Predecoder & RVCExpander",
+    file: "frontend/src/zaqal/frontend/IFU.scala & RVCExpander.scala",
+    specs: ["RVC 16b → 32b expansion", "Predecoder (CFI detection)", "Optional UOpCache (64×8)"],
+    desc: "Aligns fetched cache-line bytes into valid instruction boundaries, expands 16-bit RISC-V Compressed (C-extension) instructions into 32-bit format, and detects control-flow instructions early."
+  },
+  ibuf: {
+    name: "Instruction Buffer (IBUF)",
+    file: "frontend/src/zaqal/frontend/IBUF.scala",
+    specs: ["48 entries", "8-wide enqueue", "6-wide dequeue to Backend"],
+    desc: "Absorbs bubbles between the Frontend fetch stream and the Backend 6-wide Decode/Rename pipeline, feeding up to 6 instructions per cycle cleanly via decoupled SkidBuffers."
+  },
+  decode: {
+    name: "6-Wide Decoder, FusionDecoder & StoreSet MDP",
+    file: "backend/src/zaqal/backend/Decoder.scala, FusionDecoder.scala & StoreSet.scala",
+    specs: ["6 parallel decoders", "RV64GCV + AMX + Bitmanip", "Macro-Op Fusion", "SSIT (256) + LFST (64)"],
+    desc: "Decodes up to 6 instructions simultaneously into internal MicroOps, checks adjacent pairs for macro-op fusion, and queries the XiangShan-parity StoreSet Memory Dependence Predictor to prevent load/store ordering violations."
+  },
+  rename: {
+    name: "Register Rename (RAT & FreeList)",
+    file: "backend/src/zaqal/backend/rename/RenameTableWrapper.scala & FreeList.scala",
+    specs: ["192 Int PhysRegs", "192 FP PhysRegs", "128 Vec PhysRegs", "Speculative + Arch RAT"],
+    desc: "Eliminates false Write-After-Read (WAR) and Write-After-Write (WAW) hazards by mapping 32 architectural registers (x0–x31, f0–f31, v0–v31) onto large physical register pools. Records old_pdest so ROB can safely reclaim registers at commit."
+  },
+  snap: {
+    name: "SnapshotGenerator & BusyTable",
+    file: "backend/src/zaqal/backend/rename/SnapshotGenerator.scala & BusyTable.scala",
+    specs: ["256 branch checkpoints", "1-cycle RAT/FreeList recovery", "14-port wakeup BusyTable"],
+    desc: "Every branch takes a lightweight checkpoint of the Speculative RAT and FreeList pointer. If the BRU detects a misprediction, Zaqal restores the exact pre-branch register map in a single cycle without walking the ROB! BusyTable tracks which physical registers are still being computed."
+  },
+  dispatch: {
+    name: "6-Wide Dispatch & SkidBuffer",
+    file: "backend/src/zaqal/backend/Dispatch.scala",
+    specs: ["6-wide dispatch", "Splits to Int/Mem/FP/Vec IQs", "Allocates ROB + LQ/SQ", "1 CFI per cycle"],
+    desc: "Steers each renamed MicroOp into its appropriate Issue Queue (Int, Mem, or FP/Vec/AMX) while allocating its in-order ROB slot and Load/Store Queue entry in lockstep."
+  },
+  rob: {
+    name: "Reorder Buffer (ROB)",
+    file: "backend/src/zaqal/backend/rob/Rob.scala",
+    specs: ["128 entries", "6-wide in-order commit", "14 writeback ports", "Precise traps & NEMU Difftest"],
+    desc: "The heart of Out-of-Order correctness: instructions execute out of order in the EXUs, but the ROB commits up to 6 completed instructions per cycle in strict original program order—updating the Architectural RAT, releasing old_pdest to FreeList, and triggering StoreQueue drain."
+  },
+  intiq: {
+    name: "Integer Issue Queue (IntIQ)",
+    file: "backend/src/zaqal/backend/issue/IssueQueue.scala & AgeDetector.scala",
+    specs: ["16 entries", "6 enqueue / 4 dequeue ports", "14-port wakeup CAM", "Oldest-first AgeDetector"],
+    desc: "Holds integer ALU, Branch, Multiply, Divide, and CSR MicroOps waiting for their source physical registers. As soon as operands wake up via the 14-port broadcast bus, the AgeDetector picks up to 4 oldest ready µOps to issue out-of-order!"
+  },
+  memiq: {
+    name: "Memory Issue Queue (MemIQ)",
+    file: "backend/src/zaqal/backend/issue/IssueQueue.scala (isMem = true)",
+    specs: ["16 entries", "6 enqueue / 3 dequeue ports", "StoreSet wait-bit aware"],
+    desc: "Schedules loads and stores onto the 3 parallel Load/Store Units (LSUs) once base address and store data registers become ready."
+  },
+  fpiq: {
+    name: "Floating-Point / Vector / AMX Issue Queue",
+    file: "backend/src/zaqal/backend/issue/IssueQueue.scala",
+    specs: ["16 entries", "4 dequeue ports", "FP + RVV 1.0 + AMX dispatch"],
+    desc: "Schedules IEEE-754 Floating-Point, RISC-V Vector (RVV 1.0), and Matrix (AMX) operations independently from scalar integer traffic."
+  },
+  prf: {
+    name: "Physical Register Files & RegisterCache",
+    file: "backend/src/zaqal/backend/RegFile.scala, FPRegFile.scala, RegisterCache.scala",
+    specs: ["Int: 192×64b", "FP: 192×64b", "Vec: 128×128b", "AMX: 8×(16×16)", "Hot-register RegisterCache"],
+    desc: "Holds both speculative in-flight values and committed architectural register values. Recently written values are also served at low latency from the RegisterCache."
+  },
+  alu: {
+    name: "4× Integer ALU + Bitmanip",
+    file: "backend/src/zaqal/backend/exu/ALU.scala, Adder.scala, Bitmanip.scala",
+    specs: ["4 parallel lanes", "1-cycle latency", "ADD/SUB/Logic/Shift/Compare/Zba/Zbb"],
+    desc: "Executes up to 4 independent integer arithmetic, shift, logic, and bit-manipulation instructions every single clock cycle."
+  },
+  bru: {
+    name: "2× Branch Resolution Unit (BRU)",
+    file: "backend/src/zaqal/backend/exu/BRU.scala",
+    specs: ["2 parallel lanes", "1-cycle resolution", "BPURedirect + BPUUpdate"],
+    desc: "Computes the true branch condition and target address, compares against the Frontend prediction, trains TAGE/FTB/SC, and fires a pipeline-wide BPURedirect flush + Snapshot restore if mispredicted."
+  },
+  mul: {
+    name: "2× Multiplier & 2× Divider",
+    file: "backend/src/zaqal/backend/exu/Multiplier.scala & Divider.scala",
+    specs: ["2× 64×64 Multiplier", "2× Multi-cycle Divider", "Sky130 hardened macro"],
+    desc: "Handles RV64M signed/unsigned 64-bit multiplication and multi-cycle division/remainder. Slow DIV instructions let younger independent ALU/MUL instructions overtake them out-of-order!"
+  },
+  lsu: {
+    name: "3× Load/Store Unit (LSU), dTLB, StoreQueue & LoadQueue",
+    file: "backend/src/zaqal/backend/exu/LSU.scala, StoreQueue.scala, LoadQueue.scala",
+    specs: ["3 parallel LSUs", "16-entry StoreQueue", "16-entry LoadQueue", "Store-to-Load Forwarding", "Sv39 dTLB + PTW"],
+    desc: "Computes effective addresses (AGU), translates via Sv39 dTLB, checks StoreQueue for immediate Store-to-Load Forwarding (bypassing DRAM latency!), and buffers speculative stores until ROB commit makes them architectural."
+  },
+  fpu: {
+    name: "4× Floating-Point Unit (FPU), FPDivider & FPMisc",
+    file: "backend/src/zaqal/backend/exu/FPU.scala, FPDivider.scala, FPMisc.scala",
+    specs: ["4× IEEE-754 RV64FD FPU", "FMA (fmadd.d)", "Sky130 0-DRC/0-LVS hardened"],
+    desc: "Executes single- and double-precision IEEE-754 floating-point arithmetic, fused multiply-add, conversions, and comparisons in parallel with integer units."
+  },
+  vec: {
+    name: "RVV 1.0 Vector Engine, AMX Matrix Unit & CSRFile",
+    file: "backend/src/zaqal/backend/fu/vector/, fu/amx/, csr/CSRFile.scala",
+    specs: ["RVV 1.0 (VLEN=128b)", "AMX 16×16 MMAEngine", "CSRFile (Sv39/M/S/U)", "CLINT + PLIC + PMP"],
+    desc: "Provides 128-bit SIMD Vector execution (vsetvli, vadd.vv, vmul.vv), 2D matrix multiply-accumulate (AMX), and full privileged RISC-V Machine/Supervisor CSRs (mcycle, satp, CLINT timer, PLIC interrupts) enabling Linux 6.6 boot."
+  },
+  dcache: {
+    name: "L1 Data Cache, Prefetchers & L2/L3 TileLink-C",
+    file: "cache/src/zaqal/cache/DCache.scala, L2Cache.scala, TLCoherenceHub.scala",
+    specs: ["64 sets L1 D-Cache", "Stride + Stream + SMS + FDP Prefetchers", "MSHR non-blocking", "TileLink-C Coherent"],
+    desc: "Non-blocking L1 D-Cache backed by multi-engine hardware prefetchers and coherent TileLink-C L2/L3 caches for multi-core scalability."
+  },
+  axi: {
+    name: "AMBA AXI4 Interconnect Crossbar",
+    file: "common/src/zaqal/common/AXI4Xbar.scala & MemoryBusToAXI4.scala",
+    specs: ["2 Masters (I-Cache, D-Cache)", "4 Slaves", "64-bit Burst AXI4"],
+    desc: "Routes cache misses and MMIO accesses across the SoC address map: Boot ROM (0x00010000), UART 16550 (0x10000000), SPI Flash (0x10040000), and DRAM (0x80000000)."
+  },
+  dram: {
+    name: "Main Memory Burst DRAM Controller",
+    file: "common/src/zaqal/common/AXI4RAM.scala",
+    specs: ["Base 0x80000000", "256 MB address window", "AXI4 burst beats"],
+    desc: "Holds instructions, Linux kernel/OpenSBI/BusyBox image, and program data arrays. Committed stores from the StoreQueue update DRAM here."
+  },
+  uart: {
+    name: "16550 Serial UART, SPI Flash & Boot ROM",
+    file: "common/src/zaqal/common/AXI4UART16550.scala, AXI4SPI.scala, AXI4ROM.scala",
+    specs: ["UART TX/RX @ 0x10000000", "SPI Flash @ 0x10040000", "Boot ROM @ 0x00010000"],
+    desc: "Memory-mapped SoC peripherals. Writing a byte to 0x10000000 transmits an ASCII character straight to the live UART serial console (just like Zaqal's BusyBox Linux console!)."
+  }
+};
+
+const SAMPLE_PROGRAMS = {
+  ooo_rename: `# Demo 1: Out-of-Order Execution & Register Renaming (RAW + WAW Hazards)
+# Watch DIV stall dependent ADD (x4), while independent MUL & WAW x3 overtake!
+addi x1, x0, 100      # x1 = 100
+addi x2, x0, 4        # x2 = 4
+div  x3, x1, x2       # SLOW (4 cycles): x3 = 100 / 4 = 25
+add  x4, x3, x1       # RAW hazard: waits in IntIQ for DIV's p34 wakeup!
+addi x5, x0, 7        # Independent! Issues Out-of-Order on ALU
+mul  x6, x5, x2       # Independent MUL: x6 = 7 * 4 = 28 (overtakes DIV!)
+addi x3, x0, 99       # WAW hazard on x3! Renamed to fresh physReg -> zero stall!
+add  x7, x4, x6       # Waits for x4(125) & x6(28) -> x7 = 153`,
+
+  branch_mispred: `# Demo 2: Loop, TAGE Branch Prediction & 1-Cycle Snapshot Flush Recovery
+# Computes sum = 3 + 2 + 1 = 6, then x3 = 6 * 10 = 60, x4 = 64
+addi x1, x0, 3        # i = 3
+addi x2, x0, 0        # sum = 0
+addi x5, x0, 10       # factor = 10
+loop:
+add  x2, x2, x1       # sum += i  (3 -> 5 -> 6)
+addi x1, x1, -1       # i--       (2 -> 1 -> 0)
+bne  x1, x0, loop     # BPU predicts Taken -> MISPREDICT on final exit!
+mul  x3, x2, x5       # Post-loop: x3 = 6 * 10 = 60
+addi x4, x3, 4        # x4 = 64`,
+
+  soc_uart: `# Demo 3: Store-to-Load Forwarding & Live AXI4 UART Console ("ZAQAL")
+# Demonstrates MemIQ -> LSU -> StoreQueue Forwarding -> Commit -> AXI4 -> UART
+li   x10, 0x80001000  # DRAM base address
+li   x11, 0x10000000  # 16550 UART TX MMIO register
+addi x1, x0, 90       # 'Z' (ASCII 90)
+sd   x1, 0(x10)       # Store 'Z' to DRAM (buffers in StoreQueue)
+ld   x2, 0(x10)       # Load 'Z' -> Store-to-Load Forwarding HIT!
+sb   x2, 0(x11)       # Commit -> AXI4 Xbar -> UART TX: 'Z'
+addi x3, x0, 65       # 'A' (ASCII 65)
+sb   x3, 0(x11)       # UART TX: 'A'
+addi x4, x0, 81       # 'Q' (ASCII 81)
+sb   x4, 0(x11)       # UART TX: 'Q'
+sb   x3, 0(x11)       # UART TX: 'A'
+addi x5, x0, 76       # 'L' (ASCII 76)
+sb   x5, 0(x11)       # UART TX: 'L'`,
+
+  hetero_rvv_fp: `# Demo 4: 6-Wide Heterogeneous Execution (Int + MUL + FPU + RVV 1.0 + CSR)
+# Watch ALU, MUL, FPU, VectorAlu, and CSRFile execute in parallel!
+addi    x1, x0, 12       # Int ALU: x1 = 12
+addi    x2, x0, 5        # Int ALU: x2 = 5
+mul     x3, x1, x2       # Int MUL: x3 = 60
+fli     f1, 3.5          # FP: f1 = 3.5
+fli     f2, 2.0          # FP: f2 = 2.0
+fmul.d  f3, f1, f2       # FPU: f3 = 7.0
+fadd.d  f4, f3, f1       # FPU: f4 = 10.5
+vsetvli x4, x2, e32      # RVV 1.0 VConfigUnit: vl = 4 (128b / 32b)
+vadd.vv v3, v1, v2       # RVV VectorAlu: [10,20,30,40] + [1,2,3,4]
+vmul.vv v4, v3, v2       # RVV VectorAlu: [11,22,33,44] * [1,2,3,4]
+csrr    x5, mcycle       # CSRFile: read live hardware cycle counter`
+};
+
+const ABI_MAP = {
+  zero:0, ra:1, sp:2, gp:3, tp:4,
+  t0:5, t1:6, t2:7, s0:8, fp:8, s1:9,
+  a0:10, a1:11, a2:12, a3:13, a4:14, a5:15, a6:16, a7:17,
+  s2:18, s3:19, s4:20, s5:21, s6:22, s7:23, s8:24, s9:25, s10:26, s11:27,
+  t3:28, t4:29, t5:30, t6:31
+};
+
+function parseReg(tok, expectedDomain = "int") {
+  if (!tok) return null;
+  const s = tok.trim().toLowerCase();
+  if (expectedDomain === "fp") {
+    const m = s.match(/^f(\d+)$/);
+    if (m) return { domain: "fp", idx: parseInt(m[1], 10), name: "f" + parseInt(m[1], 10) };
+    throw new Error(`Invalid FP register: "${tok}"`);
+  }
+  if (expectedDomain === "vec") {
+    const m = s.match(/^v(\d+)$/);
+    if (m) return { domain: "vec", idx: parseInt(m[1], 10), name: "v" + parseInt(m[1], 10) };
+    throw new Error(`Invalid Vector register: "${tok}"`);
+  }
+  if (s in ABI_MAP) return { domain: "int", idx: ABI_MAP[s], name: "x" + ABI_MAP[s] };
+  const m = s.match(/^x(\d+)$/);
+  if (m && parseInt(m[1], 10) <= 31) return { domain: "int", idx: parseInt(m[1], 10), name: "x" + parseInt(m[1], 10) };
+  throw new Error(`Invalid integer register: "${tok}"`);
+}
+
+function parseImm(tok) {
+  const s = tok.trim();
+  if (/^-?0x[0-9a-f]+$/i.test(s)) return parseInt(s, 16);
+  const n = Number(s);
+  if (Number.isNaN(n)) throw new Error(`Invalid immediate: "${tok}"`);
+  return n;
+}
+
+function parseMemArg(tok) {
+  const m = tok.trim().match(/^(-?(?:0x[0-9a-f]+|\d+))\s*\(([^)]+)\)$/i);
+  if (!m) throw new Error(`Expected offset(base), got "${tok}"`);
+  return { imm: parseImm(m[1]), base: parseReg(m[2], "int") };
+}
+
+function assembleProgram(src) {
+  const lines = src.split(/\r?\n/);
+  const labels = {};
+  const rawInsts = [];
+  const BASE_PC = 0x80000000;
+
+  // Pass 1: collect labels
+  let pc = BASE_PC;
+  for (let ln = 0; ln < lines.length; ln++) {
+    const clean = lines[ln].split("#")[0].split("//")[0].trim();
+    if (!clean) continue;
+    let rest = clean;
+    while (rest.includes(":")) {
+      const idx = rest.indexOf(":");
+      const lbl = rest.slice(0, idx).trim();
+      if (lbl) labels[lbl] = pc;
+      rest = rest.slice(idx + 1).trim();
+    }
+    if (!rest) continue;
+    rawInsts.push({ pc, text: rest, lineNo: ln + 1 });
+    pc += 4;
+  }
+  if (rawInsts.length === 0) throw new Error("Program contains no instructions.");
+
+  // Pass 2: decode each assembly line into a static instruction descriptor
+  return rawInsts.map((item, idx) => {
+    const parts = item.text.replace(/,/g, " ").trim().split(/\s+/);
+    const op = parts[0].toLowerCase();
+    const args = parts.slice(1);
+    const inst = {
+      staticIdx: idx,
+      pc: item.pc,
+      asm: item.text,
+      op,
+      rd: null, rs1: null, rs2: null,
+      imm: 0, fimm: 0, targetPC: null, csr: null,
+      iqType: "int", fuType: "alu", latency: 1,
+      isBranch: false, isLoad: false, isStore: false, storeByte: false
+    };
+
+    try {
+      if (op === "nop") {
+        inst.op = "addi"; inst.rd = parseReg("x0"); inst.rs1 = parseReg("x0"); inst.imm = 0;
+      } else if (op === "li") {
+        inst.rd = parseReg(args[0]); inst.imm = parseImm(args[1]);
+      } else if (op === "mv") {
+        inst.op = "addi"; inst.rd = parseReg(args[0]); inst.rs1 = parseReg(args[1]); inst.imm = 0;
+      } else if (["addi","andi","ori","xori","slli","srli","slti"].includes(op)) {
+        inst.rd = parseReg(args[0]); inst.rs1 = parseReg(args[1]); inst.imm = parseImm(args[2]);
+      } else if (["add","sub","and","or","xor","sll","srl","slt"].includes(op)) {
+        inst.rd = parseReg(args[0]); inst.rs1 = parseReg(args[1]); inst.rs2 = parseReg(args[2]);
+      } else if (op === "mul") {
+        inst.rd = parseReg(args[0]); inst.rs1 = parseReg(args[1]); inst.rs2 = parseReg(args[2]);
+        inst.fuType = "mul"; inst.latency = 2;
+      } else if (op === "div" || op === "rem") {
+        inst.rd = parseReg(args[0]); inst.rs1 = parseReg(args[1]); inst.rs2 = parseReg(args[2]);
+        inst.fuType = "div"; inst.latency = 4;
+      } else if (["ld","lw","lb"].includes(op)) {
+        inst.rd = parseReg(args[0]);
+        const mem = parseMemArg(args[1]);
+        inst.rs1 = mem.base; inst.imm = mem.imm;
+        inst.iqType = "mem"; inst.fuType = "lsu"; inst.latency = 2; inst.isLoad = true;
+      } else if (["sd","sw","sb"].includes(op)) {
+        inst.rs2 = parseReg(args[0]);
+        const mem = parseMemArg(args[1]);
+        inst.rs1 = mem.base; inst.imm = mem.imm;
+        inst.iqType = "mem"; inst.fuType = "lsu"; inst.latency = 1; inst.isStore = true;
+        inst.storeByte = (op === "sb");
+      } else if (["beq","bne","blt","bge"].includes(op)) {
+        inst.rs1 = parseReg(args[0]); inst.rs2 = parseReg(args[1]);
+        const tgt = args[2];
+        inst.targetPC = (tgt in labels) ? labels[tgt] : parseImm(tgt);
+        inst.fuType = "bru"; inst.latency = 1; inst.isBranch = true;
+      } else if (op === "j") {
+        const tgt = args[0];
+        inst.targetPC = (tgt in labels) ? labels[tgt] : parseImm(tgt);
+        inst.fuType = "bru"; inst.latency = 1; inst.isBranch = true;
+      } else if (op === "fli") {
+        inst.rd = parseReg(args[0], "fp"); inst.fimm = Number(args[1]);
+        inst.iqType = "fp"; inst.fuType = "fpu"; inst.latency = 1;
+      } else if (["fadd.d","fsub.d","fmul.d","fdiv.d"].includes(op)) {
+        inst.rd = parseReg(args[0], "fp"); inst.rs1 = parseReg(args[1], "fp"); inst.rs2 = parseReg(args[2], "fp");
+        inst.iqType = "fp"; inst.fuType = "fpu"; inst.latency = (op === "fdiv.d" ? 4 : 2);
+      } else if (op === "vsetvli") {
+        inst.rd = parseReg(args[0], "int"); inst.rs1 = parseReg(args[1], "int");
+        inst.iqType = "fp"; inst.fuType = "vec"; inst.latency = 1;
+      } else if (["vadd.vv","vsub.vv","vmul.vv"].includes(op)) {
+        inst.rd = parseReg(args[0], "vec"); inst.rs1 = parseReg(args[1], "vec"); inst.rs2 = parseReg(args[2], "vec");
+        inst.iqType = "fp"; inst.fuType = "vec"; inst.latency = 2;
+      } else if (op === "csrr") {
+        inst.rd = parseReg(args[0], "int"); inst.csr = (args[1] || "mcycle").toLowerCase();
+        inst.iqType = "int"; inst.fuType = "vec"; inst.latency = 1;
+      } else {
+        throw new Error(`Unsupported opcode "${op}"`);
+      }
+    } catch (e) {
+      throw new Error(`Line ${item.lineNo} ("${item.text}"): ${e.message}`);
+    }
+    return inst;
+  });
+}
+
+/* Color palette for dynamic instructions */
+const INST_COLORS = [
+  "#38bdf8","#a78bfa","#34d399","#fbbf24","#fb923c","#f472b6",
+  "#2dd4bf","#818cf8","#a3e635","#facc15","#60a5fa","#e879f9",
+  "#4ade80","#f87171","#22d3ee","#c084fc"
+];
+
+function fmtHex(v) {
+  if (typeof v !== "number" || !Number.isFinite(v)) return String(v);
+  const u = (v >>> 0);
+  return "0x" + u.toString(16).padStart(8, "0");
+}
+
+function fmtVal(v) {
+  if (Array.isArray(v)) return "[" + v.join(",") + "]";
+  if (typeof v === "number") {
+    if (!Number.isInteger(v)) return v.toFixed(2);
+    return Math.abs(v) >= 0x10000 ? "0x" + (v >>> 0).toString(16) : String(v);
+  }
+  return String(v);
+}
+
+/* Run full cycle-by-cycle Out-of-Order Zaqal simulation and record snapshots */
+function runSimulation(program) {
+  const pcToInst = new Map();
+  program.forEach(ins => pcToInst.set(ins.pc, ins));
+
+  // Architectural & Physical State
+  const archRat = { int: {}, fp: {}, vec: {} };
+  const specRat = { int: {}, fp: {}, vec: {} };
+  const prf = { int: {}, fp: {}, vec: {} };
+  const busy = { int: {}, fp: {}, vec: {} };
+  const freeList = { int: [], fp: [], vec: [] };
+
+  for (let i = 0; i < 32; i++) {
+    archRat.int[i] = i; specRat.int[i] = i; prf.int[i] = 0; busy.int[i] = false;
+    archRat.fp[i]  = i; specRat.fp[i]  = i; prf.fp[i]  = 0.0; busy.fp[i] = false;
+    archRat.vec[i] = i; specRat.vec[i] = i; busy.vec[i] = false;
+    prf.vec[i] = i === 1 ? [10, 20, 30, 40] : (i === 2 ? [1, 2, 3, 4] : [0, 0, 0, 0]);
+  }
+  for (let p = 32; p < 192; p++) { freeList.int.push(p); freeList.fp.push(p); }
+  for (let p = 32; p < 128; p++) { freeList.vec.push(p); }
+
+  // BPU (FTB + TAGE 2-bit saturating counters per PC, initialized to Weakly Taken for backward branches!)
+  const bpuTable = {};
+  const snapshots = {}; // snptIdx -> { specRat, freeList }
+  let nextSnptIdx = 0;
+
+  // Memory & UART
+  const dram = {};
+  let uartOut = "";
+
+  // Pipeline queues (containing dynamic instruction objects)
+  let fetchPC = program[0].pc;
+  let nextDynId = 0;
+  let nextRobIdx = 0;
+  let allDyn = [];
+
+  let feBuf = []; // fetched -> ready for decode
+  let deBuf = []; // decoded -> ready for rename
+  let rob = [];   // in-order ROB (active + committed kept in allDyn)
+  let intIq = [];
+  let memIq = [];
+  let fpIq = [];
+  let execList = []; // { dyn, unit, remCycles }
+  let wbList = [];   // completed exec -> writeback & wakeup
+  let sq = [];       // StoreQueue: { dyn, addr, data, ready, committed }
+  let lq = [];       // LoadQueue:  { dyn, addr, forwarded }
+
+  let committedCount = 0;
+  let mispredCount = 0;
+  let bpuHits = 0;
+  let bpuTotal = 0;
+  let flushCount = 0;
+
+  const traceCycles = [];
+  const MAX_CYCLES = 65;
+
+  function cloneState(cycle, events, activeMods, activeWires, busInfo, newlyCommittedRegs) {
+    const archRegsInt = {};
+    for (let i = 0; i < 32; i++) archRegsInt[i] = prf.int[archRat.int[i]];
+    const archRegsFp = {};
+    for (let i = 0; i < 8; i++) archRegsFp[i] = prf.fp[archRat.fp[i]];
+    const archRegsVec = {};
+    for (let i = 0; i < 5; i++) archRegsVec[i] = [...prf.vec[archRat.vec[i]]];
+
+    return {
+      cycle,
+      fetchPC,
+      committedCount,
+      mispredCount,
+      bpuHits,
+      bpuTotal,
+      flushCount,
+      uartOut,
+      dram: { ...dram },
+      bpuTable: JSON.parse(JSON.stringify(bpuTable)),
+      activeSnapshots: Object.keys(snapshots).length,
+      freeIntCount: freeList.int.length,
+      specRat: { int: { ...specRat.int }, fp: { ...specRat.fp }, vec: { ...specRat.vec } },
+      archRat: { int: { ...archRat.int }, fp: { ...archRat.fp }, vec: { ...archRat.vec } },
+      archRegsInt,
+      archRegsFp,
+      archRegsVec,
+      busyInt: Object.keys(busy.int).filter(k => busy.int[k]).map(Number),
+      busyFp:  Object.keys(busy.fp).filter(k => busy.fp[k]).map(Number),
+      busyVec: Object.keys(busy.vec).filter(k => busy.vec[k]).map(Number),
+      newlyCommittedRegs: [...newlyCommittedRegs],
+      events,
+      activeMods,
+      activeWires,
+      busInfo,
+      rob: rob.map(d => ({
+        id: d.id, robIdx: d.robIdx, pc: d.pc, asm: d.asm, op: d.op,
+        renamedStr: d.renamedStr, state: d.stage, unit: d.unit,
+        rdName: d.rd ? d.rd.name : "—", pdest: d.pdest, oldPdest: d.oldPdest,
+        result: d.result, done: d.done, flushed: d.flushed, committed: d.committed,
+        color: d.color
+      })),
+      intIq: intIq.map(d => ({
+        id: d.id, op: d.op, asm: d.asm, ps1: d.ps1, ps2: d.ps2,
+        r1: !d.rs1 || !busy[d.rs1.domain][d.ps1],
+        r2: !d.rs2 || !busy[d.rs2.domain][d.ps2],
+        pdest: d.pdest, color: d.color
+      })),
+      memIq: memIq.map(d => ({
+        id: d.id, op: d.op, asm: d.asm, ps1: d.ps1, ps2: d.ps2,
+        r1: !d.rs1 || !busy[d.rs1.domain][d.ps1],
+        r2: !d.rs2 || !busy[d.rs2.domain][d.ps2],
+        pdest: d.pdest, color: d.color
+      })),
+      fpIq: fpIq.map(d => ({
+        id: d.id, op: d.op, asm: d.asm, ps1: d.ps1, ps2: d.ps2,
+        r1: !d.rs1 || !busy[d.rs1.domain][d.ps1],
+        r2: !d.rs2 || !busy[d.rs2.domain][d.ps2],
+        pdest: d.pdest, color: d.color
+      })),
+      sq: sq.map(e => ({ id: e.dyn.id, asm: e.dyn.asm, addr: e.addr, data: e.data, ready: e.ready })),
+      lq: lq.map(e => ({ id: e.dyn.id, asm: e.dyn.asm, addr: e.addr, forwarded: e.forwarded })),
+      tokens: allDyn.filter(d => d.aliveThisCycle).map(d => ({
+        id: d.id, label: `I${d.id}: ${d.op.toUpperCase()}`,
+        sub: d.pdest != null ? `p${d.pdest}` : (d.isBranch ? "BR" : ""),
+        mod: d.curMod, stage: d.stage, color: d.color, flushed: d.flushed
+      })),
+      dynHistory: allDyn.map(d => ({
+        id: d.id, pc: d.pc, asm: d.asm, renamedStr: d.renamedStr || d.asm,
+        color: d.color, flushed: d.flushed, committed: d.committed,
+        stages: { ...d.stageHistory }
+      }))
+    };
+  }
+
+  // Record Cycle 0 (Reset state)
+  traceCycles.push(cloneState(
+    0,
+    [{ type: "fe", tag: "RESET", text: `Processor reset complete. PC = ${fmtHex(fetchPC)}. 192 Int / 192 FP / 128 Vec physical registers ready. Press Next ▶ or Play to begin.` }],
+    { bpu: "fe" }, {},
+    { redirect: "Redirect Bus: Idle", wakeup: "14-Port Wakeup / WB Bus: Idle", commit: "6-Wide In-Order Commit Bus: Idle" },
+    []
+  ));
+
+  for (let cyc = 1; cyc <= MAX_CYCLES; cyc++) {
+    const events = [];
+    const activeMods = {};
+    const activeWires = {};
+    const newlyCommittedRegs = [];
+    const busInfo = {
+      redirect: "Redirect Bus: Idle (Speculative path on-track)",
+      wakeup: "14-Port Wakeup / WB Bus: Idle",
+      commit: "6-Wide In-Order Commit Bus: Idle"
+    };
+
+    allDyn.forEach(d => { d.aliveThisCycle = false; });
+
+    // =========================================================================
+    // 1. IN-ORDER ROB COMMIT (up to 6-wide from ROB head)
+    // =========================================================================
+    const committedNow = [];
+    let commitLimit = 6;
+    while (rob.length > 0 && commitLimit > 0) {
+      const head = rob[0];
+      if (!head.done) break;
+      rob.shift();
+      head.committed = true;
+      head.stage = "CM";
+      head.curMod = "rob";
+      head.aliveThisCycle = true;
+      head.stageHistory[cyc] = "CM";
+      committedCount++;
+      committedNow.push(head);
+      commitLimit--;
+
+      activeMods.rob = "cm";
+      activeMods.rename = "cm";
+      activeWires["w-commit"] = "cm";
+
+      // Architectural RAT update & free old_pdest
+      if (head.rd && head.pdest != null) {
+        const dom = head.rd.domain;
+        archRat[dom][head.rd.idx] = head.pdest;
+        if (head.oldPdest != null && !(dom === "int" && head.rd.idx === 0)) {
+          freeList[dom].push(head.oldPdest);
+        }
+        newlyCommittedRegs.push(`${dom}:${head.rd.idx}`);
+      }
+
+      // If Store, drain from StoreQueue to L1 D-Cache -> AXI4 -> DRAM or UART!
+      if (head.isStore) {
+        const sqIdx = sq.findIndex(e => e.dyn.id === head.id);
+        if (sqIdx !== -1) {
+          const se = sq.splice(sqIdx, 1)[0];
+          activeMods.dcache = "mem";
+          activeMods.axi = "mem";
+          activeWires["w-lsu-dc"] = "mem";
+          activeWires["w-dc-axi"] = "mem";
+          if ((se.addr >>> 0) === 0x10000000) {
+            const ch = String.fromCharCode(se.data & 0xff);
+            uartOut += ch;
+            activeMods.uart = "mem";
+            activeWires["w-axi-uart"] = "mem";
+            head.curMod = "uart";
+            events.push({
+              type: "mem", tag: "UART TX",
+              text: `I${head.id} (${head.asm}) committed → StoreQueue drained via L1 D-Cache → AXI4 Xbar → 16550 UART printed '${ch}' (0x${(se.data & 0xff).toString(16)})!`
+            });
+          } else {
+            dram[fmtHex(se.addr)] = se.data;
+            activeMods.dram = "mem";
+            activeWires["w-axi-dram"] = "mem";
+            head.curMod = "dram";
+            events.push({
+              type: "mem", tag: "DRAM WR",
+              text: `I${head.id} (${head.asm}) committed → StoreQueue drained value ${fmtVal(se.data)} to DRAM[${fmtHex(se.addr)}] via AXI4 Xbar.`
+            });
+          }
+        }
+      } else if (head.isLoad) {
+        const lqIdx = lq.findIndex(e => e.dyn.id === head.id);
+        if (lqIdx !== -1) lq.splice(lqIdx, 1);
+      }
+
+      // Clean up branch snapshot once committed
+      if (head.snptIdx != null) delete snapshots[head.snptIdx];
+    }
+
+    if (committedNow.length > 0) {
+      const names = committedNow.map(d =>
+        d.rd && d.pdest != null
+          ? `I${d.id} (${d.rd.name}=${fmtVal(d.result)}, freed p${d.oldPdest})`
+          : `I${d.id} (${d.op})`
+      ).join(", ");
+      busInfo.commit = `Commit (${committedNow.length}-wide): ${committedNow.map(d => "I" + d.id).join(", ")}`;
+      events.push({ type: "cm", tag: `COMMIT ×${committedNow.length}`, text: `In-order ROB commit: ${names}.` });
+    }
+
+    // =========================================================================
+    // 2. WRITEBACK & 14-PORT WAKEUP BROADCAST
+    // =========================================================================
+    let redirectTriggered = null;
+    const wokeList = [];
+    const currentWb = wbList;
+    wbList = [];
+
+    for (const d of currentWb) {
+      if (d.flushed) continue;
+      d.stage = "WB";
+      d.curMod = "prf";
+      d.aliveThisCycle = true;
+      d.stageHistory[cyc] = "WB";
+      d.done = true;
+
+      activeMods.prf = "ex";
+      activeMods.rob = activeMods.rob || "ex";
+      activeWires["w-wb-bus"] = "ex";
+
+      if (d.rd && d.pdest != null) {
+        prf[d.rd.domain][d.pdest] = d.result;
+        busy[d.rd.domain][d.pdest] = false;
+        wokeList.push(`p${d.pdest}=${fmtVal(d.result)}`);
+        activeMods.snap = "ex";
+      }
+
+      if (d.isStore) {
+        const se = sq.find(e => e.dyn.id === d.id);
+        if (se) { se.addr = d.memAddr; se.data = d.storeData; se.ready = true; }
+      }
+
+      if (d.isBranch) {
+        bpuTotal++;
+        const pcKey = fmtHex(d.pc);
+        if (!bpuTable[pcKey]) bpuTable[pcKey] = { ctr: 2, target: d.targetPC, hits: 0, misses: 0 };
+        if (d.actualTaken === d.predTaken && (!d.actualTaken || d.actualTarget === d.predTarget)) {
+          bpuHits++;
+          bpuTable[pcKey].hits++;
+          events.push({
+            type: "wb", tag: "BPU HIT",
+            text: `I${d.id} (${d.asm}) resolved ${d.actualTaken ? "TAKEN" : "NOT-TAKEN"} → Matched BPU prediction! Zero flush penalty.`
+          });
+        } else {
+          mispredCount++;
+          bpuTable[pcKey].misses++;
+          // Train 2-bit saturating counter
+          bpuTable[pcKey].ctr = d.actualTaken
+            ? Math.min(3, bpuTable[pcKey].ctr + 1)
+            : Math.max(0, bpuTable[pcKey].ctr - 1);
+          if (!redirectTriggered || d.id < redirectTriggered.id) {
+            redirectTriggered = d;
+          }
+        }
+        // Train counter on hit too
+        if (d.actualTaken === d.predTaken) {
+          bpuTable[pcKey].ctr = d.actualTaken
+            ? Math.min(3, bpuTable[pcKey].ctr + 1)
+            : Math.max(0, bpuTable[pcKey].ctr - 1);
+        }
+      }
+    }
+
+    if (wokeList.length > 0) {
+      busInfo.wakeup = `Wakeup Broadcast: ${wokeList.join(", ")}`;
+      events.push({
+        type: "wb", tag: "WRITEBACK",
+        text: `14-port Wakeup & PRF write: ${wokeList.join(", ")} broadcast to BusyTable & IssueQueues.`
+      });
+    }
+
+    // Handle Branch Misprediction Redirect & 1-Cycle Snapshot Restore!
+    if (redirectTriggered) {
+      flushCount++;
+      const br = redirectTriggered;
+      const flushedIds = [];
+
+      // Restore Speculative RAT & FreeList from SnapshotGenerator in 1 cycle!
+      const snap = snapshots[br.snptIdx];
+      if (snap) {
+        specRat.int = { ...snap.specRat.int };
+        specRat.fp  = { ...snap.specRat.fp };
+        specRat.vec = { ...snap.specRat.vec };
+        freeList.int = [...snap.freeList.int];
+        freeList.fp  = [...snap.freeList.fp];
+        freeList.vec = [...snap.freeList.vec];
+      }
+
+      // Mark all younger instructions (id > br.id) FLUSHED and remove from EVERY queue
+      const flushIfYounger = (d) => {
+        if (d.id > br.id) {
+          if (!d.flushed) {
+            d.flushed = true;
+            d.stage = "FL";
+            d.stageHistory[cyc] = "FL";
+            d.aliveThisCycle = true;
+            flushedIds.push(`I${d.id}`);
+            if (d.rd && d.pdest != null) busy[d.rd.domain][d.pdest] = false;
+            if (d.snptIdx != null) delete snapshots[d.snptIdx];
+          }
+          return true;
+        }
+        return false;
+      };
+
+      feBuf = feBuf.filter(d => !flushIfYounger(d));
+      deBuf = deBuf.filter(d => !flushIfYounger(d));
+      intIq = intIq.filter(d => !flushIfYounger(d));
+      memIq = memIq.filter(d => !flushIfYounger(d));
+      fpIq  = fpIq.filter(d => !flushIfYounger(d));
+      execList = execList.filter(e => !flushIfYounger(e.dyn));
+      wbList = wbList.filter(d => !flushIfYounger(d));
+      rob = rob.filter(d => !flushIfYounger(d));
+      sq = sq.filter(e => !flushIfYounger(e.dyn));
+      lq = lq.filter(e => !flushIfYounger(e.dyn));
+
+      fetchPC = br.actualTaken ? br.actualTarget : br.pc + 4;
+      activeMods.bru = "fl";
+      activeMods.bpu = "fl";
+      activeMods.snap = "fl";
+      activeMods.rob = "fl";
+      activeWires["w-redirect"] = "fl";
+      activeWires["w-redirect-ren"] = "fl";
+      busInfo.redirect = `MISPREDICT FLUSH by I${br.id}! Restored Snapshot #${br.snptIdx} → PC=${fmtHex(fetchPC)}`;
+
+      events.push({
+        type: "fl", tag: "MISPREDICT FLUSH!",
+        text: `BRU detected misprediction on I${br.id} (${br.asm}): predicted ${br.predTaken ? "TAKEN" : "NOT-TAKEN"}, actual ${br.actualTaken ? "TAKEN" : "NOT-TAKEN"}! Flushed ${flushedIds.length ? flushedIds.join(", ") : "frontend"}, restored RAT from Snapshot #${br.snptIdx}, redirected PC → ${fmtHex(fetchPC)}.`
+      });
+    }
+
+    // =========================================================================
+    // 3. EXECUTE STAGE (Advance multi-cycle units; move finished to wbList)
+    // =========================================================================
+    function finishExec(d) {
+      const v1 = d.rs1 ? prf[d.rs1.domain][d.ps1] : 0;
+      const v2 = d.rs2 ? prf[d.rs2.domain][d.ps2] : 0;
+      switch (d.op) {
+        case "li":    d.result = d.imm; break;
+        case "addi":  d.result = v1 + d.imm; break;
+        case "add":   d.result = v1 + v2; break;
+        case "sub":   d.result = v1 - v2; break;
+        case "and":   d.result = v1 & v2; break;
+        case "andi":  d.result = v1 & d.imm; break;
+        case "or":    d.result = v1 | v2; break;
+        case "ori":   d.result = v1 | d.imm; break;
+        case "xor":   d.result = v1 ^ v2; break;
+        case "xori":  d.result = v1 ^ d.imm; break;
+        case "sll":   d.result = v1 << (v2 & 63); break;
+        case "slli":  d.result = v1 << (d.imm & 63); break;
+        case "srl":   d.result = v1 >>> (v2 & 63); break;
+        case "srli":  d.result = v1 >>> (d.imm & 63); break;
+        case "slt":   d.result = v1 < v2 ? 1 : 0; break;
+        case "slti":  d.result = v1 < d.imm ? 1 : 0; break;
+        case "mul":   d.result = v1 * v2; break;
+        case "div":   d.result = v2 === 0 ? -1 : Math.trunc(v1 / v2); break;
+        case "rem":   d.result = v2 === 0 ? v1 : (v1 % v2); break;
+        case "ld": case "lw": case "lb": {
+          const addr = (v1 + d.imm) >>> 0;
+          d.memAddr = addr;
+          const olderStores = sq.filter(e => e.dyn.id < d.id && e.ready && (e.addr >>> 0) === addr);
+          const le = lq.find(e => e.dyn.id === d.id);
+          if (le) le.addr = addr;
+          if (olderStores.length > 0) {
+            const fwd = olderStores[olderStores.length - 1];
+            d.result = fwd.data;
+            if (le) le.forwarded = true;
+            events.push({
+              type: "mem", tag: "SQ FORWARD!",
+              text: `I${d.id} (${d.asm}) @ ${fmtHex(addr)} HIT StoreQueue entry I${fwd.dyn.id} → Forwarded ${fmtVal(d.result)} directly without waiting for DRAM!`
+            });
+          } else {
+            d.result = dram[fmtHex(addr)] ?? 0;
+          }
+          break;
+        }
+        case "sd": case "sw": case "sb": {
+          d.memAddr = (v1 + d.imm) >>> 0;
+          d.storeData = d.storeByte ? (v2 & 0xff) : v2;
+          const se = sq.find(e => e.dyn.id === d.id);
+          if (se) { se.addr = d.memAddr; se.data = d.storeData; se.ready = true; }
+          break;
+        }
+        case "beq": d.actualTaken = (v1 === v2); d.actualTarget = d.targetPC; break;
+        case "bne": d.actualTaken = (v1 !== v2); d.actualTarget = d.targetPC; break;
+        case "blt": d.actualTaken = (v1 < v2);   d.actualTarget = d.targetPC; break;
+        case "bge": d.actualTaken = (v1 >= v2);  d.actualTarget = d.targetPC; break;
+        case "j":   d.actualTaken = true;        d.actualTarget = d.targetPC; break;
+        case "fli": d.result = d.fimm; break;
+        case "fadd.d": d.result = v1 + v2; break;
+        case "fsub.d": d.result = v1 - v2; break;
+        case "fmul.d": d.result = v1 * v2; break;
+        case "fdiv.d": d.result = v2 === 0 ? 0 : v1 / v2; break;
+        case "vsetvli": d.result = Math.min(v1, 4); break;
+        case "vadd.vv": d.result = v1.map((x, i) => x + v2[i]); break;
+        case "vsub.vv": d.result = v1.map((x, i) => x - v2[i]); break;
+        case "vmul.vv": d.result = v1.map((x, i) => x * v2[i]); break;
+        case "csrr": d.result = d.csr === "mcycle" ? cyc : (d.csr === "minstret" ? committedCount : 0); break;
+      }
+      wbList.push(d);
+    }
+
+    const stillExec = [];
+    const activeExNotes = [];
+    for (const ex of execList) {
+      const d = ex.dyn;
+      if (d.flushed) continue;
+      ex.remCycles--;
+      d.stage = "EX";
+      d.curMod = d.exMod;
+      d.aliveThisCycle = true;
+      d.stageHistory[cyc] = "EX";
+      activeMods[d.exMod] = activeMods[d.exMod] || "ex";
+      if (d.isLoad || d.isStore) {
+        activeMods.dcache = activeMods.dcache || "mem";
+        activeWires["w-lsu-dc"] = "mem";
+      }
+
+      if (ex.remCycles <= 0) {
+        finishExec(d);
+        activeExNotes.push(`I${d.id} (${d.op} in ${d.unit}) finished`);
+      } else {
+        stillExec.push(ex);
+        activeExNotes.push(`I${d.id} (${d.op} in ${d.unit}, ${ex.remCycles} cyc left)`);
+      }
+    }
+    execList = stillExec;
+    if (activeExNotes.length > 0) {
+      events.push({ type: "ex", tag: "EXECUTING", text: `Multi-cycle execution in progress: ${activeExNotes.join(", ")}.` });
+    }
+
+    // =========================================================================
+    // 4. OUT-OF-ORDER ISSUE (IntIQ: 4 ports, MemIQ: 3 ports, FpVecIQ: 4 ports)
+    // =========================================================================
+    const issuedNotes = [];
+    if (!redirectTriggered) {
+      function tryIssue(queue, maxPorts, wireIdMap, modName) {
+        let issued = 0;
+        const remaining = [];
+        let sawWaitingOlder = false;
+        const portUsed = { alu: 0, bru: 0, mul: 0, div: 0, lsu: 0, fpu: 0, vec: 0 };
+        const portCap  = { alu: 4, bru: 2, mul: 2, div: 2, lsu: 3, fpu: 4, vec: 2 };
+
+        for (const d of queue) {
+          const r1Ok = !d.rs1 || !busy[d.rs1.domain][d.ps1];
+          const r2Ok = !d.rs2 || !busy[d.rs2.domain][d.ps2];
+          // For loads, wait if any older store hasn't computed its address yet (MDP/LSQ ordering)
+          const storeDepBlocked = d.isLoad && sq.some(e => e.dyn.id < d.id && !e.ready);
+
+          if (r1Ok && r2Ok && !storeDepBlocked && issued < maxPorts && portUsed[d.fuType] < portCap[d.fuType]) {
+            issued++;
+            portUsed[d.fuType]++;
+            const exMod = d.fuType === "div" ? "mul" : d.fuType;
+            d.exMod = exMod;
+            d.unit = `${d.fuType.toUpperCase()}${portUsed[d.fuType] - 1}`;
+            d.stage = "EX";
+            d.curMod = exMod;
+            d.aliveThisCycle = true;
+            d.stageHistory[cyc] = "EX";
+            // Store-to-Load Forward hit cuts load latency to 1 cycle!
+            let lat = d.latency;
+            if (d.isLoad) {
+              const v1 = prf[d.rs1.domain][d.ps1];
+              const addr = (v1 + d.imm) >>> 0;
+              if (sq.some(e => e.dyn.id < d.id && e.ready && (e.addr >>> 0) === addr)) lat = 1;
+            }
+            if (lat <= 1) {
+              finishExec(d);
+            } else {
+              execList.push({ dyn: d, unit: d.unit, remCycles: lat - 1 });
+            }
+
+            activeMods[modName] = "iq";
+            activeMods.prf = activeMods.prf || "iq";
+            activeMods[exMod] = "ex";
+            activeWires["w-iq-prf"] = "iq";
+            if (wireIdMap[exMod]) activeWires[wireIdMap[exMod]] = "ex";
+
+            const oooTag = sawWaitingOlder ? " [OUT-OF-ORDER!]" : "";
+            issuedNotes.push(`I${d.id} (${d.op}) → ${d.unit}${oooTag}`);
+          } else {
+            sawWaitingOlder = true;
+            d.stage = "IQ";
+            d.curMod = modName;
+            d.aliveThisCycle = true;
+            d.stageHistory[cyc] = "IQ";
+            activeMods[modName] = activeMods[modName] || "iq";
+            remaining.push(d);
+          }
+        }
+        return remaining;
+      }
+
+      intIq = tryIssue(intIq, 4, { alu: "w-iiq-alu", bru: "w-iiq-bru", mul: "w-iiq-mul", vec: "w-fiq-vec" }, "intiq");
+      memIq = tryIssue(memIq, 3, { lsu: "w-miq-lsu" }, "memiq");
+      fpIq  = tryIssue(fpIq,  4, { fpu: "w-fiq-fpu", vec: "w-fiq-vec" }, "fpiq");
+
+      if (issuedNotes.length > 0) {
+        events.push({
+          type: "ex", tag: "ISSUE → EX",
+          text: `Issued to Execution Units: ${issuedNotes.join(", ")}.`
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. RENAME & 6-WIDE DISPATCH (deBuf -> RAT/FreeList/Snapshots -> ROB + IQs)
+    // =========================================================================
+    if (!redirectTriggered && deBuf.length > 0) {
+      const renamedNow = [];
+      const stayInDe = [];
+      let branchDispatched = false;
+
+      for (const d of deBuf) {
+        // Real Zaqal Backend.scala rule: at most 1 CFI/branch dispatched per cycle (has_older_cfi)
+        if (branchDispatched) {
+          stayInDe.push(d);
+          d.stage = "DE"; d.curMod = "decode"; d.aliveThisCycle = true; d.stageHistory[cyc] = "DE";
+          continue;
+        }
+        if (d.isBranch) branchDispatched = true;
+
+        // Read source physical regs from Speculative RAT
+        d.ps1 = d.rs1 ? specRat[d.rs1.domain][d.rs1.idx] : null;
+        d.ps2 = d.rs2 ? specRat[d.rs2.domain][d.rs2.idx] : null;
+
+        // Allocate destination physical reg from FreeList
+        if (d.rd && !(d.rd.domain === "int" && d.rd.idx === 0)) {
+          const dom = d.rd.domain;
+          d.oldPdest = specRat[dom][d.rd.idx];
+          d.pdest = freeList[dom].shift();
+          specRat[dom][d.rd.idx] = d.pdest;
+          busy[dom][d.pdest] = true;
+        } else {
+          d.pdest = null; d.oldPdest = null;
+        }
+
+        // Friendly renamed string e.g. "p34 ← p32 / p33"
+        const dstStr = d.pdest != null ? `p${d.pdest}(${d.rd.name})` : "";
+        const srcs = [];
+        if (d.rs1) srcs.push(`p${d.ps1}`);
+        if (d.rs2) srcs.push(`p${d.ps2}`);
+        if (d.op === "li" || d.op === "addi" || d.op === "slti" || d.op === "slli") srcs.push(String(d.imm));
+        if (d.op === "fli") srcs.push(String(d.fimm));
+        d.renamedStr = dstStr ? `${d.op} ${dstStr} ← ${srcs.join(", ")}` : `${d.op} ${srcs.join(", ")}`;
+
+        // Allocate ROB & Snapshot
+        d.robIdx = nextRobIdx;
+        nextRobIdx = (nextRobIdx + 1) % 128;
+        rob.push(d);
+
+        if (d.isBranch) {
+          d.snptIdx = nextSnptIdx++;
+          snapshots[d.snptIdx] = {
+            specRat: { int: { ...specRat.int }, fp: { ...specRat.fp }, vec: { ...specRat.vec } },
+            freeList: { int: [...freeList.int], fp: [...freeList.fp], vec: [...freeList.vec] }
+          };
+          activeMods.snap = "rn";
+          activeWires["w-ren-snap"] = "rn";
+        }
+
+        // Route to IQ & LSQ
+        if (d.iqType === "int") { intIq.push(d); activeWires["w-disp-iiq"] = "rn"; }
+        else if (d.iqType === "mem") {
+          memIq.push(d); activeWires["w-disp-miq"] = "rn";
+          if (d.isStore) sq.push({ dyn: d, addr: null, data: null, ready: false });
+          if (d.isLoad)  lq.push({ dyn: d, addr: null, forwarded: false });
+        } else { fpIq.push(d); activeWires["w-disp-fiq"] = "rn"; }
+
+        d.stage = "RN";
+        d.curMod = "rename";
+        d.aliveThisCycle = true;
+        d.stageHistory[cyc] = "RN";
+        renamedNow.push(d);
+      }
+
+      deBuf = stayInDe;
+      if (renamedNow.length > 0) {
+        activeMods.rename = "rn";
+        activeMods.dispatch = "rn";
+        activeMods.rob = activeMods.rob || "rn";
+        activeWires["w-dec-ren"] = "rn";
+        activeWires["w-ren-disp"] = "rn";
+        activeWires["w-disp-rob"] = "rn";
+
+        const desc = renamedNow.map(d =>
+          d.pdest != null
+            ? `I${d.id}: ${d.rd.name}→p${d.pdest} (old p${d.oldPdest})`
+            : (d.isBranch ? `I${d.id}: branch [Snapshot #${d.snptIdx}]` : `I${d.id}: ${d.op}`)
+        ).join("; ");
+        events.push({ type: "rn", tag: `RENAME ×${renamedNow.length}`, text: `Renamed & Dispatched to ROB/IQs: ${desc}.` });
+      }
+    }
+
+    // =========================================================================
+    // 6. DECODE STAGE (feBuf -> 6× Decoder + Fusion + MDP -> deBuf)
+    // =========================================================================
+    if (!redirectTriggered && feBuf.length > 0 && deBuf.length === 0) {
+      const taking = feBuf.splice(0, 6);
+      taking.forEach(d => {
+        d.stage = "DE";
+        d.curMod = "decode";
+        d.aliveThisCycle = true;
+        d.stageHistory[cyc] = "DE";
+        deBuf.push(d);
+      });
+      activeMods.ibuf = "de";
+      activeMods.decode = "de";
+      activeWires["w-ibuf-dec"] = "de";
+      events.push({
+        type: "de", tag: `DECODE ×${taking.length}`,
+        text: `6-Wide Decoder decoded ${taking.map(d => `I${d.id} (${d.op})`).join(", ")} and queried StoreSet MDP.`
+      });
+    }
+
+    // =========================================================================
+    // 7. FETCH & BPU STAGE (up to 4 instructions per fetch block, stops at taken branch)
+    // =========================================================================
+    if (!redirectTriggered && feBuf.length === 0 && pcToInst.has(fetchPC)) {
+      const fetched = [];
+      const FETCH_BUNDLE = 4; // Cleanly readable superscalar fetch bundle (out of 8-wide I-Cache)
+      for (let k = 0; k < FETCH_BUNDLE; k++) {
+        if (!pcToInst.has(fetchPC)) break;
+        const st = pcToInst.get(fetchPC);
+        const dyn = {
+          ...st,
+          id: nextDynId++,
+          color: INST_COLORS[st.staticIdx % INST_COLORS.length],
+          stage: "FE",
+          curMod: k === 0 ? "bpu" : (k === 1 ? "icache" : "ifu"),
+          aliveThisCycle: true,
+          stageHistory: { [cyc]: "FE" },
+          done: false, committed: false, flushed: false,
+          ps1: null, ps2: null, pdest: null, oldPdest: null,
+          robIdx: null, snptIdx: null, result: null, unit: null,
+          predTaken: false, predTarget: st.pc + 4,
+          actualTaken: false, actualTarget: st.pc + 4
+        };
+        allDyn.push(dyn);
+        feBuf.push(dyn);
+        fetched.push(dyn);
+
+        if (st.isBranch) {
+          const pcKey = fmtHex(st.pc);
+          if (!bpuTable[pcKey]) {
+            // BTFN initial bias: backward branches (loops) start Weakly Taken (ctr=2)
+            const isBackward = st.targetPC < st.pc;
+            bpuTable[pcKey] = { ctr: (st.op === "j" || isBackward) ? 2 : 1, target: st.targetPC, hits: 0, misses: 0 };
+          }
+          const predTaken = st.op === "j" || bpuTable[pcKey].ctr >= 2;
+          dyn.predTaken = predTaken;
+          dyn.predTarget = predTaken ? st.targetPC : st.pc + 4;
+          fetchPC = dyn.predTarget;
+          if (predTaken) break; // End fetch block at predicted taken branch
+        } else {
+          fetchPC = st.pc + 4;
+        }
+      }
+
+      if (fetched.length > 0) {
+        activeMods.bpu = "fe";
+        activeMods.ftq = "fe";
+        activeMods.icache = "fe";
+        activeMods.ifu = "fe";
+        activeWires["w-bpu-ftq"] = "fe";
+        activeWires["w-ftq-ic"] = "fe";
+        activeWires["w-ic-ifu"] = "fe";
+        activeWires["w-ifu-ibuf"] = "fe";
+
+        const brNote = fetched.find(d => d.isBranch);
+        const extra = brNote
+          ? ` BPU predicted I${brNote.id} (${brNote.op}) ${brNote.predTaken ? "TAKEN → " + fmtHex(brNote.predTarget) : "NOT-TAKEN"}.`
+          : "";
+        events.push({
+          type: "fe", tag: `FETCH ×${fetched.length}`,
+          text: `Frontend fetched ${fetched.map(d => `I${d.id} (${d.op})`).join(", ")} via BPU → FTQ → L1 I-Cache → IFU.${extra}`
+        });
+      }
+    }
+
+    if (events.length === 0) {
+      events.push({ type: "cm", tag: "IDLE", text: "All instructions committed cleanly! Processor pipeline is drained and idle." });
+    }
+
+    traceCycles.push(cloneState(cyc, events, activeMods, activeWires, busInfo, newlyCommittedRegs));
+
+    // Stop once program has finished fetching AND all queues/ROB are empty
+    const pipelineEmpty = feBuf.length === 0 && deBuf.length === 0 && rob.length === 0 &&
+                          intIq.length === 0 && memIq.length === 0 && fpIq.length === 0 &&
+                          execList.length === 0 && wbList.length === 0 && !pcToInst.has(fetchPC);
+    if (pipelineEmpty) break;
+  }
+
+  return traceCycles;
+}
+
+/* ============================================================================
+ * UI CONTROLLER & SVG ANIMATION RENDERER
+ * ========================================================================== */
+
+const MOD_ANCHORS = {
+  bpu:      { x: 34,  y: 94,  cols: 2 },
+  ftq:      { x: 34,  y: 170, cols: 2 },
+  icache:   { x: 34,  y: 262, cols: 2 },
+  ifu:      { x: 34,  y: 348, cols: 2 },
+  ibuf:     { x: 34,  y: 426, cols: 2 },
+  decode:   { x: 280, y: 108, cols: 2 },
+  rename:   { x: 280, y: 224, cols: 2 },
+  snap:     { x: 280, y: 318, cols: 2 },
+  dispatch: { x: 280, y: 422, cols: 2 },
+  rob:      { x: 518, y: 94,  cols: 3 },
+  intiq:    { x: 518, y: 170, cols: 3 },
+  memiq:    { x: 518, y: 238, cols: 3 },
+  fpiq:     { x: 518, y: 306, cols: 3 },
+  prf:      { x: 518, y: 422, cols: 3 },
+  alu:      { x: 800, y: 78,  cols: 2 },
+  bru:      { x: 800, y: 144, cols: 2 },
+  mul:      { x: 800, y: 210, cols: 2 },
+  lsu:      { x: 800, y: 282, cols: 2 },
+  fpu:      { x: 800, y: 348, cols: 2 },
+  vec:      { x: 800, y: 424, cols: 2 },
+  dcache:   { x: 1060, y: 122, cols: 2 },
+  axi:      { x: 1060, y: 220, cols: 2 },
+  dram:     { x: 1060, y: 306, cols: 2 },
+  uart:     { x: 1060, y: 424, cols: 2 }
+};
+
+let currentSource = SAMPLE_PROGRAMS.ooo_rename;
+let trace = [];
+let curCycle = 0;
+let playing = false;
+let timerId = null;
+let activeTab = "regs";
+let selectedMod = "rob";
+let selectedInstId = null;
+
+function loadAndSimulate(src) {
+  stopPlay();
+  const prog = assembleProgram(src);
+  currentSource = src;
+  trace = runSimulation(prog);
+  curCycle = 0;
+  selectedInstId = null;
+
+  const slider = document.getElementById("cycleSlider");
+  slider.max = trace.length - 1;
+  slider.value = 0;
+  renderAll();
+}
+
+function stopPlay() {
+  playing = false;
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  document.getElementById("btnPlay").textContent = "▶ Play";
+}
+
+function togglePlay() {
+  if (playing) { stopPlay(); return; }
+  if (curCycle >= trace.length - 1) curCycle = 0;
+  playing = true;
+  document.getElementById("btnPlay").textContent = "⏸ Pause";
+  const ms = Number(document.getElementById("speedSelect").value);
+  timerId = setInterval(() => {
+    if (curCycle < trace.length - 1) {
+      curCycle++;
+      renderAll();
+    } else {
+      stopPlay();
+    }
+  }, ms);
+}
+
+function renderAll() {
+  const s = trace[curCycle];
+  if (!s) return;
+
+  // Header & Scrubber
+  document.getElementById("cycleLabel").textContent = `C${s.cycle} / ${trace.length - 1}`;
+  document.getElementById("cycleSlider").value = s.cycle;
+  document.getElementById("btnPrev").disabled = (s.cycle === 0);
+  document.getElementById("btnNext").disabled = (s.cycle >= trace.length - 1);
+
+  // Telemetry
+  document.getElementById("stCycle").textContent = s.cycle;
+  document.getElementById("stCommitted").textContent = s.committedCount;
+  document.getElementById("stIpc").textContent = s.cycle > 0 ? (s.committedCount / s.cycle).toFixed(2) : "0.00";
+  document.getElementById("stRob").textContent = `${s.rob.length} / 128`;
+  document.getElementById("stFree").textContent = `${s.freeIntCount} / 192`;
+  document.getElementById("stMispred").textContent = `${s.mispredCount} (${s.bpuHits}/${s.bpuTotal} hit)`;
+  document.getElementById("stUart").textContent = s.uartOut ? `"${s.uartOut}"` : "—";
+
+  renderSvg(s);
+  renderNarrator(s);
+  renderGantt(s);
+  renderTab(s);
+}
+
+function renderSvg(s) {
+  // 1. Module active highlight classes
+  document.querySelectorAll(".mod-group").forEach(el => {
+    const m = el.dataset.mod;
+    el.className.baseVal = "mod-group" +
+      (m === selectedMod ? " selected" : "") +
+      (s.activeMods[m] ? ` active-${s.activeMods[m]}` : "");
+  });
+
+  // 2. Active wires
+  document.querySelectorAll("#wireLayer .wire").forEach(el => {
+    const kind = s.activeWires[el.id];
+    if (kind) {
+      el.className.baseVal = `wire active active-${kind}`;
+      el.setAttribute("marker-end", `url(#arr-${kind})`);
+    } else {
+      el.className.baseVal = "wire";
+      el.setAttribute("marker-end", "url(#arr)");
+    }
+  });
+
+  // 3. Bottom Bus Status Badges
+  document.getElementById("badgeRedirect").textContent = s.busInfo.redirect;
+  document.getElementById("badgeWakeup").textContent = s.busInfo.wakeup;
+  document.getElementById("badgeCommit").textContent = s.busInfo.commit;
+
+  // 4. Animated Instruction Tokens
+  const layer = document.getElementById("tokenLayer");
+  const modCounters = {};
+  const activeIds = new Set();
+
+  s.tokens.forEach(tok => {
+    activeIds.add(tok.id);
+    const anc = MOD_ANCHORS[tok.mod] || MOD_ANCHORS.rob;
+    const slot = modCounters[tok.mod] || 0;
+    modCounters[tok.mod] = slot + 1;
+
+    const col = slot % anc.cols;
+    const row = Math.floor(slot / anc.cols);
+    const pillW = anc.cols === 3 ? 74 : 94;
+    const x = anc.x + col * (pillW + 4);
+    const y = anc.y - 16 - row * 19;
+
+    let g = document.getElementById(`tok-${tok.id}`);
+    if (!g) {
+      g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.id = `tok-${tok.id}`;
+      g.setAttribute("class", "token");
+      g.innerHTML = `<rect width="${pillW}" height="17" fill="${tok.color}"></rect><text x="5" y="12"></text>`;
+      g.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        selectedInstId = (selectedInstId === tok.id) ? null : tok.id;
+        renderAll();
+      });
+      layer.appendChild(g);
+    }
+    const rect = g.querySelector("rect");
+    rect.setAttribute("width", pillW);
+    rect.setAttribute("fill", tok.flushed ? "#fb7185" : tok.color);
+    const txt = g.querySelector("text");
+    const shortTxt = tok.flushed ? `I${tok.id} FLUSH` : `${tok.label}${tok.sub ? " " + tok.sub : ""}`;
+    txt.textContent = shortTxt.slice(0, anc.cols === 3 ? 11 : 14);
+    g.style.transform = `translate(${x}px, ${y}px)`;
+    g.style.opacity = "1";
+
+    const isDim = selectedInstId != null && selectedInstId !== tok.id;
+    const isHi  = selectedInstId === tok.id;
+    g.setAttribute("class", `token${isDim ? " dimmed" : ""}${isHi ? " highlighted" : ""}`);
+  });
+
+  // Remove tokens that are no longer active
+  Array.from(layer.children).forEach(el => {
+    const id = Number(el.id.replace("tok-", ""));
+    if (!activeIds.has(id)) el.remove();
+  });
+}
+
+function renderNarrator(s) {
+  document.getElementById("narrCycle").textContent = s.cycle;
+  document.getElementById("selectedInstHint").textContent =
+    selectedInstId != null ? `Tracing Instruction I${selectedInstId} (click again to clear)` : "Showing all instructions";
+  const box = document.getElementById("narratorBox");
+  box.innerHTML = s.events.map(ev => `
+    <div class="event-item ${ev.type}">
+      <span class="pill pill-${ev.type}">${ev.tag}</span>
+      <div>${ev.text}</div>
+    </div>
+  `).join("");
+}
+
+function renderGantt(s) {
+  const maxCyc = trace.length - 1;
+  const rows = s.dynHistory;
+  if (rows.length === 0) {
+    document.getElementById("ganttWrap").innerHTML = `<div style="padding:16px; color:var(--muted)">Press <strong>Next ▶</strong> or <strong>▶ Play</strong> to fetch instructions into the Zaqal pipeline.</div>`;
+    return;
+  }
+
+  let html = `<table class="gantt"><thead><tr><th style="text-align:left; left:0; z-index:6">Inst • Assembly (Renamed)</th>`;
+  for (let c = 1; c <= maxCyc; c++) {
+    html += `<th class="${c === s.cycle ? "cur-cyc" : ""}" style="cursor:pointer" onclick="jumpCycle(${c})">C${c}</th>`;
+  }
+  html += `</tr></thead><tbody>`;
+
+  rows.forEach(r => {
+    const isSel = selectedInstId === r.id;
+    html += `<tr class="${isSel ? "selected-row" : ""}">`;
+    html += `<td class="asm-col mono" onclick="toggleSelectInst(${r.id})">
+      <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${r.color};margin-right:5px"></span>
+      <strong>I${r.id}</strong> ${r.asm}
+      <span style="color:var(--muted);font-size:10.5px"> (${r.renamedStr})</span>
+    </td>`;
+    for (let c = 1; c <= maxCyc; c++) {
+      const st = r.stages[c] || "";
+      const cls = st ? `st-${st}` : "";
+      const curCls = c === s.cycle ? " cur-col" : "";
+      html += `<td class="cyc-cell ${cls}${curCls}" onclick="jumpCycle(${c})">${st}</td>`;
+    }
+    html += `</tr>`;
+  });
+  html += `</tbody></table>`;
+  document.getElementById("ganttWrap").innerHTML = html;
+}
+
+function renderTab(s) {
+  const body = document.getElementById("tabBody");
+
+  if (activeTab === "regs") {
+    // Integer registers (show x0..x15 or any modified/renamed)
+    const intIndices = [];
+    for (let i = 0; i < 32; i++) {
+      if (i <= 11 || s.archRegsInt[i] !== 0 || s.specRat.int[i] !== i) intIndices.push(i);
+    }
+    let html = `<div class="section-lbl">Integer Architectural Registers &amp; Speculative RAT (x0–x31 → p0–p191)</div>`;
+    html += `<div class="reg-grid">`;
+    intIndices.forEach(i => {
+      const changed = s.newlyCommittedRegs.includes(`int:${i}`);
+      const phy = s.specRat.int[i];
+      const renamed = phy !== s.archRat.int[i];
+      const val = s.archRegsInt[i];
+      html += `<div class="reg-cell ${changed ? "changed" : (renamed ? "renamed" : "")}">
+        <div class="reg-top">
+          <span class="reg-name mono">x${i}${i===0?" (zero)":""}</span>
+          <span class="reg-phy mono">Spec→p${phy}${renamed ? " *" : ""}</span>
+        </div>
+        <div class="reg-val mono">${fmtVal(val)}</div>
+        <div class="reg-hex mono">Arch p${s.archRat.int[i]} • ${fmtHex(val)}</div>
+      </div>`;
+    });
+    html += `</div>`;
+
+    // Floating-point & Vector registers
+    html += `<div class="section-lbl">Floating-Point (f0–f4) &amp; RVV 1.0 Vector Registers (v1–v4, VLEN=128b)</div>`;
+    html += `<div class="reg-grid">`;
+    for (let i = 1; i <= 4; i++) {
+      const changed = s.newlyCommittedRegs.includes(`fp:${i}`);
+      html += `<div class="reg-cell ${changed ? "changed" : ""}">
+        <div class="reg-top"><span class="reg-name mono">f${i}</span><span class="reg-phy mono">p${s.specRat.fp[i]}</span></div>
+        <div class="reg-val mono">${fmtVal(s.archRegsFp[i])}</div>
+      </div>`;
+    }
+    for (let i = 1; i <= 4; i++) {
+      const changed = s.newlyCommittedRegs.includes(`vec:${i}`);
+      html += `<div class="reg-cell ${changed ? "changed" : ""}">
+        <div class="reg-top"><span class="reg-name mono">v${i}</span><span class="reg-phy mono">vp${s.specRat.vec[i]}</span></div>
+        <div class="reg-val mono" style="font-size:11px">${fmtVal(s.archRegsVec[i])}</div>
+      </div>`;
+    }
+    html += `</div>`;
+
+    // BusyTable summary
+    html += `<div class="section-lbl">BusyTable (In-Flight Physical Registers Awaiting Writeback)</div>`;
+    html += `<div class="spec-chips mono">
+      ${s.busyInt.length ? s.busyInt.map(p => `<span class="spec-chip" style="border-color:var(--iq);color:var(--iq)">Int p${p} BUSY</span>`).join("") : `<span class="spec-chip">All Int PhysRegs Ready</span>`}
+      ${s.busyFp.map(p => `<span class="spec-chip" style="border-color:var(--de);color:var(--de)">FP p${p} BUSY</span>`).join("")}
+      ${s.busyVec.map(p => `<span class="spec-chip" style="border-color:var(--ex);color:var(--ex)">Vec vp${p} BUSY</span>`).join("")}
+    </div>`;
+    body.innerHTML = html;
+
+  } else if (activeTab === "rob") {
+    let html = `<div class="section-lbl">Reorder Buffer (ROB) — In-Order Commit Window (${s.rob.length} / 128 active)</div>`;
+    if (s.rob.length === 0) {
+      html += `<div style="color:var(--muted);margin-bottom:12px">ROB is empty.</div>`;
+    } else {
+      html += `<table class="data mono"><thead><tr><th>Ptr</th><th>Inst</th><th>Assembly</th><th>Dest Map</th><th>Status</th><th>Result</th></tr></thead><tbody>`;
+      s.rob.forEach((r, idx) => {
+        const ptr = idx === 0 ? "HEAD →" : (idx === s.rob.length - 1 ? "TAIL" : `#${r.robIdx}`);
+        html += `<tr class="${idx === 0 ? "head-row" : ""}">
+          <td><strong>${ptr}</strong></td>
+          <td><span style="color:${r.color};font-weight:700">I${r.id}</span></td>
+          <td>${r.asm}</td>
+          <td>${r.pdest != null ? `${r.rdName}→p${r.pdest} (old p${r.oldPdest})` : "—"}</td>
+          <td><span class="pill pill-${r.done ? "cm" : "iq"}">${r.done ? "DONE (Ready)" : r.state}</span></td>
+          <td>${r.result != null ? fmtVal(r.result) : "…"}</td>
+        </tr>`;
+      });
+      html += `</tbody></table>`;
+    }
+
+    // Issue Queues
+    html += `<div class="section-lbl">Issue Queues (IntIQ: ${s.intIq.length} • MemIQ: ${s.memIq.length} • FP/VecIQ: ${s.fpIq.length})</div>`;
+    const allIq = [
+      ...s.intIq.map(e => ({ ...e, q: "IntIQ" })),
+      ...s.memIq.map(e => ({ ...e, q: "MemIQ" })),
+      ...s.fpIq.map(e => ({ ...e, q: "FP/VecIQ" }))
+    ];
+    if (allIq.length === 0) {
+      html += `<div style="color:var(--muted);margin-bottom:12px">All Issue Queues are currently empty (all dispatched µOps have issued!).</div>`;
+    } else {
+      html += `<table class="data mono"><thead><tr><th>Queue</th><th>Inst</th><th>Assembly</th><th>Src1</th><th>Src2</th></tr></thead><tbody>`;
+      allIq.forEach(e => {
+        html += `<tr>
+          <td>${e.q}</td>
+          <td style="color:${e.color};font-weight:700">I${e.id}</td>
+          <td>${e.asm}</td>
+          <td>${e.ps1 != null ? `p${e.ps1} <span class="pill pill-${e.r1 ? "cm" : "fl"}">${e.r1 ? "RDY" : "WAIT"}</span>` : "—"}</td>
+          <td>${e.ps2 != null ? `p${e.ps2} <span class="pill pill-${e.r2 ? "cm" : "fl"}">${e.r2 ? "RDY" : "WAIT"}</span>` : "—"}</td>
+        </tr>`;
+      });
+      html += `</tbody></table>`;
+    }
+
+    // Load / Store Queues
+    html += `<div class="section-lbl">StoreQueue (${s.sq.length}/16) &amp; LoadQueue (${s.lq.length}/16)</div>`;
+    if (s.sq.length === 0 && s.lq.length === 0) {
+      html += `<div style="color:var(--muted)">Load/Store Queues are empty.</div>`;
+    } else {
+      html += `<table class="data mono"><thead><tr><th>Queue</th><th>Inst</th><th>Address</th><th>Data / Forwarding</th></tr></thead><tbody>`;
+      s.sq.forEach(e => {
+        html += `<tr><td>SQ</td><td>I${e.id}</td><td>${e.addr != null ? fmtHex(e.addr) : "pending"}</td><td>${e.ready ? fmtVal(e.data) + " (Ready to Fwd/Commit)" : "calculating…"}</td></tr>`;
+      });
+      s.lq.forEach(e => {
+        html += `<tr><td>LQ</td><td>I${e.id}</td><td>${e.addr != null ? fmtHex(e.addr) : "pending"}</td><td>${e.forwarded ? "⚡ Store-to-Load Forward HIT" : "D-Cache"}</td></tr>`;
+      });
+      html += `</tbody></table>`;
+    }
+    body.innerHTML = html;
+
+  } else if (activeTab === "soc") {
+    let html = `<div class="section-lbl">16550 Serial UART Console (MMIO 0x10000000)</div>`;
+    html += `<div class="uart-box">[ZAQAL UART0 @ 0x10000000]\n&gt; ${s.uartOut}<span class="uart-cursor"></span></div>`;
+
+    html += `<div class="section-lbl">DRAM Main Memory Writes (Base 0x80000000)</div>`;
+    const dramKeys = Object.keys(s.dram);
+    if (dramKeys.length === 0) {
+      html += `<div style="color:var(--muted);margin-bottom:10px">No committed DRAM stores yet. (Try Demo 3!)</div>`;
+    } else {
+      html += `<table class="data mono"><thead><tr><th>Physical Address</th><th>Stored 64-bit Value</th><th>ASCII</th></tr></thead><tbody>`;
+      dramKeys.forEach(k => {
+        const v = s.dram[k];
+        const ch = (v >= 32 && v <= 126) ? `'${String.fromCharCode(v)}'` : "—";
+        html += `<tr><td>${k}</td><td>${fmtVal(v)} (${fmtHex(v)})</td><td>${ch}</td></tr>`;
+      });
+      html += `</tbody></table>`;
+    }
+
+    html += `<div class="section-lbl">BPU Predictor Table (FTB + TAGE Counters) &amp; Active Snapshots (${s.activeSnapshots})</div>`;
+    const bpuKeys = Object.keys(s.bpuTable);
+    if (bpuKeys.length === 0) {
+      html += `<div style="color:var(--muted)">No branches fetched yet. (Try Demo 2!)</div>`;
+    } else {
+      html += `<table class="data mono"><thead><tr><th>Branch PC</th><th>Target</th><th>2-Bit Counter</th><th>Prediction</th><th>Hits / Misses</th></tr></thead><tbody>`;
+      bpuKeys.forEach(k => {
+        const b = s.bpuTable[k];
+        const stateNames = ["Strongly NT (0)", "Weakly NT (1)", "Weakly T (2)", "Strongly T (3)"];
+        html += `<tr><td>${k}</td><td>${fmtHex(b.target)}</td><td>${stateNames[b.ctr]}</td><td>${b.ctr >= 2 ? "TAKEN" : "NOT-TAKEN"}</td><td>${b.hits} / ${b.misses}</td></tr>`;
+      });
+      html += `</tbody></table>`;
+    }
+    body.innerHTML = html;
+
+  } else if (activeTab === "inspect") {
+    const doc = MODULE_DOCS[selectedMod] || MODULE_DOCS.rob;
+    const hereTokens = s.tokens.filter(t => t.mod === selectedMod);
+    body.innerHTML = `
+      <div class="inspector-box">
+        <div>
+          <h3 style="margin:0 0 4px;font-size:15px">${doc.name}</h3>
+          <div class="mono" style="font-size:11.5px;color:var(--accent)">RTL: ${doc.file}</div>
+        </div>
+        <p style="margin:0;color:var(--fg)">${doc.desc}</p>
+        <div class="section-lbl" style="margin:2px 0">Hardware Parameters (DefaultConfig)</div>
+        <div class="spec-chips">${doc.specs.map(sp => `<span class="spec-chip mono">${sp}</span>`).join("")}</div>
+        <div class="section-lbl" style="margin:2px 0">Instructions Inside This Module on Cycle ${s.cycle}</div>
+        <div class="spec-chips">
+          ${hereTokens.length
+            ? hereTokens.map(t => `<span class="spec-chip mono" style="border-color:${t.color};font-weight:700">${t.label} ${t.sub}</span>`).join("")
+            : `<span style="color:var(--muted)">No instructions occupying this module on Cycle ${s.cycle}.</span>`}
+        </div>
+      </div>
+    `;
+
+  } else if (activeTab === "asm") {
+    body.innerHTML = `
+      <div style="margin-bottom:8px;color:var(--muted);font-size:12px">
+        Edit the RISC-V assembly below and click <strong>Assemble &amp; Run</strong>. Supports:
+        <span class="mono">addi, add, sub, mul, div, rem, and, or, xor, slli, srli, li, mv, ld, sd, sb, beq, bne, blt, bge, j, fli, fadd.d, fmul.d, vsetvli, vadd.vv, vmul.vv, csrr</span>.
+      </div>
+      <textarea class="asm-editor mono" id="asmEditor">${currentSource}</textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+        <button class="primary" onclick="runCustomAsm()">⚡ Assemble &amp; Run on Zaqal</button>
+        <button onclick="resetDemoAsm()">Restore Current Preset</button>
+      </div>
+      <div class="error-banner mono" id="asmError"></div>
+    `;
+  }
+}
+
+window.jumpCycle = function(c) {
+  stopPlay();
+  curCycle = Math.max(0, Math.min(trace.length - 1, c));
+  renderAll();
+};
+window.toggleSelectInst = function(id) {
+  selectedInstId = (selectedInstId === id) ? null : id;
+  renderAll();
+};
+window.runCustomAsm = function() {
+  const txt = document.getElementById("asmEditor").value;
+  const errBox = document.getElementById("asmError");
+  try {
+    loadAndSimulate(txt);
+    errBox.style.display = "none";
+    activeTab = "regs";
+    updateTabButtons();
+    renderAll();
+  } catch (e) {
+    errBox.textContent = "Assembler Error: " + e.message;
+    errBox.style.display = "block";
+  }
+};
+window.resetDemoAsm = function() {
+  const key = document.getElementById("progSelect").value;
+  document.getElementById("asmEditor").value = SAMPLE_PROGRAMS[key];
+};
+
+function updateTabButtons() {
+  document.querySelectorAll(".tab-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === activeTab);
+  });
+}
+
+// Event Listeners
+document.getElementById("progSelect").addEventListener("change", e => {
+  loadAndSimulate(SAMPLE_PROGRAMS[e.target.value]);
+});
+document.getElementById("btnReset").addEventListener("click", () => { stopPlay(); curCycle = 0; renderAll(); });
+document.getElementById("btnPrev").addEventListener("click", () => { stopPlay(); if (curCycle > 0) { curCycle--; renderAll(); } });
+document.getElementById("btnNext").addEventListener("click", () => { stopPlay(); if (curCycle < trace.length - 1) { curCycle++; renderAll(); } });
+document.getElementById("btnPlay").addEventListener("click", togglePlay);
+document.getElementById("speedSelect").addEventListener("change", () => { if (playing) { stopPlay(); togglePlay(); } });
+document.getElementById("cycleSlider").addEventListener("input", e => { stopPlay(); curCycle = Number(e.target.value); renderAll(); });
+
+document.getElementById("btnTheme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  document.getElementById("btnTheme").textContent = next === "dark" ? "☀ Light" : "🌙 Dark";
+});
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeTab = btn.dataset.tab;
+    updateTabButtons();
+    renderTab(trace[curCycle]);
+  });
+});
+
+document.querySelectorAll(".mod-group").forEach(el => {
+  el.addEventListener("click", () => {
+    selectedMod = el.dataset.mod;
+    activeTab = "inspect";
+    updateTabButtons();
+    renderAll();
+  });
+});
+
+// Keyboard shortcuts (Left/Right arrow to step, Space to Play/Pause)
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  if (e.key === "ArrowRight") { stopPlay(); if (curCycle < trace.length - 1) { curCycle++; renderAll(); } }
+  else if (e.key === "ArrowLeft") { stopPlay(); if (curCycle > 0) { curCycle--; renderAll(); } }
+  else if (e.key === " ") { e.preventDefault(); togglePlay(); }
+});
+
+// Boot Demo 1 at Cycle 0
+loadAndSimulate(SAMPLE_PROGRAMS.ooo_rename);
+</script>
+</body>
+</html>

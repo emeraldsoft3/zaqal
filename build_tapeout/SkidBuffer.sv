@@ -72,39 +72,39 @@ module SkidBuffer(	// utility/src/zaqal/utility/Utility.scala:13:7
   output        io_enq_ready,	// utility/src/zaqal/utility/Utility.scala:14:14
   input         io_enq_valid,	// utility/src/zaqal/utility/Utility.scala:14:14
   input  [63:0] io_enq_bits_pc,	// utility/src/zaqal/utility/Utility.scala:14:14
-  input  [15:0] io_enq_bits_mask,	// utility/src/zaqal/utility/Utility.scala:14:14
+  input  [1:0]  io_enq_bits_mask,	// utility/src/zaqal/utility/Utility.scala:14:14
   input  [63:0] io_enq_bits_prediction_target,	// utility/src/zaqal/utility/Utility.scala:14:14
   input         io_enq_bits_prediction_taken,	// utility/src/zaqal/utility/Utility.scala:14:14
-  input  [3:0]  io_enq_bits_prediction_slot,	// utility/src/zaqal/utility/Utility.scala:14:14
-  input  [5:0]  io_enq_bits_ftqPtr,	// utility/src/zaqal/utility/Utility.scala:14:14
+                io_enq_bits_prediction_slot,	// utility/src/zaqal/utility/Utility.scala:14:14
+  input  [1:0]  io_enq_bits_ftqPtr,	// utility/src/zaqal/utility/Utility.scala:14:14
   input         io_enq_bits_epoch,	// utility/src/zaqal/utility/Utility.scala:14:14
                 io_deq_ready,	// utility/src/zaqal/utility/Utility.scala:14:14
   output        io_deq_valid,	// utility/src/zaqal/utility/Utility.scala:14:14
   output [63:0] io_deq_bits_pc,	// utility/src/zaqal/utility/Utility.scala:14:14
-  output [15:0] io_deq_bits_mask,	// utility/src/zaqal/utility/Utility.scala:14:14
+  output [1:0]  io_deq_bits_mask,	// utility/src/zaqal/utility/Utility.scala:14:14
   output [63:0] io_deq_bits_prediction_target,	// utility/src/zaqal/utility/Utility.scala:14:14
   output        io_deq_bits_prediction_taken,	// utility/src/zaqal/utility/Utility.scala:14:14
-  output [3:0]  io_deq_bits_prediction_slot,	// utility/src/zaqal/utility/Utility.scala:14:14
-  output [5:0]  io_deq_bits_ftqPtr,	// utility/src/zaqal/utility/Utility.scala:14:14
+                io_deq_bits_prediction_slot,	// utility/src/zaqal/utility/Utility.scala:14:14
+  output [1:0]  io_deq_bits_ftqPtr,	// utility/src/zaqal/utility/Utility.scala:14:14
   output        io_deq_bits_epoch,	// utility/src/zaqal/utility/Utility.scala:14:14
   input         io_flush,	// utility/src/zaqal/utility/Utility.scala:14:14
   output [1:0]  io_occupancy	// utility/src/zaqal/utility/Utility.scala:14:14
 );
 
   reg  [63:0] slot0_data_pc;	// utility/src/zaqal/utility/Utility.scala:22:24
-  reg  [15:0] slot0_data_mask;	// utility/src/zaqal/utility/Utility.scala:22:24
+  reg  [1:0]  slot0_data_mask;	// utility/src/zaqal/utility/Utility.scala:22:24
   reg  [63:0] slot0_data_prediction_target;	// utility/src/zaqal/utility/Utility.scala:22:24
   reg         slot0_data_prediction_taken;	// utility/src/zaqal/utility/Utility.scala:22:24
-  reg  [3:0]  slot0_data_prediction_slot;	// utility/src/zaqal/utility/Utility.scala:22:24
-  reg  [5:0]  slot0_data_ftqPtr;	// utility/src/zaqal/utility/Utility.scala:22:24
+  reg         slot0_data_prediction_slot;	// utility/src/zaqal/utility/Utility.scala:22:24
+  reg  [1:0]  slot0_data_ftqPtr;	// utility/src/zaqal/utility/Utility.scala:22:24
   reg         slot0_data_epoch;	// utility/src/zaqal/utility/Utility.scala:22:24
   reg         slot0_valid;	// utility/src/zaqal/utility/Utility.scala:23:28
   reg  [63:0] slot1_data_pc;	// utility/src/zaqal/utility/Utility.scala:24:24
-  reg  [15:0] slot1_data_mask;	// utility/src/zaqal/utility/Utility.scala:24:24
+  reg  [1:0]  slot1_data_mask;	// utility/src/zaqal/utility/Utility.scala:24:24
   reg  [63:0] slot1_data_prediction_target;	// utility/src/zaqal/utility/Utility.scala:24:24
   reg         slot1_data_prediction_taken;	// utility/src/zaqal/utility/Utility.scala:24:24
-  reg  [3:0]  slot1_data_prediction_slot;	// utility/src/zaqal/utility/Utility.scala:24:24
-  reg  [5:0]  slot1_data_ftqPtr;	// utility/src/zaqal/utility/Utility.scala:24:24
+  reg         slot1_data_prediction_slot;	// utility/src/zaqal/utility/Utility.scala:24:24
+  reg  [1:0]  slot1_data_ftqPtr;	// utility/src/zaqal/utility/Utility.scala:24:24
   reg         slot1_data_epoch;	// utility/src/zaqal/utility/Utility.scala:24:24
   reg         slot1_valid;	// utility/src/zaqal/utility/Utility.scala:25:28
   wire        _GEN = ~slot1_valid & io_enq_valid;	// src/main/scala/chisel3/util/Decoupled.scala:51:35, utility/src/zaqal/utility/Utility.scala:25:28, :32:19
@@ -159,33 +159,33 @@ module SkidBuffer(	// utility/src/zaqal/utility/Utility.scala:13:7
     `ifdef FIRRTL_BEFORE_INITIAL	// utility/src/zaqal/utility/Utility.scala:13:7
       `FIRRTL_BEFORE_INITIAL	// utility/src/zaqal/utility/Utility.scala:13:7
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM[0:10];	// utility/src/zaqal/utility/Utility.scala:13:7
+    logic [31:0] _RANDOM[0:8];	// utility/src/zaqal/utility/Utility.scala:13:7
     initial begin	// utility/src/zaqal/utility/Utility.scala:13:7
       `ifdef INIT_RANDOM_PROLOG_	// utility/src/zaqal/utility/Utility.scala:13:7
         `INIT_RANDOM_PROLOG_	// utility/src/zaqal/utility/Utility.scala:13:7
       `endif // INIT_RANDOM_PROLOG_
       `ifdef RANDOMIZE_REG_INIT	// utility/src/zaqal/utility/Utility.scala:13:7
-        for (logic [3:0] i = 4'h0; i < 4'hB; i += 4'h1) begin
+        for (logic [3:0] i = 4'h0; i < 4'h9; i += 4'h1) begin
           _RANDOM[i] = `RANDOM;	// utility/src/zaqal/utility/Utility.scala:13:7
         end	// utility/src/zaqal/utility/Utility.scala:13:7
         slot0_data_pc = {_RANDOM[4'h0], _RANDOM[4'h1]};	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
-        slot0_data_mask = _RANDOM[4'h2][15:0];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
+        slot0_data_mask = _RANDOM[4'h2][1:0];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
         slot0_data_prediction_target =
-          {_RANDOM[4'h2][31:16], _RANDOM[4'h3], _RANDOM[4'h4][15:0]};	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
-        slot0_data_prediction_taken = _RANDOM[4'h4][16];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
-        slot0_data_prediction_slot = _RANDOM[4'h4][20:17];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
-        slot0_data_ftqPtr = _RANDOM[4'h4][26:21];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
-        slot0_data_epoch = _RANDOM[4'h4][27];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
-        slot0_valid = _RANDOM[4'h5][0];	// utility/src/zaqal/utility/Utility.scala:13:7, :23:28
-        slot1_data_pc = {_RANDOM[4'h5][31:1], _RANDOM[4'h6], _RANDOM[4'h7][0]};	// utility/src/zaqal/utility/Utility.scala:13:7, :23:28, :24:24
-        slot1_data_mask = _RANDOM[4'h7][16:1];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
+          {_RANDOM[4'h2][31:2], _RANDOM[4'h3], _RANDOM[4'h4][1:0]};	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
+        slot0_data_prediction_taken = _RANDOM[4'h4][2];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
+        slot0_data_prediction_slot = _RANDOM[4'h4][3];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
+        slot0_data_ftqPtr = _RANDOM[4'h4][5:4];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
+        slot0_data_epoch = _RANDOM[4'h4][6];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24
+        slot0_valid = _RANDOM[4'h4][11];	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24, :23:28
+        slot1_data_pc = {_RANDOM[4'h4][31:12], _RANDOM[4'h5], _RANDOM[4'h6][11:0]};	// utility/src/zaqal/utility/Utility.scala:13:7, :22:24, :24:24
+        slot1_data_mask = _RANDOM[4'h6][13:12];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
         slot1_data_prediction_target =
-          {_RANDOM[4'h7][31:17], _RANDOM[4'h8], _RANDOM[4'h9][16:0]};	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
-        slot1_data_prediction_taken = _RANDOM[4'h9][17];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
-        slot1_data_prediction_slot = _RANDOM[4'h9][21:18];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
-        slot1_data_ftqPtr = _RANDOM[4'h9][27:22];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
-        slot1_data_epoch = _RANDOM[4'h9][28];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
-        slot1_valid = _RANDOM[4'hA][1];	// utility/src/zaqal/utility/Utility.scala:13:7, :25:28
+          {_RANDOM[4'h6][31:14], _RANDOM[4'h7], _RANDOM[4'h8][13:0]};	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
+        slot1_data_prediction_taken = _RANDOM[4'h8][14];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
+        slot1_data_prediction_slot = _RANDOM[4'h8][15];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
+        slot1_data_ftqPtr = _RANDOM[4'h8][17:16];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
+        slot1_data_epoch = _RANDOM[4'h8][18];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24
+        slot1_valid = _RANDOM[4'h8][23];	// utility/src/zaqal/utility/Utility.scala:13:7, :24:24, :25:28
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// utility/src/zaqal/utility/Utility.scala:13:7

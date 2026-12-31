@@ -70,9 +70,7 @@ module DataMem(	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
   input          clock,	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
                  reset,	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
   input  [63:0]  io_raddr_0,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
-                 io_raddr_1,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
   output [127:0] io_rdata_0,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
-                 io_rdata_1,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
   input  [63:0]  io_addr,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
   input          io_wen,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
   input  [15:0]  io_wmask,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
@@ -82,7 +80,6 @@ module DataMem(	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
   input          io_uart_rx_valid,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
   input  [7:0]   io_uart_rx_char,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
   input          io_uart_r_en_0,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
-                 io_uart_r_en_1,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
   output         io_clint_mtip,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
                  io_clint_msip,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
   output [63:0]  io_clint_mtime,	// backend/src/zaqal/backend/exu/DataMem.scala:103:14
@@ -95,13 +92,9 @@ module DataMem(	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
   wire         _uart_rx_q_io_deq_valid;	// backend/src/zaqal/backend/exu/DataMem.scala:181:25
   wire [7:0]   _uart_rx_q_io_deq_bits;	// backend/src/zaqal/backend/exu/DataMem.scala:181:25
   wire [127:0] _plic_io_rdata_0;	// backend/src/zaqal/backend/exu/DataMem.scala:153:21
-  wire [127:0] _plic_io_rdata_1;	// backend/src/zaqal/backend/exu/DataMem.scala:153:21
   wire         _plic_io_rvalid_0;	// backend/src/zaqal/backend/exu/DataMem.scala:153:21
-  wire         _plic_io_rvalid_1;	// backend/src/zaqal/backend/exu/DataMem.scala:153:21
   wire [127:0] _clint_io_rdata_0;	// backend/src/zaqal/backend/exu/DataMem.scala:152:21
-  wire [127:0] _clint_io_rdata_1;	// backend/src/zaqal/backend/exu/DataMem.scala:152:21
   wire         _clint_io_rvalid_0;	// backend/src/zaqal/backend/exu/DataMem.scala:152:21
-  wire         _clint_io_rvalid_1;	// backend/src/zaqal/backend/exu/DataMem.scala:152:21
   reg  [7:0]   r_uart_ier;	// backend/src/zaqal/backend/exu/DataMem.scala:176:27
   reg  [7:0]   r_uart_lcr;	// backend/src/zaqal/backend/exu/DataMem.scala:177:27
   reg  [7:0]   r_uart_mcr;	// backend/src/zaqal/backend/exu/DataMem.scala:178:27
@@ -109,13 +102,12 @@ module DataMem(	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
   wire         is_uart_write = io_wen & (|(io_addr[63:28])) & io_addr < 64'h10000100;	// backend/src/zaqal/backend/exu/DataMem.scala:187:{30,42,70}
   wire [127:0] _uart_w_byte_T_1 = io_wdata >> {122'h0, io_addr[2:0], 3'h0};	// backend/src/zaqal/backend/exu/DataMem.scala:189:30, :190:{33,49}
   wire         is_uart_read = (|(io_raddr_0[63:28])) & io_raddr_0 < 64'h10000100;	// backend/src/zaqal/backend/exu/DataMem.scala:187:70, :231:{37,54,69}
-  wire [7:0]   _uart_r_byte_T_26 = {7'h30, _uart_rx_q_io_deq_valid};	// backend/src/zaqal/backend/exu/DataMem.scala:181:25, :244:17
   wire [190:0] uart_r_data =
     {183'h0,
      io_raddr_0[7:0] == 8'h7
        ? r_uart_scr
        : io_raddr_0[7:0] == 8'h5
-           ? _uart_r_byte_T_26
+           ? {7'h30, _uart_rx_q_io_deq_valid}
            : io_raddr_0[7:0] == 8'h4
                ? r_uart_mcr
                : io_raddr_0[7:0] == 8'h3
@@ -129,26 +121,6 @@ module DataMem(	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
                                ? 8'h0
                                : _uart_rx_q_io_deq_bits}
     << {185'h0, io_raddr_0[2:0], 3'h0};	// backend/src/zaqal/backend/exu/DataMem.scala:176:27, :177:27, :178:27, :179:27, :181:25, :190:49, :197:27, :236:36, :237:{73,96}, :238:57, :239:17, :241:{17,28,32}, :244:17, :247:{46,61}
-  wire         is_uart_read_1 = (|(io_raddr_1[63:28])) & io_raddr_1 < 64'h10000100;	// backend/src/zaqal/backend/exu/DataMem.scala:187:70, :231:{37,54,69}
-  wire [190:0] uart_r_data_1 =
-    {183'h0,
-     io_raddr_1[7:0] == 8'h7
-       ? r_uart_scr
-       : io_raddr_1[7:0] == 8'h5
-           ? _uart_r_byte_T_26
-           : io_raddr_1[7:0] == 8'h4
-               ? r_uart_mcr
-               : io_raddr_1[7:0] == 8'h3
-                   ? r_uart_lcr
-                   : io_raddr_1[7:0] == 8'h2
-                       ? (r_uart_ier[0] & _uart_rx_q_io_deq_valid ? 8'h4 : 8'h1)
-                       : io_raddr_1[7:0] == 8'h1
-                           ? r_uart_ier
-                           : (|(io_raddr_1[7:0])) | r_uart_lcr[7]
-                             | ~_uart_rx_q_io_deq_valid
-                               ? 8'h0
-                               : _uart_rx_q_io_deq_bits}
-    << {185'h0, io_raddr_1[2:0], 3'h0};	// backend/src/zaqal/backend/exu/DataMem.scala:176:27, :177:27, :178:27, :179:27, :181:25, :190:49, :197:27, :236:36, :237:{73,96}, :238:57, :239:17, :241:{17,28,32}, :244:17, :247:{46,61}
   wire         _GEN = io_addr[7:0] == 8'h1;	// backend/src/zaqal/backend/exu/DataMem.scala:188:30, :197:27, :241:17
   wire         _GEN_0 = io_addr[7:0] == 8'h3;	// backend/src/zaqal/backend/exu/DataMem.scala:177:27, :188:30, :197:27
   wire         _GEN_1 = io_addr[7:0] == 8'h4;	// backend/src/zaqal/backend/exu/DataMem.scala:188:30, :197:27, :241:17
@@ -202,11 +174,8 @@ module DataMem(	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
     .clock         (clock),
     .reset         (reset),
     .io_raddr_0    (io_raddr_0),
-    .io_raddr_1    (io_raddr_1),
     .io_rdata_0    (_clint_io_rdata_0),
-    .io_rdata_1    (_clint_io_rdata_1),
     .io_rvalid_0   (_clint_io_rvalid_0),
-    .io_rvalid_1   (_clint_io_rvalid_1),
     .io_wen        (io_wen),
     .io_waddr      (io_addr),
     .io_wdata      (io_wdata),
@@ -220,11 +189,8 @@ module DataMem(	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
     .clock               (clock),
     .reset               (reset),
     .io_raddr_0          (io_raddr_0),
-    .io_raddr_1          (io_raddr_1),
     .io_rdata_0          (_plic_io_rdata_0),
-    .io_rdata_1          (_plic_io_rdata_1),
     .io_rvalid_0         (_plic_io_rvalid_0),
-    .io_rvalid_1         (_plic_io_rvalid_1),
     .io_wen              (io_wen),
     .io_waddr            (io_addr),
     .io_wdata            (io_wdata),
@@ -238,8 +204,7 @@ module DataMem(	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
     .io_enq_valid (io_uart_rx_valid),
     .io_enq_bits  (io_uart_rx_char),
     .io_deq_ready
-      (io_uart_r_en_0 & is_uart_read & ~(|(io_raddr_0[7:0])) & ~(r_uart_lcr[7])
-       | io_uart_r_en_1 & is_uart_read_1 & ~(|(io_raddr_1[7:0])) & ~(r_uart_lcr[7])),	// backend/src/zaqal/backend/exu/DataMem.scala:177:27, :231:54, :236:36, :237:{73,82,85,96}, :259:33
+      (io_uart_r_en_0 & is_uart_read & ~(|(io_raddr_0[7:0])) & ~(r_uart_lcr[7])),	// backend/src/zaqal/backend/exu/DataMem.scala:177:27, :231:54, :236:36, :237:{73,82,85,96}
     .io_deq_valid (_uart_rx_q_io_deq_valid),
     .io_deq_bits  (_uart_rx_q_io_deq_bits)
   );
@@ -249,12 +214,6 @@ module DataMem(	// backend/src/zaqal/backend/exu/DataMem.scala:102:7
       : _clint_io_rvalid_0
           ? _clint_io_rdata_0
           : _plic_io_rvalid_0 ? _plic_io_rdata_0 : 128'h0;	// backend/src/zaqal/backend/exu/DataMem.scala:102:7, :152:21, :153:21, :231:54, :247:46, :254:23, :255:23, :256:23, :257:23
-  assign io_rdata_1 =
-    is_uart_read_1
-      ? uart_r_data_1[127:0]
-      : _clint_io_rvalid_1
-          ? _clint_io_rdata_1
-          : _plic_io_rvalid_1 ? _plic_io_rdata_1 : 128'h0;	// backend/src/zaqal/backend/exu/DataMem.scala:102:7, :152:21, :153:21, :231:54, :247:46, :254:23, :255:23, :256:23, :257:23
   assign io_uart_tx_valid = is_uart_write & ~(|(io_addr[7:0]));	// backend/src/zaqal/backend/exu/DataMem.scala:102:7, :187:30, :188:30, :192:{37,55}
   assign io_uart_tx_char = _uart_w_byte_T_1[7:0];	// backend/src/zaqal/backend/exu/DataMem.scala:102:7, :190:{33,55}
 endmodule

@@ -114,83 +114,51 @@ module IFU(	// frontend/src/zaqal/frontend/IFU.scala:9:7
                 io_toIbuffer_bits_instructions_15,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_0_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_0_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_0_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_0_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_0_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_1_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_1_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_1_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_1_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_1_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_2_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_2_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_2_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_2_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_2_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_3_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_3_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_3_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_3_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_3_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_4_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_4_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_4_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_4_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_4_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_5_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_5_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_5_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_5_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_5_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_6_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_6_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_6_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_6_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_6_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_7_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_7_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_7_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_7_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_7_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_8_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_8_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_8_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_8_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_8_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_9_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_9_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_9_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_9_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_9_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_10_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_10_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_10_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_10_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_10_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_11_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_11_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_11_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_11_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_11_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_12_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_12_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_12_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_12_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_12_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_13_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_13_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_13_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_13_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_13_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_14_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_14_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_14_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_14_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_14_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output        io_toIbuffer_bits_pre_decoded_15_is_rvc,	// frontend/src/zaqal/frontend/IFU.scala:10:14
                 io_toIbuffer_bits_pre_decoded_15_is_cfi,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_15_is_call,	// frontend/src/zaqal/frontend/IFU.scala:10:14
-                io_toIbuffer_bits_pre_decoded_15_is_ret,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [31:0] io_toIbuffer_bits_pre_decoded_15_expanded_inst,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [15:0] io_toIbuffer_bits_mask,	// frontend/src/zaqal/frontend/IFU.scala:10:14
   output [63:0] io_toIbuffer_bits_prediction_target,	// frontend/src/zaqal/frontend/IFU.scala:10:14
@@ -364,128 +332,96 @@ module IFU(	// frontend/src/zaqal/frontend/IFU.scala:9:7
     .io_inst              (slot0_inst),	// frontend/src/zaqal/frontend/IFU.scala:40:23
     .io_out_is_rvc        (_predecoders_0_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_0_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_0_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_0_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_0_expanded_inst)
   );
   Predecoder predecoders_1 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (inst),	// frontend/src/zaqal/frontend/IFU.scala:45:{56,68}
     .io_out_is_rvc        (_predecoders_1_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_1_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_1_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_1_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_1_expanded_inst)
   );
   Predecoder predecoders_2 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (io_insts_in_1),
     .io_out_is_rvc        (_predecoders_2_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_2_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_2_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_2_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_2_expanded_inst)
   );
   Predecoder predecoders_3 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (inst_2),	// frontend/src/zaqal/frontend/IFU.scala:45:{56,68}
     .io_out_is_rvc        (_predecoders_3_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_3_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_3_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_3_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_3_expanded_inst)
   );
   Predecoder predecoders_4 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (io_insts_in_2),
     .io_out_is_rvc        (_predecoders_4_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_4_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_4_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_4_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_4_expanded_inst)
   );
   Predecoder predecoders_5 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (inst_4),	// frontend/src/zaqal/frontend/IFU.scala:45:{56,68}
     .io_out_is_rvc        (_predecoders_5_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_5_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_5_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_5_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_5_expanded_inst)
   );
   Predecoder predecoders_6 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (io_insts_in_3),
     .io_out_is_rvc        (_predecoders_6_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_6_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_6_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_6_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_6_expanded_inst)
   );
   Predecoder predecoders_7 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (inst_6),	// frontend/src/zaqal/frontend/IFU.scala:45:{56,68}
     .io_out_is_rvc        (_predecoders_7_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_7_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_7_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_7_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_7_expanded_inst)
   );
   Predecoder predecoders_8 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (io_insts_in_4),
     .io_out_is_rvc        (_predecoders_8_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_8_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_8_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_8_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_8_expanded_inst)
   );
   Predecoder predecoders_9 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (inst_8),	// frontend/src/zaqal/frontend/IFU.scala:45:{56,68}
     .io_out_is_rvc        (_predecoders_9_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_9_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_9_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_9_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_9_expanded_inst)
   );
   Predecoder predecoders_10 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (io_insts_in_5),
     .io_out_is_rvc        (_predecoders_10_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_10_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_10_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_10_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_10_expanded_inst)
   );
   Predecoder predecoders_11 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (inst_10),	// frontend/src/zaqal/frontend/IFU.scala:45:{56,68}
     .io_out_is_rvc        (_predecoders_11_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_11_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_11_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_11_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_11_expanded_inst)
   );
   Predecoder predecoders_12 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (io_insts_in_6),
     .io_out_is_rvc        (_predecoders_12_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_12_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_12_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_12_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_12_expanded_inst)
   );
   Predecoder predecoders_13 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (inst_12),	// frontend/src/zaqal/frontend/IFU.scala:45:{56,68}
     .io_out_is_rvc        (_predecoders_13_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_13_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_13_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_13_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_13_expanded_inst)
   );
   Predecoder predecoders_14 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (io_insts_in_7),
     .io_out_is_rvc        (_predecoders_14_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_14_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_14_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_14_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_14_expanded_inst)
   );
   Predecoder predecoders_15 (	// frontend/src/zaqal/frontend/IFU.scala:29:50
     .io_inst              (inst_14),	// frontend/src/zaqal/frontend/IFU.scala:45:56
     .io_out_is_rvc        (_predecoders_15_io_out_is_rvc),
     .io_out_is_cfi        (io_toIbuffer_bits_pre_decoded_15_is_cfi),
-    .io_out_is_call       (io_toIbuffer_bits_pre_decoded_15_is_call),
-    .io_out_is_ret        (io_toIbuffer_bits_pre_decoded_15_is_ret),
     .io_out_expanded_inst (io_toIbuffer_bits_pre_decoded_15_expanded_inst)
   );
   assign io_fetch_req_ready = io_toIbuffer_ready & io_icache_ready;	// frontend/src/zaqal/frontend/IFU.scala:9:7, :101:44

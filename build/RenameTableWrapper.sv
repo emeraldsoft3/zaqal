@@ -754,54 +754,54 @@ module RenameTableWrapper(	// backend/src/zaqal/backend/rename/RenameTableWrappe
                io_isFull	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:9:14
 );
 
-  wire [7:0] _vecRat_io_readPorts_0_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_0_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_0_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_1_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_1_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_1_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_2_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_2_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_2_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_3_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_3_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_3_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_4_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_4_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_4_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_5_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_5_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_readPorts_5_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_old_pdest_0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_old_pdest_1;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_old_pdest_2;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_old_pdest_3;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_old_pdest_4;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _vecRat_io_old_pdest_5;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
-  wire [7:0] _fpRat_io_readPorts_0_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_0_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_0_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_1_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_1_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_1_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_2_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_2_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_2_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_3_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_3_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_3_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_4_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_4_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_4_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_5_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_5_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_readPorts_5_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_old_pdest_0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_old_pdest_1;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_old_pdest_2;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_old_pdest_3;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_old_pdest_4;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
-  wire [7:0] _fpRat_io_old_pdest_5;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
+  wire [7:0] _vecRatOpt_io_readPorts_0_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_0_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_0_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_1_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_1_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_1_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_2_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_2_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_2_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_3_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_3_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_3_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_4_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_4_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_4_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_5_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_5_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_readPorts_5_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_old_pdest_0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_old_pdest_1;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_old_pdest_2;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_old_pdest_3;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_old_pdest_4;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _vecRatOpt_io_old_pdest_5;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
+  wire [7:0] _fpRatOpt_io_readPorts_0_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_0_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_0_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_1_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_1_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_1_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_2_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_2_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_2_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_3_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_3_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_3_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_4_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_4_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_4_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_5_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_5_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_readPorts_5_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_old_pdest_0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_old_pdest_1;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_old_pdest_2;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_old_pdest_3;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_old_pdest_4;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
+  wire [7:0] _fpRatOpt_io_old_pdest_5;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
   wire [7:0] _intRat_io_readPorts_0_0_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:42:22
   wire [7:0] _intRat_io_readPorts_0_1_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:42:22
   wire [7:0] _intRat_io_readPorts_0_2_data;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:42:22
@@ -866,45 +866,45 @@ module RenameTableWrapper(	// backend/src/zaqal/backend/rename/RenameTableWrappe
     .io_readPorts_5_2_addr (io_dec_5_rs3),
     .io_readPorts_5_2_data (_intRat_io_readPorts_5_2_data),
     .io_renamePorts_0_wen
-      (io_renamePorts_0_wen & ~io_dec_0_rd_is_fp & ~io_dec_0_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:99:{63,83,86}
+      (io_renamePorts_0_wen & ~io_dec_0_rd_is_fp & ~io_dec_0_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:114:{63,83,86}
     .io_renamePorts_0_addr (io_renamePorts_0_addr),
     .io_renamePorts_0_data (io_renamePorts_0_data),
     .io_renamePorts_1_wen
-      (io_renamePorts_1_wen & ~io_dec_1_rd_is_fp & ~io_dec_1_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:99:{63,83,86}
+      (io_renamePorts_1_wen & ~io_dec_1_rd_is_fp & ~io_dec_1_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:114:{63,83,86}
     .io_renamePorts_1_addr (io_renamePorts_1_addr),
     .io_renamePorts_1_data (io_renamePorts_1_data),
     .io_renamePorts_2_wen
-      (io_renamePorts_2_wen & ~io_dec_2_rd_is_fp & ~io_dec_2_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:99:{63,83,86}
+      (io_renamePorts_2_wen & ~io_dec_2_rd_is_fp & ~io_dec_2_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:114:{63,83,86}
     .io_renamePorts_2_addr (io_renamePorts_2_addr),
     .io_renamePorts_2_data (io_renamePorts_2_data),
     .io_renamePorts_3_wen
-      (io_renamePorts_3_wen & ~io_dec_3_rd_is_fp & ~io_dec_3_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:99:{63,83,86}
+      (io_renamePorts_3_wen & ~io_dec_3_rd_is_fp & ~io_dec_3_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:114:{63,83,86}
     .io_renamePorts_3_addr (io_renamePorts_3_addr),
     .io_renamePorts_3_data (io_renamePorts_3_data),
     .io_renamePorts_4_wen
-      (io_renamePorts_4_wen & ~io_dec_4_rd_is_fp & ~io_dec_4_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:99:{63,83,86}
+      (io_renamePorts_4_wen & ~io_dec_4_rd_is_fp & ~io_dec_4_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:114:{63,83,86}
     .io_renamePorts_4_addr (io_renamePorts_4_addr),
     .io_renamePorts_4_data (io_renamePorts_4_data),
     .io_renamePorts_5_wen
-      (io_renamePorts_5_wen & ~io_dec_5_rd_is_fp & ~io_dec_5_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:99:{63,83,86}
+      (io_renamePorts_5_wen & ~io_dec_5_rd_is_fp & ~io_dec_5_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:114:{63,83,86}
     .io_renamePorts_5_addr (io_renamePorts_5_addr),
     .io_renamePorts_5_data (io_renamePorts_5_data),
-    .io_commitPorts_0_wen  (io_commitPorts_0_wen & io_commit_is_rf_0),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:115:60
+    .io_commitPorts_0_wen  (io_commitPorts_0_wen & io_commit_is_rf_0),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:137:60
     .io_commitPorts_0_addr (io_commitPorts_0_addr),
     .io_commitPorts_0_data (io_commitPorts_0_data),
-    .io_commitPorts_1_wen  (io_commitPorts_1_wen & io_commit_is_rf_1),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:115:60
+    .io_commitPorts_1_wen  (io_commitPorts_1_wen & io_commit_is_rf_1),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:137:60
     .io_commitPorts_1_addr (io_commitPorts_1_addr),
     .io_commitPorts_1_data (io_commitPorts_1_data),
-    .io_commitPorts_2_wen  (io_commitPorts_2_wen & io_commit_is_rf_2),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:115:60
+    .io_commitPorts_2_wen  (io_commitPorts_2_wen & io_commit_is_rf_2),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:137:60
     .io_commitPorts_2_addr (io_commitPorts_2_addr),
     .io_commitPorts_2_data (io_commitPorts_2_data),
-    .io_commitPorts_3_wen  (io_commitPorts_3_wen & io_commit_is_rf_3),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:115:60
+    .io_commitPorts_3_wen  (io_commitPorts_3_wen & io_commit_is_rf_3),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:137:60
     .io_commitPorts_3_addr (io_commitPorts_3_addr),
     .io_commitPorts_3_data (io_commitPorts_3_data),
-    .io_commitPorts_4_wen  (io_commitPorts_4_wen & io_commit_is_rf_4),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:115:60
+    .io_commitPorts_4_wen  (io_commitPorts_4_wen & io_commit_is_rf_4),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:137:60
     .io_commitPorts_4_addr (io_commitPorts_4_addr),
     .io_commitPorts_4_data (io_commitPorts_4_data),
-    .io_commitPorts_5_wen  (io_commitPorts_5_wen & io_commit_is_rf_5),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:115:60
+    .io_commitPorts_5_wen  (io_commitPorts_5_wen & io_commit_is_rf_5),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:137:60
     .io_commitPorts_5_addr (io_commitPorts_5_addr),
     .io_commitPorts_5_data (io_commitPorts_5_data),
     .io_old_pdest_0        (_intRat_io_old_pdest_0),
@@ -1435,87 +1435,87 @@ module RenameTableWrapper(	// backend/src/zaqal/backend/rename/RenameTableWrappe
     .io_snptValids_255     (io_snptValids_255),
     .io_isFull             (io_isFull)
   );
-  RenameTable_1 fpRat (	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:22
+  RenameTable_1 fpRatOpt (	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:43:49
     .clock                 (clock),
     .reset                 (reset),
     .io_readPorts_0_0_addr (io_dec_0_rs1),
-    .io_readPorts_0_0_data (_fpRat_io_readPorts_0_0_data),
+    .io_readPorts_0_0_data (_fpRatOpt_io_readPorts_0_0_data),
     .io_readPorts_0_1_addr (io_dec_0_rs2),
-    .io_readPorts_0_1_data (_fpRat_io_readPorts_0_1_data),
+    .io_readPorts_0_1_data (_fpRatOpt_io_readPorts_0_1_data),
     .io_readPorts_0_2_addr (io_dec_0_rs3),
-    .io_readPorts_0_2_data (_fpRat_io_readPorts_0_2_data),
+    .io_readPorts_0_2_data (_fpRatOpt_io_readPorts_0_2_data),
     .io_readPorts_1_0_addr (io_dec_1_rs1),
-    .io_readPorts_1_0_data (_fpRat_io_readPorts_1_0_data),
+    .io_readPorts_1_0_data (_fpRatOpt_io_readPorts_1_0_data),
     .io_readPorts_1_1_addr (io_dec_1_rs2),
-    .io_readPorts_1_1_data (_fpRat_io_readPorts_1_1_data),
+    .io_readPorts_1_1_data (_fpRatOpt_io_readPorts_1_1_data),
     .io_readPorts_1_2_addr (io_dec_1_rs3),
-    .io_readPorts_1_2_data (_fpRat_io_readPorts_1_2_data),
+    .io_readPorts_1_2_data (_fpRatOpt_io_readPorts_1_2_data),
     .io_readPorts_2_0_addr (io_dec_2_rs1),
-    .io_readPorts_2_0_data (_fpRat_io_readPorts_2_0_data),
+    .io_readPorts_2_0_data (_fpRatOpt_io_readPorts_2_0_data),
     .io_readPorts_2_1_addr (io_dec_2_rs2),
-    .io_readPorts_2_1_data (_fpRat_io_readPorts_2_1_data),
+    .io_readPorts_2_1_data (_fpRatOpt_io_readPorts_2_1_data),
     .io_readPorts_2_2_addr (io_dec_2_rs3),
-    .io_readPorts_2_2_data (_fpRat_io_readPorts_2_2_data),
+    .io_readPorts_2_2_data (_fpRatOpt_io_readPorts_2_2_data),
     .io_readPorts_3_0_addr (io_dec_3_rs1),
-    .io_readPorts_3_0_data (_fpRat_io_readPorts_3_0_data),
+    .io_readPorts_3_0_data (_fpRatOpt_io_readPorts_3_0_data),
     .io_readPorts_3_1_addr (io_dec_3_rs2),
-    .io_readPorts_3_1_data (_fpRat_io_readPorts_3_1_data),
+    .io_readPorts_3_1_data (_fpRatOpt_io_readPorts_3_1_data),
     .io_readPorts_3_2_addr (io_dec_3_rs3),
-    .io_readPorts_3_2_data (_fpRat_io_readPorts_3_2_data),
+    .io_readPorts_3_2_data (_fpRatOpt_io_readPorts_3_2_data),
     .io_readPorts_4_0_addr (io_dec_4_rs1),
-    .io_readPorts_4_0_data (_fpRat_io_readPorts_4_0_data),
+    .io_readPorts_4_0_data (_fpRatOpt_io_readPorts_4_0_data),
     .io_readPorts_4_1_addr (io_dec_4_rs2),
-    .io_readPorts_4_1_data (_fpRat_io_readPorts_4_1_data),
+    .io_readPorts_4_1_data (_fpRatOpt_io_readPorts_4_1_data),
     .io_readPorts_4_2_addr (io_dec_4_rs3),
-    .io_readPorts_4_2_data (_fpRat_io_readPorts_4_2_data),
+    .io_readPorts_4_2_data (_fpRatOpt_io_readPorts_4_2_data),
     .io_readPorts_5_0_addr (io_dec_5_rs1),
-    .io_readPorts_5_0_data (_fpRat_io_readPorts_5_0_data),
+    .io_readPorts_5_0_data (_fpRatOpt_io_readPorts_5_0_data),
     .io_readPorts_5_1_addr (io_dec_5_rs2),
-    .io_readPorts_5_1_data (_fpRat_io_readPorts_5_1_data),
+    .io_readPorts_5_1_data (_fpRatOpt_io_readPorts_5_1_data),
     .io_readPorts_5_2_addr (io_dec_5_rs3),
-    .io_readPorts_5_2_data (_fpRat_io_readPorts_5_2_data),
-    .io_renamePorts_0_wen  (io_renamePorts_0_wen & io_dec_0_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:103:60
+    .io_readPorts_5_2_data (_fpRatOpt_io_readPorts_5_2_data),
+    .io_renamePorts_0_wen  (io_renamePorts_0_wen & io_dec_0_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:62
     .io_renamePorts_0_addr (io_renamePorts_0_addr),
     .io_renamePorts_0_data (io_renamePorts_0_data),
-    .io_renamePorts_1_wen  (io_renamePorts_1_wen & io_dec_1_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:103:60
+    .io_renamePorts_1_wen  (io_renamePorts_1_wen & io_dec_1_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:62
     .io_renamePorts_1_addr (io_renamePorts_1_addr),
     .io_renamePorts_1_data (io_renamePorts_1_data),
-    .io_renamePorts_2_wen  (io_renamePorts_2_wen & io_dec_2_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:103:60
+    .io_renamePorts_2_wen  (io_renamePorts_2_wen & io_dec_2_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:62
     .io_renamePorts_2_addr (io_renamePorts_2_addr),
     .io_renamePorts_2_data (io_renamePorts_2_data),
-    .io_renamePorts_3_wen  (io_renamePorts_3_wen & io_dec_3_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:103:60
+    .io_renamePorts_3_wen  (io_renamePorts_3_wen & io_dec_3_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:62
     .io_renamePorts_3_addr (io_renamePorts_3_addr),
     .io_renamePorts_3_data (io_renamePorts_3_data),
-    .io_renamePorts_4_wen  (io_renamePorts_4_wen & io_dec_4_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:103:60
+    .io_renamePorts_4_wen  (io_renamePorts_4_wen & io_dec_4_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:62
     .io_renamePorts_4_addr (io_renamePorts_4_addr),
     .io_renamePorts_4_data (io_renamePorts_4_data),
-    .io_renamePorts_5_wen  (io_renamePorts_5_wen & io_dec_5_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:103:60
+    .io_renamePorts_5_wen  (io_renamePorts_5_wen & io_dec_5_rd_is_fp),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:62
     .io_renamePorts_5_addr (io_renamePorts_5_addr),
     .io_renamePorts_5_data (io_renamePorts_5_data),
-    .io_commitPorts_0_wen  (io_commitPorts_0_wen & io_commit_is_fp_0),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:60
+    .io_commitPorts_0_wen  (io_commitPorts_0_wen & io_commit_is_fp_0),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:142:62
     .io_commitPorts_0_addr (io_commitPorts_0_addr),
     .io_commitPorts_0_data (io_commitPorts_0_data),
-    .io_commitPorts_1_wen  (io_commitPorts_1_wen & io_commit_is_fp_1),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:60
+    .io_commitPorts_1_wen  (io_commitPorts_1_wen & io_commit_is_fp_1),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:142:62
     .io_commitPorts_1_addr (io_commitPorts_1_addr),
     .io_commitPorts_1_data (io_commitPorts_1_data),
-    .io_commitPorts_2_wen  (io_commitPorts_2_wen & io_commit_is_fp_2),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:60
+    .io_commitPorts_2_wen  (io_commitPorts_2_wen & io_commit_is_fp_2),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:142:62
     .io_commitPorts_2_addr (io_commitPorts_2_addr),
     .io_commitPorts_2_data (io_commitPorts_2_data),
-    .io_commitPorts_3_wen  (io_commitPorts_3_wen & io_commit_is_fp_3),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:60
+    .io_commitPorts_3_wen  (io_commitPorts_3_wen & io_commit_is_fp_3),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:142:62
     .io_commitPorts_3_addr (io_commitPorts_3_addr),
     .io_commitPorts_3_data (io_commitPorts_3_data),
-    .io_commitPorts_4_wen  (io_commitPorts_4_wen & io_commit_is_fp_4),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:60
+    .io_commitPorts_4_wen  (io_commitPorts_4_wen & io_commit_is_fp_4),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:142:62
     .io_commitPorts_4_addr (io_commitPorts_4_addr),
     .io_commitPorts_4_data (io_commitPorts_4_data),
-    .io_commitPorts_5_wen  (io_commitPorts_5_wen & io_commit_is_fp_5),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:119:60
+    .io_commitPorts_5_wen  (io_commitPorts_5_wen & io_commit_is_fp_5),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:142:62
     .io_commitPorts_5_addr (io_commitPorts_5_addr),
     .io_commitPorts_5_data (io_commitPorts_5_data),
-    .io_old_pdest_0        (_fpRat_io_old_pdest_0),
-    .io_old_pdest_1        (_fpRat_io_old_pdest_1),
-    .io_old_pdest_2        (_fpRat_io_old_pdest_2),
-    .io_old_pdest_3        (_fpRat_io_old_pdest_3),
-    .io_old_pdest_4        (_fpRat_io_old_pdest_4),
-    .io_old_pdest_5        (_fpRat_io_old_pdest_5),
+    .io_old_pdest_0        (_fpRatOpt_io_old_pdest_0),
+    .io_old_pdest_1        (_fpRatOpt_io_old_pdest_1),
+    .io_old_pdest_2        (_fpRatOpt_io_old_pdest_2),
+    .io_old_pdest_3        (_fpRatOpt_io_old_pdest_3),
+    .io_old_pdest_4        (_fpRatOpt_io_old_pdest_4),
+    .io_old_pdest_5        (_fpRatOpt_io_old_pdest_5),
     .io_redirect           (io_redirect),
     .io_useSnapshot        (io_useSnapshot),
     .io_snptEnq            (io_snptEnq),
@@ -1779,87 +1779,87 @@ module RenameTableWrapper(	// backend/src/zaqal/backend/rename/RenameTableWrappe
     .io_snptFlushVec_255   (io_snptFlushVec_255),
     .io_snptRestoreIdx     (io_snptRestoreIdx)
   );
-  RenameTable_1 vecRat (	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:22
+  RenameTable_1 vecRatOpt (	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:44:45
     .clock                 (clock),
     .reset                 (reset),
     .io_readPorts_0_0_addr (io_dec_0_rs1),
-    .io_readPorts_0_0_data (_vecRat_io_readPorts_0_0_data),
+    .io_readPorts_0_0_data (_vecRatOpt_io_readPorts_0_0_data),
     .io_readPorts_0_1_addr (io_dec_0_rs2),
-    .io_readPorts_0_1_data (_vecRat_io_readPorts_0_1_data),
+    .io_readPorts_0_1_data (_vecRatOpt_io_readPorts_0_1_data),
     .io_readPorts_0_2_addr (io_dec_0_rs3),
-    .io_readPorts_0_2_data (_vecRat_io_readPorts_0_2_data),
+    .io_readPorts_0_2_data (_vecRatOpt_io_readPorts_0_2_data),
     .io_readPorts_1_0_addr (io_dec_1_rs1),
-    .io_readPorts_1_0_data (_vecRat_io_readPorts_1_0_data),
+    .io_readPorts_1_0_data (_vecRatOpt_io_readPorts_1_0_data),
     .io_readPorts_1_1_addr (io_dec_1_rs2),
-    .io_readPorts_1_1_data (_vecRat_io_readPorts_1_1_data),
+    .io_readPorts_1_1_data (_vecRatOpt_io_readPorts_1_1_data),
     .io_readPorts_1_2_addr (io_dec_1_rs3),
-    .io_readPorts_1_2_data (_vecRat_io_readPorts_1_2_data),
+    .io_readPorts_1_2_data (_vecRatOpt_io_readPorts_1_2_data),
     .io_readPorts_2_0_addr (io_dec_2_rs1),
-    .io_readPorts_2_0_data (_vecRat_io_readPorts_2_0_data),
+    .io_readPorts_2_0_data (_vecRatOpt_io_readPorts_2_0_data),
     .io_readPorts_2_1_addr (io_dec_2_rs2),
-    .io_readPorts_2_1_data (_vecRat_io_readPorts_2_1_data),
+    .io_readPorts_2_1_data (_vecRatOpt_io_readPorts_2_1_data),
     .io_readPorts_2_2_addr (io_dec_2_rs3),
-    .io_readPorts_2_2_data (_vecRat_io_readPorts_2_2_data),
+    .io_readPorts_2_2_data (_vecRatOpt_io_readPorts_2_2_data),
     .io_readPorts_3_0_addr (io_dec_3_rs1),
-    .io_readPorts_3_0_data (_vecRat_io_readPorts_3_0_data),
+    .io_readPorts_3_0_data (_vecRatOpt_io_readPorts_3_0_data),
     .io_readPorts_3_1_addr (io_dec_3_rs2),
-    .io_readPorts_3_1_data (_vecRat_io_readPorts_3_1_data),
+    .io_readPorts_3_1_data (_vecRatOpt_io_readPorts_3_1_data),
     .io_readPorts_3_2_addr (io_dec_3_rs3),
-    .io_readPorts_3_2_data (_vecRat_io_readPorts_3_2_data),
+    .io_readPorts_3_2_data (_vecRatOpt_io_readPorts_3_2_data),
     .io_readPorts_4_0_addr (io_dec_4_rs1),
-    .io_readPorts_4_0_data (_vecRat_io_readPorts_4_0_data),
+    .io_readPorts_4_0_data (_vecRatOpt_io_readPorts_4_0_data),
     .io_readPorts_4_1_addr (io_dec_4_rs2),
-    .io_readPorts_4_1_data (_vecRat_io_readPorts_4_1_data),
+    .io_readPorts_4_1_data (_vecRatOpt_io_readPorts_4_1_data),
     .io_readPorts_4_2_addr (io_dec_4_rs3),
-    .io_readPorts_4_2_data (_vecRat_io_readPorts_4_2_data),
+    .io_readPorts_4_2_data (_vecRatOpt_io_readPorts_4_2_data),
     .io_readPorts_5_0_addr (io_dec_5_rs1),
-    .io_readPorts_5_0_data (_vecRat_io_readPorts_5_0_data),
+    .io_readPorts_5_0_data (_vecRatOpt_io_readPorts_5_0_data),
     .io_readPorts_5_1_addr (io_dec_5_rs2),
-    .io_readPorts_5_1_data (_vecRat_io_readPorts_5_1_data),
+    .io_readPorts_5_1_data (_vecRatOpt_io_readPorts_5_1_data),
     .io_readPorts_5_2_addr (io_dec_5_rs3),
-    .io_readPorts_5_2_data (_vecRat_io_readPorts_5_2_data),
-    .io_renamePorts_0_wen  (io_renamePorts_0_wen & io_dec_0_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:107:60
+    .io_readPorts_5_2_data (_vecRatOpt_io_readPorts_5_2_data),
+    .io_renamePorts_0_wen  (io_renamePorts_0_wen & io_dec_0_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:125:62
     .io_renamePorts_0_addr (io_renamePorts_0_addr),
     .io_renamePorts_0_data (io_renamePorts_0_data),
-    .io_renamePorts_1_wen  (io_renamePorts_1_wen & io_dec_1_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:107:60
+    .io_renamePorts_1_wen  (io_renamePorts_1_wen & io_dec_1_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:125:62
     .io_renamePorts_1_addr (io_renamePorts_1_addr),
     .io_renamePorts_1_data (io_renamePorts_1_data),
-    .io_renamePorts_2_wen  (io_renamePorts_2_wen & io_dec_2_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:107:60
+    .io_renamePorts_2_wen  (io_renamePorts_2_wen & io_dec_2_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:125:62
     .io_renamePorts_2_addr (io_renamePorts_2_addr),
     .io_renamePorts_2_data (io_renamePorts_2_data),
-    .io_renamePorts_3_wen  (io_renamePorts_3_wen & io_dec_3_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:107:60
+    .io_renamePorts_3_wen  (io_renamePorts_3_wen & io_dec_3_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:125:62
     .io_renamePorts_3_addr (io_renamePorts_3_addr),
     .io_renamePorts_3_data (io_renamePorts_3_data),
-    .io_renamePorts_4_wen  (io_renamePorts_4_wen & io_dec_4_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:107:60
+    .io_renamePorts_4_wen  (io_renamePorts_4_wen & io_dec_4_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:125:62
     .io_renamePorts_4_addr (io_renamePorts_4_addr),
     .io_renamePorts_4_data (io_renamePorts_4_data),
-    .io_renamePorts_5_wen  (io_renamePorts_5_wen & io_dec_5_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:107:60
+    .io_renamePorts_5_wen  (io_renamePorts_5_wen & io_dec_5_rd_is_vec),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:125:62
     .io_renamePorts_5_addr (io_renamePorts_5_addr),
     .io_renamePorts_5_data (io_renamePorts_5_data),
-    .io_commitPorts_0_wen  (io_commitPorts_0_wen & io_commit_is_vec_0),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:123:60
+    .io_commitPorts_0_wen  (io_commitPorts_0_wen & io_commit_is_vec_0),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:148:62
     .io_commitPorts_0_addr (io_commitPorts_0_addr),
     .io_commitPorts_0_data (io_commitPorts_0_data),
-    .io_commitPorts_1_wen  (io_commitPorts_1_wen & io_commit_is_vec_1),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:123:60
+    .io_commitPorts_1_wen  (io_commitPorts_1_wen & io_commit_is_vec_1),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:148:62
     .io_commitPorts_1_addr (io_commitPorts_1_addr),
     .io_commitPorts_1_data (io_commitPorts_1_data),
-    .io_commitPorts_2_wen  (io_commitPorts_2_wen & io_commit_is_vec_2),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:123:60
+    .io_commitPorts_2_wen  (io_commitPorts_2_wen & io_commit_is_vec_2),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:148:62
     .io_commitPorts_2_addr (io_commitPorts_2_addr),
     .io_commitPorts_2_data (io_commitPorts_2_data),
-    .io_commitPorts_3_wen  (io_commitPorts_3_wen & io_commit_is_vec_3),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:123:60
+    .io_commitPorts_3_wen  (io_commitPorts_3_wen & io_commit_is_vec_3),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:148:62
     .io_commitPorts_3_addr (io_commitPorts_3_addr),
     .io_commitPorts_3_data (io_commitPorts_3_data),
-    .io_commitPorts_4_wen  (io_commitPorts_4_wen & io_commit_is_vec_4),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:123:60
+    .io_commitPorts_4_wen  (io_commitPorts_4_wen & io_commit_is_vec_4),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:148:62
     .io_commitPorts_4_addr (io_commitPorts_4_addr),
     .io_commitPorts_4_data (io_commitPorts_4_data),
-    .io_commitPorts_5_wen  (io_commitPorts_5_wen & io_commit_is_vec_5),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:123:60
+    .io_commitPorts_5_wen  (io_commitPorts_5_wen & io_commit_is_vec_5),	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:148:62
     .io_commitPorts_5_addr (io_commitPorts_5_addr),
     .io_commitPorts_5_data (io_commitPorts_5_data),
-    .io_old_pdest_0        (_vecRat_io_old_pdest_0),
-    .io_old_pdest_1        (_vecRat_io_old_pdest_1),
-    .io_old_pdest_2        (_vecRat_io_old_pdest_2),
-    .io_old_pdest_3        (_vecRat_io_old_pdest_3),
-    .io_old_pdest_4        (_vecRat_io_old_pdest_4),
-    .io_old_pdest_5        (_vecRat_io_old_pdest_5),
+    .io_old_pdest_0        (_vecRatOpt_io_old_pdest_0),
+    .io_old_pdest_1        (_vecRatOpt_io_old_pdest_1),
+    .io_old_pdest_2        (_vecRatOpt_io_old_pdest_2),
+    .io_old_pdest_3        (_vecRatOpt_io_old_pdest_3),
+    .io_old_pdest_4        (_vecRatOpt_io_old_pdest_4),
+    .io_old_pdest_5        (_vecRatOpt_io_old_pdest_5),
     .io_redirect           (io_redirect),
     .io_useSnapshot        (io_useSnapshot),
     .io_snptEnq            (io_snptEnq),
@@ -2125,171 +2125,171 @@ module RenameTableWrapper(	// backend/src/zaqal/backend/rename/RenameTableWrappe
   );
   assign io_psrs1_0 =
     io_dec_0_rs1_is_vec
-      ? _vecRat_io_readPorts_0_0_data
+      ? _vecRatOpt_io_readPorts_0_0_data
       : io_dec_0_rs1_use
           ? (io_dec_0_rs1_is_fp
-               ? _fpRat_io_readPorts_0_0_data
+               ? _fpRatOpt_io_readPorts_0_0_data
                : _intRat_io_readPorts_0_0_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :91:23, :92:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :106:23, :107:{23,46}
   assign io_psrs1_1 =
     io_dec_1_rs1_is_vec
-      ? _vecRat_io_readPorts_1_0_data
+      ? _vecRatOpt_io_readPorts_1_0_data
       : io_dec_1_rs1_use
           ? (io_dec_1_rs1_is_fp
-               ? _fpRat_io_readPorts_1_0_data
+               ? _fpRatOpt_io_readPorts_1_0_data
                : _intRat_io_readPorts_1_0_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :91:23, :92:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :106:23, :107:{23,46}
   assign io_psrs1_2 =
     io_dec_2_rs1_is_vec
-      ? _vecRat_io_readPorts_2_0_data
+      ? _vecRatOpt_io_readPorts_2_0_data
       : io_dec_2_rs1_use
           ? (io_dec_2_rs1_is_fp
-               ? _fpRat_io_readPorts_2_0_data
+               ? _fpRatOpt_io_readPorts_2_0_data
                : _intRat_io_readPorts_2_0_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :91:23, :92:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :106:23, :107:{23,46}
   assign io_psrs1_3 =
     io_dec_3_rs1_is_vec
-      ? _vecRat_io_readPorts_3_0_data
+      ? _vecRatOpt_io_readPorts_3_0_data
       : io_dec_3_rs1_use
           ? (io_dec_3_rs1_is_fp
-               ? _fpRat_io_readPorts_3_0_data
+               ? _fpRatOpt_io_readPorts_3_0_data
                : _intRat_io_readPorts_3_0_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :91:23, :92:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :106:23, :107:{23,46}
   assign io_psrs1_4 =
     io_dec_4_rs1_is_vec
-      ? _vecRat_io_readPorts_4_0_data
+      ? _vecRatOpt_io_readPorts_4_0_data
       : io_dec_4_rs1_use
           ? (io_dec_4_rs1_is_fp
-               ? _fpRat_io_readPorts_4_0_data
+               ? _fpRatOpt_io_readPorts_4_0_data
                : _intRat_io_readPorts_4_0_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :91:23, :92:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :106:23, :107:{23,46}
   assign io_psrs1_5 =
     io_dec_5_rs1_is_vec
-      ? _vecRat_io_readPorts_5_0_data
+      ? _vecRatOpt_io_readPorts_5_0_data
       : io_dec_5_rs1_use
           ? (io_dec_5_rs1_is_fp
-               ? _fpRat_io_readPorts_5_0_data
+               ? _fpRatOpt_io_readPorts_5_0_data
                : _intRat_io_readPorts_5_0_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :91:23, :92:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :106:23, :107:{23,46}
   assign io_psrs2_0 =
     io_dec_0_rs2_is_vec
-      ? _vecRat_io_readPorts_0_1_data
+      ? _vecRatOpt_io_readPorts_0_1_data
       : io_dec_0_rs2_use
           ? (io_dec_0_rs2_is_fp
-               ? _fpRat_io_readPorts_0_1_data
+               ? _fpRatOpt_io_readPorts_0_1_data
                : _intRat_io_readPorts_0_1_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :93:23, :94:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :108:23, :109:{23,46}
   assign io_psrs2_1 =
     io_dec_1_rs2_is_vec
-      ? _vecRat_io_readPorts_1_1_data
+      ? _vecRatOpt_io_readPorts_1_1_data
       : io_dec_1_rs2_use
           ? (io_dec_1_rs2_is_fp
-               ? _fpRat_io_readPorts_1_1_data
+               ? _fpRatOpt_io_readPorts_1_1_data
                : _intRat_io_readPorts_1_1_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :93:23, :94:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :108:23, :109:{23,46}
   assign io_psrs2_2 =
     io_dec_2_rs2_is_vec
-      ? _vecRat_io_readPorts_2_1_data
+      ? _vecRatOpt_io_readPorts_2_1_data
       : io_dec_2_rs2_use
           ? (io_dec_2_rs2_is_fp
-               ? _fpRat_io_readPorts_2_1_data
+               ? _fpRatOpt_io_readPorts_2_1_data
                : _intRat_io_readPorts_2_1_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :93:23, :94:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :108:23, :109:{23,46}
   assign io_psrs2_3 =
     io_dec_3_rs2_is_vec
-      ? _vecRat_io_readPorts_3_1_data
+      ? _vecRatOpt_io_readPorts_3_1_data
       : io_dec_3_rs2_use
           ? (io_dec_3_rs2_is_fp
-               ? _fpRat_io_readPorts_3_1_data
+               ? _fpRatOpt_io_readPorts_3_1_data
                : _intRat_io_readPorts_3_1_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :93:23, :94:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :108:23, :109:{23,46}
   assign io_psrs2_4 =
     io_dec_4_rs2_is_vec
-      ? _vecRat_io_readPorts_4_1_data
+      ? _vecRatOpt_io_readPorts_4_1_data
       : io_dec_4_rs2_use
           ? (io_dec_4_rs2_is_fp
-               ? _fpRat_io_readPorts_4_1_data
+               ? _fpRatOpt_io_readPorts_4_1_data
                : _intRat_io_readPorts_4_1_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :93:23, :94:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :108:23, :109:{23,46}
   assign io_psrs2_5 =
     io_dec_5_rs2_is_vec
-      ? _vecRat_io_readPorts_5_1_data
+      ? _vecRatOpt_io_readPorts_5_1_data
       : io_dec_5_rs2_use
           ? (io_dec_5_rs2_is_fp
-               ? _fpRat_io_readPorts_5_1_data
+               ? _fpRatOpt_io_readPorts_5_1_data
                : _intRat_io_readPorts_5_1_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :93:23, :94:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :108:23, :109:{23,46}
   assign io_psrs3_0 =
     io_dec_0_rs3_is_vec
-      ? _vecRat_io_readPorts_0_2_data
+      ? _vecRatOpt_io_readPorts_0_2_data
       : io_dec_0_rs3_use
           ? (io_dec_0_rs3_is_fp
-               ? _fpRat_io_readPorts_0_2_data
+               ? _fpRatOpt_io_readPorts_0_2_data
                : _intRat_io_readPorts_0_2_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :95:23, :96:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :110:23, :111:{23,46}
   assign io_psrs3_1 =
     io_dec_1_rs3_is_vec
-      ? _vecRat_io_readPorts_1_2_data
+      ? _vecRatOpt_io_readPorts_1_2_data
       : io_dec_1_rs3_use
           ? (io_dec_1_rs3_is_fp
-               ? _fpRat_io_readPorts_1_2_data
+               ? _fpRatOpt_io_readPorts_1_2_data
                : _intRat_io_readPorts_1_2_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :95:23, :96:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :110:23, :111:{23,46}
   assign io_psrs3_2 =
     io_dec_2_rs3_is_vec
-      ? _vecRat_io_readPorts_2_2_data
+      ? _vecRatOpt_io_readPorts_2_2_data
       : io_dec_2_rs3_use
           ? (io_dec_2_rs3_is_fp
-               ? _fpRat_io_readPorts_2_2_data
+               ? _fpRatOpt_io_readPorts_2_2_data
                : _intRat_io_readPorts_2_2_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :95:23, :96:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :110:23, :111:{23,46}
   assign io_psrs3_3 =
     io_dec_3_rs3_is_vec
-      ? _vecRat_io_readPorts_3_2_data
+      ? _vecRatOpt_io_readPorts_3_2_data
       : io_dec_3_rs3_use
           ? (io_dec_3_rs3_is_fp
-               ? _fpRat_io_readPorts_3_2_data
+               ? _fpRatOpt_io_readPorts_3_2_data
                : _intRat_io_readPorts_3_2_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :95:23, :96:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :110:23, :111:{23,46}
   assign io_psrs3_4 =
     io_dec_4_rs3_is_vec
-      ? _vecRat_io_readPorts_4_2_data
+      ? _vecRatOpt_io_readPorts_4_2_data
       : io_dec_4_rs3_use
           ? (io_dec_4_rs3_is_fp
-               ? _fpRat_io_readPorts_4_2_data
+               ? _fpRatOpt_io_readPorts_4_2_data
                : _intRat_io_readPorts_4_2_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :95:23, :96:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :110:23, :111:{23,46}
   assign io_psrs3_5 =
     io_dec_5_rs3_is_vec
-      ? _vecRat_io_readPorts_5_2_data
+      ? _vecRatOpt_io_readPorts_5_2_data
       : io_dec_5_rs3_use
           ? (io_dec_5_rs3_is_fp
-               ? _fpRat_io_readPorts_5_2_data
+               ? _fpRatOpt_io_readPorts_5_2_data
                : _intRat_io_readPorts_5_2_data)
-          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :92:23, :95:23, :96:{23,46}
+          : 8'h0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :107:23, :110:23, :111:{23,46}
   assign io_old_pdest_0 =
     io_dec_0_rd_is_vec
-      ? _vecRat_io_old_pdest_0
-      : io_dec_0_rd_is_fp ? _fpRat_io_old_pdest_0 : _intRat_io_old_pdest_0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :111:27, :112:27
+      ? _vecRatOpt_io_old_pdest_0
+      : io_dec_0_rd_is_fp ? _fpRatOpt_io_old_pdest_0 : _intRat_io_old_pdest_0;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :133:27, :134:27
   assign io_old_pdest_1 =
     io_dec_1_rd_is_vec
-      ? _vecRat_io_old_pdest_1
-      : io_dec_1_rd_is_fp ? _fpRat_io_old_pdest_1 : _intRat_io_old_pdest_1;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :111:27, :112:27
+      ? _vecRatOpt_io_old_pdest_1
+      : io_dec_1_rd_is_fp ? _fpRatOpt_io_old_pdest_1 : _intRat_io_old_pdest_1;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :133:27, :134:27
   assign io_old_pdest_2 =
     io_dec_2_rd_is_vec
-      ? _vecRat_io_old_pdest_2
-      : io_dec_2_rd_is_fp ? _fpRat_io_old_pdest_2 : _intRat_io_old_pdest_2;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :111:27, :112:27
+      ? _vecRatOpt_io_old_pdest_2
+      : io_dec_2_rd_is_fp ? _fpRatOpt_io_old_pdest_2 : _intRat_io_old_pdest_2;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :133:27, :134:27
   assign io_old_pdest_3 =
     io_dec_3_rd_is_vec
-      ? _vecRat_io_old_pdest_3
-      : io_dec_3_rd_is_fp ? _fpRat_io_old_pdest_3 : _intRat_io_old_pdest_3;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :111:27, :112:27
+      ? _vecRatOpt_io_old_pdest_3
+      : io_dec_3_rd_is_fp ? _fpRatOpt_io_old_pdest_3 : _intRat_io_old_pdest_3;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :133:27, :134:27
   assign io_old_pdest_4 =
     io_dec_4_rd_is_vec
-      ? _vecRat_io_old_pdest_4
-      : io_dec_4_rd_is_fp ? _fpRat_io_old_pdest_4 : _intRat_io_old_pdest_4;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :111:27, :112:27
+      ? _vecRatOpt_io_old_pdest_4
+      : io_dec_4_rd_is_fp ? _fpRatOpt_io_old_pdest_4 : _intRat_io_old_pdest_4;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :133:27, :134:27
   assign io_old_pdest_5 =
     io_dec_5_rd_is_vec
-      ? _vecRat_io_old_pdest_5
-      : io_dec_5_rd_is_fp ? _fpRat_io_old_pdest_5 : _intRat_io_old_pdest_5;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:22, :44:22, :111:27, :112:27
+      ? _vecRatOpt_io_old_pdest_5
+      : io_dec_5_rd_is_fp ? _fpRatOpt_io_old_pdest_5 : _intRat_io_old_pdest_5;	// backend/src/zaqal/backend/rename/RenameTableWrapper.scala:8:7, :42:22, :43:49, :44:45, :133:27, :134:27
 endmodule
 

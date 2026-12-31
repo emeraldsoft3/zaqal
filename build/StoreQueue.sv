@@ -277,7 +277,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
   wire               _leaves_is_older_T_48 = entries_0_valid & entries_0_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T = entries_0_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_3 = {1'h0, entries_0_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
-  wire [7:0]         _GEN = {1'h0, io_robHeadPtr};	// backend/src/zaqal/backend/lsu/StoreQueue.scala:81:20, :100:61
+  wire [7:0]         _GEN = {1'h0, io_robHeadPtr};	// backend/src/zaqal/backend/lsu/StoreQueue.scala:81:20, :100:65
   wire [7:0]         _GEN_0 = {1'h0, entries_0_robIdx - io_robHeadPtr};	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:{20,40}
   wire               _leaves_is_older_distB_T_105 =
     io_stlf_query_0_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:101:26
@@ -294,7 +294,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_0_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_0_wmask & io_stlf_query_0_mask)) & entries_0_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_0_wmask & io_stlf_query_0_mask)) & entries_0_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_51 = entries_1_valid & entries_1_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_7 = entries_1_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_10 = {1'h0, entries_1_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -309,7 +309,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_1_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_1_wmask & io_stlf_query_0_mask)) & entries_1_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_1_wmask & io_stlf_query_0_mask)) & entries_1_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_54 = entries_2_valid & entries_2_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_14 = entries_2_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_17 = {1'h0, entries_2_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -324,7 +324,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_2_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_2_wmask & io_stlf_query_0_mask)) & entries_2_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_2_wmask & io_stlf_query_0_mask)) & entries_2_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_57 = entries_3_valid & entries_3_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_21 = entries_3_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_24 = {1'h0, entries_3_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -339,7 +339,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_3_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_3_wmask & io_stlf_query_0_mask)) & entries_3_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_3_wmask & io_stlf_query_0_mask)) & entries_3_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_60 = entries_4_valid & entries_4_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_28 = entries_4_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_31 = {1'h0, entries_4_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -354,7 +354,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_4_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_4_wmask & io_stlf_query_0_mask)) & entries_4_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_4_wmask & io_stlf_query_0_mask)) & entries_4_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_63 = entries_5_valid & entries_5_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_35 = entries_5_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_38 = {1'h0, entries_5_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -369,7 +369,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_5_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_5_wmask & io_stlf_query_0_mask)) & entries_5_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_5_wmask & io_stlf_query_0_mask)) & entries_5_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_66 = entries_6_valid & entries_6_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_42 = entries_6_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_45 = {1'h0, entries_6_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -384,7 +384,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_6_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_6_wmask & io_stlf_query_0_mask)) & entries_6_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_6_wmask & io_stlf_query_0_mask)) & entries_6_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_69 = entries_7_valid & entries_7_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_49 = entries_7_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_52 = {1'h0, entries_7_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -399,7 +399,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_7_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_7_wmask & io_stlf_query_0_mask)) & entries_7_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_7_wmask & io_stlf_query_0_mask)) & entries_7_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_72 = entries_8_valid & entries_8_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_56 = entries_8_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_59 = {1'h0, entries_8_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -414,7 +414,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_8_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_8_wmask & io_stlf_query_0_mask)) & entries_8_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_8_wmask & io_stlf_query_0_mask)) & entries_8_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_75 = entries_9_valid & entries_9_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_63 = entries_9_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_66 = {1'h0, entries_9_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -429,7 +429,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_9_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_9_wmask & io_stlf_query_0_mask)) & entries_9_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_9_wmask & io_stlf_query_0_mask)) & entries_9_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_78 = entries_10_valid & entries_10_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_70 = entries_10_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_73 = {1'h0, entries_10_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -444,7 +444,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_10_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_10_wmask & io_stlf_query_0_mask)) & entries_10_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_10_wmask & io_stlf_query_0_mask)) & entries_10_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_81 = entries_11_valid & entries_11_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_77 = entries_11_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_80 = {1'h0, entries_11_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -459,7 +459,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_11_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_11_wmask & io_stlf_query_0_mask)) & entries_11_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_11_wmask & io_stlf_query_0_mask)) & entries_11_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_84 = entries_12_valid & entries_12_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_84 = entries_12_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_87 = {1'h0, entries_12_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -474,7 +474,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_12_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_12_wmask & io_stlf_query_0_mask)) & entries_12_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_12_wmask & io_stlf_query_0_mask)) & entries_12_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_87 = entries_13_valid & entries_13_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_91 = entries_13_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_94 = {1'h0, entries_13_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -489,7 +489,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_13_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_13_wmask & io_stlf_query_0_mask)) & entries_13_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_13_wmask & io_stlf_query_0_mask)) & entries_13_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_90 = entries_14_valid & entries_14_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_98 = entries_14_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_101 = {1'h0, entries_14_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -504,7 +504,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_14_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_14_wmask & io_stlf_query_0_mask)) & entries_14_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_14_wmask & io_stlf_query_0_mask)) & entries_14_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               _leaves_is_older_T_93 = entries_15_valid & entries_15_addr_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :179:30
   wire               _distA_T_105 = entries_15_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:26
   wire [7:0]         _distA_T_108 = {1'h0, entries_15_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :81:20, :100:53
@@ -519,7 +519,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_1
                            : _leaves_is_older_distB_T_108 - _GEN))
     & entries_15_paddr[63:3] == io_stlf_query_0_paddr[63:3]
-    & (|(entries_15_wmask & io_stlf_query_0_mask)) & entries_15_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_15_wmask & io_stlf_query_0_mask)) & entries_15_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire [4:0]         _GEN_17 = {1'h0, deqPtr};	// backend/src/zaqal/backend/lsu/StoreQueue.scala:81:20, :94:23, :174:85
   wire [4:0]         _GEN_18 = {1'h0, 4'h0 - deqPtr};	// backend/src/zaqal/backend/lsu/StoreQueue.scala:81:20, :93:23, :94:23, :174:{36,56}
   wire               winner_b_is_younger =
@@ -1995,7 +1995,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_0_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_0_wmask & io_stlf_query_1_mask)) & entries_0_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_0_wmask & io_stlf_query_1_mask)) & entries_0_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_1_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_51
     & (entries_1_committed
@@ -2006,7 +2006,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_1_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_1_wmask & io_stlf_query_1_mask)) & entries_1_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_1_wmask & io_stlf_query_1_mask)) & entries_1_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_2_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_54
     & (entries_2_committed
@@ -2017,7 +2017,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_2_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_2_wmask & io_stlf_query_1_mask)) & entries_2_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_2_wmask & io_stlf_query_1_mask)) & entries_2_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_3_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_57
     & (entries_3_committed
@@ -2028,7 +2028,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_3_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_3_wmask & io_stlf_query_1_mask)) & entries_3_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_3_wmask & io_stlf_query_1_mask)) & entries_3_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_4_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_60
     & (entries_4_committed
@@ -2039,7 +2039,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_4_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_4_wmask & io_stlf_query_1_mask)) & entries_4_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_4_wmask & io_stlf_query_1_mask)) & entries_4_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_5_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_63
     & (entries_5_committed
@@ -2050,7 +2050,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_5_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_5_wmask & io_stlf_query_1_mask)) & entries_5_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_5_wmask & io_stlf_query_1_mask)) & entries_5_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_6_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_66
     & (entries_6_committed
@@ -2061,7 +2061,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_6_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_6_wmask & io_stlf_query_1_mask)) & entries_6_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_6_wmask & io_stlf_query_1_mask)) & entries_6_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_7_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_69
     & (entries_7_committed
@@ -2072,7 +2072,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_7_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_7_wmask & io_stlf_query_1_mask)) & entries_7_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_7_wmask & io_stlf_query_1_mask)) & entries_7_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_8_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_72
     & (entries_8_committed
@@ -2083,7 +2083,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_8_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_8_wmask & io_stlf_query_1_mask)) & entries_8_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_8_wmask & io_stlf_query_1_mask)) & entries_8_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_9_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_75
     & (entries_9_committed
@@ -2094,7 +2094,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_9_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_9_wmask & io_stlf_query_1_mask)) & entries_9_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_9_wmask & io_stlf_query_1_mask)) & entries_9_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_10_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_78
     & (entries_10_committed
@@ -2105,7 +2105,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_10_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_10_wmask & io_stlf_query_1_mask)) & entries_10_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_10_wmask & io_stlf_query_1_mask)) & entries_10_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_11_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_81
     & (entries_11_committed
@@ -2116,7 +2116,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_11_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_11_wmask & io_stlf_query_1_mask)) & entries_11_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_11_wmask & io_stlf_query_1_mask)) & entries_11_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_12_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_84
     & (entries_12_committed
@@ -2127,7 +2127,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_12_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_12_wmask & io_stlf_query_1_mask)) & entries_12_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_12_wmask & io_stlf_query_1_mask)) & entries_12_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_13_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_87
     & (entries_13_committed
@@ -2138,7 +2138,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_13_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_13_wmask & io_stlf_query_1_mask)) & entries_13_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_13_wmask & io_stlf_query_1_mask)) & entries_13_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_14_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_90
     & (entries_14_committed
@@ -2149,7 +2149,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_14_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_14_wmask & io_stlf_query_1_mask)) & entries_14_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_14_wmask & io_stlf_query_1_mask)) & entries_14_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               leaves_15_1_valid =
     io_stlf_query_1_valid & _leaves_is_older_T_93
     & (entries_15_committed
@@ -2160,7 +2160,7 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
                            ? _GEN_27
                            : _leaves_is_older_distB_T_220 - _GEN))
     & entries_15_paddr[63:3] == io_stlf_query_1_paddr[63:3]
-    & (|(entries_15_wmask & io_stlf_query_1_mask)) & entries_15_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :101:{20,26,53,61}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
+    & (|(entries_15_wmask & io_stlf_query_1_mask)) & entries_15_data_valid;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :101:{20,26,53,65}, :102:11, :179:{30,62}, :180:{32,46,72}, :181:{35,60}, :184:87
   wire               winner_b_is_younger_15 =
     (deqPtr < 4'h2
        ? {1'h0, 4'h1 - deqPtr}
@@ -3781,97 +3781,97 @@ module StoreQueue(	// backend/src/zaqal/backend/lsu/StoreQueue.scala:20:7
     & (io_redirect_is_exception
        | (_distA_T
             ? _GEN_0
-            : _distA_T_3 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_3 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_1 =
     ~entries_1_committed
     & (io_redirect_is_exception
        | (_distA_T_7
             ? _GEN_2
-            : _distA_T_10 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_10 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_2 =
     ~entries_2_committed
     & (io_redirect_is_exception
        | (_distA_T_14
             ? _GEN_3
-            : _distA_T_17 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_17 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_3 =
     ~entries_3_committed
     & (io_redirect_is_exception
        | (_distA_T_21
             ? _GEN_4
-            : _distA_T_24 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_24 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_4 =
     ~entries_4_committed
     & (io_redirect_is_exception
        | (_distA_T_28
             ? _GEN_5
-            : _distA_T_31 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_31 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_5 =
     ~entries_5_committed
     & (io_redirect_is_exception
        | (_distA_T_35
             ? _GEN_6
-            : _distA_T_38 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_38 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_6 =
     ~entries_6_committed
     & (io_redirect_is_exception
        | (_distA_T_42
             ? _GEN_7
-            : _distA_T_45 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_45 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_7 =
     ~entries_7_committed
     & (io_redirect_is_exception
        | (_distA_T_49
             ? _GEN_8
-            : _distA_T_52 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_52 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_8 =
     ~entries_8_committed
     & (io_redirect_is_exception
        | (_distA_T_56
             ? _GEN_9
-            : _distA_T_59 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_59 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_9 =
     ~entries_9_committed
     & (io_redirect_is_exception
        | (_distA_T_63
             ? _GEN_10
-            : _distA_T_66 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_66 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_10 =
     ~entries_10_committed
     & (io_redirect_is_exception
        | (_distA_T_70
             ? _GEN_11
-            : _distA_T_73 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_73 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_11 =
     ~entries_11_committed
     & (io_redirect_is_exception
        | (_distA_T_77
             ? _GEN_12
-            : _distA_T_80 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_80 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_12 =
     ~entries_12_committed
     & (io_redirect_is_exception
        | (_distA_T_84
             ? _GEN_13
-            : _distA_T_87 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_87 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_13 =
     ~entries_13_committed
     & (io_redirect_is_exception
        | (_distA_T_91
             ? _GEN_14
-            : _distA_T_94 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_94 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_14 =
     ~entries_14_committed
     & (io_redirect_is_exception
        | (_distA_T_98
             ? _GEN_15
-            : _distA_T_101 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_101 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               should_flush_15 =
     ~entries_15_committed
     & (io_redirect_is_exception
        | (_distA_T_105
             ? _GEN_16
-            : _distA_T_108 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,61}, :256:{22,120}, :257:{22,42,115,123}, :258:{26,48,77,87}
+            : _distA_T_108 - _GEN) > (_distB_T_105 ? _GEN_44 : _distB_T_108 - _GEN));	// backend/src/zaqal/backend/lsu/StoreQueue.scala:79:24, :100:{20,26,53,65}, :256:{22,124}, :257:{22,42,115,127}, :258:{26,48,77,87}
   wire               enqFires_0 = io_enq_0_valid & canEnq;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:111:63, :112:42
   wire               enqFires_1 = io_enq_1_valid & canEnq;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:111:63, :112:42
   wire               enqFires_2 = io_enq_2_valid & canEnq;	// backend/src/zaqal/backend/lsu/StoreQueue.scala:111:63, :112:42

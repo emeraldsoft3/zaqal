@@ -291,7 +291,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & entries_0_robIdx == io_exec_update_1_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :147:{56,69}
   wire              _distA_T = entries_0_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :96:26
   wire [7:0]        _distA_T_3 = {1'h0, entries_0_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :75:20, :96:53
-  wire [7:0]        _GEN_0 = {1'h0, io_robHeadPtr};	// backend/src/zaqal/backend/lsu/LoadQueue.scala:75:20, :96:61
+  wire [7:0]        _GEN_0 = {1'h0, io_robHeadPtr};	// backend/src/zaqal/backend/lsu/LoadQueue.scala:75:20, :96:65
   wire [7:0]        _GEN_1 = {1'h0, entries_0_robIdx - io_robHeadPtr};	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :75:20, :96:{20,40}
   wire              _is_younger_distB_T_105 = io_store_snoop_robIdx >= io_robHeadPtr;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:97:26
   wire [7:0]        _is_younger_distB_T_108 = {1'h0, io_store_snoop_robIdx} - 8'h80;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:75:20, :97:53
@@ -311,7 +311,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
              : entries_0_paddr[63:3]) == io_store_snoop_paddr[63:3]
     & (|((fwd_exec0
             ? io_exec_update_0_mask
-            : fwd_exec1 ? io_exec_update_1_mask : entries_0_mask) & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+            : fwd_exec1 ? io_exec_update_1_mask : entries_0_mask) & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_1 =
     io_exec_update_0_valid & entries_1_valid
     & entries_1_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -338,7 +338,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_1
             ? io_exec_update_0_mask
             : fwd_exec1_1 ? io_exec_update_1_mask : entries_1_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_2 =
     io_exec_update_0_valid & entries_2_valid
     & entries_2_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -365,7 +365,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_2
             ? io_exec_update_0_mask
             : fwd_exec1_2 ? io_exec_update_1_mask : entries_2_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_3 =
     io_exec_update_0_valid & entries_3_valid
     & entries_3_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -392,7 +392,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_3
             ? io_exec_update_0_mask
             : fwd_exec1_3 ? io_exec_update_1_mask : entries_3_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_4 =
     io_exec_update_0_valid & entries_4_valid
     & entries_4_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -419,7 +419,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_4
             ? io_exec_update_0_mask
             : fwd_exec1_4 ? io_exec_update_1_mask : entries_4_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_5 =
     io_exec_update_0_valid & entries_5_valid
     & entries_5_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -446,7 +446,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_5
             ? io_exec_update_0_mask
             : fwd_exec1_5 ? io_exec_update_1_mask : entries_5_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_6 =
     io_exec_update_0_valid & entries_6_valid
     & entries_6_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -473,7 +473,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_6
             ? io_exec_update_0_mask
             : fwd_exec1_6 ? io_exec_update_1_mask : entries_6_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_7 =
     io_exec_update_0_valid & entries_7_valid
     & entries_7_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -500,7 +500,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_7
             ? io_exec_update_0_mask
             : fwd_exec1_7 ? io_exec_update_1_mask : entries_7_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_8 =
     io_exec_update_0_valid & entries_8_valid
     & entries_8_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -527,7 +527,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_8
             ? io_exec_update_0_mask
             : fwd_exec1_8 ? io_exec_update_1_mask : entries_8_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_9 =
     io_exec_update_0_valid & entries_9_valid
     & entries_9_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -554,7 +554,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_9
             ? io_exec_update_0_mask
             : fwd_exec1_9 ? io_exec_update_1_mask : entries_9_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_10 =
     io_exec_update_0_valid & entries_10_valid
     & entries_10_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -581,7 +581,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_10
             ? io_exec_update_0_mask
             : fwd_exec1_10 ? io_exec_update_1_mask : entries_10_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_11 =
     io_exec_update_0_valid & entries_11_valid
     & entries_11_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -608,7 +608,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_11
             ? io_exec_update_0_mask
             : fwd_exec1_11 ? io_exec_update_1_mask : entries_11_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_12 =
     io_exec_update_0_valid & entries_12_valid
     & entries_12_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -635,7 +635,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_12
             ? io_exec_update_0_mask
             : fwd_exec1_12 ? io_exec_update_1_mask : entries_12_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_13 =
     io_exec_update_0_valid & entries_13_valid
     & entries_13_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -662,7 +662,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_13
             ? io_exec_update_0_mask
             : fwd_exec1_13 ? io_exec_update_1_mask : entries_13_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_14 =
     io_exec_update_0_valid & entries_14_valid
     & entries_14_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -689,7 +689,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (|((fwd_exec0_14
             ? io_exec_update_0_mask
             : fwd_exec1_14 ? io_exec_update_1_mask : entries_14_mask)
-         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
+         & io_store_snoop_mask));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73
   wire              fwd_exec0_15 =
     io_exec_update_0_valid & entries_15_valid
     & entries_15_robIdx == io_exec_update_0_robIdx;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :146:{56,69}
@@ -1558,97 +1558,97 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
     & (io_redirect_is_exception
        | (_distA_T
             ? _GEN_1
-            : _distA_T_3 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_3 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_522 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_7
             ? _GEN_3
-            : _distA_T_10 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_10 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_523 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_14
             ? _GEN_4
-            : _distA_T_17 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_17 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_524 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_21
             ? _GEN_5
-            : _distA_T_24 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_24 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_525 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_28
             ? _GEN_6
-            : _distA_T_31 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_31 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_526 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_35
             ? _GEN_7
-            : _distA_T_38 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_38 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_527 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_42
             ? _GEN_8
-            : _distA_T_45 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_45 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_528 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_49
             ? _GEN_9
-            : _distA_T_52 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_52 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_529 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_56
             ? _GEN_10
-            : _distA_T_59 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_59 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_530 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_63
             ? _GEN_11
-            : _distA_T_66 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_66 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_531 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_70
             ? _GEN_12
-            : _distA_T_73 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_73 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_532 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_77
             ? _GEN_13
-            : _distA_T_80 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_80 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_533 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_84
             ? _GEN_14
-            : _distA_T_87 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_87 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_534 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_91
             ? _GEN_15
-            : _distA_T_94 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_94 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_535 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_98
             ? _GEN_16
-            : _distA_T_101 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_101 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_536 =
     io_redirect_valid
     & (io_redirect_is_exception
        | (_distA_T_105
             ? _GEN_17
-            : _distA_T_108 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,61}, :168:30, :179:27, :180:36, :182:29, :188:{24,122}, :189:{24,44,117,125}, :190:{20,29}, :191:31
+            : _distA_T_108 - _GEN_0) > (_distB_T_105 ? _GEN_520 : _distB_T_108 - _GEN_0));	// backend/src/zaqal/backend/lsu/LoadQueue.scala:96:{20,26,53,65}, :168:30, :179:27, :180:36, :182:29, :188:{24,126}, :189:{24,44,117,129}, :190:{20,29}, :191:31
   wire              _GEN_537 = enqFires_1 & _GEN_37 | _GEN_21;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :104:42, :111:23, :112:38, :116:38
   wire              _GEN_538 = enqFires_3 ? _GEN_136 | _GEN_537 : _GEN_118 | _GEN_537;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :104:42, :111:23, :112:38, :116:38
   wire              _GEN_539 = enqFires_1 & _GEN_40 | _GEN_22;	// backend/src/zaqal/backend/lsu/LoadQueue.scala:73:24, :104:42, :111:23, :112:38, :116:38
@@ -2876,7 +2876,7 @@ module LoadQueue(	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7
       match_valids_3,
       match_valids_2,
       match_valids_1,
-      match_valids_0};	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7, :19:14, :73:24, :96:{20,26,53,61}, :97:{20,26,53,61}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73, :157:{32,39}
+      match_valids_0};	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7, :19:14, :73:24, :96:{20,26,53,65}, :97:{20,26,53,65}, :98:11, :146:56, :147:56, :148:48, :149:{27,67}, :150:{27,66}, :153:{46,70}, :154:{34,57}, :155:73, :157:{32,39}
   assign io_violation_loadRobIdx = _GEN_18[best_match_idx];	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7, :161:28, src/main/scala/chisel3/util/Mux.scala:50:70
   assign io_violation_snapshotIdx = _GEN_19[best_match_idx];	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7, :161:28, src/main/scala/chisel3/util/Mux.scala:50:70
   assign io_violation_loadPC = _GEN_20[best_match_idx];	// backend/src/zaqal/backend/lsu/LoadQueue.scala:18:7, :161:28, src/main/scala/chisel3/util/Mux.scala:50:70

@@ -69,21 +69,17 @@
 module Predecoder(	// frontend/src/zaqal/frontend/Predecoder.scala:9:7
   input  [31:0] io_inst,	// frontend/src/zaqal/frontend/Predecoder.scala:10:14
   output        io_out_is_rvc,	// frontend/src/zaqal/frontend/Predecoder.scala:10:14
-                io_out_is_cfi,	// frontend/src/zaqal/frontend/Predecoder.scala:10:14
   output [31:0] io_out_expanded_inst	// frontend/src/zaqal/frontend/Predecoder.scala:10:14
 );
 
   wire [31:0] _rvc_expander_io_out;	// frontend/src/zaqal/frontend/Predecoder.scala:16:28
   wire        _rvc_expander_io_is_rvc;	// frontend/src/zaqal/frontend/Predecoder.scala:16:28
-  wire [31:0] expanded = _rvc_expander_io_is_rvc ? _rvc_expander_io_out : io_inst;	// frontend/src/zaqal/frontend/Predecoder.scala:16:28, :22:21
   RVCExpander rvc_expander (	// frontend/src/zaqal/frontend/Predecoder.scala:16:28
     .io_inst   (io_inst[15:0]),	// frontend/src/zaqal/frontend/Predecoder.scala:17:34
     .io_out    (_rvc_expander_io_out),
     .io_is_rvc (_rvc_expander_io_is_rvc)
   );
   assign io_out_is_rvc = _rvc_expander_io_is_rvc;	// frontend/src/zaqal/frontend/Predecoder.scala:9:7, :16:28
-  assign io_out_is_cfi =
-    expanded[6:0] == 7'h6F | expanded[6:0] == 7'h67 | expanded[6:0] == 7'h63;	// frontend/src/zaqal/frontend/Predecoder.scala:9:7, :22:21, :26:24, :30:24, :31:24, :32:24, :34:38
-  assign io_out_expanded_inst = expanded;	// frontend/src/zaqal/frontend/Predecoder.scala:9:7, :22:21
+  assign io_out_expanded_inst = _rvc_expander_io_is_rvc ? _rvc_expander_io_out : io_inst;	// frontend/src/zaqal/frontend/Predecoder.scala:9:7, :16:28, :22:21
 endmodule
 

@@ -24,7 +24,7 @@ class VectorDispatchQueue(val numEntries: Int = 16)(implicit val p: Parameters) 
     // Redirection / Branch Recovery
     val redirect_valid        = Input(Bool())
     val redirect_is_exception = Input(Bool())
-    val redirect_robIdx       = Input(UInt(log2Up(128).W))
+    val redirect_robIdx       = Input(UInt(robIdxWidth.W))
 
     // Status
     val count     = Output(UInt(log2Up(numEntries + 1).W))

@@ -148,13 +148,13 @@ class BPU(implicit val p: Parameters) extends Module with HasZaqalParameter {
   
   // Use the commit signals for RAS architectural state
   // In a super-scalar processor, we must check all commit slots
-  val commit_calls = (0 until 6).map(i => io.commits.commitValid(i) && io.commits.info(i).is_call)
-  val commit_rets  = (0 until 6).map(i => io.commits.commitValid(i) && io.commits.info(i).is_ret)
+  val commit_calls = (0 until decodeWidth).map(i => io.commits.commitValid(i) && io.commits.info(i).is_call)
+  val commit_rets  = (0 until decodeWidth).map(i => io.commits.commitValid(i) && io.commits.info(i).is_ret)
   
   val commit_is_call = commit_calls.reduce(_ || _)
   val commit_is_ret  = commit_rets.reduce(_ || _)
   
-  val call_idx = PriorityMux(commit_calls, (0 until 6).map(_.U))
+  val call_idx = PriorityMux(commit_calls, (0 until decodeWidth).map(_.U))
 
   ras.io.commit_push_valid := commit_is_call
   // Push return address (PC + 4) instead of branch target

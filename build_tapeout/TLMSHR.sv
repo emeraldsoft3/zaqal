@@ -75,7 +75,6 @@ module TLMSHR(	// cache/src/zaqal/cache/TLMSHR.scala:15:7
                  io_alloc_bits_data,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
   input          io_alloc_bits_is_write,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
                  io_alloc_bits_is_upgrade,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
-                 io_alloc_bits_sink_is_l2,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
                  io_tl_a_ready,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
   output         io_tl_a_valid,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
   output [2:0]   io_tl_a_bits_param,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
@@ -93,7 +92,6 @@ module TLMSHR(	// cache/src/zaqal/cache/TLMSHR.scala:15:7
   output [255:0] io_refill_out_bits_data,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
   output [63:0]  io_refill_out_bits_write_data,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
   output         io_refill_out_bits_is_write,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
-                 io_refill_out_bits_sink_is_l2,	// cache/src/zaqal/cache/TLMSHR.scala:16:14
   output [2:0]   io_refill_out_bits_granted_param	// cache/src/zaqal/cache/TLMSHR.scala:16:14
 );
 
@@ -102,7 +100,6 @@ module TLMSHR(	// cache/src/zaqal/cache/TLMSHR.scala:15:7
   reg  [63:0]  reqWriteData;	// cache/src/zaqal/cache/TLMSHR.scala:49:28
   reg          reqIsWrite;	// cache/src/zaqal/cache/TLMSHR.scala:51:32
   reg          reqIsUpgrade;	// cache/src/zaqal/cache/TLMSHR.scala:52:32
-  reg          reqSinkIsL2;	// cache/src/zaqal/cache/TLMSHR.scala:54:32
   reg  [255:0] refillData;	// cache/src/zaqal/cache/TLMSHR.scala:55:28
   reg  [5:0]   grantSink;	// cache/src/zaqal/cache/TLMSHR.scala:56:28
   reg  [2:0]   grantParam;	// cache/src/zaqal/cache/TLMSHR.scala:57:28
@@ -116,9 +113,8 @@ module TLMSHR(	// cache/src/zaqal/cache/TLMSHR.scala:15:7
   always @(posedge clock) begin	// cache/src/zaqal/cache/TLMSHR.scala:15:7
     if (reset) begin	// cache/src/zaqal/cache/TLMSHR.scala:15:7
       state <= 3'h0;	// cache/src/zaqal/cache/TLMSHR.scala:46:22
-      reqIsWrite <= 1'h0;	// cache/src/zaqal/cache/TLMSHR.scala:51:32
-      reqIsUpgrade <= 1'h0;	// cache/src/zaqal/cache/TLMSHR.scala:51:32, :52:32
-      reqSinkIsL2 <= 1'h0;	// cache/src/zaqal/cache/TLMSHR.scala:51:32, :54:32
+      reqIsWrite <= 1'h0;	// cache/src/zaqal/cache/TLMSHR.scala:16:14, :51:32
+      reqIsUpgrade <= 1'h0;	// cache/src/zaqal/cache/TLMSHR.scala:16:14, :52:32
     end
     else begin	// cache/src/zaqal/cache/TLMSHR.scala:15:7
       if (io_refill_out_valid_0)	// cache/src/zaqal/cache/TLMSHR.scala:107:47
@@ -134,7 +130,6 @@ module TLMSHR(	// cache/src/zaqal/cache/TLMSHR.scala:15:7
       if (_GEN) begin	// src/main/scala/chisel3/util/Decoupled.scala:51:35
         reqIsWrite <= io_alloc_bits_is_write;	// cache/src/zaqal/cache/TLMSHR.scala:51:32
         reqIsUpgrade <= io_alloc_bits_is_upgrade;	// cache/src/zaqal/cache/TLMSHR.scala:52:32
-        reqSinkIsL2 <= io_alloc_bits_sink_is_l2;	// cache/src/zaqal/cache/TLMSHR.scala:54:32
       end
     end
     if (_GEN) begin	// src/main/scala/chisel3/util/Decoupled.scala:51:35
@@ -163,11 +158,10 @@ module TLMSHR(	// cache/src/zaqal/cache/TLMSHR.scala:15:7
         state = _RANDOM[4'h0][2:0];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :46:22
         reqAddr = {_RANDOM[4'h0][31:3], _RANDOM[4'h1], _RANDOM[4'h2][2:0]};	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :46:22, :48:28
         reqWriteData = {_RANDOM[4'h2][31:3], _RANDOM[4'h3], _RANDOM[4'h4][2:0]};	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :48:28, :49:28
-        reqIsWrite = _RANDOM[4'h4][10];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :49:28, :51:32
-        reqIsUpgrade = _RANDOM[4'h4][11];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :49:28, :52:32
-        reqSinkIsL2 = _RANDOM[4'h4][13];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :49:28, :54:32
+        reqIsWrite = _RANDOM[4'h4][9];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :49:28, :51:32
+        reqIsUpgrade = _RANDOM[4'h4][10];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :49:28, :52:32
         refillData =
-          {_RANDOM[4'h4][31:14],
+          {_RANDOM[4'h4][31:13],
            _RANDOM[4'h5],
            _RANDOM[4'h6],
            _RANDOM[4'h7],
@@ -175,9 +169,9 @@ module TLMSHR(	// cache/src/zaqal/cache/TLMSHR.scala:15:7
            _RANDOM[4'h9],
            _RANDOM[4'hA],
            _RANDOM[4'hB],
-           _RANDOM[4'hC][13:0]};	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :49:28, :55:28
-        grantSink = _RANDOM[4'hC][19:14];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :55:28, :56:28
-        grantParam = _RANDOM[4'hC][22:20];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :55:28, :57:28
+           _RANDOM[4'hC][12:0]};	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :49:28, :55:28
+        grantSink = _RANDOM[4'hC][18:13];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :55:28, :56:28
+        grantParam = _RANDOM[4'hC][21:19];	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :55:28, :57:28
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// cache/src/zaqal/cache/TLMSHR.scala:15:7
@@ -196,7 +190,6 @@ module TLMSHR(	// cache/src/zaqal/cache/TLMSHR.scala:15:7
   assign io_refill_out_bits_data = refillData;	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :55:28
   assign io_refill_out_bits_write_data = reqWriteData;	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :49:28
   assign io_refill_out_bits_is_write = reqIsWrite;	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :51:32
-  assign io_refill_out_bits_sink_is_l2 = reqSinkIsL2;	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :54:32
   assign io_refill_out_bits_granted_param = grantParam;	// cache/src/zaqal/cache/TLMSHR.scala:15:7, :57:28
 endmodule
 

@@ -15,15 +15,15 @@ class IssueQueue(val numEntries: Int, val numEnq: Int, val numDeq: Int, val numW
     val redirect_enq_ptr = Input(UInt(log2Up(renameSnapshotNum).W))
     val redirect_deq_ptr = Input(UInt(log2Up(renameSnapshotNum).W))
     val redirect_is_exception = Input(Bool())
-    val redirect_robIdx = Input(UInt(log2Up(128).W))
+    val redirect_robIdx = Input(UInt(robIdxWidth.W))
     
     val rs1_ready_in = Vec(numEnq, Input(Bool()))
     val rs2_ready_in = Vec(numEnq, Input(Bool()))
     val rs3_ready_in = Vec(numEnq, Input(Bool()))
 
     // Store AGU resolution port (XiangShan Store Sets MDP)
-    val store_resolved = Input(Valid(UInt(log2Up(128).W)))
-    val robDeqPtr = Input(UInt(log2Up(128).W))
+    val store_resolved = Input(Valid(UInt(robIdxWidth.W)))
+    val robDeqPtr = Input(UInt(robIdxWidth.W))
   })
 
   class IQEntry extends Bundle {
@@ -80,7 +80,7 @@ class IssueQueue(val numEntries: Int, val numEnq: Int, val numDeq: Int, val numW
     )
   })
 
-  def robDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + 128.U - io.robDeqPtr)
+  def robDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + robSize.U - io.robDeqPtr)
 
   val can_issue = Wire(Vec(numEntries, Bool()))
   for (i <- 0 until numEntries) {

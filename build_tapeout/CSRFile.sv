@@ -89,104 +89,7 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
   input  [3:0]  io_instret_inc,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   output [1:0]  io_priv_mode,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   output [3:0]  io_satp_mode,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [43:0] io_satp_ppn,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   output [63:0] io_mstatus_val,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_0_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_0_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_0_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_0_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_0_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_1_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_1_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_1_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_1_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_1_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_2_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_2_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_2_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_2_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_2_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_3_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_3_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_3_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_3_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_3_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_4_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_4_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_4_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_4_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_4_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_5_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_5_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_5_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_5_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_5_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_6_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_6_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_6_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_6_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_6_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_7_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_7_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_7_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_7_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_7_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_8_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_8_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_8_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_8_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_8_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_9_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_9_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_9_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_9_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_9_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_10_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_10_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_10_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_10_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_10_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_11_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_11_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_11_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_11_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_11_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_12_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_12_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_12_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_12_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_12_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_13_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_13_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_13_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_13_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_13_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_14_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_14_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_14_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_14_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_14_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_15_l,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [1:0]  io_pmpcfg_out_15_a,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_pmpcfg_out_15_x,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_15_w,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpcfg_out_15_r,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [63:0] io_pmpaddr_out_0,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_1,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_2,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_3,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_4,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_5,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_6,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_7,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_8,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_9,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_10,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_11,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_12,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_13,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_14,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_pmpaddr_out_15,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   input         io_clint_mtip,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
                 io_clint_msip,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   input  [63:0] io_clint_mtime,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
@@ -194,20 +97,13 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
                 io_plic_seip,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   output        io_interrupt_pending,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
   output [63:0] io_interrupt_cause,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output        io_wfi_wake,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  input         io_vec_vl_upd,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  input  [63:0] io_vec_vl_val,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_vec_vtype_val,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-  output [63:0] io_vec_vl,	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-                io_vec_vtype	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
+  output        io_wfi_wake	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
 );
 
   reg  [1:0]  priv_mode;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26
   reg  [63:0] r_vstart;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25
   reg         r_vxsat;	// backend/src/zaqal/backend/csr/CSRFile.scala:161:25
   reg  [1:0]  r_vxrm;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25
-  reg  [63:0] r_vl;	// backend/src/zaqal/backend/csr/CSRFile.scala:163:25
-  reg  [63:0] r_vtype;	// backend/src/zaqal/backend/csr/CSRFile.scala:164:25
   reg         r_mstatus_mie;	// backend/src/zaqal/backend/csr/CSRFile.scala:176:31
   reg         r_mstatus_mpie;	// backend/src/zaqal/backend/csr/CSRFile.scala:177:31
   reg  [1:0]  r_mstatus_mpp;	// backend/src/zaqal/backend/csr/CSRFile.scala:178:31
@@ -451,9 +347,9 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
                           : _GEN_5
                               ? {61'h0, r_vxrm, r_vxsat}
                               : io_csr_addr == 12'hC20
-                                  ? r_vl
+                                  ? 64'h0
                                   : io_csr_addr == 12'hC21
-                                      ? r_vtype
+                                      ? 64'h8000000000000000
                                       : io_csr_addr == 12'hC22
                                           ? 64'h10
                                           : io_csr_addr == 12'hC00
@@ -663,7 +559,7 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
                                                                                                                                                                                                                                   ? r_pmpaddr_14
                                                                                                                                                                                                                                   : _GEN_47
                                                                                                                                                                                                                                       ? r_pmpaddr_15
-                                                                                                                                                                                                                                      : 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :160:25, :161:25, :162:25, :163:25, :164:25, :173:16, :179:31, :180:31, :181:31, :182:31, :183:31, :184:31, :191:34, :192:20, :216:20, :244:24, :245:24, :248:26, :249:26, :252:22, :256:27, :257:27, :260:23, :261:23, :264:25, :265:25, :266:25, :267:25, :270:23, :273:26, :274:26, :277:25, :278:25, :281:27, :282:27, :283:32, :284:32, :285:32, :288:28, :299:21, :343:26, :345:23, :347:35, :348:35, :349:35, :350:35, :351:35, :352:35, :353:35, :354:35, :355:35, :356:35, :357:35, :358:35, :359:35, :362:35, :363:{35,44}, :364:35, :365:35, :366:35, :367:35, :368:35, :369:{35,47}, :370:35, :371:35, :374:35, :375:35, :376:35, :377:35, :378:35, :379:35, :380:35, :381:39, :382:35, :383:35, :384:35, :385:35, :386:35, :387:35, :388:35, :389:35, :390:35, :391:35, :392:35, :395:{35,41}, :396:{35,41}, :397:35, :398:35, :399:35, :400:35, :401:35, :402:35, :403:35, :404:35, :405:35, :406:35, :407:35, :408:35, :409:35, :410:35, :411:35, :412:35
+                                                                                                                                                                                                                                      : 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :160:25, :161:25, :162:25, :164:29, :173:16, :179:31, :180:31, :181:31, :182:31, :183:31, :184:31, :191:34, :192:20, :216:20, :244:24, :245:24, :248:26, :249:26, :252:22, :256:27, :257:27, :260:23, :261:23, :264:25, :265:25, :266:25, :267:25, :270:23, :273:26, :274:26, :277:25, :278:25, :281:27, :282:27, :283:32, :284:32, :285:32, :288:28, :299:21, :343:26, :345:23, :347:35, :348:35, :349:35, :350:35, :351:35, :352:35, :353:35, :354:35, :355:35, :356:35, :357:35, :358:35, :359:35, :362:35, :363:{35,44}, :364:35, :365:35, :366:35, :367:35, :368:35, :369:{35,47}, :370:35, :371:35, :374:35, :375:35, :376:35, :377:35, :378:35, :379:35, :380:35, :381:39, :382:35, :383:35, :384:35, :385:35, :386:35, :387:35, :388:35, :389:35, :390:35, :391:35, :392:35, :395:{35,41}, :396:{35,41}, :397:35, :398:35, :399:35, :400:35, :401:35, :402:35, :403:35, :404:35, :405:35, :406:35, :407:35, :408:35, :409:35, :410:35, :411:35, :412:35
   wire [63:0] _GEN_48 = {58'h0, io_trap_in_cause[5:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:429:39, :430:33, :432:32
   wire [63:0] _delegate_to_s_T_1 = r_mideleg >> _GEN_48;	// backend/src/zaqal/backend/csr/CSRFile.scala:249:26, :432:32
   wire [63:0] _delegate_to_s_T_3 = r_medeleg >> _GEN_48;	// backend/src/zaqal/backend/csr/CSRFile.scala:248:26, :432:32, :433:32
@@ -679,7 +575,7 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
   wire [63:0] _wdata_eff_T_2 = rdata & ~io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :347:35, :449:{39,42}
   wire [63:0] wdata_eff =
     is_set ? _wdata_eff_T : is_clear ? _wdata_eff_T_2 : io_csr_wdata;	// backend/src/zaqal/backend/csr/CSRFile.scala:444:38, :445:38, :448:{22,39}, :449:{22,39}
-  wire        is_writing = io_csr_wen & ~((is_set | is_clear) & io_csr_wdata == 64'h0);	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :444:38, :445:38, :453:{34,47,64}, :454:{37,40}
+  wire        is_writing = io_csr_wen & ~((is_set | is_clear) & io_csr_wdata == 64'h0);	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :444:38, :445:38, :453:{34,47,64}, :454:{37,40}
   wire        _status_perm_changed_T = io_csr_addr == 12'h100;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :479:17
   wire        _is_tlb_flush_csr_T = io_csr_addr == 12'h180;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :487:17
   wire        _status_perm_changed_T_1 = io_csr_addr == 12'h300;	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23, :491:17
@@ -736,11 +632,9 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
   always @(posedge clock) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
     if (reset) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
       priv_mode <= 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26
-      r_vstart <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25
+      r_vstart <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :160:25
       r_vxsat <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :161:25
       r_vxrm <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25
-      r_vl <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :163:25
-      r_vtype <= 64'h8000000000000000;	// backend/src/zaqal/backend/csr/CSRFile.scala:164:{25,29}
       r_mstatus_mie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :176:31
       r_mstatus_mpie <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :177:31
       r_mstatus_mpp <= 2'h3;	// backend/src/zaqal/backend/csr/CSRFile.scala:157:26, :178:31
@@ -750,21 +644,21 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
       r_mstatus_fs <= 2'h1;	// backend/src/zaqal/backend/csr/CSRFile.scala:182:31
       r_mstatus_sum <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :183:31
       r_mstatus_mxr <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :184:31
-      r_mtvec <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :244:24
-      r_stvec <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :245:24
-      r_medeleg <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :248:26
-      r_mideleg <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :249:26
-      r_mie <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :252:22
-      r_mip <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :253:22
-      r_mscratch <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :256:27
-      r_sscratch <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :257:27
-      r_mepc <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :260:23
-      r_sepc <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :261:23
-      r_mcause <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :264:25
-      r_scause <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :265:25
-      r_mtval <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :266:25
-      r_stval <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :267:25
-      r_satp <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :270:23
+      r_mtvec <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :244:24
+      r_stvec <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :245:24
+      r_medeleg <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :248:26
+      r_mideleg <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :249:26
+      r_mie <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :252:22
+      r_mip <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :253:22
+      r_mscratch <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :256:27
+      r_sscratch <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :257:27
+      r_mepc <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :260:23
+      r_sepc <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :261:23
+      r_mcause <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :264:25
+      r_scause <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :265:25
+      r_mtval <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :266:25
+      r_stval <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :267:25
+      r_satp <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :270:23
       r_pmpcfg_0_l <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
       r_pmpcfg_0_reserved <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
       r_pmpcfg_0_a <= 2'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :273:26
@@ -861,26 +755,26 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
       r_pmpcfg_15_x <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
       r_pmpcfg_15_w <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
       r_pmpcfg_15_r <= 1'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :273:26
-      r_pmpaddr_0 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_1 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_2 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_3 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_4 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_5 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_6 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_7 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_8 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_9 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_10 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_11 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_12 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_13 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_14 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
-      r_pmpaddr_15 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :274:26
+      r_pmpaddr_0 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_1 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_2 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_3 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_4 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_5 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_6 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_7 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_8 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_9 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_10 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_11 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_12 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_13 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_14 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
+      r_pmpaddr_15 <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :274:26
       r_frm <= 3'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:192:20, :277:25
       r_fflags <= 5'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :278:25
-      r_mcycle <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :281:27
-      r_minstret <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :282:27
+      r_mcycle <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :281:27
+      r_minstret <= 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14, :282:27
       r_mcounteren <= 32'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:283:32
       r_mcountinhibit <= 32'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:283:32, :284:32
       r_scounteren <= 32'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:283:32, :285:32
@@ -1026,10 +920,6 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
         r_vxrm <= wdata_eff[1:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :448:22, :581:51
       else if (_GEN_5)	// backend/src/zaqal/backend/csr/CSRFile.scala:345:23
         r_vxrm <= wdata_eff[2:1];	// backend/src/zaqal/backend/csr/CSRFile.scala:162:25, :448:22, :583:29
-      if (io_vec_vl_upd) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:89:14
-        r_vl <= io_vec_vl_val;	// backend/src/zaqal/backend/csr/CSRFile.scala:163:25
-        r_vtype <= io_vec_vtype_val;	// backend/src/zaqal/backend/csr/CSRFile.scala:164:25
-      end
       if (_GEN_56) begin	// backend/src/zaqal/backend/csr/CSRFile.scala:291:22, :541:26, :559:57, :564:57, :569:25
       end
       else if (_GEN_57)	// backend/src/zaqal/backend/csr/CSRFile.scala:160:25, :570:25
@@ -1588,18 +1478,16 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
         r_vstart = {_RANDOM[7'h0][31:2], _RANDOM[7'h1], _RANDOM[7'h2][1:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :157:26, :160:25
         r_vxsat = _RANDOM[7'h2][2];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25, :161:25
         r_vxrm = _RANDOM[7'h2][4:3];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25, :162:25
-        r_vl = {_RANDOM[7'h2][31:5], _RANDOM[7'h3], _RANDOM[7'h4][4:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25, :163:25
-        r_vtype = {_RANDOM[7'h4][31:5], _RANDOM[7'h5], _RANDOM[7'h6][4:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :163:25, :164:25
-        r_mstatus_mie = _RANDOM[7'h6][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :176:31
-        r_mstatus_mpie = _RANDOM[7'h6][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :177:31
-        r_mstatus_mpp = _RANDOM[7'h6][8:7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :178:31
-        r_mstatus_sie = _RANDOM[7'h6][9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :179:31
-        r_mstatus_spie = _RANDOM[7'h6][10];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :180:31
-        r_mstatus_spp = _RANDOM[7'h6][11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :181:31
-        r_mstatus_fs = _RANDOM[7'h6][13:12];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :182:31
-        r_mstatus_sum = _RANDOM[7'h6][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :183:31
-        r_mstatus_mxr = _RANDOM[7'h6][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :184:31
-        r_mtvec = {_RANDOM[7'h6][31:16], _RANDOM[7'h7], _RANDOM[7'h8][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25, :244:24
+        r_mstatus_mie = _RANDOM[7'h6][5];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31
+        r_mstatus_mpie = _RANDOM[7'h6][6];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31, :177:31
+        r_mstatus_mpp = _RANDOM[7'h6][8:7];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31, :178:31
+        r_mstatus_sie = _RANDOM[7'h6][9];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31, :179:31
+        r_mstatus_spie = _RANDOM[7'h6][10];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31, :180:31
+        r_mstatus_spp = _RANDOM[7'h6][11];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31, :181:31
+        r_mstatus_fs = _RANDOM[7'h6][13:12];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31, :182:31
+        r_mstatus_sum = _RANDOM[7'h6][14];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31, :183:31
+        r_mstatus_mxr = _RANDOM[7'h6][15];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31, :184:31
+        r_mtvec = {_RANDOM[7'h6][31:16], _RANDOM[7'h7], _RANDOM[7'h8][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :176:31, :244:24
         r_stvec = {_RANDOM[7'h8][31:16], _RANDOM[7'h9], _RANDOM[7'hA][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :244:24, :245:24
         r_medeleg = {_RANDOM[7'hA][31:16], _RANDOM[7'hB], _RANDOM[7'hC][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :245:24, :248:26
         r_mideleg = {_RANDOM[7'hC][31:16], _RANDOM[7'hD], _RANDOM[7'hE][15:0]};	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :248:26, :249:26
@@ -1754,104 +1642,7 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
   assign io_sepc_val = r_sepc;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :261:23
   assign io_priv_mode = priv_mode;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :157:26
   assign io_satp_mode = r_satp[63:60];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :678:27
-  assign io_satp_ppn = r_satp[43:0];	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :270:23, :680:27
   assign io_mstatus_val = mstatus;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :192:20
-  assign io_pmpcfg_out_0_l = r_pmpcfg_0_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_0_a = r_pmpcfg_0_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_0_x = r_pmpcfg_0_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_0_w = r_pmpcfg_0_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_0_r = r_pmpcfg_0_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_1_l = r_pmpcfg_1_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_1_a = r_pmpcfg_1_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_1_x = r_pmpcfg_1_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_1_w = r_pmpcfg_1_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_1_r = r_pmpcfg_1_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_2_l = r_pmpcfg_2_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_2_a = r_pmpcfg_2_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_2_x = r_pmpcfg_2_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_2_w = r_pmpcfg_2_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_2_r = r_pmpcfg_2_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_3_l = r_pmpcfg_3_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_3_a = r_pmpcfg_3_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_3_x = r_pmpcfg_3_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_3_w = r_pmpcfg_3_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_3_r = r_pmpcfg_3_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_4_l = r_pmpcfg_4_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_4_a = r_pmpcfg_4_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_4_x = r_pmpcfg_4_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_4_w = r_pmpcfg_4_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_4_r = r_pmpcfg_4_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_5_l = r_pmpcfg_5_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_5_a = r_pmpcfg_5_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_5_x = r_pmpcfg_5_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_5_w = r_pmpcfg_5_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_5_r = r_pmpcfg_5_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_6_l = r_pmpcfg_6_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_6_a = r_pmpcfg_6_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_6_x = r_pmpcfg_6_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_6_w = r_pmpcfg_6_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_6_r = r_pmpcfg_6_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_7_l = r_pmpcfg_7_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_7_a = r_pmpcfg_7_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_7_x = r_pmpcfg_7_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_7_w = r_pmpcfg_7_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_7_r = r_pmpcfg_7_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_8_l = r_pmpcfg_8_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_8_a = r_pmpcfg_8_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_8_x = r_pmpcfg_8_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_8_w = r_pmpcfg_8_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_8_r = r_pmpcfg_8_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_9_l = r_pmpcfg_9_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_9_a = r_pmpcfg_9_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_9_x = r_pmpcfg_9_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_9_w = r_pmpcfg_9_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_9_r = r_pmpcfg_9_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_10_l = r_pmpcfg_10_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_10_a = r_pmpcfg_10_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_10_x = r_pmpcfg_10_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_10_w = r_pmpcfg_10_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_10_r = r_pmpcfg_10_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_11_l = r_pmpcfg_11_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_11_a = r_pmpcfg_11_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_11_x = r_pmpcfg_11_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_11_w = r_pmpcfg_11_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_11_r = r_pmpcfg_11_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_12_l = r_pmpcfg_12_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_12_a = r_pmpcfg_12_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_12_x = r_pmpcfg_12_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_12_w = r_pmpcfg_12_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_12_r = r_pmpcfg_12_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_13_l = r_pmpcfg_13_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_13_a = r_pmpcfg_13_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_13_x = r_pmpcfg_13_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_13_w = r_pmpcfg_13_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_13_r = r_pmpcfg_13_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_14_l = r_pmpcfg_14_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_14_a = r_pmpcfg_14_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_14_x = r_pmpcfg_14_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_14_w = r_pmpcfg_14_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_14_r = r_pmpcfg_14_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_15_l = r_pmpcfg_15_l;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_15_a = r_pmpcfg_15_a;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_15_x = r_pmpcfg_15_x;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_15_w = r_pmpcfg_15_w;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpcfg_out_15_r = r_pmpcfg_15_r;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :273:26
-  assign io_pmpaddr_out_0 = r_pmpaddr_0;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_1 = r_pmpaddr_1;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_2 = r_pmpaddr_2;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_3 = r_pmpaddr_3;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_4 = r_pmpaddr_4;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_5 = r_pmpaddr_5;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_6 = r_pmpaddr_6;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_7 = r_pmpaddr_7;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_8 = r_pmpaddr_8;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_9 = r_pmpaddr_9;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_10 = r_pmpaddr_10;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_11 = r_pmpaddr_11;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_12 = r_pmpaddr_12;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_13 = r_pmpaddr_13;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_14 = r_pmpaddr_14;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
-  assign io_pmpaddr_out_15 = r_pmpaddr_15;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :274:26
   assign io_interrupt_pending =
     (|(_io_wfi_wake_T & _r_mip_T & {64{m_int_global_en}}))
     | (|(_io_wfi_wake_T & r_mideleg & {64{s_int_global_en}}));	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :249:26, :313:50, :314:{26,36,48,54}, :316:50, :317:{47,53}, :336:{35,44,55}
@@ -1868,9 +1659,7 @@ module CSRFile(	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7
                       ? 64'h8000000000000001
                       : r_mip[5] & r_mie[5] & r_mideleg[5] & s_int_global_en
                           ? 64'h8000000000000005
-                          : 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :160:25, :249:26, :252:22, :253:22, :303:15, :313:50, :314:{26,34,36,48}, :316:50, :317:{34,47}, :319:30, :322:{14,20}, :323:{15,26}, :324:{21,26}, :325:{15,26}, :326:{21,26}, :327:{15,26}, :328:{21,26}, :329:{15,26}, :330:{21,26}, :331:{15,26}, :332:{21,26}, :333:{15,26}
+                          : 64'h0;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :89:14, :249:26, :252:22, :253:22, :303:15, :313:50, :314:{26,34,36,48}, :316:50, :317:{34,47}, :319:30, :322:{14,20}, :323:{15,26}, :324:{21,26}, :325:{15,26}, :326:{21,26}, :327:{15,26}, :328:{21,26}, :329:{15,26}, :330:{21,26}, :331:{15,26}, :332:{21,26}, :333:{15,26}
   assign io_wfi_wake = |_io_wfi_wake_T;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :314:26, :338:46
-  assign io_vec_vl = r_vl;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :163:25
-  assign io_vec_vtype = r_vtype;	// backend/src/zaqal/backend/csr/CSRFile.scala:88:7, :164:25
 endmodule
 

@@ -87,60 +87,60 @@ module BPU(	// frontend/src/zaqal/frontend/BPU.scala:30:7
                 io_out_ready,	// frontend/src/zaqal/frontend/BPU.scala:31:14
   output        io_out_valid,	// frontend/src/zaqal/frontend/BPU.scala:31:14
   output [63:0] io_out_bits_pc,	// frontend/src/zaqal/frontend/BPU.scala:31:14
-  output [15:0] io_out_bits_mask,	// frontend/src/zaqal/frontend/BPU.scala:31:14
+  output [1:0]  io_out_bits_mask,	// frontend/src/zaqal/frontend/BPU.scala:31:14
   output [63:0] io_out_bits_prediction_target,	// frontend/src/zaqal/frontend/BPU.scala:31:14
   output        io_out_bits_prediction_taken,	// frontend/src/zaqal/frontend/BPU.scala:31:14
-  output [3:0]  io_out_bits_prediction_slot,	// frontend/src/zaqal/frontend/BPU.scala:31:14
-  output [5:0]  io_out_bits_ftqPtr,	// frontend/src/zaqal/frontend/BPU.scala:31:14
+                io_out_bits_prediction_slot,	// frontend/src/zaqal/frontend/BPU.scala:31:14
+  output [1:0]  io_out_bits_ftqPtr,	// frontend/src/zaqal/frontend/BPU.scala:31:14
   output        io_out_bits_epoch	// frontend/src/zaqal/frontend/BPU.scala:31:14
 );
 
-  wire [15:0] current_mask;	// frontend/src/zaqal/frontend/BPU.scala:245:25, :251:18, :254:28
+  wire [1:0]  current_mask;	// frontend/src/zaqal/frontend/BPU.scala:245:25, :251:18, :254:28
   wire        _ftb_io_hit;	// frontend/src/zaqal/frontend/BPU.scala:50:19
   wire [63:0] _ftb_io_target;	// frontend/src/zaqal/frontend/BPU.scala:50:19
   wire        _ftb_io_taken;	// frontend/src/zaqal/frontend/BPU.scala:50:19
   wire [3:0]  _ftb_io_slot;	// frontend/src/zaqal/frontend/BPU.scala:50:19
   wire [1:0]  _ftb_io_br_type;	// frontend/src/zaqal/frontend/BPU.scala:50:19
   reg  [63:0] s0_pc;	// frontend/src/zaqal/frontend/BPU.scala:38:25
-  reg  [15:0] mask_reg;	// frontend/src/zaqal/frontend/BPU.scala:39:25
+  reg  [1:0]  mask_reg;	// frontend/src/zaqal/frontend/BPU.scala:39:25
   reg         epoch;	// frontend/src/zaqal/frontend/BPU.scala:40:25
-  reg  [5:0]  bpu_enq_ptr;	// frontend/src/zaqal/frontend/BPU.scala:59:28
+  reg  [1:0]  bpu_enq_ptr;	// frontend/src/zaqal/frontend/BPU.scala:59:28
   reg  [63:0] exact_pc;	// frontend/src/zaqal/frontend/BPU.scala:103:25
-  wire [63:0] _s0_pc_T_4 = s0_pc + 64'h20;	// frontend/src/zaqal/frontend/BPU.scala:38:25, :106:78
+  wire [63:0] _s0_pc_T_4 = s0_pc + 64'h4;	// frontend/src/zaqal/frontend/BPU.scala:38:25, :106:78
   wire        ftb_valid =
-    _ftb_io_hit & _ftb_io_slot >= exact_pc[4:1] & _ftb_io_slot != 4'hF;	// frontend/src/zaqal/frontend/BPU.scala:50:19, :103:25, :114:27, :115:{46,60,76}
-  wire        ftb_taken = ~(ftb_valid & _ftb_io_br_type == 2'h0) & _ftb_io_taken;	// frontend/src/zaqal/frontend/BPU.scala:50:19, :115:60, :117:{22,33,51}
+    _ftb_io_hit & _ftb_io_slot >= {3'h0, exact_pc[1]} & _ftb_io_slot != 4'h1;	// frontend/src/zaqal/frontend/BPU.scala:50:19, :103:25, :114:27, :115:{46,60,76}
+  wire        ftb_taken = ~(ftb_valid & _ftb_io_br_type == 2'h0) & _ftb_io_taken;	// frontend/src/zaqal/frontend/BPU.scala:39:30, :50:19, :115:60, :117:{22,33,51}
   wire [63:0] meta_target = ftb_taken ? _ftb_io_target : _s0_pc_T_4;	// frontend/src/zaqal/frontend/BPU.scala:50:19, :106:78, :117:22, :237:21
-  wire [15:0] _is_spec_jalr_T_2 = current_mask >> _ftb_io_slot;	// frontend/src/zaqal/frontend/BPU.scala:50:19, :240:58, :245:25, :251:18, :254:28
+  wire [3:0]  _is_spec_jalr_T_2 = {2'h0, current_mask} >> _ftb_io_slot;	// frontend/src/zaqal/frontend/BPU.scala:39:30, :50:19, :240:58, :245:25, :251:18, :254:28
   wire        meta_taken = ftb_taken & ftb_valid & _is_spec_jalr_T_2[0];	// frontend/src/zaqal/frontend/BPU.scala:115:60, :117:22, :240:{43,58}
-  wire [30:0] _redirect_mask_T_1 = 31'hFFFF << io_redirect_target[4:1];	// frontend/src/zaqal/frontend/BPU.scala:248:41, :249:55
-  assign current_mask = io_redirect_valid ? _redirect_mask_T_1[15:0] : mask_reg;	// frontend/src/zaqal/frontend/BPU.scala:39:25, :245:25, :249:{55,70}, :251:18, :254:28
+  wire [2:0]  _redirect_mask_T_1 = 3'h3 << io_redirect_target[1];	// frontend/src/zaqal/frontend/BPU.scala:248:41, :249:55
+  assign current_mask = io_redirect_valid ? _redirect_mask_T_1[1:0] : mask_reg;	// frontend/src/zaqal/frontend/BPU.scala:39:25, :245:25, :249:{55,70}, :251:18, :254:28
   wire [31:0] _taken_mask_T_1 = 32'h1 << {1'h0, _ftb_io_slot} + 5'h1;	// frontend/src/zaqal/frontend/BPU.scala:31:14, :50:19, :56:24, :348:{26,42}
-  wire [30:0] _branch_mask_T_1 = 31'hFFFF << meta_target[4:1];	// frontend/src/zaqal/frontend/BPU.scala:237:21, :249:55, :258:34, :259:53
+  wire [2:0]  _branch_mask_T_1 = 3'h3 << meta_target[1];	// frontend/src/zaqal/frontend/BPU.scala:237:21, :249:55, :258:34, :259:53
   always @(posedge clock) begin	// frontend/src/zaqal/frontend/BPU.scala:30:7
     if (reset) begin	// frontend/src/zaqal/frontend/BPU.scala:30:7
       s0_pc <= 64'h80000000;	// frontend/src/zaqal/frontend/BPU.scala:38:25
-      mask_reg <= 16'hFFFF;	// frontend/src/zaqal/frontend/BPU.scala:39:{25,30}
+      mask_reg <= 2'h3;	// frontend/src/zaqal/frontend/BPU.scala:39:{25,30}
       epoch <= 1'h0;	// frontend/src/zaqal/frontend/BPU.scala:31:14, :40:25, :56:24
-      bpu_enq_ptr <= 6'h0;	// frontend/src/zaqal/frontend/BPU.scala:59:28
+      bpu_enq_ptr <= 2'h0;	// frontend/src/zaqal/frontend/BPU.scala:39:30, :59:28
       exact_pc <= 64'h80000000;	// frontend/src/zaqal/frontend/BPU.scala:38:25, :103:25
     end
     else begin	// frontend/src/zaqal/frontend/BPU.scala:30:7
       if (io_redirect_valid) begin	// frontend/src/zaqal/frontend/BPU.scala:31:14
-        s0_pc <= io_redirect_target & 64'hFFFFFFFFFFFFFFE0;	// frontend/src/zaqal/frontend/BPU.scala:38:25, :231:{32,35}
-        mask_reg <= _redirect_mask_T_1[15:0];	// frontend/src/zaqal/frontend/BPU.scala:39:25, :249:{55,70}
-        bpu_enq_ptr <= 6'h0;	// frontend/src/zaqal/frontend/BPU.scala:59:28
+        s0_pc <= io_redirect_target & 64'hFFFFFFFFFFFFFFFC;	// frontend/src/zaqal/frontend/BPU.scala:38:25, :231:{32,35}
+        mask_reg <= _redirect_mask_T_1[1:0];	// frontend/src/zaqal/frontend/BPU.scala:39:25, :249:{55,70}
+        bpu_enq_ptr <= 2'h0;	// frontend/src/zaqal/frontend/BPU.scala:39:30, :59:28
         exact_pc <= io_redirect_target;	// frontend/src/zaqal/frontend/BPU.scala:103:25
       end
       else begin	// frontend/src/zaqal/frontend/BPU.scala:31:14
         if (io_out_ready & ~reset) begin	// frontend/src/zaqal/frontend/BPU.scala:344:19, src/main/scala/chisel3/util/Decoupled.scala:51:35
           if (meta_taken) begin	// frontend/src/zaqal/frontend/BPU.scala:240:43
-            s0_pc <= meta_target & 64'hFFFFFFFFFFFFFFE0;	// frontend/src/zaqal/frontend/BPU.scala:38:25, :231:{32,35}, :237:21
-            mask_reg <= _branch_mask_T_1[15:0];	// frontend/src/zaqal/frontend/BPU.scala:39:25, :259:{53,68}
+            s0_pc <= meta_target & 64'hFFFFFFFFFFFFFFFC;	// frontend/src/zaqal/frontend/BPU.scala:38:25, :231:{32,35}, :237:21
+            mask_reg <= _branch_mask_T_1[1:0];	// frontend/src/zaqal/frontend/BPU.scala:39:25, :259:{53,68}
           end
           else begin	// frontend/src/zaqal/frontend/BPU.scala:240:43
             s0_pc <= _s0_pc_T_4;	// frontend/src/zaqal/frontend/BPU.scala:38:25, :106:78
-            mask_reg <= 16'hFFFF;	// frontend/src/zaqal/frontend/BPU.scala:39:{25,30}
+            mask_reg <= 2'h3;	// frontend/src/zaqal/frontend/BPU.scala:39:{25,30}
           end
           if (meta_taken & ftb_taken)	// frontend/src/zaqal/frontend/BPU.scala:110:20, :117:22, :240:43
             exact_pc <= _ftb_io_target;	// frontend/src/zaqal/frontend/BPU.scala:50:19, :103:25
@@ -148,7 +148,7 @@ module BPU(	// frontend/src/zaqal/frontend/BPU.scala:30:7
             exact_pc <= _s0_pc_T_4;	// frontend/src/zaqal/frontend/BPU.scala:103:25, :106:78
         end
         if (io_out_ready & ~reset)	// frontend/src/zaqal/frontend/BPU.scala:344:19, src/main/scala/chisel3/util/Decoupled.scala:51:35
-          bpu_enq_ptr <= bpu_enq_ptr + 6'h1;	// frontend/src/zaqal/frontend/BPU.scala:59:28, :63:32
+          bpu_enq_ptr <= bpu_enq_ptr + 2'h1;	// frontend/src/zaqal/frontend/BPU.scala:59:28, :63:32
       end
       epoch <= io_redirect_valid ^ epoch;	// frontend/src/zaqal/frontend/BPU.scala:40:25, :245:25, :252:18
     end
@@ -157,20 +157,20 @@ module BPU(	// frontend/src/zaqal/frontend/BPU.scala:30:7
     `ifdef FIRRTL_BEFORE_INITIAL	// frontend/src/zaqal/frontend/BPU.scala:30:7
       `FIRRTL_BEFORE_INITIAL	// frontend/src/zaqal/frontend/BPU.scala:30:7
     `endif // FIRRTL_BEFORE_INITIAL
-    logic [31:0] _RANDOM[0:515];	// frontend/src/zaqal/frontend/BPU.scala:30:7
+    logic [31:0] _RANDOM[0:40];	// frontend/src/zaqal/frontend/BPU.scala:30:7
     initial begin	// frontend/src/zaqal/frontend/BPU.scala:30:7
       `ifdef INIT_RANDOM_PROLOG_	// frontend/src/zaqal/frontend/BPU.scala:30:7
         `INIT_RANDOM_PROLOG_	// frontend/src/zaqal/frontend/BPU.scala:30:7
       `endif // INIT_RANDOM_PROLOG_
       `ifdef RANDOMIZE_REG_INIT	// frontend/src/zaqal/frontend/BPU.scala:30:7
-        for (logic [9:0] i = 10'h0; i < 10'h204; i += 10'h1) begin
+        for (logic [5:0] i = 6'h0; i < 6'h29; i += 6'h1) begin
           _RANDOM[i] = `RANDOM;	// frontend/src/zaqal/frontend/BPU.scala:30:7
         end	// frontend/src/zaqal/frontend/BPU.scala:30:7
-        s0_pc = {_RANDOM[10'h0], _RANDOM[10'h1]};	// frontend/src/zaqal/frontend/BPU.scala:30:7, :38:25
-        mask_reg = _RANDOM[10'h2][15:0];	// frontend/src/zaqal/frontend/BPU.scala:30:7, :39:25
-        epoch = _RANDOM[10'h2][16];	// frontend/src/zaqal/frontend/BPU.scala:30:7, :39:25, :40:25
-        bpu_enq_ptr = _RANDOM[10'h7][22:17];	// frontend/src/zaqal/frontend/BPU.scala:30:7, :59:28
-        exact_pc = {_RANDOM[10'h201][31:23], _RANDOM[10'h202], _RANDOM[10'h203][22:0]};	// frontend/src/zaqal/frontend/BPU.scala:30:7, :103:25
+        s0_pc = {_RANDOM[6'h0], _RANDOM[6'h1]};	// frontend/src/zaqal/frontend/BPU.scala:30:7, :38:25
+        mask_reg = _RANDOM[6'h2][1:0];	// frontend/src/zaqal/frontend/BPU.scala:30:7, :39:25
+        epoch = _RANDOM[6'h2][2];	// frontend/src/zaqal/frontend/BPU.scala:30:7, :39:25, :40:25
+        bpu_enq_ptr = _RANDOM[6'h7][4:3];	// frontend/src/zaqal/frontend/BPU.scala:30:7, :59:28
+        exact_pc = {_RANDOM[6'h26][31:25], _RANDOM[6'h27], _RANDOM[6'h28][24:0]};	// frontend/src/zaqal/frontend/BPU.scala:30:7, :103:25
       `endif // RANDOMIZE_REG_INIT
     end // initial
     `ifdef FIRRTL_AFTER_INITIAL	// frontend/src/zaqal/frontend/BPU.scala:30:7
@@ -199,10 +199,10 @@ module BPU(	// frontend/src/zaqal/frontend/BPU.scala:30:7
   assign io_out_valid = ~reset;	// frontend/src/zaqal/frontend/BPU.scala:30:7, :344:19
   assign io_out_bits_pc = s0_pc;	// frontend/src/zaqal/frontend/BPU.scala:30:7, :38:25
   assign io_out_bits_mask =
-    ({16{~meta_taken}} | _taken_mask_T_1[15:0] - 16'h1) & current_mask;	// frontend/src/zaqal/frontend/BPU.scala:30:7, :240:43, :245:25, :251:18, :254:28, :348:{26,51}, :349:32
+    ({2{~meta_taken}} | _taken_mask_T_1[1:0] - 2'h1) & current_mask;	// frontend/src/zaqal/frontend/BPU.scala:30:7, :240:43, :245:25, :251:18, :254:28, :348:{26,51}, :349:32
   assign io_out_bits_prediction_target = meta_target;	// frontend/src/zaqal/frontend/BPU.scala:30:7, :237:21
   assign io_out_bits_prediction_taken = meta_taken;	// frontend/src/zaqal/frontend/BPU.scala:30:7, :240:43
-  assign io_out_bits_prediction_slot = _ftb_io_slot;	// frontend/src/zaqal/frontend/BPU.scala:30:7, :50:19
+  assign io_out_bits_prediction_slot = _ftb_io_slot[0];	// frontend/src/zaqal/frontend/BPU.scala:30:7, :50:19, :241:15
   assign io_out_bits_ftqPtr = bpu_enq_ptr;	// frontend/src/zaqal/frontend/BPU.scala:30:7, :59:28
   assign io_out_bits_epoch = epoch;	// frontend/src/zaqal/frontend/BPU.scala:30:7, :40:25
 endmodule

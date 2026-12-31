@@ -45,7 +45,7 @@ class DCache(implicit val p: Parameters) extends Module with HasZaqalParameter {
   })
 
   // Basic Cache Parameters (Direct Mapped 64 sets, 32 bytes/line = 256 bits = 4 x 64-bit doublewords)
-  val numSets = 64
+  val numSets = dcacheSets
   val lineBits = log2Ceil(numSets)
   val blockOffsetBits = 5 // 32 bytes = 256 bits
 
@@ -81,15 +81,17 @@ class DCache(implicit val p: Parameters) extends Module with HasZaqalParameter {
   io.mem.resp.ready    := true.B
 
   // Prefetcher Integration
-  val prefetcher = Module(new L1Prefetcher)
-  prefetcher.io.train := io.pf_train
-  prefetcher.io.branch_signal := io.branch_signal
-  prefetcher.io.mshr_busy := !tl_mshr.io.alloc.ready
-  prefetcher.io.bus_ready := io.tl.a.ready
-  prefetcher.io.demand_miss_active := io.req.valid && !isHit
-  prefetcher.io.flush := io.flush
+  val prefetcherOpt = if (!compactExu) Some(Module(new L1Prefetcher)) else None
+  prefetcherOpt.foreach { prefetcher =>
+    prefetcher.io.train := io.pf_train
+    prefetcher.io.branch_signal := io.branch_signal
+    prefetcher.io.mshr_busy := !tl_mshr.io.alloc.ready
+    prefetcher.io.bus_ready := io.tl.a.ready
+    prefetcher.io.demand_miss_active := io.req.valid && !isHit
+    prefetcher.io.flush := io.flush
+  }
 
-  val pfAddr = prefetcher.io.prefetch_req.bits.addr
+  val pfAddr = prefetcherOpt.map(_.io.prefetch_req.bits.addr).getOrElse(0.U(xLen.W))
   val pfIndex = pfAddr(lineBits + blockOffsetBits - 1, blockOffsetBits)
   val pfTag = pfAddr(xLen - 1, lineBits + blockOffsetBits)
   val isPfHit = validArray(pfIndex) && (tagArray(pfIndex) === pfTag)
@@ -99,7 +101,7 @@ class DCache(implicit val p: Parameters) extends Module with HasZaqalParameter {
   io.resp.valid := false.B
   io.resp.bits.data := 0.U
   io.resp.bits.load_id := 0.U
-  prefetcher.io.prefetch_req.ready := false.B
+  prefetcherOpt.foreach(_.io.prefetch_req.ready := false.B)
 
   tl_mshr.io.alloc.valid := false.B
   tl_mshr.io.alloc.bits.addr := io.req.bits.addr
@@ -137,20 +139,22 @@ class DCache(implicit val p: Parameters) extends Module with HasZaqalParameter {
     }
   } .otherwise {
     // Non-blocking Prefetch Handling when cache pipeline is idle
-    when(prefetcher.io.prefetch_req.valid) {
-      when(isPfHit) {
-        prefetcher.io.prefetch_req.ready := true.B
-      } .otherwise {
-        when(tl_mshr.io.alloc.ready) {
+    prefetcherOpt.foreach { prefetcher =>
+      when(prefetcher.io.prefetch_req.valid) {
+        when(isPfHit) {
           prefetcher.io.prefetch_req.ready := true.B
-          tl_mshr.io.alloc.valid := true.B
-          tl_mshr.io.alloc.bits.addr := pfAddr
-          tl_mshr.io.alloc.bits.data := 0.U
-          tl_mshr.io.alloc.bits.load_id := 0.U
-          tl_mshr.io.alloc.bits.is_write := false.B
-          tl_mshr.io.alloc.bits.is_upgrade := false.B
-          tl_mshr.io.alloc.bits.is_prefetch := true.B
-          tl_mshr.io.alloc.bits.sink_is_l2 := prefetcher.io.prefetch_req.bits.sink_is_l2
+        } .otherwise {
+          when(tl_mshr.io.alloc.ready) {
+            prefetcher.io.prefetch_req.ready := true.B
+            tl_mshr.io.alloc.valid := true.B
+            tl_mshr.io.alloc.bits.addr := pfAddr
+            tl_mshr.io.alloc.bits.data := 0.U
+            tl_mshr.io.alloc.bits.load_id := 0.U
+            tl_mshr.io.alloc.bits.is_write := false.B
+            tl_mshr.io.alloc.bits.is_upgrade := false.B
+            tl_mshr.io.alloc.bits.is_prefetch := true.B
+            tl_mshr.io.alloc.bits.sink_is_l2 := prefetcher.io.prefetch_req.bits.sink_is_l2
+          }
         }
       }
     }

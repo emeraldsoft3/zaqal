@@ -120,8 +120,8 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val fpFreeList  = Module(new FreeList(phyRegs, logicalRegs))
   val vecFreeList = Module(new FreeList(vecPhyRegs, numVRegs))
 
-  val intBusyTable = Module(new BusyTable(numWakeup = 14))
-  val fpBusyTable  = Module(new BusyTable(numWakeup = 14))
+  val intBusyTable = Module(new BusyTable(numWakeup = 14, numFlushed = robSize))
+  val fpBusyTable  = Module(new BusyTable(numWakeup = 14, numFlushed = robSize))
 
   // Tie off redirect and archHeadPtr for now
   intFreeList.io.archHeadPtr := 0.U
@@ -296,21 +296,23 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val dispatch = Module(new Dispatch)
   
   val rename_out = Wire(Vec(decodeWidth, Decoupled(new DecodedMicroOp)))
-  val intIq = Module(new IssueQueue(16, decodeWidth, 4, 14))
-  val memIq = Module(new IssueQueue(16, decodeWidth, 3, 14, isMem = true))
-  val fpIq = Module(new IssueQueue(16, decodeWidth, 4, 14))
+  val intIqDeqPorts = if (compactExu) 1 else 4
+  val memIqDeqPorts = if (compactExu) 1 else 3
+  val intIq = Module(new IssueQueue(iqSize, decodeWidth, intIqDeqPorts, 14))
+  val memIq = Module(new IssueQueue(iqSize, decodeWidth, memIqDeqPorts, 14, isMem = true))
+  val fpIqOpt = if (hasFExtension) Some(Module(new IssueQueue(iqSize, decodeWidth, 4, 14))) else None
   val rob = Module(new zaqal.backend.rob.Rob(numWb = 14))
   val can_allocate_all = free_lists_can_allocate && !rob.io.robFull && !(has_incoming_cfi && rat.io.isFull)
   intBusyTable.io.flushedPorts <> rob.io.flushed_pdest
   intBusyTable.io.flush_all    := exec.io.redirect.valid && exec.io.redirect.is_exception
   fpBusyTable.io.flush_all     := exec.io.redirect.valid && exec.io.redirect.is_exception
-  for (i <- 0 until 128) {
+  for (i <- 0 until robSize) {
     fpBusyTable.io.flushedPorts(i).valid := false.B
     fpBusyTable.io.flushedPorts(i).bits  := 0.U
   }
   intIq.io.robDeqPtr := rob.io.robDeqPtr
   memIq.io.robDeqPtr := rob.io.robDeqPtr
-  fpIq.io.robDeqPtr  := rob.io.robDeqPtr
+  fpIqOpt.foreach(_.io.robDeqPtr := rob.io.robDeqPtr)
   io.commits := rob.io.commits
   rob.io.bpu_redirect := exec.io.redirect
   rob.io.csr_commit_only := exec.io.csr_commit_only
@@ -342,7 +344,7 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val all_skids_ready = !dispatch_in_buffered.map(_.valid).reduce(_ || _) && rename_out.map(_.ready).reduce(_ && _)
 
   def is_younger_than_redirect(robIdx: UInt): Bool = {
-    def robDist(idx: UInt): UInt = Mux(idx >= rob.io.robDeqPtr, idx - rob.io.robDeqPtr, idx + 128.U - rob.io.robDeqPtr)
+    def robDist(idx: UInt): UInt = Mux(idx >= rob.io.robDeqPtr, idx - rob.io.robDeqPtr, idx + robSize.U - rob.io.robDeqPtr)
     robDist(robIdx) > robDist(exec.io.redirect.robIdx)
   }
 
@@ -390,9 +392,11 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     memIq.io.rs2_ready_in(i) := Mux(r2_is_fp, fpBusyTable.io.readPorts(i)(1).ready, intBusyTable.io.readPorts(i)(1).ready)
     memIq.io.rs3_ready_in(i) := Mux(r3_is_fp, fpBusyTable.io.readPorts(i)(2).ready, intBusyTable.io.readPorts(i)(2).ready)
 
-    fpIq.io.rs1_ready_in(i) := Mux(r1_is_fp, fpBusyTable.io.readPorts(i)(0).ready, intBusyTable.io.readPorts(i)(0).ready)
-    fpIq.io.rs2_ready_in(i) := Mux(r2_is_fp, fpBusyTable.io.readPorts(i)(1).ready, intBusyTable.io.readPorts(i)(1).ready)
-    fpIq.io.rs3_ready_in(i) := Mux(r3_is_fp, fpBusyTable.io.readPorts(i)(2).ready, intBusyTable.io.readPorts(i)(2).ready)
+    fpIqOpt.foreach { fpIq =>
+      fpIq.io.rs1_ready_in(i) := Mux(r1_is_fp, fpBusyTable.io.readPorts(i)(0).ready, intBusyTable.io.readPorts(i)(0).ready)
+      fpIq.io.rs2_ready_in(i) := Mux(r2_is_fp, fpBusyTable.io.readPorts(i)(1).ready, intBusyTable.io.readPorts(i)(1).ready)
+      fpIq.io.rs3_ready_in(i) := Mux(r3_is_fp, fpBusyTable.io.readPorts(i)(2).ready, intBusyTable.io.readPorts(i)(2).ready)
+    }
   }
 
   for (w <- 0 until 14) {
@@ -404,7 +408,7 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     
     intIq.io.wakeup(w) := wu
     memIq.io.wakeup(w) := wu
-    fpIq.io.wakeup(w)  := wu
+    fpIqOpt.foreach(_.io.wakeup(w) := wu)
   }
 
   redirect_valid := exec.io.redirect.valid
@@ -431,15 +435,17 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   memIq.io.redirect_is_exception := exec.io.redirect.is_exception
   memIq.io.redirect_robIdx := exec.io.redirect.robIdx
 
-  fpIq.io.redirect_valid := redirect_valid
-  fpIq.io.redirect_restore_idx := restore_idx
-  fpIq.io.redirect_enq_ptr := rat.io.snptEnqPtr
-  fpIq.io.redirect_deq_ptr := rat.io.snptDeqPtr
-  fpIq.io.redirect_is_exception := exec.io.redirect.is_exception
-  fpIq.io.redirect_robIdx := exec.io.redirect.robIdx
+  fpIqOpt.foreach { fpIq =>
+    fpIq.io.redirect_valid := redirect_valid
+    fpIq.io.redirect_restore_idx := restore_idx
+    fpIq.io.redirect_enq_ptr := rat.io.snptEnqPtr
+    fpIq.io.redirect_deq_ptr := rat.io.snptDeqPtr
+    fpIq.io.redirect_is_exception := exec.io.redirect.is_exception
+    fpIq.io.redirect_robIdx := exec.io.redirect.robIdx
+    fpIq.io.store_resolved := 0.U.asTypeOf(Valid(UInt(robIdxWidth.W)))
+  }
 
-  intIq.io.store_resolved := 0.U.asTypeOf(Valid(UInt(log2Up(128).W)))
-  fpIq.io.store_resolved  := 0.U.asTypeOf(Valid(UInt(log2Up(128).W)))
+  intIq.io.store_resolved := 0.U.asTypeOf(Valid(UInt(robIdxWidth.W)))
   memIq.io.store_resolved := exec.io.store_resolved
 
   storeSet.io.store_resolved := exec.io.store_resolved
@@ -492,19 +498,37 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     memIq.io.enq(i).bits := mem_uop
     dispatch.io.memOut(i).ready := memIq.io.enq(i).ready && lsq_ready && !redirect_valid
 
-    fpIq.io.enq(i).valid := dispatch.io.fpuOut(i).valid && !redirect_valid
-    fpIq.io.enq(i).bits := dispatch.io.fpuOut(i).bits
-    dispatch.io.fpuOut(i).ready := fpIq.io.enq(i).ready && !redirect_valid
+    if (hasFExtension) {
+      val fpIq = fpIqOpt.get
+      fpIq.io.enq(i).valid := dispatch.io.fpuOut(i).valid && !redirect_valid
+      fpIq.io.enq(i).bits := dispatch.io.fpuOut(i).bits
+      dispatch.io.fpuOut(i).ready := fpIq.io.enq(i).ready && !redirect_valid
+    } else {
+      dispatch.io.fpuOut(i).ready := true.B
+    }
   }
 
-  val vecDispatchQueue = Module(new zaqal.backend.dispatch.VectorDispatchQueue(numEntries = 16))
-  vecDispatchQueue.io.redirect_valid        := redirect_valid
-  vecDispatchQueue.io.redirect_is_exception := exec.io.redirect.is_exception
-  vecDispatchQueue.io.redirect_robIdx       := exec.io.redirect.robIdx
+  if (enableRvv) {
+    val vecDispatchQueue = Module(new zaqal.backend.dispatch.VectorDispatchQueue(numEntries = 16))
+    vecDispatchQueue.io.redirect_valid        := redirect_valid
+    vecDispatchQueue.io.redirect_is_exception := exec.io.redirect.is_exception
+    vecDispatchQueue.io.redirect_robIdx       := exec.io.redirect.robIdx
 
-  for (i <- 0 until decodeWidth) {
-    vecDispatchQueue.io.enq(i) <> dispatch.io.vecOut(i)
-    dispatch.io.vecReady(i)    := vecDispatchQueue.io.enq(i).ready
+    for (i <- 0 until decodeWidth) {
+      vecDispatchQueue.io.enq(i) <> dispatch.io.vecOut(i)
+      dispatch.io.vecReady(i)    := vecDispatchQueue.io.enq(i).ready
+    }
+
+    val int0_arb = Module(new Arbiter(new DecodedMicroOp, 2))
+    int0_arb.io.in(0) <> vecDispatchQueue.io.deq
+    int0_arb.io.in(1) <> intIq.io.deq(0)
+    exec.io.int_in(0) <> int0_arb.io.out
+  } else {
+    for (i <- 0 until decodeWidth) {
+      dispatch.io.vecOut(i).ready := true.B
+      dispatch.io.vecReady(i)     := true.B
+    }
+    exec.io.int_in(0) <> intIq.io.deq(0)
   }
 
   for (i <- 0 until decodeWidth) {
@@ -517,22 +541,35 @@ class Backend(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     dispatch.io.aluReady(i) := intIq.io.enq(i).ready && !redirect_valid
     dispatch.io.bruReady(i) := intIq.io.enq(i).ready && !redirect_valid
     dispatch.io.memReady(i) := memIq.io.enq(i).ready && lsq_ready && !redirect_valid
-    dispatch.io.fpuReady(i) := fpIq.io.enq(i).ready && !redirect_valid
+    dispatch.io.fpuReady(i) := fpIqOpt.map(_.io.enq(i).ready && !redirect_valid).getOrElse(true.B)
   }
 
-  val int0_arb = Module(new Arbiter(new DecodedMicroOp, 2))
-  int0_arb.io.in(0) <> vecDispatchQueue.io.deq
-  int0_arb.io.in(1) <> intIq.io.deq(0)
-
-  exec.io.int_in(0) <> int0_arb.io.out
   for (i <- 1 until 4) {
-    exec.io.int_in(i) <> intIq.io.deq(i)
+    if (i < intIqDeqPorts) {
+      exec.io.int_in(i) <> intIq.io.deq(i)
+    } else {
+      exec.io.int_in(i).valid := false.B
+      exec.io.int_in(i).bits := 0.U.asTypeOf(exec.io.int_in(i).bits)
+    }
   }
   for (i <- 0 until 3) {
-    exec.io.mem_in(i) <> memIq.io.deq(i)
+    if (i < memIqDeqPorts) {
+      exec.io.mem_in(i) <> memIq.io.deq(i)
+    } else {
+      exec.io.mem_in(i).valid := false.B
+      exec.io.mem_in(i).bits := 0.U.asTypeOf(exec.io.mem_in(i).bits)
+    }
   }
-  for (i <- 0 until 4) {
-    exec.io.fp_in(i) <> fpIq.io.deq(i)
+  if (hasFExtension) {
+    val fpIq = fpIqOpt.get
+    for (i <- 0 until 4) {
+      exec.io.fp_in(i) <> fpIq.io.deq(i)
+    }
+  } else {
+    for (i <- 0 until 4) {
+      exec.io.fp_in(i).valid := false.B
+      exec.io.fp_in(i).bits := 0.U.asTypeOf(exec.io.fp_in(i).bits)
+    }
   }
   exec.io.snptValids := rat.io.snptValids
   exec.io.snptDeqPtr := rat.io.snptDeqPtr

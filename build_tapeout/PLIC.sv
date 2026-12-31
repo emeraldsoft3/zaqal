@@ -70,11 +70,8 @@ module PLIC(	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
   input          clock,	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
                  reset,	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
   input  [63:0]  io_raddr_0,	// backend/src/zaqal/backend/devices/PLIC.scala:41:14
-                 io_raddr_1,	// backend/src/zaqal/backend/devices/PLIC.scala:41:14
   output [127:0] io_rdata_0,	// backend/src/zaqal/backend/devices/PLIC.scala:41:14
-                 io_rdata_1,	// backend/src/zaqal/backend/devices/PLIC.scala:41:14
   output         io_rvalid_0,	// backend/src/zaqal/backend/devices/PLIC.scala:41:14
-                 io_rvalid_1,	// backend/src/zaqal/backend/devices/PLIC.scala:41:14
   input          io_wen,	// backend/src/zaqal/backend/devices/PLIC.scala:41:14
   input  [63:0]  io_waddr,	// backend/src/zaqal/backend/devices/PLIC.scala:41:14
   input  [127:0] io_wdata,	// backend/src/zaqal/backend/devices/PLIC.scala:41:14
@@ -612,15 +609,13 @@ module PLIC(	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
   wire         _GEN_124 = io_raddr_0[23:0] == 24'h2000;	// backend/src/zaqal/backend/devices/PLIC.scala:103:26, :140:31, :150:26
   wire         _GEN_125 = io_raddr_0[23:0] == 24'h2080;	// backend/src/zaqal/backend/devices/PLIC.scala:107:26, :140:31, :152:26
   wire         _GEN_126 = io_raddr_0[23:0] == 24'h200000;	// backend/src/zaqal/backend/devices/PLIC.scala:111:26, :140:31, :154:26
-  wire [31:0]  _GEN_127 = {29'h0, r_threshold_m};	// backend/src/zaqal/backend/devices/PLIC.scala:49:30, :147:15, :155:15
-  wire         _GEN_128 = io_raddr_0[23:0] == 24'h200004;	// backend/src/zaqal/backend/devices/PLIC.scala:115:26, :140:31, :156:26
-  wire [31:0]  _GEN_129 = {27'h0, best_m_id};	// backend/src/zaqal/backend/devices/PLIC.scala:71:22, :118:29, :158:15
-  wire         _GEN_130 = io_meip_0 & io_rvalid_0_0;	// backend/src/zaqal/backend/devices/PLIC.scala:73:29, :139:53, :159:22
-  wire         _GEN_131 = io_raddr_0[23:0] == 24'h201000;	// backend/src/zaqal/backend/devices/PLIC.scala:120:26, :140:31, :163:26
-  wire [31:0]  _GEN_132 = {29'h0, r_threshold_s};	// backend/src/zaqal/backend/devices/PLIC.scala:50:30, :147:15, :164:15
-  wire         _GEN_133 = io_raddr_0[23:0] == 24'h201004;	// backend/src/zaqal/backend/devices/PLIC.scala:124:26, :140:31, :165:26
-  wire [31:0]  _GEN_134 = {27'h0, best_s_id};	// backend/src/zaqal/backend/devices/PLIC.scala:71:22, :118:29, :167:15
-  wire         _GEN_135 = io_seip_0 & io_rvalid_0_0;	// backend/src/zaqal/backend/devices/PLIC.scala:73:29, :139:53, :168:22
+  wire         _GEN_127 = io_raddr_0[23:0] == 24'h200004;	// backend/src/zaqal/backend/devices/PLIC.scala:115:26, :140:31, :156:26
+  wire [31:0]  _GEN_128 = {27'h0, best_m_id};	// backend/src/zaqal/backend/devices/PLIC.scala:71:22, :118:29, :158:15
+  wire         _GEN_129 = io_meip_0 & io_rvalid_0_0;	// backend/src/zaqal/backend/devices/PLIC.scala:73:29, :139:53, :159:22
+  wire         _GEN_130 = io_raddr_0[23:0] == 24'h201000;	// backend/src/zaqal/backend/devices/PLIC.scala:120:26, :140:31, :163:26
+  wire         _GEN_131 = io_raddr_0[23:0] == 24'h201004;	// backend/src/zaqal/backend/devices/PLIC.scala:124:26, :140:31, :165:26
+  wire [31:0]  _GEN_132 = {27'h0, best_s_id};	// backend/src/zaqal/backend/devices/PLIC.scala:71:22, :118:29, :167:15
+  wire         _GEN_133 = io_seip_0 & io_rvalid_0_0;	// backend/src/zaqal/backend/devices/PLIC.scala:73:29, :139:53, :168:22
   wire [254:0] _io_rdata_0_T_1 =
     {223'h0,
      _GEN_122
@@ -632,160 +627,57 @@ module PLIC(	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
                : _GEN_125
                    ? r_enable_s
                    : _GEN_126
-                       ? _GEN_127
-                       : _GEN_128
-                           ? _GEN_129
-                           : _GEN_131 ? _GEN_132 : _GEN_133 ? _GEN_134 : 32'h0}
-    << {248'h0, io_raddr_0[3:2], 5'h0};	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :47:30, :48:30, :71:22, :141:31, :145:{19,32}, :147:15, :148:{26,41}, :149:15, :150:{26,41}, :151:15, :152:{26,41}, :153:15, :154:{26,43}, :155:15, :156:{26,43}, :158:15, :163:{26,43}, :164:15, :165:{26,43}, :167:15, :175:30, :176:39
-  wire         io_rvalid_1_0 = io_raddr_1 > 64'hBFFFFFF & io_raddr_1 < 64'hC400000;	// backend/src/zaqal/backend/devices/PLIC.scala:87:{43,72}, :139:{36,53,68}
-  wire         _GEN_136 = io_raddr_1[23:0] < 24'h80;	// backend/src/zaqal/backend/devices/PLIC.scala:96:19, :140:31, :145:19
-  reg  [2:0]   casez_tmp_0;	// backend/src/zaqal/backend/devices/PLIC.scala:147:15
-  always_comb begin	// backend/src/zaqal/backend/devices/PLIC.scala:147:15
-    casez (io_raddr_1[6:2])	// backend/src/zaqal/backend/devices/PLIC.scala:140:31, :146:29, :147:15
-      5'b00000:
-        casez_tmp_0 = 3'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :147:15
-      5'b00001:
-        casez_tmp_0 = r_priority_1;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b00010:
-        casez_tmp_0 = r_priority_2;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b00011:
-        casez_tmp_0 = r_priority_3;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b00100:
-        casez_tmp_0 = r_priority_4;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b00101:
-        casez_tmp_0 = r_priority_5;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b00110:
-        casez_tmp_0 = r_priority_6;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b00111:
-        casez_tmp_0 = r_priority_7;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b01000:
-        casez_tmp_0 = r_priority_8;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b01001:
-        casez_tmp_0 = r_priority_9;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b01010:
-        casez_tmp_0 = r_priority_10;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b01011:
-        casez_tmp_0 = r_priority_11;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b01100:
-        casez_tmp_0 = r_priority_12;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b01101:
-        casez_tmp_0 = r_priority_13;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b01110:
-        casez_tmp_0 = r_priority_14;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b01111:
-        casez_tmp_0 = r_priority_15;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b10000:
-        casez_tmp_0 = r_priority_16;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b10001:
-        casez_tmp_0 = r_priority_17;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b10010:
-        casez_tmp_0 = r_priority_18;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b10011:
-        casez_tmp_0 = r_priority_19;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b10100:
-        casez_tmp_0 = r_priority_20;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b10101:
-        casez_tmp_0 = r_priority_21;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b10110:
-        casez_tmp_0 = r_priority_22;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b10111:
-        casez_tmp_0 = r_priority_23;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b11000:
-        casez_tmp_0 = r_priority_24;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b11001:
-        casez_tmp_0 = r_priority_25;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b11010:
-        casez_tmp_0 = r_priority_26;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b11011:
-        casez_tmp_0 = r_priority_27;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b11100:
-        casez_tmp_0 = r_priority_28;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b11101:
-        casez_tmp_0 = r_priority_29;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      5'b11110:
-        casez_tmp_0 = r_priority_30;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-      default:
-        casez_tmp_0 = r_priority_31;	// backend/src/zaqal/backend/devices/PLIC.scala:44:30, :147:15
-    endcase	// backend/src/zaqal/backend/devices/PLIC.scala:140:31, :146:29, :147:15
-  end // always_comb
-  wire         _GEN_137 = io_raddr_1[23:0] == 24'h1000;	// backend/src/zaqal/backend/devices/PLIC.scala:140:31, :148:26
-  wire         _GEN_138 = io_raddr_1[23:0] == 24'h2000;	// backend/src/zaqal/backend/devices/PLIC.scala:103:26, :140:31, :150:26
-  wire         _GEN_139 = io_raddr_1[23:0] == 24'h2080;	// backend/src/zaqal/backend/devices/PLIC.scala:107:26, :140:31, :152:26
-  wire         _GEN_140 = io_raddr_1[23:0] == 24'h200000;	// backend/src/zaqal/backend/devices/PLIC.scala:111:26, :140:31, :154:26
-  wire         _GEN_141 = io_raddr_1[23:0] == 24'h200004;	// backend/src/zaqal/backend/devices/PLIC.scala:115:26, :140:31, :156:26
-  wire         _GEN_142 = io_meip_0 & io_rvalid_1_0;	// backend/src/zaqal/backend/devices/PLIC.scala:73:29, :139:53, :159:22
-  wire         _GEN_143 = io_raddr_1[23:0] == 24'h201000;	// backend/src/zaqal/backend/devices/PLIC.scala:120:26, :140:31, :163:26
-  wire         _GEN_144 = io_raddr_1[23:0] == 24'h201004;	// backend/src/zaqal/backend/devices/PLIC.scala:124:26, :140:31, :165:26
-  wire         _GEN_145 = io_seip_0 & io_rvalid_1_0;	// backend/src/zaqal/backend/devices/PLIC.scala:73:29, :139:53, :168:22
+                       ? {29'h0, r_threshold_m}
+                       : _GEN_127
+                           ? _GEN_128
+                           : _GEN_130
+                               ? {29'h0, r_threshold_s}
+                               : _GEN_131 ? _GEN_132 : 32'h0}
+    << {248'h0, io_raddr_0[3:2], 5'h0};	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :47:30, :48:30, :49:30, :50:30, :71:22, :135:27, :136:27, :141:31, :145:{19,32}, :147:15, :148:{26,41}, :149:15, :150:{26,41}, :151:15, :152:{26,41}, :153:15, :154:{26,43}, :155:15, :156:{26,43}, :158:15, :163:{26,43}, :164:15, :165:{26,43}, :167:15, :175:30, :176:39
   `ifndef SYNTHESIS	// backend/src/zaqal/backend/devices/PLIC.scala:101:15
-    wire _GEN_146 = is_plic_write & ~_GEN_115;	// backend/src/zaqal/backend/devices/PLIC.scala:87:30, :96:{19,32}
-    wire _GEN_147 = _GEN_146 & ~_GEN_116;	// backend/src/zaqal/backend/devices/PLIC.scala:96:32, :103:{26,41}
-    wire _GEN_148 = _GEN_147 & ~_GEN_117;	// backend/src/zaqal/backend/devices/PLIC.scala:103:41, :107:{26,41}
-    wire _GEN_149 = _GEN_148 & ~_GEN_118;	// backend/src/zaqal/backend/devices/PLIC.scala:107:41, :111:{26,43}
-    wire _GEN_150 = _GEN_149 & ~_GEN_119;	// backend/src/zaqal/backend/devices/PLIC.scala:111:43, :115:{26,43}
-    wire _GEN_151 = ~_GEN_122 & ~_GEN_123 & ~_GEN_124 & ~_GEN_125 & ~_GEN_126;	// backend/src/zaqal/backend/devices/PLIC.scala:145:{19,32}, :148:{26,41}, :150:{26,41}, :152:{26,41}, :154:{26,43}
-    wire _GEN_152 = ~_GEN_136 & ~_GEN_137 & ~_GEN_138 & ~_GEN_139 & ~_GEN_140;	// backend/src/zaqal/backend/devices/PLIC.scala:145:{19,32}, :148:{26,41}, :150:{26,41}, :152:{26,41}, :154:{26,43}
+    wire _GEN_134 = is_plic_write & ~_GEN_115;	// backend/src/zaqal/backend/devices/PLIC.scala:87:30, :96:{19,32}
+    wire _GEN_135 = _GEN_134 & ~_GEN_116;	// backend/src/zaqal/backend/devices/PLIC.scala:96:32, :103:{26,41}
+    wire _GEN_136 = _GEN_135 & ~_GEN_117;	// backend/src/zaqal/backend/devices/PLIC.scala:103:41, :107:{26,41}
+    wire _GEN_137 = _GEN_136 & ~_GEN_118;	// backend/src/zaqal/backend/devices/PLIC.scala:107:41, :111:{26,43}
+    wire _GEN_138 = _GEN_137 & ~_GEN_119;	// backend/src/zaqal/backend/devices/PLIC.scala:111:43, :115:{26,43}
+    wire _GEN_139 = ~_GEN_122 & ~_GEN_123 & ~_GEN_124 & ~_GEN_125 & ~_GEN_126;	// backend/src/zaqal/backend/devices/PLIC.scala:145:{19,32}, :148:{26,41}, :150:{26,41}, :152:{26,41}, :154:{26,43}
     always @(posedge clock) begin	// backend/src/zaqal/backend/devices/PLIC.scala:101:15
       if ((`PRINTF_COND_) & is_plic_write & _GEN_115 & (|(io_waddr[6:2])) & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:87:30, :88:26, :96:19, :98:29, :99:20, :101:15
         $fwrite(32'h80000002, "[PLIC WRITE] Priority(%d) := %d\n", io_waddr[6:2],
                 w_val32[2:0]);	// backend/src/zaqal/backend/devices/PLIC.scala:88:26, :91:21, :98:29, :100:39, :101:15
-      if ((`PRINTF_COND_) & _GEN_146 & _GEN_116 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:96:32, :101:15, :103:26, :106:13
+      if ((`PRINTF_COND_) & _GEN_134 & _GEN_116 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:96:32, :101:15, :103:26, :106:13
         $fwrite(32'h80000002, "[PLIC WRITE] Context 0 M-Enable := %x\n", w_val32);	// backend/src/zaqal/backend/devices/PLIC.scala:91:21, :101:15, :106:13
-      if ((`PRINTF_COND_) & _GEN_147 & _GEN_117 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :103:41, :107:26, :110:13
+      if ((`PRINTF_COND_) & _GEN_135 & _GEN_117 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :103:41, :107:26, :110:13
         $fwrite(32'h80000002, "[PLIC WRITE] Context 1 S-Enable := %x\n", w_val32);	// backend/src/zaqal/backend/devices/PLIC.scala:91:21, :101:15, :110:13
-      if ((`PRINTF_COND_) & _GEN_148 & _GEN_118 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :107:41, :111:26, :114:13
+      if ((`PRINTF_COND_) & _GEN_136 & _GEN_118 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :107:41, :111:26, :114:13
         $fwrite(32'h80000002, "[PLIC WRITE] Context 0 M-Threshold := %d\n", w_val32[2:0]);	// backend/src/zaqal/backend/devices/PLIC.scala:91:21, :101:15, :113:31, :114:13
-      if ((`PRINTF_COND_) & _GEN_149 & _GEN_119 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :111:43, :115:26, :119:13
+      if ((`PRINTF_COND_) & _GEN_137 & _GEN_119 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :111:43, :115:26, :119:13
         $fwrite(32'h80000002, "[PLIC COMPLETE] Context 0 M completed source %d\n",
                 w_val32[4:0]);	// backend/src/zaqal/backend/devices/PLIC.scala:91:21, :101:15, :117:28, :119:13
-      if ((`PRINTF_COND_) & _GEN_150 & _GEN_120 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :115:43, :120:26, :123:13
+      if ((`PRINTF_COND_) & _GEN_138 & _GEN_120 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :115:43, :120:26, :123:13
         $fwrite(32'h80000002, "[PLIC WRITE] Context 1 S-Threshold := %d\n", w_val32[2:0]);	// backend/src/zaqal/backend/devices/PLIC.scala:91:21, :101:15, :122:31, :123:13
-      if ((`PRINTF_COND_) & _GEN_150 & ~_GEN_120 & _GEN_121 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :115:43, :120:{26,43}, :124:26, :128:13
+      if ((`PRINTF_COND_) & _GEN_138 & ~_GEN_120 & _GEN_121 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :115:43, :120:{26,43}, :124:26, :128:13
         $fwrite(32'h80000002, "[PLIC COMPLETE] Context 1 S completed source %d\n",
                 w_val32[4:0]);	// backend/src/zaqal/backend/devices/PLIC.scala:91:21, :101:15, :126:28, :128:13
-      if ((`PRINTF_COND_) & _GEN_151 & _GEN_128 & _GEN_130 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :154:43, :156:26, :159:22, :161:15
+      if ((`PRINTF_COND_) & _GEN_139 & _GEN_127 & _GEN_129 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :154:43, :156:26, :159:22, :161:15
         $fwrite(32'h80000002, "[PLIC CLAIM] Context 0 M claimed source %d\n", best_m_id);	// backend/src/zaqal/backend/devices/PLIC.scala:71:22, :101:15, :161:15
-      if ((`PRINTF_COND_) & _GEN_151 & ~_GEN_128 & ~_GEN_131 & _GEN_133 & _GEN_135
+      if ((`PRINTF_COND_) & _GEN_139 & ~_GEN_127 & ~_GEN_130 & _GEN_131 & _GEN_133
           & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :154:43, :156:{26,43}, :163:{26,43}, :165:26, :168:22, :170:15
         $fwrite(32'h80000002, "[PLIC CLAIM] Context 1 S claimed source %d\n", best_s_id);	// backend/src/zaqal/backend/devices/PLIC.scala:71:22, :101:15, :170:15
-      if ((`PRINTF_COND_) & _GEN_152 & _GEN_141 & _GEN_142 & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :154:43, :156:26, :159:22, :161:15
+      if ((`PRINTF_COND_) & 1'h0) begin	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :41:14, :101:15, :161:15, :170:15
         $fwrite(32'h80000002, "[PLIC CLAIM] Context 0 M claimed source %d\n", best_m_id);	// backend/src/zaqal/backend/devices/PLIC.scala:71:22, :101:15, :161:15
-      if ((`PRINTF_COND_) & _GEN_152 & ~_GEN_141 & ~_GEN_143 & _GEN_144 & _GEN_145
-          & ~reset)	// backend/src/zaqal/backend/devices/PLIC.scala:101:15, :154:43, :156:{26,43}, :163:{26,43}, :165:26, :168:22, :170:15
         $fwrite(32'h80000002, "[PLIC CLAIM] Context 1 S claimed source %d\n", best_s_id);	// backend/src/zaqal/backend/devices/PLIC.scala:71:22, :101:15, :170:15
+      end
     end // always @(posedge)
   `endif // not def SYNTHESIS
-  wire [254:0] _io_rdata_1_T_1 =
-    {223'h0,
-     _GEN_136
-       ? {29'h0, casez_tmp_0}
-       : _GEN_137
-           ? r_pending
-           : _GEN_138
-               ? r_enable_m
-               : _GEN_139
-                   ? r_enable_s
-                   : _GEN_140
-                       ? _GEN_127
-                       : _GEN_141
-                           ? _GEN_129
-                           : _GEN_143 ? _GEN_132 : _GEN_144 ? _GEN_134 : 32'h0}
-    << {248'h0, io_raddr_1[3:2], 5'h0};	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :47:30, :48:30, :71:22, :141:31, :145:{19,32}, :147:15, :148:{26,41}, :149:15, :150:{26,41}, :151:15, :152:{26,41}, :153:15, :154:{26,43}, :155:15, :156:{26,43}, :158:15, :163:{26,43}, :164:15, :165:{26,43}, :167:15, :175:30, :176:39
-  wire [31:0]  total_claimed_mask =
-    (_GEN_122 | _GEN_123 | _GEN_124 | _GEN_125 | _GEN_126 | ~(_GEN_128 & _GEN_130)
+  wire [31:0]  _total_claimed_mask_T_1 =
+    (_GEN_122 | _GEN_123 | _GEN_124 | _GEN_125 | _GEN_126 | ~(_GEN_127 & _GEN_129)
        ? 32'h0
-       : 32'h1 << _GEN_129)
-    | (_GEN_136 | _GEN_137 | _GEN_138 | _GEN_139 | _GEN_140 | ~(_GEN_141 & _GEN_142)
+       : 32'h1 << _GEN_128)
+    | (_GEN_122 | _GEN_123 | _GEN_124 | _GEN_125 | _GEN_126 | _GEN_127 | _GEN_130
+       | ~(_GEN_131 & _GEN_133)
          ? 32'h0
-         : 32'h1 << _GEN_129)
-    | (_GEN_122 | _GEN_123 | _GEN_124 | _GEN_125 | _GEN_126 | _GEN_128 | _GEN_131
-       | ~(_GEN_133 & _GEN_135)
-         ? 32'h0
-         : 32'h1 << _GEN_134)
-    | (_GEN_136 | _GEN_137 | _GEN_138 | _GEN_139 | _GEN_140 | _GEN_141 | _GEN_143
-       | ~(_GEN_144 & _GEN_145)
-         ? 32'h0
-         : 32'h1 << _GEN_134);	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :118:29, :142:22, :143:22, :145:{19,32}, :148:{26,41}, :150:{26,41}, :152:{26,41}, :154:{26,43}, :156:{26,43}, :158:15, :159:{22,39}, :160:{26,33}, :163:{26,43}, :165:{26,43}, :167:15, :168:{22,39}, :169:{26,33}, :179:83
+         : 32'h1 << _GEN_132);	// backend/src/zaqal/backend/devices/PLIC.scala:118:29, :135:27, :136:27, :142:22, :143:22, :145:{19,32}, :148:{26,41}, :149:15, :150:{26,41}, :152:{26,41}, :154:{26,43}, :156:{26,43}, :158:15, :159:{22,39}, :160:{26,33}, :163:{26,43}, :165:{26,43}, :167:15, :168:{22,39}, :169:{26,33}, :179:64
   always @(posedge clock) begin	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
     if (reset) begin	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
       r_priority_1 <= 3'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :44:30
@@ -819,10 +711,10 @@ module PLIC(	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
       r_priority_29 <= 3'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :44:30
       r_priority_30 <= 3'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :44:30
       r_priority_31 <= 3'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :44:30
-      r_pending <= 32'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:45:30
-      r_in_flight <= 32'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :46:30
-      r_enable_m <= 32'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :47:30
-      r_enable_s <= 32'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :48:30
+      r_pending <= 32'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :135:27, :136:27, :148:41, :149:15, :150:41
+      r_in_flight <= 32'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:46:30, :135:27, :136:27, :148:41, :149:15, :150:41
+      r_enable_m <= 32'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:47:30, :135:27, :136:27, :148:41, :149:15, :150:41
+      r_enable_s <= 32'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:48:30, :135:27, :136:27, :148:41, :149:15, :150:41
       r_threshold_m <= 3'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :49:30
       r_threshold_s <= 3'h0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :50:30
     end
@@ -922,14 +814,14 @@ module PLIC(	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
             io_external_sources[3] & ~(r_in_flight[3]),
             io_external_sources[2] & ~(r_in_flight[2]),
             io_external_sources[1] & ~(r_in_flight[1]),
-            1'h0}) & ~total_claimed_mask;	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :46:30, :55:{29,33,36,48}, :56:6, :58:32, :179:83, :182:{32,34}
+            1'h0}) & ~_total_claimed_mask_T_1;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :41:14, :45:30, :46:30, :55:{29,33,36,48}, :56:6, :58:32, :161:15, :170:15, :179:64, :182:{32,34}
       r_in_flight <=
-        (r_in_flight | total_claimed_mask)
+        (r_in_flight | _total_claimed_mask_T_1)
         & ~(~is_plic_write | _GEN_115 | _GEN_116 | _GEN_117 | _GEN_118
               ? 32'h0
               : _GEN_119
                   ? 32'h1 << w_val32[4:0]
-                  : _GEN_120 | ~_GEN_121 ? 32'h0 : 32'h1 << w_val32[4:0]);	// backend/src/zaqal/backend/devices/PLIC.scala:45:30, :46:30, :47:30, :87:30, :91:21, :93:35, :95:23, :96:{19,32}, :103:26, :107:26, :111:26, :115:{26,43}, :117:28, :118:{22,29}, :120:{26,43}, :124:{26,43}, :126:28, :127:29, :179:83, :183:{31,53,55}
+                  : _GEN_120 | ~_GEN_121 ? 32'h0 : 32'h1 << w_val32[4:0]);	// backend/src/zaqal/backend/devices/PLIC.scala:46:30, :47:30, :87:30, :91:21, :93:35, :95:23, :96:{19,32}, :103:26, :107:26, :111:26, :115:{26,43}, :117:28, :118:{22,29}, :120:{26,43}, :124:{26,43}, :126:28, :127:29, :135:27, :136:27, :148:41, :149:15, :150:41, :179:64, :183:{31,53,55}
       if (~is_plic_write | _GEN_115 | ~_GEN_116) begin	// backend/src/zaqal/backend/devices/PLIC.scala:47:30, :87:30, :95:23, :96:{19,32}, :103:{26,41}
       end
       else	// backend/src/zaqal/backend/devices/PLIC.scala:47:30, :95:23, :96:32
@@ -1006,9 +898,7 @@ module PLIC(	// backend/src/zaqal/backend/devices/PLIC.scala:40:7
     `endif // FIRRTL_AFTER_INITIAL
   `endif // ENABLE_INITIAL_REG_
   assign io_rdata_0 = _io_rdata_0_T_1[127:0];	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :176:{17,39}
-  assign io_rdata_1 = _io_rdata_1_T_1[127:0];	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :176:{17,39}
   assign io_rvalid_0 = io_rvalid_0_0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :139:53
-  assign io_rvalid_1 = io_rvalid_1_0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :139:53
   assign io_meip = io_meip_0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :73:29
   assign io_seip = io_seip_0;	// backend/src/zaqal/backend/devices/PLIC.scala:40:7, :73:29
 endmodule

@@ -101,7 +101,7 @@ class Frontend(implicit val p: Parameters) extends Module with HasZaqalParameter
   val ifu_skid = Module(new SkidBuffer(new FetchPacket))
 
   // Sv39 Instruction TLB (16-entry)
-  val itlb = Module(new FastTLB(16))
+  val itlb = Module(new FastTLB(if (compactExu) 4 else 16))
   val fetch_vaddr = ftq_skid.io.deq.bits.pc
   itlb.io.vaddr := fetch_vaddr
   itlb.io.is_write    := false.B

@@ -169,9 +169,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
   output        io_fault	// backend/src/zaqal/backend/csr/PMP.scala:31:14
 );
 
-  wire [65:0]  _tor_match_T_4 = {io_pmpaddr_0, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [65:0]  _GEN = {2'h0, io_addr};	// backend/src/zaqal/backend/csr/PMP.scala:53:{63,75}
-  wire [62:0]  _trailing_ones_T = ~(io_pmpaddr_0[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+  wire [65:0]  _tor_match_T_4 = {io_pmpaddr_0, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [65:0]  _GEN = {2'h0, io_addr};	// backend/src/zaqal/backend/csr/PMP.scala:56:{65,77}
+  wire [62:0]  _trailing_ones_T = ~(io_pmpaddr_0[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt =
     {1'h0,
      _trailing_ones_T[0]
@@ -300,10 +300,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_2 = 191'h1 << shift_amt;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_2 = 191'h1 << shift_amt;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask =
-    (&io_pmpaddr_0) | shift_amt[6] ? 64'h0 : ~(_napot_mask_T_2[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_0) | shift_amt[6] ? 64'h0 : ~(_napot_mask_T_2[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_0 =
     (|io_pmpcfg_0_a)
     & (io_pmpcfg_0_a == 2'h1
@@ -311,12 +311,12 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_0_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_0[61:0]
              : (&io_pmpcfg_0_a)
-               & (io_addr & napot_mask) == ({io_pmpaddr_0[61:0], 2'h0} & napot_mask));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire         _has_perm_T_75 = io_access_type == 2'h0;	// backend/src/zaqal/backend/csr/PMP.scala:53:75, :76:54
-  wire         _has_perm_T_77 = io_access_type == 2'h1;	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :76:54
-  wire         _has_perm_T_79 = io_access_type == 2'h2;	// backend/src/zaqal/backend/csr/PMP.scala:56:24, :76:54
-  wire [65:0]  _tor_match_T_8 = {io_pmpaddr_1, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_127 = ~(io_pmpaddr_1[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask) == ({io_pmpaddr_0[61:0], 2'h0} & napot_mask));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire         _has_perm_T_75 = io_access_type == 2'h0;	// backend/src/zaqal/backend/csr/PMP.scala:56:77, :79:56
+  wire         _has_perm_T_77 = io_access_type == 2'h1;	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :79:56
+  wire         _has_perm_T_79 = io_access_type == 2'h2;	// backend/src/zaqal/backend/csr/PMP.scala:59:26, :79:56
+  wire [65:0]  _tor_match_T_8 = {io_pmpaddr_1, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_127 = ~(io_pmpaddr_1[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_1 =
     {1'h0,
      _trailing_ones_T_127[0]
@@ -445,10 +445,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_127[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_9 = 191'h1 << shift_amt_1;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_9 = 191'h1 << shift_amt_1;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_1 =
-    (&io_pmpaddr_1) | shift_amt_1[6] ? 64'h0 : ~(_napot_mask_T_9[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_1) | shift_amt_1[6] ? 64'h0 : ~(_napot_mask_T_9[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_1 =
     (|io_pmpcfg_1_a)
     & (io_pmpcfg_1_a == 2'h1
@@ -456,9 +456,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_1_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_1[61:0]
              : (&io_pmpcfg_1_a)
-               & (io_addr & napot_mask_1) == ({io_pmpaddr_1[61:0], 2'h0} & napot_mask_1));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_12 = {io_pmpaddr_2, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_254 = ~(io_pmpaddr_2[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask_1) == ({io_pmpaddr_1[61:0], 2'h0} & napot_mask_1));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_12 = {io_pmpaddr_2, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_254 = ~(io_pmpaddr_2[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_2 =
     {1'h0,
      _trailing_ones_T_254[0]
@@ -587,10 +587,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_254[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_16 = 191'h1 << shift_amt_2;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_16 = 191'h1 << shift_amt_2;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_2 =
-    (&io_pmpaddr_2) | shift_amt_2[6] ? 64'h0 : ~(_napot_mask_T_16[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_2) | shift_amt_2[6] ? 64'h0 : ~(_napot_mask_T_16[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_2 =
     (|io_pmpcfg_2_a)
     & (io_pmpcfg_2_a == 2'h1
@@ -598,9 +598,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_2_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_2[61:0]
              : (&io_pmpcfg_2_a)
-               & (io_addr & napot_mask_2) == ({io_pmpaddr_2[61:0], 2'h0} & napot_mask_2));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_16 = {io_pmpaddr_3, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_381 = ~(io_pmpaddr_3[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask_2) == ({io_pmpaddr_2[61:0], 2'h0} & napot_mask_2));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_16 = {io_pmpaddr_3, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_381 = ~(io_pmpaddr_3[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_3 =
     {1'h0,
      _trailing_ones_T_381[0]
@@ -729,10 +729,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_381[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_23 = 191'h1 << shift_amt_3;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_23 = 191'h1 << shift_amt_3;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_3 =
-    (&io_pmpaddr_3) | shift_amt_3[6] ? 64'h0 : ~(_napot_mask_T_23[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_3) | shift_amt_3[6] ? 64'h0 : ~(_napot_mask_T_23[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_3 =
     (|io_pmpcfg_3_a)
     & (io_pmpcfg_3_a == 2'h1
@@ -740,9 +740,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_3_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_3[61:0]
              : (&io_pmpcfg_3_a)
-               & (io_addr & napot_mask_3) == ({io_pmpaddr_3[61:0], 2'h0} & napot_mask_3));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_20 = {io_pmpaddr_4, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_508 = ~(io_pmpaddr_4[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask_3) == ({io_pmpaddr_3[61:0], 2'h0} & napot_mask_3));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_20 = {io_pmpaddr_4, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_508 = ~(io_pmpaddr_4[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_4 =
     {1'h0,
      _trailing_ones_T_508[0]
@@ -871,10 +871,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_508[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_30 = 191'h1 << shift_amt_4;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_30 = 191'h1 << shift_amt_4;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_4 =
-    (&io_pmpaddr_4) | shift_amt_4[6] ? 64'h0 : ~(_napot_mask_T_30[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_4) | shift_amt_4[6] ? 64'h0 : ~(_napot_mask_T_30[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_4 =
     (|io_pmpcfg_4_a)
     & (io_pmpcfg_4_a == 2'h1
@@ -882,9 +882,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_4_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_4[61:0]
              : (&io_pmpcfg_4_a)
-               & (io_addr & napot_mask_4) == ({io_pmpaddr_4[61:0], 2'h0} & napot_mask_4));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_24 = {io_pmpaddr_5, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_635 = ~(io_pmpaddr_5[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask_4) == ({io_pmpaddr_4[61:0], 2'h0} & napot_mask_4));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_24 = {io_pmpaddr_5, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_635 = ~(io_pmpaddr_5[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_5 =
     {1'h0,
      _trailing_ones_T_635[0]
@@ -1013,10 +1013,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_635[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_37 = 191'h1 << shift_amt_5;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_37 = 191'h1 << shift_amt_5;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_5 =
-    (&io_pmpaddr_5) | shift_amt_5[6] ? 64'h0 : ~(_napot_mask_T_37[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_5) | shift_amt_5[6] ? 64'h0 : ~(_napot_mask_T_37[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_5 =
     (|io_pmpcfg_5_a)
     & (io_pmpcfg_5_a == 2'h1
@@ -1024,9 +1024,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_5_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_5[61:0]
              : (&io_pmpcfg_5_a)
-               & (io_addr & napot_mask_5) == ({io_pmpaddr_5[61:0], 2'h0} & napot_mask_5));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_28 = {io_pmpaddr_6, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_762 = ~(io_pmpaddr_6[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask_5) == ({io_pmpaddr_5[61:0], 2'h0} & napot_mask_5));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_28 = {io_pmpaddr_6, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_762 = ~(io_pmpaddr_6[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_6 =
     {1'h0,
      _trailing_ones_T_762[0]
@@ -1155,10 +1155,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_762[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_44 = 191'h1 << shift_amt_6;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_44 = 191'h1 << shift_amt_6;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_6 =
-    (&io_pmpaddr_6) | shift_amt_6[6] ? 64'h0 : ~(_napot_mask_T_44[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_6) | shift_amt_6[6] ? 64'h0 : ~(_napot_mask_T_44[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_6 =
     (|io_pmpcfg_6_a)
     & (io_pmpcfg_6_a == 2'h1
@@ -1166,9 +1166,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_6_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_6[61:0]
              : (&io_pmpcfg_6_a)
-               & (io_addr & napot_mask_6) == ({io_pmpaddr_6[61:0], 2'h0} & napot_mask_6));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_32 = {io_pmpaddr_7, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_889 = ~(io_pmpaddr_7[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask_6) == ({io_pmpaddr_6[61:0], 2'h0} & napot_mask_6));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_32 = {io_pmpaddr_7, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_889 = ~(io_pmpaddr_7[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_7 =
     {1'h0,
      _trailing_ones_T_889[0]
@@ -1297,10 +1297,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_889[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_51 = 191'h1 << shift_amt_7;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_51 = 191'h1 << shift_amt_7;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_7 =
-    (&io_pmpaddr_7) | shift_amt_7[6] ? 64'h0 : ~(_napot_mask_T_51[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_7) | shift_amt_7[6] ? 64'h0 : ~(_napot_mask_T_51[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_7 =
     (|io_pmpcfg_7_a)
     & (io_pmpcfg_7_a == 2'h1
@@ -1308,9 +1308,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_7_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_7[61:0]
              : (&io_pmpcfg_7_a)
-               & (io_addr & napot_mask_7) == ({io_pmpaddr_7[61:0], 2'h0} & napot_mask_7));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_36 = {io_pmpaddr_8, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_1016 = ~(io_pmpaddr_8[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask_7) == ({io_pmpaddr_7[61:0], 2'h0} & napot_mask_7));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_36 = {io_pmpaddr_8, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_1016 = ~(io_pmpaddr_8[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_8 =
     {1'h0,
      _trailing_ones_T_1016[0]
@@ -1439,10 +1439,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_1016[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_58 = 191'h1 << shift_amt_8;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_58 = 191'h1 << shift_amt_8;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_8 =
-    (&io_pmpaddr_8) | shift_amt_8[6] ? 64'h0 : ~(_napot_mask_T_58[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_8) | shift_amt_8[6] ? 64'h0 : ~(_napot_mask_T_58[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_8 =
     (|io_pmpcfg_8_a)
     & (io_pmpcfg_8_a == 2'h1
@@ -1450,9 +1450,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_8_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_8[61:0]
              : (&io_pmpcfg_8_a)
-               & (io_addr & napot_mask_8) == ({io_pmpaddr_8[61:0], 2'h0} & napot_mask_8));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_40 = {io_pmpaddr_9, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_1143 = ~(io_pmpaddr_9[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask_8) == ({io_pmpaddr_8[61:0], 2'h0} & napot_mask_8));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_40 = {io_pmpaddr_9, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_1143 = ~(io_pmpaddr_9[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_9 =
     {1'h0,
      _trailing_ones_T_1143[0]
@@ -1581,10 +1581,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_1143[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_65 = 191'h1 << shift_amt_9;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_65 = 191'h1 << shift_amt_9;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_9 =
-    (&io_pmpaddr_9) | shift_amt_9[6] ? 64'h0 : ~(_napot_mask_T_65[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_9) | shift_amt_9[6] ? 64'h0 : ~(_napot_mask_T_65[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_9 =
     (|io_pmpcfg_9_a)
     & (io_pmpcfg_9_a == 2'h1
@@ -1592,9 +1592,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
          : io_pmpcfg_9_a == 2'h2
              ? io_addr[63:2] == io_pmpaddr_9[61:0]
              : (&io_pmpcfg_9_a)
-               & (io_addr & napot_mask_9) == ({io_pmpaddr_9[61:0], 2'h0} & napot_mask_9));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_44 = {io_pmpaddr_10, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_1270 = ~(io_pmpaddr_10[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+               & (io_addr & napot_mask_9) == ({io_pmpaddr_9[61:0], 2'h0} & napot_mask_9));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_44 = {io_pmpaddr_10, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_1270 = ~(io_pmpaddr_10[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_10 =
     {1'h0,
      _trailing_ones_T_1270[0]
@@ -1723,10 +1723,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_1270[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_72 = 191'h1 << shift_amt_10;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_72 = 191'h1 << shift_amt_10;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_10 =
-    (&io_pmpaddr_10) | shift_amt_10[6] ? 64'h0 : ~(_napot_mask_T_72[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_10) | shift_amt_10[6] ? 64'h0 : ~(_napot_mask_T_72[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_10 =
     (|io_pmpcfg_10_a)
     & (io_pmpcfg_10_a == 2'h1
@@ -1735,9 +1735,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
              ? io_addr[63:2] == io_pmpaddr_10[61:0]
              : (&io_pmpcfg_10_a)
                & (io_addr
-                  & napot_mask_10) == ({io_pmpaddr_10[61:0], 2'h0} & napot_mask_10));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_48 = {io_pmpaddr_11, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_1397 = ~(io_pmpaddr_11[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+                  & napot_mask_10) == ({io_pmpaddr_10[61:0], 2'h0} & napot_mask_10));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_48 = {io_pmpaddr_11, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_1397 = ~(io_pmpaddr_11[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_11 =
     {1'h0,
      _trailing_ones_T_1397[0]
@@ -1866,10 +1866,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_1397[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_79 = 191'h1 << shift_amt_11;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_79 = 191'h1 << shift_amt_11;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_11 =
-    (&io_pmpaddr_11) | shift_amt_11[6] ? 64'h0 : ~(_napot_mask_T_79[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_11) | shift_amt_11[6] ? 64'h0 : ~(_napot_mask_T_79[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_11 =
     (|io_pmpcfg_11_a)
     & (io_pmpcfg_11_a == 2'h1
@@ -1878,9 +1878,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
              ? io_addr[63:2] == io_pmpaddr_11[61:0]
              : (&io_pmpcfg_11_a)
                & (io_addr
-                  & napot_mask_11) == ({io_pmpaddr_11[61:0], 2'h0} & napot_mask_11));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_52 = {io_pmpaddr_12, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_1524 = ~(io_pmpaddr_12[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+                  & napot_mask_11) == ({io_pmpaddr_11[61:0], 2'h0} & napot_mask_11));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_52 = {io_pmpaddr_12, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_1524 = ~(io_pmpaddr_12[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_12 =
     {1'h0,
      _trailing_ones_T_1524[0]
@@ -2009,10 +2009,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_1524[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_86 = 191'h1 << shift_amt_12;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_86 = 191'h1 << shift_amt_12;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_12 =
-    (&io_pmpaddr_12) | shift_amt_12[6] ? 64'h0 : ~(_napot_mask_T_86[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_12) | shift_amt_12[6] ? 64'h0 : ~(_napot_mask_T_86[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_12 =
     (|io_pmpcfg_12_a)
     & (io_pmpcfg_12_a == 2'h1
@@ -2021,9 +2021,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
              ? io_addr[63:2] == io_pmpaddr_12[61:0]
              : (&io_pmpcfg_12_a)
                & (io_addr
-                  & napot_mask_12) == ({io_pmpaddr_12[61:0], 2'h0} & napot_mask_12));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_56 = {io_pmpaddr_13, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_1651 = ~(io_pmpaddr_13[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+                  & napot_mask_12) == ({io_pmpaddr_12[61:0], 2'h0} & napot_mask_12));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_56 = {io_pmpaddr_13, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_1651 = ~(io_pmpaddr_13[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_13 =
     {1'h0,
      _trailing_ones_T_1651[0]
@@ -2152,10 +2152,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_1651[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_93 = 191'h1 << shift_amt_13;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_93 = 191'h1 << shift_amt_13;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_13 =
-    (&io_pmpaddr_13) | shift_amt_13[6] ? 64'h0 : ~(_napot_mask_T_93[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_13) | shift_amt_13[6] ? 64'h0 : ~(_napot_mask_T_93[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_13 =
     (|io_pmpcfg_13_a)
     & (io_pmpcfg_13_a == 2'h1
@@ -2164,9 +2164,9 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
              ? io_addr[63:2] == io_pmpaddr_13[61:0]
              : (&io_pmpcfg_13_a)
                & (io_addr
-                  & napot_mask_13) == ({io_pmpaddr_13[61:0], 2'h0} & napot_mask_13));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [65:0]  _tor_match_T_60 = {io_pmpaddr_14, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:53:75
-  wire [62:0]  _trailing_ones_T_1778 = ~(io_pmpaddr_14[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+                  & napot_mask_13) == ({io_pmpaddr_13[61:0], 2'h0} & napot_mask_13));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [65:0]  _tor_match_T_60 = {io_pmpaddr_14, 2'h0};	// backend/src/zaqal/backend/csr/PMP.scala:56:77
+  wire [62:0]  _trailing_ones_T_1778 = ~(io_pmpaddr_14[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_14 =
     {1'h0,
      _trailing_ones_T_1778[0]
@@ -2295,10 +2295,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_1778[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_100 = 191'h1 << shift_amt_14;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_100 = 191'h1 << shift_amt_14;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_14 =
-    (&io_pmpaddr_14) | shift_amt_14[6] ? 64'h0 : ~(_napot_mask_T_100[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_14) | shift_amt_14[6] ? 64'h0 : ~(_napot_mask_T_100[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire         matches_14 =
     (|io_pmpcfg_14_a)
     & (io_pmpcfg_14_a == 2'h1
@@ -2307,8 +2307,8 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
              ? io_addr[63:2] == io_pmpaddr_14[61:0]
              : (&io_pmpcfg_14_a)
                & (io_addr
-                  & napot_mask_14) == ({io_pmpaddr_14[61:0], 2'h0} & napot_mask_14));	// backend/src/zaqal/backend/csr/PMP.scala:52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22
-  wire [62:0]  _trailing_ones_T_1905 = ~(io_pmpaddr_15[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :66:41
+                  & napot_mask_14) == ({io_pmpaddr_14[61:0], 2'h0} & napot_mask_14));	// backend/src/zaqal/backend/csr/PMP.scala:55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24
+  wire [62:0]  _trailing_ones_T_1905 = ~(io_pmpaddr_15[62:0]);	// backend/src/zaqal/backend/csr/PMP.scala:31:14, :69:43
   wire [6:0]   shift_amt_15 =
     {1'h0,
      _trailing_ones_T_1905[0]
@@ -2437,10 +2437,10 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
                                                                                                                                                                                                                                                            ? 6'h3D
                                                                                                                                                                                                                                                            : {5'h1F,
                                                                                                                                                                                                                                                               ~(_trailing_ones_T_1905[62])}}
-    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:66:41, :67:35, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
-  wire [190:0] _napot_mask_T_107 = 191'h1 << shift_amt_15;	// backend/src/zaqal/backend/csr/PMP.scala:67:35, :68:88
+    + 7'h3;	// backend/src/zaqal/backend/csr/PMP.scala:69:43, :70:37, src/main/scala/chisel3/util/Mux.scala:50:70, src/main/scala/chisel3/util/OneHot.scala:48:45
+  wire [190:0] _napot_mask_T_107 = 191'h1 << shift_amt_15;	// backend/src/zaqal/backend/csr/PMP.scala:70:37, :71:90
   wire [63:0]  napot_mask_15 =
-    (&io_pmpaddr_15) | shift_amt_15[6] ? 64'h0 : ~(_napot_mask_T_107[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:53:44, :65:29, :67:35, :68:{25,35,48,72,88,102}
+    (&io_pmpaddr_15) | shift_amt_15[6] ? 64'h0 : ~(_napot_mask_T_107[63:0] - 64'h1);	// backend/src/zaqal/backend/csr/PMP.scala:56:46, :68:31, :70:37, :71:{27,37,50,74,90,104}
   wire [15:0]  _GEN_0 =
     {{(&io_priv_mode) & ~io_pmpcfg_15_l
         | (_has_perm_T_79
@@ -2505,7 +2505,7 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
      {(&io_priv_mode) & ~io_pmpcfg_0_l
         | (_has_perm_T_79
              ? io_pmpcfg_0_w
-             : _has_perm_T_77 ? io_pmpcfg_0_r : _has_perm_T_75 & io_pmpcfg_0_x)}};	// backend/src/zaqal/backend/csr/PMP.scala:76:54, :83:{39,55,58}, :84:33, :98:30
+             : _has_perm_T_77 ? io_pmpcfg_0_r : _has_perm_T_75 & io_pmpcfg_0_x)}};	// backend/src/zaqal/backend/csr/PMP.scala:79:56, :86:{41,57,60}, :87:35, :101:32
   assign io_fault =
     (|{(|io_pmpcfg_15_a)
          & (io_pmpcfg_15_a == 2'h1
@@ -2565,6 +2565,6 @@ module PMPChecker(	// backend/src/zaqal/backend/csr/PMP.scala:30:7
               | (|io_pmpcfg_4_a) | (|io_pmpcfg_5_a) | (|io_pmpcfg_6_a) | (|io_pmpcfg_7_a)
               | (|io_pmpcfg_8_a) | (|io_pmpcfg_9_a) | (|io_pmpcfg_10_a)
               | (|io_pmpcfg_11_a) | (|io_pmpcfg_12_a) | (|io_pmpcfg_13_a)
-              | (|io_pmpcfg_14_a) | (|io_pmpcfg_15_a)));	// backend/src/zaqal/backend/csr/PMP.scala:30:7, :52:24, :53:{30,51,63,75}, :56:24, :57:{30,36,48}, :64:26, :68:25, :69:{33,47,68}, :71:{26,43,49}, :72:22, :73:22, :83:39, :88:{27,34}, :95:69, :96:{55,58}, :98:{18,30,44}, src/main/scala/chisel3/util/Mux.scala:50:70
+              | (|io_pmpcfg_14_a) | (|io_pmpcfg_15_a)));	// backend/src/zaqal/backend/csr/PMP.scala:30:7, :55:26, :56:{32,53,65,77}, :59:26, :60:{32,38,50}, :67:28, :71:27, :72:{35,49,70}, :74:{28,45,51}, :75:24, :76:24, :86:41, :91:{29,36}, :98:71, :99:{57,60}, :101:{20,32,46}, src/main/scala/chisel3/util/Mux.scala:50:70
 endmodule
 

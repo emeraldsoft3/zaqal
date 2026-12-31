@@ -347,13 +347,13 @@ class DecodedMicroOp(implicit val p: Parameters) extends Bundle with HasZaqalPar
   // Speculative State Snapshot ID
   val snapshotIdx = UInt(log2Up(renameSnapshotNum).W)
   val is_fused_away = Bool()
-  val robIdx = UInt(log2Up(128).W)
+  val robIdx = UInt(robIdxWidth.W)
 
   // Memory Dependence Prediction (XiangShan Store Sets Parity)
   val ssid          = UInt(ssidWidth.W)
   val ssid_valid    = Bool()
   val loadWaitBit   = Bool()
-  val waitForRobIdx = UInt(log2Up(128).W)
+  val waitForRobIdx = UInt(robIdxWidth.W)
 }
 
 // Bundle for load violation predictor updating (XiangShan Parity)
@@ -377,7 +377,7 @@ class BPURedirect(implicit val p: Parameters) extends Bundle with HasZaqalParame
   val is_jal       = Bool()
   val is_jalr      = Bool()
   val ftqPtr       = UInt(ftqPtrWidth.W)
-  val robIdx       = UInt(log2Up(128).W)
+  val robIdx       = UInt(robIdxWidth.W)
 }
 
 // Non-flushing BPU Training signal from Backend to Frontend
@@ -390,7 +390,7 @@ class BPUUpdate(implicit val p: Parameters) extends Bundle with HasZaqalParamete
   val is_jal = Bool()
   val is_jalr= Bool()
   val ftqPtr = UInt(ftqPtrWidth.W)
-  val robIdx = UInt(log2Up(128).W)
+  val robIdx = UInt(robIdxWidth.W)
 }
 
 object Causes {
@@ -415,7 +415,7 @@ class WakeupBus(implicit val p: Parameters) extends Bundle with HasZaqalParamete
 }
 
 class ExuOutput(implicit val p: Parameters) extends Bundle with HasZaqalParameter {
-  val robIdx = UInt(log2Up(128).W) // robSize
+  val robIdx = UInt(robIdxWidth.W) // robSize
   val data = UInt(64.W) // xLen
   val exceptionVec = UInt(16.W)
 }
@@ -444,8 +444,8 @@ class RobCommitEntryBundle(implicit val p: Parameters) extends Bundle with HasZa
 }
 
 class RobCommitIO(implicit val p: Parameters) extends Bundle with HasZaqalParameter {
-  val commitValid = Vec(6, Output(Bool())) // decodeWidth
-  val info = Vec(6, Output(new RobCommitEntryBundle))
+  val commitValid = Vec(decodeWidth, Output(Bool()))
+  val info = Vec(decodeWidth, Output(new RobCommitEntryBundle))
 }
 
 class RobEntryBundle(implicit val p: Parameters) extends Bundle with HasZaqalParameter {

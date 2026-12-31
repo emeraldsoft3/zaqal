@@ -17,6 +17,9 @@ case class ZaqalParams(
   hasFExtension: Boolean = true,
   fLen: Int = 64,
   decodeWidth: Int = 6,
+  robSize: Int = 128,
+  iqSize: Int = 16,
+  numFpu: Int = 4,
   programFile: String = "programs/hex/program.hex",
   renameSnapshotNum: Int = 256,
   ibufSize: Int = 48,
@@ -25,6 +28,8 @@ case class ZaqalParams(
   enableSimMem: Boolean = true,
   enableFusion: Boolean = false,
   ftbEntries: Int = 64,
+  icacheLines: Int = 64,
+  dcacheSets: Int = 64,
   
   // BPU Parameters
   rasEntries: Int = 16,
@@ -82,7 +87,10 @@ case class ZaqalParams(
   tlBlockBytes: Int = 32,
   tlSourceBits: Int = 6,
   tlSinkBits: Int = 6,
-  tlSizeBits: Int = 4
+  tlSizeBits: Int = 4,
+
+  // Compact Tapeout EXU Mode (single-lane EXU/LSU for 130nm P&R; DefaultConfig stays false)
+  compactExu: Boolean = false
 )
 
 // 2. Define the Field Key that CDE uses to locate ZaqalParams
@@ -105,6 +113,10 @@ trait HasZaqalParameter {
   def hasFExtension = zP.hasFExtension
   def fLen = zP.fLen
   def decodeWidth = zP.decodeWidth
+  def robSize = zP.robSize
+  def robIdxWidth = log2Up(robSize)
+  def iqSize = zP.iqSize
+  def numFpu = zP.numFpu
   def programFile = zP.programFile
   def renameSnapshotNum = zP.renameSnapshotNum
   def ibufSize = zP.ibufSize
@@ -113,6 +125,8 @@ trait HasZaqalParameter {
   def enableSimMem = zP.enableSimMem
   def enableFusion = zP.enableFusion
   def ftbEntries = zP.ftbEntries
+  def icacheLines = zP.icacheLines
+  def dcacheSets = zP.dcacheSets
   def phyRegIdxWidth = log2Up(phyRegs)
   def predictWidth = fetchWidth * (if (hasCExtension) 2 else 1)
   
@@ -167,6 +181,7 @@ trait HasZaqalParameter {
   def tlSourceBits = zP.tlSourceBits
   def tlSinkBits = zP.tlSinkBits
   def tlSizeBits = zP.tlSizeBits
+  def compactExu = zP.compactExu
   def tlBundleParams = TLBundleParameters(
     addrBits = xLen,
     dataBits = tlDataBits,

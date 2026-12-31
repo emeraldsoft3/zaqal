@@ -7673,7 +7673,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
   wire        _has_older_sys_T_5078 = entries_1_valid & is_sys_1;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
   wire        _entry_is_younger_T_17 = entries_1_uop_robIdx >= io_robDeqPtr;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :83:42
   wire [7:0]  _entry_is_younger_T_20 = {1'h0, entries_1_uop_robIdx} - 8'h80;	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:83, :235:114
-  wire [7:0]  _GEN_736 = {1'h0, io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :83:91, :235:114
+  wire [7:0]  _GEN_736 = {1'h0, io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :83:95, :235:114
   wire [7:0]  _GEN_737 = {1'h0, entries_1_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}, :235:114
   wire [7:0]  _GEN_738 = {1'h0, entries_0_uop_robIdx - io_robDeqPtr};	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,63}, :235:114
   wire        _has_older_sys_T_5099 = entries_2_valid & is_sys_2;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :67:22, :105:24
@@ -7945,7 +7945,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_20
                 - _GEN_736) < (_entry_is_younger_T
                                  ? _GEN_738
-                                 : _entry_is_younger_T_3 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_3 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_754 =
     ~entries_1_uop_loadWaitBit
     & ~((_cfi_mask_T_2 | entries_1_uop_decode_is_jalr)
@@ -8159,7 +8159,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_17
                                  ? _GEN_737
-                                 : _entry_is_younger_T_20 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_20 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_755 =
     ~entries_2_uop_loadWaitBit
     & ~((_cfi_mask_T_4 | entries_2_uop_decode_is_jalr)
@@ -8373,7 +8373,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_34
                                  ? _GEN_739
-                                 : _entry_is_younger_T_37 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_37 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_756 =
     ~entries_3_uop_loadWaitBit
     & ~((_cfi_mask_T_6 | entries_3_uop_decode_is_jalr)
@@ -8587,7 +8587,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_51
                                  ? _GEN_740
-                                 : _entry_is_younger_T_54 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_54 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_757 =
     ~entries_4_uop_loadWaitBit
     & ~((_cfi_mask_T_8 | entries_4_uop_decode_is_jalr)
@@ -8801,7 +8801,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_68
                                  ? _GEN_741
-                                 : _entry_is_younger_T_71 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_71 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_758 =
     ~entries_5_uop_loadWaitBit
     & ~((_cfi_mask_T_10 | entries_5_uop_decode_is_jalr)
@@ -9015,7 +9015,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_85
                                  ? _GEN_742
-                                 : _entry_is_younger_T_88 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_88 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_759 =
     ~entries_6_uop_loadWaitBit
     & ~((_cfi_mask_T_12 | entries_6_uop_decode_is_jalr)
@@ -9229,7 +9229,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_102
                                  ? _GEN_743
-                                 : _entry_is_younger_T_105 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_105 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_760 =
     ~entries_7_uop_loadWaitBit
     & ~((_cfi_mask_T_14 | entries_7_uop_decode_is_jalr)
@@ -9443,7 +9443,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_119
                                  ? _GEN_744
-                                 : _entry_is_younger_T_122 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_122 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_761 =
     ~entries_8_uop_loadWaitBit
     & ~((_cfi_mask_T_16 | entries_8_uop_decode_is_jalr)
@@ -9657,7 +9657,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_136
                                  ? _GEN_745
-                                 : _entry_is_younger_T_139 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_139 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_762 =
     ~entries_9_uop_loadWaitBit
     & ~((_cfi_mask_T_18 | entries_9_uop_decode_is_jalr)
@@ -9871,7 +9871,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_153
                                  ? _GEN_746
-                                 : _entry_is_younger_T_156 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_156 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_763 =
     ~entries_10_uop_loadWaitBit
     & ~((_cfi_mask_T_20 | entries_10_uop_decode_is_jalr)
@@ -10085,7 +10085,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_170
                                  ? _GEN_747
-                                 : _entry_is_younger_T_173 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_173 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_764 =
     ~entries_11_uop_loadWaitBit
     & ~((_cfi_mask_T_22 | entries_11_uop_decode_is_jalr)
@@ -10299,7 +10299,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_187
                                  ? _GEN_748
-                                 : _entry_is_younger_T_190 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_190 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_765 =
     ~entries_12_uop_loadWaitBit
     & ~((_cfi_mask_T_24 | entries_12_uop_decode_is_jalr)
@@ -10513,7 +10513,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_204
                                  ? _GEN_749
-                                 : _entry_is_younger_T_207 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_207 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_766 =
     ~entries_13_uop_loadWaitBit
     & ~((_cfi_mask_T_26 | entries_13_uop_decode_is_jalr)
@@ -10727,7 +10727,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_221
                                  ? _GEN_750
-                                 : _entry_is_younger_T_224 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_224 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_767 =
     ~entries_14_uop_loadWaitBit
     & ~((_cfi_mask_T_28 | entries_14_uop_decode_is_jalr)
@@ -10941,7 +10941,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_238
                                  ? _GEN_751
-                                 : _entry_is_younger_T_241 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_241 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire        _GEN_768 =
     ~entries_15_uop_loadWaitBit
     & ~((_cfi_mask_T_30 | entries_15_uop_decode_is_jalr)
@@ -11155,7 +11155,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
               : _entry_is_younger_T_3
                 - _GEN_736) < (_entry_is_younger_T_255
                                  ? _GEN_752
-                                 : _entry_is_younger_T_258 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,91}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
+                                 : _entry_is_younger_T_258 - _GEN_736)} == 15'h0;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :63:43, :67:22, :83:{37,42,83,95}, :87:{50,82}, :90:{66,98}, :94:{42,47,76,98}, :95:41, :96:33, :97:{8,15}, :100:49, :101:{25,36}, :105:{24,54,89}, :106:{8,15}, :109:21, :110:{21,30}, :111:35
   wire [15:0] sys_mask =
     {is_sys_15,
      is_sys_14,
@@ -15715,7 +15715,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1052 | _GEN_1009 | _GEN_966 | _GEN_923 | _GEN_880 | _GEN_837
            | ~(deq_fire & _ageDetector_io_out_0[0] | deq_fire_1 & _ageDetector_io_out_1[0]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[0] | deq_fire_3
-               & _ageDetector_io_out_3[0]) & entries_0_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[0]) & entries_0_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1052) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_0_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_0_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -16870,7 +16870,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_837
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_0_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_0_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_1_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -16883,7 +16883,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1100 | _GEN_1099 | _GEN_1098 | _GEN_1097 | _GEN_1096 | _GEN_1095
            | ~(deq_fire & _ageDetector_io_out_0[1] | deq_fire_1 & _ageDetector_io_out_1[1]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[1] | deq_fire_3
-               & _ageDetector_io_out_3[1]) & entries_1_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[1]) & entries_1_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1100) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_1_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_1_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -18038,7 +18038,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1095
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_1_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_1_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_2_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -18051,7 +18051,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1106 | _GEN_1105 | _GEN_1104 | _GEN_1103 | _GEN_1102 | _GEN_1101
            | ~(deq_fire & _ageDetector_io_out_0[2] | deq_fire_1 & _ageDetector_io_out_1[2]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[2] | deq_fire_3
-               & _ageDetector_io_out_3[2]) & entries_2_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[2]) & entries_2_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1106) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_2_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_2_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -19206,7 +19206,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1101
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_2_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_2_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_3_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -19219,7 +19219,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1112 | _GEN_1111 | _GEN_1110 | _GEN_1109 | _GEN_1108 | _GEN_1107
            | ~(deq_fire & _ageDetector_io_out_0[3] | deq_fire_1 & _ageDetector_io_out_1[3]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[3] | deq_fire_3
-               & _ageDetector_io_out_3[3]) & entries_3_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[3]) & entries_3_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1112) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_3_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_3_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -20374,7 +20374,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1107
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_3_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_3_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_4_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -20387,7 +20387,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1118 | _GEN_1117 | _GEN_1116 | _GEN_1115 | _GEN_1114 | _GEN_1113
            | ~(deq_fire & _ageDetector_io_out_0[4] | deq_fire_1 & _ageDetector_io_out_1[4]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[4] | deq_fire_3
-               & _ageDetector_io_out_3[4]) & entries_4_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[4]) & entries_4_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1118) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_4_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_4_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -21542,7 +21542,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1113
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_4_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_4_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_5_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -21555,7 +21555,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1124 | _GEN_1123 | _GEN_1122 | _GEN_1121 | _GEN_1120 | _GEN_1119
            | ~(deq_fire & _ageDetector_io_out_0[5] | deq_fire_1 & _ageDetector_io_out_1[5]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[5] | deq_fire_3
-               & _ageDetector_io_out_3[5]) & entries_5_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[5]) & entries_5_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1124) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_5_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_5_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -22710,7 +22710,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1119
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_5_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_5_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_6_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -22723,7 +22723,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1130 | _GEN_1129 | _GEN_1128 | _GEN_1127 | _GEN_1126 | _GEN_1125
            | ~(deq_fire & _ageDetector_io_out_0[6] | deq_fire_1 & _ageDetector_io_out_1[6]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[6] | deq_fire_3
-               & _ageDetector_io_out_3[6]) & entries_6_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[6]) & entries_6_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1130) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_6_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_6_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -23878,7 +23878,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1125
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_6_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_6_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_7_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -23891,7 +23891,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1136 | _GEN_1135 | _GEN_1134 | _GEN_1133 | _GEN_1132 | _GEN_1131
            | ~(deq_fire & _ageDetector_io_out_0[7] | deq_fire_1 & _ageDetector_io_out_1[7]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[7] | deq_fire_3
-               & _ageDetector_io_out_3[7]) & entries_7_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[7]) & entries_7_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1136) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_7_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_7_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -25046,7 +25046,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1131
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_7_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_7_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_8_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -25059,7 +25059,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1142 | _GEN_1141 | _GEN_1140 | _GEN_1139 | _GEN_1138 | _GEN_1137
            | ~(deq_fire & _ageDetector_io_out_0[8] | deq_fire_1 & _ageDetector_io_out_1[8]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[8] | deq_fire_3
-               & _ageDetector_io_out_3[8]) & entries_8_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[8]) & entries_8_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1142) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_8_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_8_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -26214,7 +26214,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1137
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_8_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_8_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_9_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -26227,7 +26227,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
         & (_GEN_1148 | _GEN_1147 | _GEN_1146 | _GEN_1145 | _GEN_1144 | _GEN_1143
            | ~(deq_fire & _ageDetector_io_out_0[9] | deq_fire_1 & _ageDetector_io_out_1[9]
                | (|_ageDetector_io_out_2) & _ageDetector_io_out_2[9] | deq_fire_3
-               & _ageDetector_io_out_3[9]) & entries_9_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+               & _ageDetector_io_out_3[9]) & entries_9_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1148) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_9_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_9_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -27382,7 +27382,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1143
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_9_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_9_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_10_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -27396,7 +27396,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
            | ~(deq_fire & _ageDetector_io_out_0[10] | deq_fire_1
                & _ageDetector_io_out_1[10] | (|_ageDetector_io_out_2)
                & _ageDetector_io_out_2[10] | deq_fire_3 & _ageDetector_io_out_3[10])
-           & entries_10_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_10_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1154) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_10_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_10_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -28551,7 +28551,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1149
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_10_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_10_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_11_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -28565,7 +28565,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
            | ~(deq_fire & _ageDetector_io_out_0[11] | deq_fire_1
                & _ageDetector_io_out_1[11] | (|_ageDetector_io_out_2)
                & _ageDetector_io_out_2[11] | deq_fire_3 & _ageDetector_io_out_3[11])
-           & entries_11_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_11_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1160) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_11_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_11_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -29720,7 +29720,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1155
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_11_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_11_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_12_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -29734,7 +29734,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
            | ~(deq_fire & _ageDetector_io_out_0[12] | deq_fire_1
                & _ageDetector_io_out_1[12] | (|_ageDetector_io_out_2)
                & _ageDetector_io_out_2[12] | deq_fire_3 & _ageDetector_io_out_3[12])
-           & entries_12_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_12_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1166) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_12_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_12_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -30889,7 +30889,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1161
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_12_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_12_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_13_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -30903,7 +30903,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
            | ~(deq_fire & _ageDetector_io_out_0[13] | deq_fire_1
                & _ageDetector_io_out_1[13] | (|_ageDetector_io_out_2)
                & _ageDetector_io_out_2[13] | deq_fire_3 & _ageDetector_io_out_3[13])
-           & entries_13_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_13_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1172) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_13_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_13_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -32058,7 +32058,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1167
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_13_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_13_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_14_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -32072,7 +32072,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
            | ~(deq_fire & _ageDetector_io_out_0[14] | deq_fire_1
                & _ageDetector_io_out_1[14] | (|_ageDetector_io_out_2)
                & _ageDetector_io_out_2[14] | deq_fire_3 & _ageDetector_io_out_3[14])
-           & entries_14_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_14_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1178) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_14_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_14_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -33227,7 +33227,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1173
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_14_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_14_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
       entries_15_valid <=
         ~(io_redirect_valid
           & (io_redirect_is_exception
@@ -33241,7 +33241,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
            | ~(deq_fire & _ageDetector_io_out_0[15] | deq_fire_1
                & _ageDetector_io_out_1[15] | (|_ageDetector_io_out_2)
                & _ageDetector_io_out_2[15] | deq_fire_3 & _ageDetector_io_out_3[15])
-           & entries_15_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,91}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
+           & entries_15_valid);	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24, :61:27, :83:{37,42,83,95}, :166:39, :171:36, :207:{90,122}, :208:30, :209:24, :213:{48,73}, :214:26, :240:28, :242:{55,90}, :243:31, :244:26, src/main/scala/chisel3/util/Mux.scala:32:36
       if (_GEN_1184) begin	// backend/src/zaqal/backend/issue/IssueQueue.scala:213:48
         entries_15_uop_uop_pc <= io_enq_5_bits_uop_pc;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
         entries_15_uop_uop_inst_raw <= io_enq_5_bits_uop_inst_raw;	// backend/src/zaqal/backend/issue/IssueQueue.scala:37:24
@@ -34396,7 +34396,7 @@ module IssueQueue(	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7
                              ? io_enq_1_bits_loadWaitBit
                              : _GEN_1179
                                  ? io_enq_0_bits_loadWaitBit
-                                 : entries_15_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,91}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
+                                 : entries_15_uop_loadWaitBit);	// backend/src/zaqal/backend/issue/IssueQueue.scala:9:14, :37:24, :83:{37,42,63,83,95}, :213:{48,73}, :215:24, :234:73, :235:{58,114,178}, :236:34
     end
   end // always @(posedge)
   `ifdef ENABLE_INITIAL_REG_	// backend/src/zaqal/backend/issue/IssueQueue.scala:8:7

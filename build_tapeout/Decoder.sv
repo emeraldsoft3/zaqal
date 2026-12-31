@@ -198,30 +198,6 @@ module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
                 io_out_is_fstore,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_is_fsw,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_is_fsd,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fmadd,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fmsub,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fnmsub,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fnmadd,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fadd,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fsub,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fmul,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fdiv,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fsqrt,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fsgnj,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fminmax,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fcvt_f2i,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fcvt_i2f,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fmv_w_x,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fmv_x_w,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fmv_d_x,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fmv_x_d,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fcvt_s_d,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fcvt_d_s,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fp_double,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_feq,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_flt,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fle,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_fclass,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_is_csr,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_is_csr_imm,	// backend/src/zaqal/backend/Decoder.scala:10:14
   output [2:0]  io_out_csr_cmd,	// backend/src/zaqal/backend/Decoder.scala:10:14
@@ -246,34 +222,12 @@ module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
                 io_out_rs3_is_vec,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_rd_is_vec,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_is_amx,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_tcfg,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_tzero,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_tld,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_tst,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_tmma_i8,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_tmma_bf16,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_tmma_fp32,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output [2:0]  io_out_amx_tdest,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_amx_tsrc1,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_amx_tsrc2,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output        io_out_is_vsetivli,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_vsetvl,	// backend/src/zaqal/backend/Decoder.scala:10:14
                 io_out_is_vset,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output [4:0]  io_out_vec_vs1,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_vec_vs2,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_vec_vd,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output        io_out_vec_vm,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output [10:0] io_out_vec_zimm,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output        io_out_is_vec_arith,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_vec_load,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_vec_mem,	// backend/src/zaqal/backend/Decoder.scala:10:14
-                io_out_is_vec_strided,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output [2:0]  io_out_vec_funct3,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output [5:0]  io_out_vec_funct6,	// backend/src/zaqal/backend/Decoder.scala:10:14
-  output [4:0]  io_out_vec_simm5	// backend/src/zaqal/backend/Decoder.scala:10:14
+                io_out_is_vec_arith,	// backend/src/zaqal/backend/Decoder.scala:10:14
+                io_out_is_vec_mem	// backend/src/zaqal/backend/Decoder.scala:10:14
 );
 
-  wire io_out_vec_vm_0;	// backend/src/zaqal/backend/Decoder.scala:337:29
+  wire io_out_vec_vm;	// backend/src/zaqal/backend/Decoder.scala:337:29
   wire is_vec_st_op;	// backend/src/zaqal/backend/Decoder.scala:323:53
   wire io_out_is_vec_arith_0;	// backend/src/zaqal/backend/Decoder.scala:321:36
   wire _io_out_is_bexti_T = io_inst[6:0] == 7'h13;	// backend/src/zaqal/backend/Decoder.scala:15:23, :32:29
@@ -300,6 +254,7 @@ module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
   wire io_out_is_sc_0 = io_out_is_atomic_0 & io_inst[31:27] == 5'h3;	// backend/src/zaqal/backend/Decoder.scala:17:23, :128:22, :129:31, :130:{49,60}
   wire _io_out_is_sh3add_uw_T_3 = io_inst[31:25] == 7'h10;	// backend/src/zaqal/backend/Decoder.scala:17:23, :152:88
   wire is_zbb_op = _io_out_rs1_is_vec_T_1 & io_inst[31:25] == 7'h30;	// backend/src/zaqal/backend/Decoder.scala:17:23, :37:58, :160:{45,65}
+  wire _io_out_is_clzw_T_2 = io_inst[24:20] == 5'h0;	// backend/src/zaqal/backend/Decoder.scala:21:24, :51:21, :162:78
   wire _io_out_is_ctzw_T_2 = io_inst[24:20] == 5'h1;	// backend/src/zaqal/backend/Decoder.scala:21:24, :137:61, :163:78
   wire _io_out_is_cpopw_T_2 = io_inst[24:20] == 5'h2;	// backend/src/zaqal/backend/Decoder.scala:21:24, :129:60, :164:78
   wire _io_out_is_sexth_T_3 = io_inst[31:25] == 7'h30;	// backend/src/zaqal/backend/Decoder.scala:17:23, :160:65, :173:86
@@ -310,84 +265,60 @@ module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
   wire is_fp_op = io_inst[6:0] == 7'h53;	// backend/src/zaqal/backend/Decoder.scala:15:23, :203:26
   wire _is_vec_ld_op_T = io_inst[6:0] == 7'h7;	// backend/src/zaqal/backend/Decoder.scala:15:23, :207:31
   wire io_out_is_fload_0 = _is_vec_ld_op_T & (_io_out_rs1_is_vec_T_3 | _io_out_is_tst_T);	// backend/src/zaqal/backend/Decoder.scala:41:59, :42:59, :207:{31,49,73}
-  wire io_out_is_fld_0 = io_out_is_fload_0 & _io_out_is_tst_T;	// backend/src/zaqal/backend/Decoder.scala:42:59, :207:49, :209:39
   wire _is_vec_st_op_T = io_inst[6:0] == 7'h27;	// backend/src/zaqal/backend/Decoder.scala:15:23, :211:31
   wire io_out_is_fstore_0 = _is_vec_st_op_T & (_io_out_rs1_is_vec_T_3 | _io_out_is_tst_T);	// backend/src/zaqal/backend/Decoder.scala:41:59, :42:59, :211:{31,49,73}
-  wire io_out_is_fsd_0 = io_out_is_fstore_0 & _io_out_is_tst_T;	// backend/src/zaqal/backend/Decoder.scala:42:59, :211:49, :213:40
-  wire io_out_is_fmadd_0 = io_inst[6:0] == 7'h43;	// backend/src/zaqal/backend/Decoder.scala:15:23, :215:31
-  wire io_out_is_fmsub_0 = io_inst[6:0] == 7'h47;	// backend/src/zaqal/backend/Decoder.scala:15:23, :216:31
-  wire io_out_is_fnmsub_0 = io_inst[6:0] == 7'h4B;	// backend/src/zaqal/backend/Decoder.scala:15:23, :217:31
-  wire io_out_is_fnmadd_0 = io_inst[6:0] == 7'h4F;	// backend/src/zaqal/backend/Decoder.scala:15:23, :218:31
-  wire io_out_is_fadd_0 = is_fp_op & io_inst[31:27] == 5'h0;	// backend/src/zaqal/backend/Decoder.scala:22:113, :51:21, :203:26, :220:{32,46}
-  wire io_out_is_fsub_0 = is_fp_op & io_inst[31:27] == 5'h1;	// backend/src/zaqal/backend/Decoder.scala:22:113, :137:61, :203:26, :221:{32,46}
-  wire io_out_is_fmul_0 = is_fp_op & io_inst[31:27] == 5'h2;	// backend/src/zaqal/backend/Decoder.scala:22:113, :129:60, :203:26, :222:{32,46}
-  wire io_out_is_fdiv_0 = is_fp_op & io_inst[31:27] == 5'h3;	// backend/src/zaqal/backend/Decoder.scala:22:113, :130:60, :203:26, :223:{32,46}
-  wire io_out_is_fsgnj_0 = is_fp_op & io_inst[31:27] == 5'h4;	// backend/src/zaqal/backend/Decoder.scala:22:113, :138:61, :203:26, :226:{32,46}
-  wire io_out_is_fminmax_0 = is_fp_op & io_inst[31:27] == 5'h5;	// backend/src/zaqal/backend/Decoder.scala:22:113, :188:119, :203:26, :227:{33,47}
-  wire io_out_is_fcvt_f2i_0 = is_fp_op & io_inst[31:27] == 5'h18;	// backend/src/zaqal/backend/Decoder.scala:22:113, :143:61, :203:26, :229:{34,48}
-  wire io_out_is_fcvt_i2f_0 = is_fp_op & io_inst[31:27] == 5'h1A;	// backend/src/zaqal/backend/Decoder.scala:22:113, :198:95, :203:26, :230:{34,48}
+  wire io_out_is_fnmsub = io_inst[6:0] == 7'h4B;	// backend/src/zaqal/backend/Decoder.scala:15:23, :217:31
+  wire io_out_is_fnmadd = io_inst[6:0] == 7'h4F;	// backend/src/zaqal/backend/Decoder.scala:15:23, :218:31
   wire _io_out_is_fmv_d_x_T = io_inst[31:27] == 5'h1E;	// backend/src/zaqal/backend/Decoder.scala:22:113, :232:47
   wire _io_out_is_fcvt_d_s_T_2 = io_inst[26:25] == 2'h0;	// backend/src/zaqal/backend/Decoder.scala:32:29, :205:26, :232:99
-  wire io_out_is_fmv_w_x_0 =
-    is_fp_op & _io_out_is_fmv_d_x_T & _io_out_rs1_is_vec_T & _io_out_is_fcvt_d_s_T_2;	// backend/src/zaqal/backend/Decoder.scala:32:58, :203:26, :232:{47,88,99}
   wire _io_out_is_fclass_T = io_inst[31:27] == 5'h1C;	// backend/src/zaqal/backend/Decoder.scala:22:113, :144:61, :233:47
-  wire io_out_is_fmv_x_w_0 =
-    is_fp_op & _io_out_is_fclass_T & _io_out_rs1_is_vec_T & _io_out_is_fcvt_d_s_T_2;	// backend/src/zaqal/backend/Decoder.scala:32:58, :203:26, :232:99, :233:{47,88}
   wire _io_out_is_fp_double_T = io_inst[26:25] == 2'h1;	// backend/src/zaqal/backend/Decoder.scala:205:26, :234:99
-  wire io_out_is_fmv_d_x_0 =
-    is_fp_op & _io_out_is_fmv_d_x_T & _io_out_rs1_is_vec_T & _io_out_is_fp_double_T;	// backend/src/zaqal/backend/Decoder.scala:32:58, :203:26, :232:47, :234:{88,99}
-  wire io_out_is_fmv_x_d_0 =
-    is_fp_op & _io_out_is_fclass_T & _io_out_rs1_is_vec_T & _io_out_is_fp_double_T;	// backend/src/zaqal/backend/Decoder.scala:32:58, :203:26, :233:47, :234:99, :235:88
-  wire _io_out_is_fcvt_d_s_T = io_inst[31:27] == 5'h8;	// backend/src/zaqal/backend/Decoder.scala:22:113, :140:61, :238:48
   wire _io_out_is_fle_T = io_inst[31:27] == 5'h14;	// backend/src/zaqal/backend/Decoder.scala:22:113, :142:61, :241:46
-  wire io_out_is_feq_0 = is_fp_op & _io_out_is_fle_T & _io_out_rs1_is_vec_T_3;	// backend/src/zaqal/backend/Decoder.scala:41:59, :203:26, :241:{46,62}
-  wire io_out_is_flt_0 = is_fp_op & _io_out_is_fle_T & _io_out_rs1_is_vec_T_1;	// backend/src/zaqal/backend/Decoder.scala:37:58, :203:26, :241:46, :242:62
-  wire io_out_is_fle_0 = is_fp_op & _io_out_is_fle_T & _io_out_rs1_is_vec_T;	// backend/src/zaqal/backend/Decoder.scala:32:58, :203:26, :241:46, :243:62
-  wire io_out_is_fclass_0 = is_fp_op & _io_out_is_fclass_T & _io_out_rs1_is_vec_T_1;	// backend/src/zaqal/backend/Decoder.scala:37:58, :203:26, :233:47, :245:62
-  wire _is_fp_fma_T = io_out_is_fmadd_0 | io_out_is_fmsub_0;	// backend/src/zaqal/backend/Decoder.scala:215:31, :216:31, :247:33
-  wire any_fma = _is_fp_fma_T | io_out_is_fnmsub_0 | io_out_is_fnmadd_0;	// backend/src/zaqal/backend/Decoder.scala:217:31, :218:31, :247:{33,72}
+  wire io_out_is_feq = is_fp_op & _io_out_is_fle_T & _io_out_rs1_is_vec_T_3;	// backend/src/zaqal/backend/Decoder.scala:41:59, :203:26, :241:{46,62}
+  wire io_out_is_flt = is_fp_op & _io_out_is_fle_T & _io_out_rs1_is_vec_T_1;	// backend/src/zaqal/backend/Decoder.scala:37:58, :203:26, :241:46, :242:62
+  wire io_out_is_fle = is_fp_op & _io_out_is_fle_T & _io_out_rs1_is_vec_T;	// backend/src/zaqal/backend/Decoder.scala:32:58, :203:26, :241:46, :243:62
+  wire _is_fp_fma_T = io_inst[6:0] == 7'h43 | io_inst[6:0] == 7'h47;	// backend/src/zaqal/backend/Decoder.scala:15:23, :215:31, :216:31, :247:33
+  wire any_fma = _is_fp_fma_T | io_out_is_fnmsub | io_out_is_fnmadd;	// backend/src/zaqal/backend/Decoder.scala:217:31, :218:31, :247:{33,72}
   wire is_system = io_inst[6:0] == 7'h73;	// backend/src/zaqal/backend/Decoder.scala:15:23, :251:27
   wire is_csr_op = is_system & (|(io_inst[14:12]));	// backend/src/zaqal/backend/Decoder.scala:16:23, :251:27, :253:{29,40}
   wire is_csr_imm_op = is_system & io_inst[14];	// backend/src/zaqal/backend/Decoder.scala:16:23, :251:27, :254:{33,42}
   wire fp_r_type =
     is_fp_op
-    & (io_out_is_fadd_0 | io_out_is_fsub_0 | io_out_is_fmul_0 | io_out_is_fdiv_0
-       | io_out_is_fsgnj_0 | io_out_is_fminmax_0 | io_out_is_feq_0 | io_out_is_flt_0
-       | io_out_is_fle_0);	// backend/src/zaqal/backend/Decoder.scala:203:26, :220:32, :221:32, :222:32, :223:32, :226:32, :227:33, :241:62, :242:62, :243:62, :285:28, :286:103
+    & (is_fp_op & io_inst[31:27] == 5'h0 | is_fp_op & io_inst[31:27] == 5'h1 | is_fp_op
+       & io_inst[31:27] == 5'h2 | is_fp_op & io_inst[31:27] == 5'h3 | is_fp_op
+       & io_inst[31:27] == 5'h4 | is_fp_op & io_inst[31:27] == 5'h5 | io_out_is_feq
+       | io_out_is_flt | io_out_is_fle);	// backend/src/zaqal/backend/Decoder.scala:22:113, :51:21, :129:60, :130:60, :137:61, :138:61, :188:119, :203:26, :220:{32,46}, :221:{32,46}, :222:{32,46}, :223:{32,46}, :226:{32,46}, :227:{33,47}, :241:62, :242:62, :243:62, :285:28, :286:103
   wire is_custom0 = io_inst[6:0] == 7'hB;	// backend/src/zaqal/backend/Decoder.scala:15:23, :301:28
-  wire io_out_is_tcfg_0 = is_custom0 & _io_out_rs1_is_vec_T_1;	// backend/src/zaqal/backend/Decoder.scala:37:58, :301:28, :303:36
-  wire io_out_is_tld_0 = is_custom0 & _io_out_rs1_is_vec_T_3;	// backend/src/zaqal/backend/Decoder.scala:41:59, :301:28, :304:36
-  wire io_out_is_tst_0 = is_custom0 & _io_out_is_tst_T;	// backend/src/zaqal/backend/Decoder.scala:42:59, :301:28, :305:36
+  wire io_out_is_tld = is_custom0 & _io_out_rs1_is_vec_T_3;	// backend/src/zaqal/backend/Decoder.scala:41:59, :301:28, :304:36
+  wire io_out_is_tst = is_custom0 & _io_out_is_tst_T;	// backend/src/zaqal/backend/Decoder.scala:42:59, :301:28, :305:36
   wire is_op_v = io_inst[6:0] == 7'h57;	// backend/src/zaqal/backend/Decoder.scala:15:23, :315:25
-  wire io_out_is_vsetvl_0 = is_op_v & (&(io_inst[14:12])) & io_inst[31] & ~(io_inst[30]);	// backend/src/zaqal/backend/Decoder.scala:16:23, :25:26, :33:58, :315:25, :317:83, :318:{73,76}
+  wire io_out_is_vsetvl = is_op_v & (&(io_inst[14:12])) & io_inst[31] & ~(io_inst[30]);	// backend/src/zaqal/backend/Decoder.scala:16:23, :25:26, :33:58, :315:25, :317:83, :318:{73,76}
   assign io_out_is_vec_arith_0 = is_op_v & io_inst[14:12] != 3'h7;	// backend/src/zaqal/backend/Decoder.scala:16:23, :33:58, :315:25, :321:{36,47}
   wire is_vec_ld_op = _is_vec_ld_op_T & (_io_out_rs1_is_vec_T | io_inst[14]);	// backend/src/zaqal/backend/Decoder.scala:16:23, :32:58, :207:31, :254:42, :322:{53,77}
   assign is_vec_st_op = _is_vec_st_op_T & (_io_out_rs1_is_vec_T | io_inst[14]);	// backend/src/zaqal/backend/Decoder.scala:16:23, :32:58, :211:31, :254:42, :323:{53,77}
   wire io_out_is_vec_mem_0 = is_vec_ld_op | is_vec_st_op;	// backend/src/zaqal/backend/Decoder.scala:322:53, :323:53, :326:41
-  wire io_out_is_vec_strided_0 = io_out_is_vec_mem_0 & io_inst[27:26] == 2'h2;	// backend/src/zaqal/backend/Decoder.scala:41:59, :326:41, :327:{59,70,79}
-  assign io_out_vec_vm_0 = io_inst[25];	// backend/src/zaqal/backend/Decoder.scala:337:29
+  assign io_out_vec_vm = io_inst[25];	// backend/src/zaqal/backend/Decoder.scala:337:29
   wire _io_out_rs2_use_T = is_op_v | io_out_is_vec_mem_0;	// backend/src/zaqal/backend/Decoder.scala:315:25, :326:41, :346:100
   assign io_out_rs1_use =
     is_csr_op
       ? ~is_csr_imm_op
       : is_custom0
-          ? io_out_is_tcfg_0 | io_out_is_tld_0 | io_out_is_tst_0
+          ? is_custom0 & _io_out_rs1_is_vec_T_1 | io_out_is_tld | io_out_is_tst
           : _io_out_rs2_use_T
-              ? is_op_v & (&(io_inst[14:12])) & ~(io_inst[31]) | io_out_is_vsetvl_0
+              ? is_op_v & (&(io_inst[14:12])) & ~(io_inst[31]) | io_out_is_vsetvl
                 | io_out_is_vec_arith_0 | io_out_is_vec_mem_0
-              : ~(io_out_is_lui_0 | io_out_is_auipc_0 | io_out_is_jal_0);	// backend/src/zaqal/backend/Decoder.scala:9:7, :16:23, :25:26, :33:58, :78:30, :79:30, :102:31, :253:29, :254:33, :301:28, :303:36, :304:36, :305:36, :315:25, :316:{58,61}, :318:73, :321:36, :326:41, :340:52, :343:81, :346:{24,40,63,91,100,134,169}
+              : ~(io_out_is_lui_0 | io_out_is_auipc_0 | io_out_is_jal_0);	// backend/src/zaqal/backend/Decoder.scala:9:7, :16:23, :25:26, :33:58, :37:58, :78:30, :79:30, :102:31, :253:29, :254:33, :301:28, :303:36, :304:36, :305:36, :315:25, :316:{58,61}, :318:73, :321:36, :326:41, :340:52, :343:81, :346:{24,40,63,91,100,134,169}
   assign io_out_rs2_use =
     is_custom0
-      ? io_out_is_tld_0 | io_out_is_tst_0
+      ? io_out_is_tld | io_out_is_tst
       : _io_out_rs2_use_T
-          ? io_out_is_vsetvl_0 | io_out_is_vec_mem_0 & io_out_is_vec_strided_0
+          ? io_out_is_vsetvl | io_out_is_vec_mem_0 & io_inst[27:26] == 2'h2
             | io_out_is_vec_arith_0
           : ~is_csr_op
             & (is_r_type | is_r_type_32 | io_out_is_branch_0 | io_out_is_store_0
                | io_out_is_fstore_0 | io_out_is_atomic_0 & ~io_out_is_lr_0 | _is_fp_fma_T
-               | io_out_is_fnmsub_0 | io_out_is_fnmadd_0 | is_fp_op & fp_r_type);	// backend/src/zaqal/backend/Decoder.scala:9:7, :43:30, :63:29, :99:31, :121:30, :129:{31,49}, :146:76, :203:26, :211:49, :217:31, :218:31, :247:33, :253:29, :285:28, :298:40, :301:28, :304:36, :305:36, :318:73, :321:36, :326:41, :327:59, :341:34, :344:{59,85}, :346:100, :347:{24,52,95,110,229,242}
-  assign io_out_rs3_use =
-    any_fma | io_out_is_vec_arith_0 & ~io_out_vec_vm_0 | is_vec_st_op;	// backend/src/zaqal/backend/Decoder.scala:9:7, :22:85, :247:72, :321:36, :323:53, :337:29, :348:{53,72}
+               | io_out_is_fnmsub | io_out_is_fnmadd | is_fp_op & fp_r_type);	// backend/src/zaqal/backend/Decoder.scala:9:7, :41:59, :43:30, :63:29, :99:31, :121:30, :129:{31,49}, :146:76, :203:26, :211:49, :217:31, :218:31, :247:33, :253:29, :285:28, :298:40, :301:28, :304:36, :305:36, :318:73, :321:36, :326:41, :327:{70,79}, :341:34, :344:{59,85}, :346:100, :347:{24,52,95,110,229,242}
+  assign io_out_rs3_use = any_fma | io_out_is_vec_arith_0 & ~io_out_vec_vm | is_vec_st_op;	// backend/src/zaqal/backend/Decoder.scala:9:7, :22:85, :247:72, :321:36, :323:53, :337:29, :348:{53,72}
   assign io_out_is_addi = _io_out_is_bexti_T & _io_out_rs1_is_vec_T;	// backend/src/zaqal/backend/Decoder.scala:9:7, :32:{29,47,58}
   assign io_out_is_add = is_r_type & _io_out_rs1_is_vec_T & ~(|(io_inst[31:25]));	// backend/src/zaqal/backend/Decoder.scala:9:7, :17:23, :32:58, :43:30, :55:{72,83}
   assign io_out_is_mul = is_r_type & _io_out_rs1_is_vec_T & _io_out_is_remuw_T_3;	// backend/src/zaqal/backend/Decoder.scala:9:7, :32:58, :43:30, :82:{74,85}
@@ -479,10 +410,10 @@ module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
   assign io_out_is_rorw = is_r_type_32 & _io_out_is_tmma_bf16_T & _io_out_is_sexth_T_3;	// backend/src/zaqal/backend/Decoder.scala:9:7, :38:58, :63:29, :173:86, :177:75
   assign io_out_is_roriw =
     _io_out_is_roriw_T & _io_out_is_tmma_bf16_T & io_inst[31:25] == 7'h30;	// backend/src/zaqal/backend/Decoder.scala:9:7, :17:23, :38:58, :71:30, :160:65, :178:{75,95}
-  assign io_out_is_clz = _io_out_is_bexti_T & is_zbb_op & ~(|(io_inst[24:20]));	// backend/src/zaqal/backend/Decoder.scala:9:7, :21:24, :32:29, :160:45, :162:{63,78}
+  assign io_out_is_clz = _io_out_is_bexti_T & is_zbb_op & _io_out_is_clzw_T_2;	// backend/src/zaqal/backend/Decoder.scala:9:7, :32:29, :160:45, :162:{63,78}
   assign io_out_is_ctz = _io_out_is_bexti_T & is_zbb_op & _io_out_is_ctzw_T_2;	// backend/src/zaqal/backend/Decoder.scala:9:7, :32:29, :160:45, :163:{63,78}
   assign io_out_is_cpop = _io_out_is_bexti_T & is_zbb_op & _io_out_is_cpopw_T_2;	// backend/src/zaqal/backend/Decoder.scala:9:7, :32:29, :160:45, :164:{63,78}
-  assign io_out_is_clzw = _io_out_is_roriw_T & is_zbb_op & ~(|(io_inst[24:20]));	// backend/src/zaqal/backend/Decoder.scala:9:7, :21:24, :71:30, :160:45, :162:78, :165:63
+  assign io_out_is_clzw = _io_out_is_roriw_T & is_zbb_op & _io_out_is_clzw_T_2;	// backend/src/zaqal/backend/Decoder.scala:9:7, :71:30, :160:45, :162:78, :165:63
   assign io_out_is_ctzw = _io_out_is_roriw_T & is_zbb_op & _io_out_is_ctzw_T_2;	// backend/src/zaqal/backend/Decoder.scala:9:7, :71:30, :160:45, :163:78, :166:63
   assign io_out_is_cpopw = _io_out_is_roriw_T & is_zbb_op & _io_out_is_cpopw_T_2;	// backend/src/zaqal/backend/Decoder.scala:9:7, :71:30, :160:45, :164:78, :167:63
   assign io_out_is_rev8 =
@@ -537,37 +468,10 @@ module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
   assign io_out_is_atomic = io_out_is_atomic_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :129:31
   assign io_out_is_fload = io_out_is_fload_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :207:49
   assign io_out_is_flw = io_out_is_fload_0 & _io_out_rs1_is_vec_T_3;	// backend/src/zaqal/backend/Decoder.scala:9:7, :41:59, :207:49, :208:39
-  assign io_out_is_fld = io_out_is_fld_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :209:39
+  assign io_out_is_fld = io_out_is_fload_0 & _io_out_is_tst_T;	// backend/src/zaqal/backend/Decoder.scala:9:7, :42:59, :207:49, :209:39
   assign io_out_is_fstore = io_out_is_fstore_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :211:49
   assign io_out_is_fsw = io_out_is_fstore_0 & _io_out_rs1_is_vec_T_3;	// backend/src/zaqal/backend/Decoder.scala:9:7, :41:59, :211:49, :212:40
-  assign io_out_is_fsd = io_out_is_fsd_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :213:40
-  assign io_out_is_fmadd = io_out_is_fmadd_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :215:31
-  assign io_out_is_fmsub = io_out_is_fmsub_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :216:31
-  assign io_out_is_fnmsub = io_out_is_fnmsub_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :217:31
-  assign io_out_is_fnmadd = io_out_is_fnmadd_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :218:31
-  assign io_out_is_fadd = io_out_is_fadd_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :220:32
-  assign io_out_is_fsub = io_out_is_fsub_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :221:32
-  assign io_out_is_fmul = io_out_is_fmul_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :222:32
-  assign io_out_is_fdiv = io_out_is_fdiv_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :223:32
-  assign io_out_is_fsqrt = is_fp_op & io_inst[31:27] == 5'hB;	// backend/src/zaqal/backend/Decoder.scala:9:7, :22:113, :203:26, :224:{32,46}
-  assign io_out_is_fsgnj = io_out_is_fsgnj_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :226:32
-  assign io_out_is_fminmax = io_out_is_fminmax_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :227:33
-  assign io_out_is_fcvt_f2i = io_out_is_fcvt_f2i_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :229:34
-  assign io_out_is_fcvt_i2f = io_out_is_fcvt_i2f_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :230:34
-  assign io_out_is_fmv_w_x = io_out_is_fmv_w_x_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :232:88
-  assign io_out_is_fmv_x_w = io_out_is_fmv_x_w_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :233:88
-  assign io_out_is_fmv_d_x = io_out_is_fmv_d_x_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :234:88
-  assign io_out_is_fmv_x_d = io_out_is_fmv_x_d_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :235:88
-  assign io_out_is_fcvt_s_d =
-    is_fp_op & _io_out_is_fcvt_d_s_T & _io_out_is_fp_double_T & io_inst[24:20] == 5'h1;	// backend/src/zaqal/backend/Decoder.scala:9:7, :21:24, :137:61, :203:26, :234:99, :238:{48,88,108}
-  assign io_out_is_fcvt_d_s =
-    is_fp_op & _io_out_is_fcvt_d_s_T & _io_out_is_fcvt_d_s_T_2 & ~(|(io_inst[24:20]));	// backend/src/zaqal/backend/Decoder.scala:9:7, :21:24, :162:78, :203:26, :232:99, :238:48, :239:{88,108}
-  assign io_out_is_fp_double =
-    _io_out_is_fp_double_T & (is_fp_op | any_fma) | io_out_is_fld_0 | io_out_is_fsd_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :203:26, :209:39, :213:40, :234:99, :247:72, :248:{46,59,89}
-  assign io_out_is_feq = io_out_is_feq_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :241:62
-  assign io_out_is_flt = io_out_is_flt_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :242:62
-  assign io_out_is_fle = io_out_is_fle_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :243:62
-  assign io_out_is_fclass = io_out_is_fclass_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :245:62
+  assign io_out_is_fsd = io_out_is_fstore_0 & _io_out_is_tst_T;	// backend/src/zaqal/backend/Decoder.scala:9:7, :42:59, :211:49, :213:40
   assign io_out_is_csr = is_csr_op;	// backend/src/zaqal/backend/Decoder.scala:9:7, :253:29
   assign io_out_is_csr_imm = is_csr_imm_op;	// backend/src/zaqal/backend/Decoder.scala:9:7, :254:33
   assign io_out_csr_cmd = io_inst[14:12];	// backend/src/zaqal/backend/Decoder.scala:9:7, :16:23
@@ -584,7 +488,7 @@ module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
   assign io_out_rs3 =
     is_vec_st_op
       ? io_inst[11:7]
-      : io_out_is_vec_arith_0 & ~io_out_vec_vm_0 ? 5'h0 : io_inst[31:27];	// backend/src/zaqal/backend/Decoder.scala:9:7, :19:24, :22:{20,61,82,85,113}, :51:21, :321:36, :323:53, :337:29
+      : io_out_is_vec_arith_0 & ~io_out_vec_vm ? 5'h0 : io_inst[31:27];	// backend/src/zaqal/backend/Decoder.scala:9:7, :19:24, :22:{20,61,82,85,113}, :51:21, :321:36, :323:53, :337:29
   assign io_out_imm =
     is_csr_op & is_csr_imm_op
       ? {59'h0, io_inst[19:15]}
@@ -600,45 +504,27 @@ module Decoder(	// backend/src/zaqal/backend/Decoder.scala:9:7
                        ? io_inst[31:20]
                        : {io_inst[31:25], io_inst[11:7]}};	// backend/src/zaqal/backend/Decoder.scala:9:7, :17:23, :19:24, :20:24, :22:85, :24:22, :25:{26,39,51,68}, :26:{18,26}, :27:{39,56,69}, :53:18, :78:30, :79:30, :99:31, :102:31, :111:29, :121:30, :129:49, :130:49, :207:49, :211:49, :253:29, :254:33, :270:{22,44}, :271:{16,22}, :272:33, :273:16, :274:{29,49}, :275:16, :276:30, :277:16, :278:66, :279:16, :280:{51,68}, :281:16
   assign io_out_rs1_is_fp =
-    is_fp_op & ~(io_out_is_fcvt_i2f_0 | io_out_is_fmv_w_x_0 | io_out_is_fmv_d_x_0)
-    | any_fma;	// backend/src/zaqal/backend/Decoder.scala:9:7, :203:26, :230:34, :232:88, :234:88, :247:72, :288:{33,36,78,101}
+    is_fp_op
+    & ~(is_fp_op & io_inst[31:27] == 5'h1A | is_fp_op & _io_out_is_fmv_d_x_T
+        & _io_out_rs1_is_vec_T & _io_out_is_fcvt_d_s_T_2 | is_fp_op & _io_out_is_fmv_d_x_T
+        & _io_out_rs1_is_vec_T & _io_out_is_fp_double_T) | any_fma;	// backend/src/zaqal/backend/Decoder.scala:9:7, :22:113, :32:58, :198:95, :203:26, :230:{34,48}, :232:{47,88,99}, :234:{88,99}, :247:72, :288:{33,36,78,101}
   assign io_out_rs2_is_fp = fp_r_type | any_fma | io_out_is_fstore_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :211:49, :247:72, :285:28, :289:44
   assign io_out_rs3_is_fp = any_fma;	// backend/src/zaqal/backend/Decoder.scala:9:7, :247:72
   assign io_out_rd_is_fp =
     io_out_is_fload_0 | any_fma | is_fp_op
-    & ~(io_out_is_fcvt_f2i_0 | io_out_is_fmv_x_w_0 | io_out_is_fmv_x_d_0 | io_out_is_feq_0
-        | io_out_is_flt_0 | io_out_is_fle_0 | io_out_is_fclass_0);	// backend/src/zaqal/backend/Decoder.scala:9:7, :203:26, :207:49, :229:34, :233:88, :235:88, :241:62, :242:62, :243:62, :245:62, :247:72, :291:{50,63,66}, :292:115
+    & ~(is_fp_op & io_inst[31:27] == 5'h18 | is_fp_op & _io_out_is_fclass_T
+        & _io_out_rs1_is_vec_T & _io_out_is_fcvt_d_s_T_2 | is_fp_op & _io_out_is_fclass_T
+        & _io_out_rs1_is_vec_T & _io_out_is_fp_double_T | io_out_is_feq | io_out_is_flt
+        | io_out_is_fle | is_fp_op & _io_out_is_fclass_T & _io_out_rs1_is_vec_T_1);	// backend/src/zaqal/backend/Decoder.scala:9:7, :22:113, :32:58, :37:58, :143:61, :203:26, :207:49, :229:{34,48}, :232:99, :233:{47,88}, :234:99, :235:88, :241:62, :242:62, :243:62, :245:62, :247:72, :291:{50,63,66}, :292:115
   assign io_out_rs1_is_vec =
     io_out_is_vec_arith_0
     & (_io_out_rs1_is_vec_T | _io_out_rs1_is_vec_T_1 | _io_out_rs1_is_vec_T_3);	// backend/src/zaqal/backend/Decoder.scala:9:7, :32:58, :37:58, :41:59, :321:36, :351:{44,81}
   assign io_out_rs2_is_vec = io_out_is_vec_arith_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :321:36
-  assign io_out_rs3_is_vec = io_out_is_vec_arith_0 & ~io_out_vec_vm_0 | is_vec_st_op;	// backend/src/zaqal/backend/Decoder.scala:9:7, :22:85, :321:36, :323:53, :337:29, :353:{45,64}
+  assign io_out_rs3_is_vec = io_out_is_vec_arith_0 & ~io_out_vec_vm | is_vec_st_op;	// backend/src/zaqal/backend/Decoder.scala:9:7, :22:85, :321:36, :323:53, :337:29, :353:{45,64}
   assign io_out_rd_is_vec = io_out_is_vec_arith_0 | is_vec_ld_op;	// backend/src/zaqal/backend/Decoder.scala:9:7, :321:36, :322:53, :354:44
   assign io_out_is_amx = is_custom0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :301:28
-  assign io_out_is_tcfg = io_out_is_tcfg_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :303:36
-  assign io_out_is_tzero = is_custom0 & _io_out_rs1_is_vec_T;	// backend/src/zaqal/backend/Decoder.scala:9:7, :32:58, :301:28, :302:36
-  assign io_out_is_tld = io_out_is_tld_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :304:36
-  assign io_out_is_tst = io_out_is_tst_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :305:36
-  assign io_out_is_tmma_i8 = is_custom0 & _io_out_is_tmma_i8_T;	// backend/src/zaqal/backend/Decoder.scala:9:7, :35:58, :301:28, :306:36
-  assign io_out_is_tmma_bf16 = is_custom0 & _io_out_is_tmma_bf16_T;	// backend/src/zaqal/backend/Decoder.scala:9:7, :38:58, :301:28, :307:36
-  assign io_out_is_tmma_fp32 = is_custom0 & _io_out_is_tmma_fp32_T;	// backend/src/zaqal/backend/Decoder.scala:9:7, :34:58, :301:28, :308:36
-  assign io_out_amx_tdest = io_inst[9:7];	// backend/src/zaqal/backend/Decoder.scala:9:7, :310:32
-  assign io_out_amx_tsrc1 = io_inst[17:15];	// backend/src/zaqal/backend/Decoder.scala:9:7, :311:32
-  assign io_out_amx_tsrc2 = io_inst[22:20];	// backend/src/zaqal/backend/Decoder.scala:9:7, :312:32
-  assign io_out_is_vsetivli = is_op_v & (&(io_inst[14:12])) & io_inst[31] & io_inst[30];	// backend/src/zaqal/backend/Decoder.scala:9:7, :16:23, :25:26, :33:58, :315:25, :317:{73,83}
-  assign io_out_is_vsetvl = io_out_is_vsetvl_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :318:73
   assign io_out_is_vset = is_op_v & (&(io_inst[14:12]));	// backend/src/zaqal/backend/Decoder.scala:9:7, :16:23, :33:58, :315:25, :319:33
-  assign io_out_vec_vs1 = io_inst[19:15];	// backend/src/zaqal/backend/Decoder.scala:9:7, :20:24
-  assign io_out_vec_vs2 = io_inst[24:20];	// backend/src/zaqal/backend/Decoder.scala:9:7, :21:24
-  assign io_out_vec_vd = io_inst[11:7];	// backend/src/zaqal/backend/Decoder.scala:9:7, :19:24
-  assign io_out_vec_vm = io_out_vec_vm_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :337:29
-  assign io_out_vec_zimm = io_inst[30:20];	// backend/src/zaqal/backend/Decoder.scala:9:7, :338:29
   assign io_out_is_vec_arith = io_out_is_vec_arith_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :321:36
-  assign io_out_is_vec_load = is_vec_ld_op;	// backend/src/zaqal/backend/Decoder.scala:9:7, :322:53
   assign io_out_is_vec_mem = io_out_is_vec_mem_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :326:41
-  assign io_out_is_vec_strided = io_out_is_vec_strided_0;	// backend/src/zaqal/backend/Decoder.scala:9:7, :327:59
-  assign io_out_vec_funct3 = io_inst[14:12];	// backend/src/zaqal/backend/Decoder.scala:9:7, :16:23
-  assign io_out_vec_funct6 = io_inst[31:26];	// backend/src/zaqal/backend/Decoder.scala:9:7, :37:83
-  assign io_out_vec_simm5 = io_inst[19:15];	// backend/src/zaqal/backend/Decoder.scala:9:7, :20:24
 endmodule
 

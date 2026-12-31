@@ -40,14 +40,14 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
     // LSQ Commit & Allocation Interfaces
     val robCommits = Input(new RobCommitIO)
-    val robCommitIdx = Input(Vec(decodeWidth, UInt(log2Up(128).W)))
-    val robDeqPtr = Input(UInt(log2Up(128).W))
+    val robCommitIdx = Input(Vec(decodeWidth, UInt(robIdxWidth.W)))
+    val robDeqPtr = Input(UInt(robIdxWidth.W))
     val sq_enq = Vec(decodeWidth, Flipped(Decoupled(new Bundle {
-      val robIdx = UInt(log2Up(128).W)
+      val robIdx = UInt(robIdxWidth.W)
       val snapshotIdx = UInt(log2Up(renameSnapshotNum).W)
     })))
     val lq_enq = Vec(decodeWidth, Flipped(Decoupled(new Bundle {
-      val robIdx = UInt(log2Up(128).W)
+      val robIdx = UInt(robIdxWidth.W)
       val snapshotIdx = UInt(log2Up(renameSnapshotNum).W)
       val pc = UInt(xLen.W)
     })))
@@ -56,7 +56,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
     // XiangShan MDP Connections
     val memPredUpdate = Output(new MemPredUpdateReq)
-    val store_resolved = Output(Valid(UInt(log2Up(128).W)))
+    val store_resolved = Output(Valid(UInt(robIdxWidth.W)))
 
     // UART Console Ports (Day 14-16)
     val uart_tx_valid = Output(Bool())
@@ -85,27 +85,40 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   })
 
   // ---------------- EXECUTION UNITS (KUNMINGHU PARITY) ----------------
-  val alu  = Seq.fill(4)(Module(new ALU))
-  val bru  = Seq.fill(2)(Module(new BRU))
-  val lsu  = Seq.fill(3)(Module(new LSU))
-  val mul  = Seq.fill(2)(Module(new Multiplier))
-  val div  = Seq.fill(2)(Module(new Divider))
-  val fpu  = Seq.fill(4)(Module(new FPU))
-  val fpdiv = Module(new FPDivider)
-  val fpmisc = Seq.fill(2)(Module(new FPMisc))
+  val numAlu = if (compactExu) 1 else 4
+  val numBru = if (compactExu) 1 else 2
+  val numMul = if (compactExu) 1 else 2
+  val numDiv = if (compactExu) 1 else 2
+  val numLsu = if (compactExu) 1 else 3
+
+  val alu  = Seq.fill(numAlu)(Module(new ALU))
+  val bru  = Seq.fill(numBru)(Module(new BRU))
+  val lsu  = Seq.fill(numLsu)(Module(new LSU))
+  val mul  = Seq.fill(numMul)(Module(new Multiplier))
+  val div  = Seq.fill(numDiv)(Module(new Divider))
+  val fpu  = Seq.fill(numFpu)(Module(new FPU))
+  val fpdivOpt = if (hasFExtension) Some(Module(new FPDivider)) else None
+  val fpmisc = if (hasFExtension) Seq.fill(2)(Module(new FPMisc)) else Seq.empty
   val dmem = Module(new DataMem)
-  val tlb  = Seq.fill(3)(Module(new FastTLB(16)))
+  val tlb  = Seq.fill(numLsu)(Module(new FastTLB(if (compactExu) 4 else 16)))
   val csr  = Module(new zaqal.backend.csr.CSRFile(hartId))
   val ptw  = Module(new zaqal.backend.mmu.PageTableWalker)
-  val amx  = Module(new zaqal.backend.fu.amx.AMXUnit)
-  val vrf  = Module(new zaqal.backend.fu.vector.VectorRegFile)
-  val vcfg = Module(new zaqal.backend.fu.vector.VConfigUnit)
-  val valu = Module(new zaqal.backend.fu.vector.VectorAlu)
-  val vlsu = Module(new zaqal.backend.fu.vector.VectorLSU)
+  val amxOpt  = if (enableAmx) Some(Module(new zaqal.backend.fu.amx.AMXUnit)) else None
+  val vrfOpt  = if (enableRvv) Some(Module(new zaqal.backend.fu.vector.VectorRegFile)) else None
+  val vcfgOpt = if (enableRvv) Some(Module(new zaqal.backend.fu.vector.VConfigUnit)) else None
+  val valuOpt = if (enableRvv) Some(Module(new zaqal.backend.fu.vector.VectorAlu)) else None
+  val vlsuOpt = if (enableRvv) Some(Module(new zaqal.backend.fu.vector.VectorLSU)) else None
+  val amx_cmd_ready     = amxOpt.map(_.io.cmd_ready).getOrElse(true.B)
+  val amx_done          = amxOpt.map(_.io.done).getOrElse(false.B)
+  val vcfg_vl_out       = vcfgOpt.map(_.io.vl_out).getOrElse(0.U(xLen.W))
+  val vcfg_vtype_out    = vcfgOpt.map(_.io.vtype_out).getOrElse(0.U(xLen.W))
+  val valu_is_reduction = valuOpt.map(_.io.is_reduction).getOrElse(false.B)
+  val valu_red_scalar   = valuOpt.map(_.io.red_scalar).getOrElse(0.U(xLen.W))
+  val vlsu_done         = vlsuOpt.map(_.io.done).getOrElse(false.B)
 
   // ---------------- LOAD / STORE QUEUES ----------------
-  val sq = Module(new zaqal.backend.lsu.StoreQueue(16))
-  val lq = Module(new zaqal.backend.lsu.LoadQueue(16))
+  val sq = Module(new zaqal.backend.lsu.StoreQueue(if (compactExu) 4 else 16))
+  val lq = Module(new zaqal.backend.lsu.LoadQueue(if (compactExu) 4 else 16))
 
   sq.io.enq <> io.sq_enq
   lq.io.enq <> io.lq_enq
@@ -146,23 +159,23 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   // Multi-cycle Dividers tracking
   val div_rd_latch = RegInit(VecInit(Seq.fill(2)(0.U(phyRegIdxWidth.W))))
   val div_snap_latch = RegInit(VecInit(Seq.fill(2)(0.U(log2Up(renameSnapshotNum).W))))
-  val div_robIdx_latch = RegInit(VecInit(Seq.fill(2)(0.U(log2Up(128).W))))
+  val div_robIdx_latch = RegInit(VecInit(Seq.fill(2)(0.U(robIdxWidth.W))))
 
   val fpdiv_rd_latch = RegInit(0.U(phyRegIdxWidth.W))
   val fpdiv_snap_latch = RegInit(0.U(log2Up(renameSnapshotNum).W))
-  val fpdiv_robIdx_latch = RegInit(0.U(log2Up(128).W))
+  val fpdiv_robIdx_latch = RegInit(0.U(robIdxWidth.W))
 
   // ---------------- REGISTER FILES & REGISTER CACHES ----------------
   // Integer PRF: 16 Read Ports, 11 Write Ports
   // FP PRF: 15 Read Ports, 8 Write Ports
   val regFile = Module(new RegFile(numReadPorts = 16, numWritePorts = 11))
-  val fpRegFile = Module(new FPRegFile(numReadPorts = 15, numWritePorts = 8))
+  val fpRegFileOpt = if (hasFExtension) Some(Module(new FPRegFile(numReadPorts = 15, numWritePorts = 8))) else None
 
-  val intRC = Module(new zaqal.backend.rename.RegisterCache(32, numReadPorts = 16, numWritePorts = 11))
-  val fpRC  = Module(new zaqal.backend.rename.RegisterCache(32, numReadPorts = 15, numWritePorts = 8))
+  val intRCOpt = if (!compactExu) Some(Module(new zaqal.backend.rename.RegisterCache(32, numReadPorts = 16, numWritePorts = 11))) else None
+  val fpRCOpt = if (hasFExtension) Some(Module(new zaqal.backend.rename.RegisterCache(32, numReadPorts = 15, numWritePorts = 8))) else None
 
-  intRC.io.flush := io.redirect.valid
-  fpRC.io.flush  := io.redirect.valid
+  intRCOpt.foreach(_.io.flush := io.redirect.valid)
+  fpRCOpt.foreach(_.io.flush := io.redirect.valid)
 
   // Write-back Staging Registers (Cycle 3) for Integer PRF
   val r_regFile_wen   = RegInit(VecInit(Seq.fill(11)(false.B)))
@@ -182,19 +195,25 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     regFile.io.waddr(i) := r_regFile_waddr(i)
     regFile.io.wdata(i) := r_regFile_wdata(i)
 
-    intRC.io.wen(i)     := r_regFile_wen(i)
-    intRC.io.waddr(i)   := r_regFile_waddr(i)
-    intRC.io.wdata(i)   := r_regFile_wdata(i)
+    intRCOpt.foreach { intRC =>
+      intRC.io.wen(i)     := r_regFile_wen(i)
+      intRC.io.waddr(i)   := r_regFile_waddr(i)
+      intRC.io.wdata(i)   := r_regFile_wdata(i)
+    }
   }
 
   for (i <- 0 until 8) {
-    fpRegFile.io.wen(i)   := false.B
-    fpRegFile.io.waddr(i) := 0.U
-    fpRegFile.io.wdata(i) := 0.U
+    fpRegFileOpt.foreach { fpRegFile =>
+      fpRegFile.io.wen(i)   := false.B
+      fpRegFile.io.waddr(i) := 0.U
+      fpRegFile.io.wdata(i) := 0.U
+    }
 
-    fpRC.io.wen(i)        := false.B
-    fpRC.io.waddr(i)      := 0.U
-    fpRC.io.wdata(i)      := 0.U
+    fpRCOpt.foreach { fpRC =>
+      fpRC.io.wen(i)        := false.B
+      fpRC.io.waddr(i)      := 0.U
+      fpRC.io.wdata(i)      := 0.U
+    }
   }
 
   for (i <- 0 until 14) {
@@ -251,29 +270,34 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   // Register Cache Hits
   val hit_int = Wire(Vec(4, Bool()))
   for (i <- 0 until 4) {
-    hit_int(i) := intRC.io.rhits(i * 2) && intRC.io.rhits(i * 2 + 1)
+    hit_int(i) := intRCOpt.map(rc => rc.io.rhits(i * 2) && rc.io.rhits(i * 2 + 1)).getOrElse(false.B)
   }
   val is_amx_0 = decInt(0).is_amx
 
   val hit_mem = Wire(Vec(3, Bool()))
   for (i <- 0 until 3) {
-    hit_mem(i) := intRC.io.rhits(8 + i * 2) && intRC.io.rhits(8 + i * 2 + 1) && fpRC.io.rhits(12 + i)
+    hit_mem(i) := intRCOpt.map(rc => rc.io.rhits(8 + i * 2) && rc.io.rhits(8 + i * 2 + 1)).getOrElse(false.B) && fpRCOpt.map(_.io.rhits(12 + i)).getOrElse(true.B)
     io.mem_in(i).ready := true.B
   }
 
   val hit_fp = Wire(Vec(4, Bool()))
   for (i <- 0 until 4) {
-    val is_fp_int_src = decFp(i).is_fmv_w_x || decFp(i).is_fmv_d_x || decFp(i).is_fcvt_i2f
-    val is_fp_fma     = decFp(i).is_fmadd || decFp(i).is_fmsub || decFp(i).is_fnmadd || decFp(i).is_fnmsub
-    val fp_int_hit    = if (i >= 2) intRC.io.rhits(14 + (i - 2)) else false.B
-    val fp_src_hit    = fpRC.io.rhits(i * 3) && fpRC.io.rhits(i * 3 + 1) && Mux(is_fp_fma, fpRC.io.rhits(i * 3 + 2), true.B)
-    hit_fp(i) := Mux(is_fp_int_src, fp_int_hit, fp_src_hit)
+    if (hasFExtension) {
+      val fpRC = fpRCOpt.get
+      val is_fp_int_src = decFp(i).is_fmv_w_x || decFp(i).is_fmv_d_x || decFp(i).is_fcvt_i2f
+      val is_fp_fma     = decFp(i).is_fmadd || decFp(i).is_fmsub || decFp(i).is_fnmadd || decFp(i).is_fnmsub
+      val fp_int_hit    = if (i >= 2) intRCOpt.map(_.io.rhits(14 + (i - 2))).getOrElse(false.B) else false.B
+      val fp_src_hit    = fpRC.io.rhits(i * 3) && fpRC.io.rhits(i * 3 + 1) && Mux(is_fp_fma, fpRC.io.rhits(i * 3 + 2), true.B)
+      hit_fp(i) := Mux(is_fp_int_src, fp_int_hit, fp_src_hit)
+    } else {
+      hit_fp(i) := true.B
+    }
   }
 
   // ---------------- READ-TO-EXECUTE PIPELINE REGISTERS ----------------
   val is_csr_flush_redirect = WireDefault(false.B)
   def is_younger_than_redirect(robIdx: UInt): Bool = {
-    def robDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + 128.U - io.robDeqPtr)
+    def robDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + robSize.U - io.robDeqPtr)
     is_csr_flush_redirect || (robDist(robIdx) > robDist(io.redirect.robIdx))
   }
 
@@ -319,54 +343,74 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   // ---------------- REGISTER FILE ACCESS (CYCLE 1: READ STAGE) ----------------
   // INT read addresses
   for (i <- 0 until 4) {
-    intRC.io.raddr(i * 2)     := io.int_in(i).bits.psrs1; regFile.io.raddr(i * 2)     := io.int_in(i).bits.psrs1
-    intRC.io.raddr(i * 2 + 1) := io.int_in(i).bits.psrs2; regFile.io.raddr(i * 2 + 1) := io.int_in(i).bits.psrs2
+    intRCOpt.foreach { intRC =>
+      intRC.io.raddr(i * 2)     := io.int_in(i).bits.psrs1
+      intRC.io.raddr(i * 2 + 1) := io.int_in(i).bits.psrs2
+    }
+    regFile.io.raddr(i * 2)     := io.int_in(i).bits.psrs1
+    regFile.io.raddr(i * 2 + 1) := io.int_in(i).bits.psrs2
   }
   for (i <- 0 until 3) {
-    intRC.io.raddr(8 + i * 2)     := io.mem_in(i).bits.psrs1; regFile.io.raddr(8 + i * 2)     := io.mem_in(i).bits.psrs1
-    intRC.io.raddr(8 + i * 2 + 1) := io.mem_in(i).bits.psrs2; regFile.io.raddr(8 + i * 2 + 1) := io.mem_in(i).bits.psrs2
+    intRCOpt.foreach { intRC =>
+      intRC.io.raddr(8 + i * 2)     := io.mem_in(i).bits.psrs1
+      intRC.io.raddr(8 + i * 2 + 1) := io.mem_in(i).bits.psrs2
+    }
+    regFile.io.raddr(8 + i * 2)     := io.mem_in(i).bits.psrs1
+    regFile.io.raddr(8 + i * 2 + 1) := io.mem_in(i).bits.psrs2
   }
-  intRC.io.raddr(14) := io.fp_in(2).bits.psrs1; regFile.io.raddr(14) := io.fp_in(2).bits.psrs1
-  intRC.io.raddr(15) := io.fp_in(3).bits.psrs1; regFile.io.raddr(15) := io.fp_in(3).bits.psrs1
+  intRCOpt.foreach { intRC =>
+    intRC.io.raddr(14) := io.fp_in(2).bits.psrs1
+    intRC.io.raddr(15) := io.fp_in(3).bits.psrs1
+  }
+  regFile.io.raddr(14) := io.fp_in(2).bits.psrs1
+  regFile.io.raddr(15) := io.fp_in(3).bits.psrs1
 
   // FP read addresses
-  for (i <- 0 until 4) {
-    fpRC.io.raddr(i * 3)     := io.fp_in(i).bits.psrs1; fpRegFile.io.raddr(i * 3)     := io.fp_in(i).bits.psrs1
-    fpRC.io.raddr(i * 3 + 1) := io.fp_in(i).bits.psrs2; fpRegFile.io.raddr(i * 3 + 1) := io.fp_in(i).bits.psrs2
-    fpRC.io.raddr(i * 3 + 2) := io.fp_in(i).bits.psrs3; fpRegFile.io.raddr(i * 3 + 2) := io.fp_in(i).bits.psrs3
-  }
-  for (i <- 0 until 3) {
-    fpRC.io.raddr(12 + i) := io.mem_in(i).bits.psrs2; fpRegFile.io.raddr(12 + i) := io.mem_in(i).bits.psrs2
+  if (hasFExtension) {
+    val fpRC = fpRCOpt.get
+    val fpRegFile = fpRegFileOpt.get
+    for (i <- 0 until 4) {
+      fpRC.io.raddr(i * 3)     := io.fp_in(i).bits.psrs1; fpRegFile.io.raddr(i * 3)     := io.fp_in(i).bits.psrs1
+      fpRC.io.raddr(i * 3 + 1) := io.fp_in(i).bits.psrs2; fpRegFile.io.raddr(i * 3 + 1) := io.fp_in(i).bits.psrs2
+      fpRC.io.raddr(i * 3 + 2) := io.fp_in(i).bits.psrs3; fpRegFile.io.raddr(i * 3 + 2) := io.fp_in(i).bits.psrs3
+    }
+    for (i <- 0 until 3) {
+      fpRC.io.raddr(12 + i) := io.mem_in(i).bits.psrs2; fpRegFile.io.raddr(12 + i) := io.mem_in(i).bits.psrs2
+    }
   }
 
   // Register File Read Data Registers (latched at end of Cycle 1)
   val r_int_rdata = Reg(Vec(16, UInt(xLen.W)))
   for (i <- 0 until 4) {
     when(io.int_in(i).ready) {
-      r_int_rdata(i * 2)     := Mux(hit_int(i), intRC.io.rdata(i * 2),     regFile.io.rdata(i * 2))
-      r_int_rdata(i * 2 + 1) := Mux(hit_int(i), intRC.io.rdata(i * 2 + 1), regFile.io.rdata(i * 2 + 1))
+      r_int_rdata(i * 2)     := intRCOpt.map(rc => Mux(hit_int(i), rc.io.rdata(i * 2),     regFile.io.rdata(i * 2))).getOrElse(regFile.io.rdata(i * 2))
+      r_int_rdata(i * 2 + 1) := intRCOpt.map(rc => Mux(hit_int(i), rc.io.rdata(i * 2 + 1), regFile.io.rdata(i * 2 + 1))).getOrElse(regFile.io.rdata(i * 2 + 1))
     }
   }
   for (i <- 0 until 3) {
     when(io.mem_in(i).ready) {
-      r_int_rdata(8 + i * 2)     := Mux(hit_mem(i), intRC.io.rdata(8 + i * 2),     regFile.io.rdata(8 + i * 2))
-      r_int_rdata(8 + i * 2 + 1) := Mux(hit_mem(i), intRC.io.rdata(8 + i * 2 + 1), regFile.io.rdata(8 + i * 2 + 1))
+      r_int_rdata(8 + i * 2)     := intRCOpt.map(rc => Mux(hit_mem(i), rc.io.rdata(8 + i * 2),     regFile.io.rdata(8 + i * 2))).getOrElse(regFile.io.rdata(8 + i * 2))
+      r_int_rdata(8 + i * 2 + 1) := intRCOpt.map(rc => Mux(hit_mem(i), rc.io.rdata(8 + i * 2 + 1), regFile.io.rdata(8 + i * 2 + 1))).getOrElse(regFile.io.rdata(8 + i * 2 + 1))
     }
   }
-  when(io.fp_in(2).ready) { r_int_rdata(14) := Mux(intRC.io.rhits(14), intRC.io.rdata(14), regFile.io.rdata(14)) }
-  when(io.fp_in(3).ready) { r_int_rdata(15) := Mux(intRC.io.rhits(15), intRC.io.rdata(15), regFile.io.rdata(15)) }
+  when(io.fp_in(2).ready) { r_int_rdata(14) := intRCOpt.map(rc => Mux(rc.io.rhits(14), rc.io.rdata(14), regFile.io.rdata(14))).getOrElse(regFile.io.rdata(14)) }
+  when(io.fp_in(3).ready) { r_int_rdata(15) := intRCOpt.map(rc => Mux(rc.io.rhits(15), rc.io.rdata(15), regFile.io.rdata(15))).getOrElse(regFile.io.rdata(15)) }
 
-  val r_fp_rdata = Reg(Vec(15, UInt(fLen.W)))
-  for (i <- 0 until 4) {
-    when(io.fp_in(i).ready) {
-      r_fp_rdata(i * 3)     := Mux(fpRC.io.rhits(i * 3),     fpRC.io.rdata(i * 3),     fpRegFile.io.rdata(i * 3))
-      r_fp_rdata(i * 3 + 1) := Mux(fpRC.io.rhits(i * 3 + 1), fpRC.io.rdata(i * 3 + 1), fpRegFile.io.rdata(i * 3 + 1))
-      r_fp_rdata(i * 3 + 2) := Mux(fpRC.io.rhits(i * 3 + 2), fpRC.io.rdata(i * 3 + 2), fpRegFile.io.rdata(i * 3 + 2))
+  val r_fp_rdata = if (hasFExtension) Reg(Vec(15, UInt(fLen.W))) else VecInit(Seq.fill(15)(0.U(fLen.W)))
+  if (hasFExtension) {
+    val fpRC = fpRCOpt.get
+    val fpRegFile = fpRegFileOpt.get
+    for (i <- 0 until 4) {
+      when(io.fp_in(i).ready) {
+        r_fp_rdata(i * 3)     := Mux(fpRC.io.rhits(i * 3),     fpRC.io.rdata(i * 3),     fpRegFile.io.rdata(i * 3))
+        r_fp_rdata(i * 3 + 1) := Mux(fpRC.io.rhits(i * 3 + 1), fpRC.io.rdata(i * 3 + 1), fpRegFile.io.rdata(i * 3 + 1))
+        r_fp_rdata(i * 3 + 2) := Mux(fpRC.io.rhits(i * 3 + 2), fpRC.io.rdata(i * 3 + 2), fpRegFile.io.rdata(i * 3 + 2))
+      }
     }
-  }
-  for (i <- 0 until 3) {
-    when(io.mem_in(i).ready) {
-      r_fp_rdata(12 + i) := Mux(fpRC.io.rhits(12 + i), fpRC.io.rdata(12 + i), fpRegFile.io.rdata(12 + i))
+    for (i <- 0 until 3) {
+      when(io.mem_in(i).ready) {
+        r_fp_rdata(12 + i) := Mux(fpRC.io.rhits(12 + i), fpRC.io.rdata(12 + i), fpRegFile.io.rdata(12 + i))
+      }
     }
   }
 
@@ -389,16 +433,21 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
   val div0_inflight = exe_val_int(0) && exe_is_div_op0
   val div1_inflight = exe_val_int(1) && exe_is_div_op1
-  io.int_in(0).ready := Mux(is_amx_0, amx.io.cmd_ready, Mux(is_div_op0, div(0).io.ready && !div0_inflight, true.B))
-  io.int_in(1).ready := Mux(is_div_op1, div(1).io.ready && !div1_inflight, true.B)
+  io.int_in(0).ready := Mux(is_amx_0, amx_cmd_ready, Mux(is_div_op0, div(0).io.ready && !div0_inflight, true.B))
+  io.int_in(1).ready := (if (numDiv > 1) Mux(is_div_op1, div(1).io.ready && !div1_inflight, true.B) else false.B)
   io.int_in(2).ready := true.B
   io.int_in(3).ready := true.B
 
   io.fp_in(0).ready := true.B
-  io.fp_in(1).ready := true.B
-  io.fp_in(2).ready := true.B
-  val fpdiv_inflight = exe_val_fp(3) && (exe_dec_fp(3).is_fdiv || exe_dec_fp(3).is_fsqrt)
-  io.fp_in(3).ready := Mux(is_fpdiv_op3, fpdiv.io.ready && !fpdiv_inflight, true.B)
+  io.fp_in(1).ready := (1 < numFpu).B
+  io.fp_in(2).ready := (2 < numFpu).B
+  if (hasFExtension) {
+    val fpdiv = fpdivOpt.get
+    val fpdiv_inflight = exe_val_fp(3) && (exe_dec_fp(3).is_fdiv || exe_dec_fp(3).is_fsqrt)
+    io.fp_in(3).ready := Mux(is_fpdiv_op3, fpdiv.io.ready && !fpdiv_inflight, (3 < numFpu).B)
+  } else {
+    io.fp_in(3).ready := true.B
+  }
 
   // Asynchronous Hardware Interrupt Detection (Day 17-20)
   val has_mret_early = VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_mret)).asUInt.orR
@@ -410,7 +459,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val csr_flush_epoch  = RegInit(false.B)
   val csr_flush_pc     = RegInit(0.U(xLen.W))
   val csr_flush_ftq    = RegInit(0.U.asTypeOf(chiselTypeOf(io.redirect.ftqPtr)))
-  val csr_flush_rob    = RegInit(0.U(log2Up(128).W))
+  val csr_flush_rob    = RegInit(0.U(robIdxWidth.W))
 
   val is_async_interrupt = csr.io.interrupt_pending && exe_val_int(0) && (exe_uop_int(0).robIdx === io.robDeqPtr) && !has_mret_early && !has_sret_early && !csr_flush_stage1 && !csr_flush_stage2
 
@@ -424,35 +473,34 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   wb_alu_val(0)  := exe_val_int(0) && !exe_int_is_flushed(0) && exe_uop_int(0).pdest =/= 0.U && !exe_is_div_op0 && ((!exe_dec_int(0).is_branch) || exe_is_link0) && !is_async_interrupt && !exe_dec_int(0).rd_is_vec && !exe_dec_int(0).rd_is_fp
   wb_alu_dest(0) := exe_uop_int(0).pdest
   wb_alu_data(0) := Mux(exe_is_link0, exe_link_addr0,
-                    Mux(exe_dec_int(0).is_vset, vcfg.io.vl_out,
-                    Mux(exe_dec_int(0).is_vec_arith && valu.io.is_reduction, valu.io.red_scalar,
+                    Mux(exe_dec_int(0).is_vset, vcfg_vl_out,
+                    Mux(exe_dec_int(0).is_vec_arith && valu_is_reduction, valu_red_scalar,
                     Mux(exe_dec_int(0).is_csr, csr.io.csr_rdata, alu(0).io.result))))
 
-  wb_alu_val(1)  := exe_val_int(1) && !exe_int_is_flushed(1) && exe_uop_int(1).pdest =/= 0.U && !exe_is_div_op1 && ((!exe_dec_int(1).is_branch) || exe_is_link1) && !exe_dec_int(1).rd_is_vec && !exe_dec_int(1).rd_is_fp
+  wb_alu_val(1)  := (if (numAlu > 1) exe_val_int(1) && !exe_int_is_flushed(1) && exe_uop_int(1).pdest =/= 0.U && !exe_is_div_op1 && ((!exe_dec_int(1).is_branch) || exe_is_link1) && !exe_dec_int(1).rd_is_vec && !exe_dec_int(1).rd_is_fp else false.B)
   wb_alu_dest(1) := exe_uop_int(1).pdest
-  wb_alu_data(1) := Mux(exe_is_link1, exe_link_addr1,
-                    Mux(exe_dec_int(1).is_csr, csr.io.csr_rdata, alu(1).io.result))
+  wb_alu_data(1) := (if (numAlu > 1) Mux(exe_is_link1, exe_link_addr1, Mux(exe_dec_int(1).is_csr, csr.io.csr_rdata, alu(1).io.result)) else 0.U)
 
-  wb_alu_val(2)  := exe_val_int(2) && !exe_int_is_flushed(2) && exe_uop_int(2).pdest =/= 0.U && !exe_dec_int(2).is_branch && !exe_dec_int(2).rd_is_vec && !exe_dec_int(2).rd_is_fp
+  wb_alu_val(2)  := (if (numAlu > 2) exe_val_int(2) && !exe_int_is_flushed(2) && exe_uop_int(2).pdest =/= 0.U && !exe_dec_int(2).is_branch && !exe_dec_int(2).rd_is_vec && !exe_dec_int(2).rd_is_fp else false.B)
   wb_alu_dest(2) := exe_uop_int(2).pdest
-  wb_alu_data(2) := Mux(exe_dec_int(2).is_csr, csr.io.csr_rdata, alu(2).io.result)
+  wb_alu_data(2) := (if (numAlu > 2) Mux(exe_dec_int(2).is_csr, csr.io.csr_rdata, alu(2).io.result) else 0.U)
 
-  wb_alu_val(3)  := exe_val_int(3) && !exe_int_is_flushed(3) && exe_uop_int(3).pdest =/= 0.U && !exe_dec_int(3).is_branch && !exe_dec_int(3).rd_is_vec && !exe_dec_int(3).rd_is_fp
+  wb_alu_val(3)  := (if (numAlu > 3) exe_val_int(3) && !exe_int_is_flushed(3) && exe_uop_int(3).pdest =/= 0.U && !exe_dec_int(3).is_branch && !exe_dec_int(3).rd_is_vec && !exe_dec_int(3).rd_is_fp else false.B)
   wb_alu_dest(3) := exe_uop_int(3).pdest
-  wb_alu_data(3) := Mux(exe_dec_int(3).is_csr, csr.io.csr_rdata, alu(3).io.result)
+  wb_alu_data(3) := (if (numAlu > 3) Mux(exe_dec_int(3).is_csr, csr.io.csr_rdata, alu(3).io.result) else 0.U)
 
   // Dividers done signals
-  val wb_div_val  = VecInit(div(0).io.done && div_rd_latch(0) =/= 0.U, div(1).io.done && div_rd_latch(1) =/= 0.U)
+  val wb_div_val  = VecInit(div(0).io.done && div_rd_latch(0) =/= 0.U, if (numDiv > 1) div(1).io.done && div_rd_latch(1) =/= 0.U else false.B)
   val wb_div_dest = div_rd_latch
-  val wb_div_data = VecInit(div(0).io.result, div(1).io.result)
+  val wb_div_data = VecInit(div(0).io.result, if (numDiv > 1) div(1).io.result else 0.U)
 
   // 2-Cycle Multipliers staging registers
   val r_mul_val    = RegInit(VecInit(Seq.fill(2)(false.B)))
   val r_mul_pdest  = RegInit(VecInit(Seq.fill(2)(0.U(phyRegIdxWidth.W))))
-  val r_mul_robIdx = RegInit(VecInit(Seq.fill(2)(0.U(log2Up(128).W))))
+  val r_mul_robIdx = RegInit(VecInit(Seq.fill(2)(0.U(robIdxWidth.W))))
   val r2_mul_val   = RegInit(VecInit(Seq.fill(2)(false.B)))
   val r2_mul_pdest = RegInit(VecInit(Seq.fill(2)(0.U(phyRegIdxWidth.W))))
-  val r2_mul_robIdx = RegInit(VecInit(Seq.fill(2)(0.U(log2Up(128).W))))
+  val r2_mul_robIdx = RegInit(VecInit(Seq.fill(2)(0.U(robIdxWidth.W))))
 
   r_mul_val(0)    := exe_val_int(0) && exe_is_mul_op0
   r_mul_pdest(0)  := exe_uop_int(0).pdest
@@ -468,9 +516,9 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   r2_mul_pdest(1) := r_mul_pdest(1)
   r2_mul_robIdx(1):= r_mul_robIdx(1)
 
-  val wb_mul_val  = VecInit(r2_mul_val(0) && r2_mul_pdest(0) =/= 0.U, r2_mul_val(1) && r2_mul_pdest(1) =/= 0.U)
+  val wb_mul_val  = VecInit(r2_mul_val(0) && r2_mul_pdest(0) =/= 0.U, if (numMul > 1) r2_mul_val(1) && r2_mul_pdest(1) =/= 0.U else false.B)
   val wb_mul_dest = r2_mul_pdest
-  val wb_mul_data = VecInit(mul(0).io.result, mul(1).io.result)
+  val wb_mul_data = VecInit(mul(0).io.result, if (numMul > 1) mul(1).io.result else 0.U)
 
   // Load Writeback (Cycle 3)
   val wb_ld_val  = Wire(Vec(2, Bool()))
@@ -478,29 +526,39 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val wb_ld_data = Wire(Vec(2, UInt(xLen.W)))
 
   for (i <- 0 until 2) {
-    wb_ld_val(i)  := r_agu_val(i) && r_agu_tlb_hit(i) && r_agu_uop(i).pdest =/= 0.U && !r_agu_uop(i).decode.is_fload && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_atomic)
-    wb_ld_dest(i) := r_agu_uop(i).pdest
-    val raw_ld = lsu(i).io.result
-    val fused_alu = MuxLookup(r_agu_uop(i).decode.fused_alu_op, raw_ld)(Seq(
-      0.U -> (raw_ld.asSInt + r_agu_uop(i).decode.fused_imm).asUInt,
-      1.U -> (raw_ld & r_agu_uop(i).decode.fused_imm.asUInt),
-      2.U -> (raw_ld | r_agu_uop(i).decode.fused_imm.asUInt),
-      3.U -> (raw_ld ^ r_agu_uop(i).decode.fused_imm.asUInt),
-      4.U -> (raw_ld << r_agu_uop(i).decode.fused_imm(5, 0)),
-      5.U -> (raw_ld >> r_agu_uop(i).decode.fused_imm(5, 0)),
-      6.U -> (raw_ld.asSInt >> r_agu_uop(i).decode.fused_imm(5, 0)).asUInt
-    ))
-    wb_ld_data(i) := Mux(r_agu_uop(i).decode.is_fused_load_alu, fused_alu, raw_ld)
+    if (i < numLsu) {
+      wb_ld_val(i)  := r_agu_val(i) && r_agu_tlb_hit(i) && r_agu_uop(i).pdest =/= 0.U && !r_agu_uop(i).decode.is_fload && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_atomic)
+      wb_ld_dest(i) := r_agu_uop(i).pdest
+      val raw_ld = lsu(i).io.result
+      val fused_alu = MuxLookup(r_agu_uop(i).decode.fused_alu_op, raw_ld)(Seq(
+        0.U -> (raw_ld.asSInt + r_agu_uop(i).decode.fused_imm).asUInt,
+        1.U -> (raw_ld & r_agu_uop(i).decode.fused_imm.asUInt),
+        2.U -> (raw_ld | r_agu_uop(i).decode.fused_imm.asUInt),
+        3.U -> (raw_ld ^ r_agu_uop(i).decode.fused_imm.asUInt),
+        4.U -> (raw_ld << r_agu_uop(i).decode.fused_imm(5, 0)),
+        5.U -> (raw_ld >> r_agu_uop(i).decode.fused_imm(5, 0)),
+        6.U -> (raw_ld.asSInt >> r_agu_uop(i).decode.fused_imm(5, 0)).asUInt
+      ))
+      wb_ld_data(i) := Mux(r_agu_uop(i).decode.is_fused_load_alu, fused_alu, raw_ld)
+    } else {
+      wb_ld_val(i)  := false.B
+      wb_ld_dest(i) := 0.U
+      wb_ld_data(i) := 0.U
+    }
   }
 
   // FP to INT writeback
   val exe_is_fp_wb_to_int2 = exe_dec_fp(2).is_fmv_x_w || exe_dec_fp(2).is_fmv_x_d || exe_dec_fp(2).is_fcvt_f2i || exe_dec_fp(2).is_feq || exe_dec_fp(2).is_flt || exe_dec_fp(2).is_fle || exe_dec_fp(2).is_fclass
   val exe_is_fp_wb_to_int3 = exe_dec_fp(3).is_fmv_x_w || exe_dec_fp(3).is_fmv_x_d || exe_dec_fp(3).is_fcvt_f2i || exe_dec_fp(3).is_feq || exe_dec_fp(3).is_flt || exe_dec_fp(3).is_fle || exe_dec_fp(3).is_fclass
 
-  val wb_fp2int_val  = (exe_val_fp(2) && exe_uop_fp(2).pdest =/= 0.U && exe_is_fp_wb_to_int2) ||
-                       (exe_val_fp(3) && exe_uop_fp(3).pdest =/= 0.U && exe_is_fp_wb_to_int3)
-  val wb_fp2int_dest = Mux(exe_val_fp(2) && exe_is_fp_wb_to_int2, exe_uop_fp(2).pdest, exe_uop_fp(3).pdest)
-  val wb_fp2int_data = Mux(exe_val_fp(2) && exe_is_fp_wb_to_int2, fpmisc(0).io.result_int, fpmisc(1).io.result_int)
+  val wb_fp2int_val  = if (hasFExtension) {
+    (exe_val_fp(2) && exe_uop_fp(2).pdest =/= 0.U && exe_is_fp_wb_to_int2) ||
+    (exe_val_fp(3) && exe_uop_fp(3).pdest =/= 0.U && exe_is_fp_wb_to_int3)
+  } else {
+    false.B
+  }
+  val wb_fp2int_dest = if (hasFExtension) Mux(exe_val_fp(2) && exe_is_fp_wb_to_int2, exe_uop_fp(2).pdest, exe_uop_fp(3).pdest) else 0.U
+  val wb_fp2int_data = if (hasFExtension) Mux(exe_val_fp(2) && exe_is_fp_wb_to_int2, fpmisc(0).io.result_int, fpmisc(1).io.result_int) else 0.U
 
   // Registered bypass signals (Level 1)
   val r_wb_alu_val  = RegNext(wb_alu_val, VecInit(Seq.fill(4)(false.B)))
@@ -582,100 +640,117 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     src_int_1(i) := bypass(exe_uop_int(i).psrs1, r_int_rdata(i * 2))
     src_int_2(i) := bypass(exe_uop_int(i).psrs2, r_int_rdata(i * 2 + 1))
 
-    alu(i).io.src1 := src_int_1(i)
-    alu(i).io.src2 := Mux(exe_dec_int(i).is_fused_lui_addi, exe_dec_int(i).imm.asUInt,
-                      Mux(!exe_dec_int(i).rs2_use, exe_dec_int(i).imm.asUInt, src_int_2(i)))
-    alu(i).io.pc   := exe_uop_raw_int(i).pc
-    alu(i).io.dec  := exe_dec_int(i)
+    if (i < numAlu) {
+      alu(i).io.src1 := src_int_1(i)
+      alu(i).io.src2 := Mux(exe_dec_int(i).is_fused_lui_addi, exe_dec_int(i).imm.asUInt,
+                        Mux(!exe_dec_int(i).rs2_use, exe_dec_int(i).imm.asUInt, src_int_2(i)))
+      alu(i).io.pc   := exe_uop_raw_int(i).pc
+      alu(i).io.dec  := exe_dec_int(i)
+    }
   }
 
   // ---------------- VECTOR CONFIGURATION, ARITHMETIC & VRF (RVV 1.0 - Day 13-20) ----------------
-  vcfg.io.valid       := exe_val_int(0) && exe_dec_int(0).is_vset
-  vcfg.io.is_vsetvli  := exe_dec_int(0).is_vsetvli
-  vcfg.io.is_vsetivli := exe_dec_int(0).is_vsetivli
-  vcfg.io.is_vsetvl   := exe_dec_int(0).is_vsetvl
-  vcfg.io.rd_idx      := exe_dec_int(0).rd
-  vcfg.io.rs1_idx     := exe_dec_int(0).rs1
-  vcfg.io.rs1_val     := src_int_1(0)
-  vcfg.io.rs2_val     := src_int_2(0)
-  vcfg.io.zimm        := exe_dec_int(0).vec_zimm
-
-  csr.io.vec_vl_upd    := exe_val_int(0) && exe_dec_int(0).is_vset
-  csr.io.vec_vl_val    := vcfg.io.vl_out
-  csr.io.vec_vtype_val := vcfg.io.vtype_out
-
-  vrf.io.raddr1 := Mux(exe_dec_int(0).rs1_is_vec, exe_uop_int(0).psrs1, exe_dec_int(0).vec_vs1)
-  vrf.io.raddr2 := Mux(exe_dec_int(0).rs2_is_vec, exe_uop_int(0).psrs2, exe_dec_int(0).vec_vs2)
-  vrf.io.raddr3 := Mux(exe_dec_int(0).rd_is_vec, exe_uop_int(0).old_pdest, exe_dec_int(0).vec_vd)
-  vrf.io.mask_raddr := Mux(exe_dec_int(0).rs3_is_vec, exe_uop_int(0).psrs3, 0.U)
-  vrf.io.debug_vec_rat := io.debug_vec_rat
-
-  // Vector ALU Connections (Day 18-20)
-  val is_vec_arith0 = exe_val_int(0) && exe_dec_int(0).is_vec_arith
-  valu.io.valid    := is_vec_arith0
-  valu.io.funct3   := exe_dec_int(0).vec_funct3
-  valu.io.funct6   := exe_dec_int(0).vec_funct6
-  valu.io.vm       := exe_dec_int(0).vec_vm
-  valu.io.simm5    := exe_dec_int(0).vec_simm5
-  valu.io.rs1_val  := src_int_1(0)
-  valu.io.fs1_val  := 0.U(64.W)
-  valu.io.vs1_val  := vrf.io.rdata1
-  valu.io.vs2_val  := vrf.io.rdata2
-  valu.io.old_vd   := vrf.io.rdata3
-  valu.io.mask_v0  := vrf.io.mask_v0
-  valu.io.vsew     := csr.io.vec_vtype(5, 3)
-  valu.io.vta      := csr.io.vec_vtype(6)
-  valu.io.vma      := csr.io.vec_vtype(7)
-  valu.io.vl       := csr.io.vec_vl
-
-  // Vector LSU Connections (Day 18-20)
-  val is_vec_mem0   = exe_val_int(0) && exe_dec_int(0).is_vec_mem
-  val is_vec_ld0    = exe_val_int(0) && exe_dec_int(0).is_vec_load
-  val is_vec_st0    = exe_val_int(0) && exe_dec_int(0).is_vec_store
-
-  vlsu.io.valid      := is_vec_mem0
-  vlsu.io.is_load    := is_vec_ld0
-  vlsu.io.is_store   := is_vec_st0
-  vlsu.io.is_strided := exe_dec_int(0).is_vec_strided
-  vlsu.io.elem_width := exe_dec_int(0).vec_width
-  vlsu.io.rs1_base   := src_int_1(0)
-  vlsu.io.rs2_stride := src_int_2(0)
-  vlsu.io.vs3_data   := vrf.io.rdata3
-  vlsu.io.old_vd     := vrf.io.rdata3
-  vlsu.io.mask_v0    := vrf.io.mask_v0
-  vlsu.io.vm         := exe_dec_int(0).vec_vm
-  vlsu.io.vl         := csr.io.vec_vl
-  vlsu.io.vsew       := csr.io.vec_vtype(5, 3)
-
-  dmem.io.vec_raddr  := vlsu.io.mem_raddr
-  vlsu.io.mem_rdata  := dmem.io.vec_rdata
-  dmem.io.vec_wen    := vlsu.io.mem_wen
-  dmem.io.vec_waddr  := vlsu.io.mem_waddr
-  dmem.io.vec_wdata  := vlsu.io.mem_wdata
-  dmem.io.vec_wmask  := vlsu.io.mem_wmask
-
-  // VRF Write Port Multiplexing
-  vrf.io.wen   := is_vec_arith0 || (is_vec_ld0 && vlsu.io.done)
-  vrf.io.waddr := Mux(exe_dec_int(0).rd_is_vec, exe_uop_int(0).pdest, exe_dec_int(0).vec_vd)
-  vrf.io.wdata := Mux(is_vec_arith0, valu.io.wdata, vlsu.io.vd_wdata)
-  vrf.io.wmask := Mux(is_vec_arith0, valu.io.wmask, vlsu.io.vd_wmask)
-
-  // Track multicycle strided vector operations
   val vec_inflight = RegInit(false.B)
-  val vec_rob_idx  = RegInit(0.U(log2Up(128).W))
-  val is_vec_multi0 = exe_dec_int(0).is_vec_strided
+  val vec_rob_idx  = RegInit(0.U(robIdxWidth.W))
+  val is_vec_multi0 = if (enableRvv) exe_dec_int(0).is_vec_strided else false.B
 
-  when(exe_val_int(0) && is_vec_multi0) {
-    vec_inflight := true.B
-    vec_rob_idx  := exe_uop_int(0).robIdx
-  }
-  when(vlsu.io.done) {
-    vec_inflight := false.B
-  }
+  if (enableRvv) {
+    val vcfg = vcfgOpt.get
+    val vrf  = vrfOpt.get
+    val valu = valuOpt.get
+    val vlsu = vlsuOpt.get
 
-  io.debug_vregs := vrf.io.debug_vregs
-  io.vec_vl      := csr.io.vec_vl
-  io.vec_vtype   := csr.io.vec_vtype
+    vcfg.io.valid       := exe_val_int(0) && exe_dec_int(0).is_vset
+    vcfg.io.is_vsetvli  := exe_dec_int(0).is_vsetvli
+    vcfg.io.is_vsetivli := exe_dec_int(0).is_vsetivli
+    vcfg.io.is_vsetvl   := exe_dec_int(0).is_vsetvl
+    vcfg.io.rd_idx      := exe_dec_int(0).rd
+    vcfg.io.rs1_idx     := exe_dec_int(0).rs1
+    vcfg.io.rs1_val     := src_int_1(0)
+    vcfg.io.rs2_val     := src_int_2(0)
+    vcfg.io.zimm        := exe_dec_int(0).vec_zimm
+
+    csr.io.vec_vl_upd    := exe_val_int(0) && exe_dec_int(0).is_vset
+    csr.io.vec_vl_val    := vcfg.io.vl_out
+    csr.io.vec_vtype_val := vcfg.io.vtype_out
+
+    vrf.io.raddr1 := Mux(exe_dec_int(0).rs1_is_vec, exe_uop_int(0).psrs1, exe_dec_int(0).vec_vs1)
+    vrf.io.raddr2 := Mux(exe_dec_int(0).rs2_is_vec, exe_uop_int(0).psrs2, exe_dec_int(0).vec_vs2)
+    vrf.io.raddr3 := Mux(exe_dec_int(0).rd_is_vec, exe_uop_int(0).old_pdest, exe_dec_int(0).vec_vd)
+    vrf.io.mask_raddr := Mux(exe_dec_int(0).rs3_is_vec, exe_uop_int(0).psrs3, 0.U)
+    vrf.io.debug_vec_rat := io.debug_vec_rat
+
+    val is_vec_arith0 = exe_val_int(0) && exe_dec_int(0).is_vec_arith
+    valu.io.valid    := is_vec_arith0
+    valu.io.funct3   := exe_dec_int(0).vec_funct3
+    valu.io.funct6   := exe_dec_int(0).vec_funct6
+    valu.io.vm       := exe_dec_int(0).vec_vm
+    valu.io.simm5    := exe_dec_int(0).vec_simm5
+    valu.io.rs1_val  := src_int_1(0)
+    valu.io.fs1_val  := 0.U(64.W)
+    valu.io.vs1_val  := vrf.io.rdata1
+    valu.io.vs2_val  := vrf.io.rdata2
+    valu.io.old_vd   := vrf.io.rdata3
+    valu.io.mask_v0  := vrf.io.mask_v0
+    valu.io.vsew     := csr.io.vec_vtype(5, 3)
+    valu.io.vta      := csr.io.vec_vtype(6)
+    valu.io.vma      := csr.io.vec_vtype(7)
+    valu.io.vl       := csr.io.vec_vl
+
+    val is_vec_mem0   = exe_val_int(0) && exe_dec_int(0).is_vec_mem
+    val is_vec_ld0    = exe_val_int(0) && exe_dec_int(0).is_vec_load
+    val is_vec_st0    = exe_val_int(0) && exe_dec_int(0).is_vec_store
+
+    vlsu.io.valid      := is_vec_mem0
+    vlsu.io.is_load    := is_vec_ld0
+    vlsu.io.is_store   := is_vec_st0
+    vlsu.io.is_strided := exe_dec_int(0).is_vec_strided
+    vlsu.io.elem_width := exe_dec_int(0).vec_width
+    vlsu.io.rs1_base   := src_int_1(0)
+    vlsu.io.rs2_stride := src_int_2(0)
+    vlsu.io.vs3_data   := vrf.io.rdata3
+    vlsu.io.old_vd     := vrf.io.rdata3
+    vlsu.io.mask_v0    := vrf.io.mask_v0
+    vlsu.io.vm         := exe_dec_int(0).vec_vm
+    vlsu.io.vl         := csr.io.vec_vl
+    vlsu.io.vsew       := csr.io.vec_vtype(5, 3)
+
+    dmem.io.vec_raddr  := vlsu.io.mem_raddr
+    vlsu.io.mem_rdata  := dmem.io.vec_rdata
+    dmem.io.vec_wen    := vlsu.io.mem_wen
+    dmem.io.vec_waddr  := vlsu.io.mem_waddr
+    dmem.io.vec_wdata  := vlsu.io.mem_wdata
+    dmem.io.vec_wmask  := vlsu.io.mem_wmask
+
+    vrf.io.wen   := is_vec_arith0 || (is_vec_ld0 && vlsu.io.done)
+    vrf.io.waddr := Mux(exe_dec_int(0).rd_is_vec, exe_uop_int(0).pdest, exe_dec_int(0).vec_vd)
+    vrf.io.wdata := Mux(is_vec_arith0, valu.io.wdata, vlsu.io.vd_wdata)
+    vrf.io.wmask := Mux(is_vec_arith0, valu.io.wmask, vlsu.io.vd_wmask)
+
+    when(exe_val_int(0) && is_vec_multi0) {
+      vec_inflight := true.B
+      vec_rob_idx  := exe_uop_int(0).robIdx
+    }
+    when(vlsu.io.done) {
+      vec_inflight := false.B
+    }
+
+    io.debug_vregs := vrf.io.debug_vregs
+    io.vec_vl      := csr.io.vec_vl
+    io.vec_vtype   := csr.io.vec_vtype
+  } else {
+    csr.io.vec_vl_upd    := false.B
+    csr.io.vec_vl_val    := 0.U
+    csr.io.vec_vtype_val := 0.U
+    dmem.io.vec_raddr    := 0.U
+    dmem.io.vec_wen      := false.B
+    dmem.io.vec_waddr    := 0.U
+    dmem.io.vec_wdata    := 0.U
+    dmem.io.vec_wmask    := 0.U
+    io.debug_vregs       := 0.U.asTypeOf(io.debug_vregs)
+    io.vec_vl            := 0.U
+    io.vec_vtype         := 0.U
+  }
 
   // ---------------- dTLB MISS / REPLAY / FAULT WIRES ----------------
   val translation_enabled = (csr.io.satp_mode === 8.U) && (csr.io.priv_mode =/= zaqal.backend.csr.PrivMode.M)
@@ -689,7 +764,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val dtlb_miss_epoch_wire  = WireDefault(false.B)
   val dtlb_miss_snap_wire   = WireDefault(0.U(log2Up(renameSnapshotNum).W))
   val dtlb_miss_ftq_wire    = WireDefault(0.U.asTypeOf(chiselTypeOf(io.redirect.ftqPtr)))
-  val dtlb_miss_robIdx_wire = WireDefault(0.U(log2Up(128).W))
+  val dtlb_miss_robIdx_wire = WireDefault(0.U(robIdxWidth.W))
   val dtlb_fault_cause_wire = WireDefault(0.U(6.W))
 
   // ---------------- PMP & PMA ACCESS PROTECTION ----------------
@@ -698,23 +773,29 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val store_pmp_fault = Wire(Vec(3, Bool()))
   val load_pmp_fault  = Wire(Vec(3, Bool()))
 
-  val pmp_mem_checker = Seq.fill(3)(Module(new PMPChecker(16)))
+  val pmp_mem_checker = Seq.fill(numLsu)(Module(new PMPChecker(16)))
 
   for (i <- 0 until 3) {
-    val is_amo_agu = r_agu_uop(i).decode.is_amo_w || r_agu_uop(i).decode.is_amo_d
-    val is_sc_agu  = r_agu_uop(i).decode.is_sc
-    is_store_agu(i) := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_store || r_agu_uop(i).decode.is_fstore || is_amo_agu || is_sc_agu)
-    is_load_agu(i)  := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload || r_agu_uop(i).decode.is_lr)
+    if (i < numLsu) {
+      val is_amo_agu = r_agu_uop(i).decode.is_amo_w || r_agu_uop(i).decode.is_amo_d
+      val is_sc_agu  = r_agu_uop(i).decode.is_sc
+      is_store_agu(i) := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_store || r_agu_uop(i).decode.is_fstore || is_amo_agu || is_sc_agu)
+      is_load_agu(i)  := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload || r_agu_uop(i).decode.is_lr)
 
+      pmp_mem_checker(i).io.addr        := r_agu_paddr(i)
+      pmp_mem_checker(i).io.access_type := Mux(is_store_agu(i), PMPAccessType.STORE, PMPAccessType.LOAD)
+      pmp_mem_checker(i).io.priv_mode   := csr.io.priv_mode
+      pmp_mem_checker(i).io.pmpcfg      := csr.io.pmpcfg_out
+      pmp_mem_checker(i).io.pmpaddr     := csr.io.pmpaddr_out
 
-    pmp_mem_checker(i).io.addr        := r_agu_paddr(i)
-    pmp_mem_checker(i).io.access_type := Mux(is_store_agu(i), PMPAccessType.STORE, PMPAccessType.LOAD)
-    pmp_mem_checker(i).io.priv_mode   := csr.io.priv_mode
-    pmp_mem_checker(i).io.pmpcfg      := csr.io.pmpcfg_out
-    pmp_mem_checker(i).io.pmpaddr     := csr.io.pmpaddr_out
-
-    store_pmp_fault(i) := is_store_agu(i) && pmp_mem_checker(i).io.fault
-    load_pmp_fault(i)  := is_load_agu(i) && pmp_mem_checker(i).io.fault
+      store_pmp_fault(i) := is_store_agu(i) && pmp_mem_checker(i).io.fault
+      load_pmp_fault(i)  := is_load_agu(i) && pmp_mem_checker(i).io.fault
+    } else {
+      is_store_agu(i)    := false.B
+      is_load_agu(i)     := false.B
+      store_pmp_fault(i) := false.B
+      load_pmp_fault(i)  := false.B
+    }
   }
 
   val is_store_pmp_fault = store_pmp_fault.asUInt.orR
@@ -741,7 +822,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val has_sret   = VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_sret)).asUInt.orR
   val sret_lane  = PriorityEncoder(VecInit((0 until 4).map(i => exe_val_int(i) && exe_dec_int(i).is_sret)))
 
-  def ifaultRobDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + 128.U - io.robDeqPtr)
+  def ifaultRobDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + robSize.U - io.robDeqPtr)
   val int_exc_type = VecInit(exe_uop_raw_int.map(_.exception_type))
   val int_exc_vec  = VecInit((0 until 4).map(i => exe_val_int(i) && (int_exc_type(i) =/= 0.U) && !exe_int_is_flushed(i)))
 
@@ -764,7 +845,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val ifault_cand_ftq   = VecInit(exe_uop_raw_int.map(_.ftqPtr))(ifault_cand_lane)
 
   val ifault_pending   = RegInit(false.B)
-  val ifault_robIdx    = RegInit(0.U(log2Up(128).W))
+  val ifault_robIdx    = RegInit(0.U(robIdxWidth.W))
   val ifault_pc_reg    = RegInit(0.U(xLen.W))
   val ifault_cause_reg = RegInit(0.U(6.W))
   val ifault_epoch_reg = RegInit(false.B)
@@ -856,7 +937,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   csr.io.sret_valid    := is_sret && !is_async_interrupt && !csr_flush_stage1 && !csr_flush_stage2
 
   // BRUs on Lane 0 and Lane 1
-  for (i <- 0 until 2) {
+  for (i <- 0 until numBru) {
     bru(i).io.src1 := src_int_1(i)
     bru(i).io.src2 := Mux(exe_dec_int(i).is_jalr || exe_dec_int(i).is_branch, src_int_2(i), exe_dec_int(i).imm.asUInt)
     bru(i).io.pc   := exe_uop_raw_int(i).pc
@@ -868,10 +949,10 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
   // Multipliers on Lane 0 & Lane 1
   mul(0).io.src1 := src_int_1(0); mul(0).io.src2 := src_int_2(0); mul(0).io.dec := exe_dec_int(0)
-  mul(1).io.src1 := src_int_1(1); mul(1).io.src2 := src_int_2(1); mul(1).io.dec := exe_dec_int(1)
+  if (numMul > 1) { mul(1).io.src1 := src_int_1(1); mul(1).io.src2 := src_int_2(1); mul(1).io.dec := exe_dec_int(1) }
 
   // Dividers on Lane 0 & Lane 1
-  for (i <- 0 until 2) {
+  for (i <- 0 until numDiv) {
     val is_div_op = if (i == 0) exe_is_div_op0 else exe_is_div_op1
     div(i).io.src1 := src_int_1(i)
     div(i).io.src2 := src_int_2(i)
@@ -893,7 +974,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val lane0_is_older = dist0 < dist1
 
   val r0_valid = exe_val_int(0) && (bru(0).io.exc_valid || (bru(0).io.mispredict && io.snptValids(r0_snap)))
-  val r1_valid = exe_val_int(1) && (bru(1).io.exc_valid || (bru(1).io.mispredict && io.snptValids(r1_snap)))
+  val r1_valid = if (numBru > 1) exe_val_int(1) && (bru(1).io.exc_valid || (bru(1).io.mispredict && io.snptValids(r1_snap))) else false.B
 
   when(csr_flush_stage2) {
     io.redirect.valid := true.B
@@ -967,13 +1048,13 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     io.redirect.robIdx       := int_rob(0)
   } .elsewhen(r0_valid && r1_valid) {
     io.redirect.valid := true.B
-    io.redirect.target := Mux(lane0_is_older, bru(0).io.target, bru(1).io.target)
+    io.redirect.target := (if (numBru > 1) Mux(lane0_is_older, bru(0).io.target, bru(1).io.target) else bru(0).io.target)
     io.redirect.epoch  := Mux(lane0_is_older, exe_uop_raw_int(0).epoch, exe_uop_raw_int(1).epoch)
-    io.redirect.is_exception := Mux(lane0_is_older, bru(0).io.exc_valid, bru(1).io.exc_valid)
-    io.redirect.exc_cause    := Mux(lane0_is_older, bru(0).io.exc_cause, bru(1).io.exc_cause)
+    io.redirect.is_exception := (if (numBru > 1) Mux(lane0_is_older, bru(0).io.exc_valid, bru(1).io.exc_valid) else bru(0).io.exc_valid)
+    io.redirect.exc_cause    := (if (numBru > 1) Mux(lane0_is_older, bru(0).io.exc_cause, bru(1).io.exc_cause) else bru(0).io.exc_cause)
     io.redirect.snapshotIdx  := Mux(lane0_is_older, r0_snap, r1_snap)
     io.redirect.pc           := Mux(lane0_is_older, exe_uop_raw_int(0).pc, exe_uop_raw_int(1).pc)
-    io.redirect.taken        := Mux(lane0_is_older, bru(0).io.taken, bru(1).io.taken)
+    io.redirect.taken        := (if (numBru > 1) Mux(lane0_is_older, bru(0).io.taken, bru(1).io.taken) else bru(0).io.taken)
     io.redirect.is_cfi       := Mux(lane0_is_older, exe_dec_int(0).is_branch || exe_dec_int(0).is_jal || exe_dec_int(0).is_jalr, exe_dec_int(1).is_branch || exe_dec_int(1).is_jal || exe_dec_int(1).is_jalr)
     io.redirect.is_jal       := Mux(lane0_is_older, exe_dec_int(0).is_jal, exe_dec_int(1).is_jal)
     io.redirect.is_jalr      := Mux(lane0_is_older, exe_dec_int(0).is_jalr, exe_dec_int(1).is_jalr)
@@ -995,13 +1076,13 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     io.redirect.robIdx       := exe_uop_int(0).robIdx
   } .elsewhen(r1_valid) {
     io.redirect.valid := true.B
-    io.redirect.target := bru(1).io.target
+    io.redirect.target := (if (numBru > 1) bru(1).io.target else 0.U)
     io.redirect.epoch  := exe_uop_raw_int(1).epoch
-    io.redirect.is_exception := bru(1).io.exc_valid
-    io.redirect.exc_cause    := bru(1).io.exc_cause
+    io.redirect.is_exception := (if (numBru > 1) bru(1).io.exc_valid else false.B)
+    io.redirect.exc_cause    := (if (numBru > 1) bru(1).io.exc_cause else 0.U)
     io.redirect.snapshotIdx  := r1_snap
     io.redirect.pc           := exe_uop_raw_int(1).pc
-    io.redirect.taken        := bru(1).io.taken
+    io.redirect.taken        := (if (numBru > 1) bru(1).io.taken else false.B)
     io.redirect.is_cfi       := exe_dec_int(1).is_branch || exe_dec_int(1).is_jal || exe_dec_int(1).is_jalr
     io.redirect.is_jal       := exe_dec_int(1).is_jal
     io.redirect.is_jalr      := exe_dec_int(1).is_jalr
@@ -1118,19 +1199,21 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     io.bpu_update.ftqPtr := exe_uop_raw_int(0).ftqPtr
     io.bpu_update.robIdx := exe_uop_int(0).robIdx
   } .elsewhen(update1_valid) {
-    io.bpu_update.valid  := true.B
-    io.bpu_update.pc     := exe_uop_raw_int(1).pc
-    io.bpu_update.target := bru(1).io.target
-    io.bpu_update.taken  := bru(1).io.taken
-    io.bpu_update.is_cfi := true.B
-    io.bpu_update.is_jal := exe_dec_int(1).is_jal
-    io.bpu_update.is_jalr:= exe_dec_int(1).is_jalr
-    io.bpu_update.ftqPtr := exe_uop_raw_int(1).ftqPtr
-    io.bpu_update.robIdx := exe_uop_int(1).robIdx
+    if (numBru > 1) {
+      io.bpu_update.valid  := true.B
+      io.bpu_update.pc     := exe_uop_raw_int(1).pc
+      io.bpu_update.target := bru(1).io.target
+      io.bpu_update.taken  := bru(1).io.taken
+      io.bpu_update.is_cfi := true.B
+      io.bpu_update.is_jal := exe_dec_int(1).is_jal
+      io.bpu_update.is_jalr:= exe_dec_int(1).is_jalr
+      io.bpu_update.ftqPtr := exe_uop_raw_int(1).ftqPtr
+      io.bpu_update.robIdx := exe_uop_int(1).robIdx
+    }
   }
 
   // Writebacks from ALUs 0..3
-  for (i <- 0 until 4) {
+  for (i <- 0 until numAlu) {
     when(exe_val_int(i)) {
       val is_div_op = if (i == 0) exe_is_div_op0 else if (i == 1) exe_is_div_op1 else false.B
       val is_mul_op = if (i == 0) exe_is_mul_op0 else if (i == 1) exe_is_mul_op1 else false.B
@@ -1141,11 +1224,11 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
         next_regFile_wen(i)   := (!exe_dec_int(i).is_branch) || is_link
         next_regFile_waddr(i) := exe_uop_int(i).pdest
         next_regFile_wdata(i) := Mux(is_link, link_addr,
-                                 Mux(exe_dec_int(i).is_vset, vcfg.io.vl_out,
-                                 Mux(exe_dec_int(i).is_vec_arith && valu.io.is_reduction, valu.io.red_scalar,
+                                 Mux(exe_dec_int(i).is_vset, vcfg_vl_out,
+                                 Mux(exe_dec_int(i).is_vec_arith && valu_is_reduction, valu_red_scalar,
                                  Mux(exe_dec_int(i).is_csr, csr.io.csr_rdata, alu(i).io.result))))
       }
-      if (i < 2) {
+      if (i < numDiv) {
         when(div(i).io.fire && !div(i).io.flush) {
           div_rd_latch(i) := exe_uop_int(i).pdest
           div_snap_latch(i) := exe_uop_int(i).snapshotIdx
@@ -1156,7 +1239,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   }
 
   // Writeback for Multipliers (Ports 6, 7)
-  for (i <- 0 until 2) {
+  for (i <- 0 until numMul) {
     when(r2_mul_val(i)) {
       next_regFile_wen(6 + i)   := true.B
       next_regFile_waddr(6 + i) := r2_mul_pdest(i)
@@ -1165,7 +1248,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   }
 
   // Writeback for Dividers (Ports 8, 9)
-  for (i <- 0 until 2) {
+  for (i <- 0 until numDiv) {
     when(div(i).io.done && div_rd_latch(i) =/= 0.U) {
       next_regFile_wen(8 + i)   := true.B
       next_regFile_waddr(8 + i) := div_rd_latch(i)
@@ -1207,12 +1290,18 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
   // Wakeup for Dividers (Wakeup 6, 7)
   for (i <- 0 until 2) {
-    val wu_div_val = div(i).io.done && div_rd_latch(i) =/= 0.U
-    val r_wu_div_val = RegNext(wu_div_val, false.B)
-    val r_wu_div_pdest = RegNext(div_rd_latch(i), 0.U)
-    io.wakeup(6 + i).valid := r_wu_div_val
-    io.wakeup(6 + i).pdest := r_wu_div_pdest
-    io.wakeup(6 + i).is_fp := false.B
+    if (i < numDiv) {
+      val wu_div_val = div(i).io.done && div_rd_latch(i) =/= 0.U
+      val r_wu_div_val = RegNext(wu_div_val, false.B)
+      val r_wu_div_pdest = RegNext(div_rd_latch(i), 0.U)
+      io.wakeup(6 + i).valid := r_wu_div_val
+      io.wakeup(6 + i).pdest := r_wu_div_pdest
+      io.wakeup(6 + i).is_fp := false.B
+    } else {
+      io.wakeup(6 + i).valid := false.B
+      io.wakeup(6 + i).pdest := 0.U
+      io.wakeup(6 + i).is_fp := false.B
+    }
   }
 
   // ---------------- MEMORY PIPELINES (LSU 0..2) ----------------
@@ -1227,12 +1316,14 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
     val agu_vaddr = Mux(exe_uop_mem(i).decode.is_atomic, src_mem_1(i), (src_mem_1(i).asSInt + exe_uop_mem(i).decode.imm).asUInt)
     val agu_is_write = exe_uop_mem(i).decode.is_store || exe_uop_mem(i).decode.is_fstore || exe_uop_mem(i).decode.is_amo_w || exe_uop_mem(i).decode.is_amo_d || exe_uop_mem(i).decode.is_sc
-    tlb(i).io.vaddr       := agu_vaddr
-    tlb(i).io.is_write    := agu_is_write
-    tlb(i).io.is_fetch    := false.B
-    tlb(i).io.priv_mode   := csr.io.priv_mode
-    tlb(i).io.sstatus_sum := csr.io.mstatus_val(18)
-    tlb(i).io.sstatus_mxr := csr.io.mstatus_val(19)
+    if (i < numLsu) {
+      tlb(i).io.vaddr       := agu_vaddr
+      tlb(i).io.is_write    := agu_is_write
+      tlb(i).io.is_fetch    := false.B
+      tlb(i).io.priv_mode   := csr.io.priv_mode
+      tlb(i).io.sstatus_sum := csr.io.mstatus_val(18)
+      tlb(i).io.sstatus_mxr := csr.io.mstatus_val(19)
+    }
 
     val next_r_val = exe_val_mem(i)
     when(io.redirect.valid && is_younger_than_redirect(exe_uop_mem(i).robIdx)) {
@@ -1242,8 +1333,8 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     }
     r_agu_uop(i)     := exe_uop_mem(i)
     r_agu_vaddr(i)   := agu_vaddr
-    r_agu_paddr(i)   := Mux(translation_enabled, tlb(i).io.paddr, agu_vaddr)
-    r_agu_tlb_hit(i) := !translation_enabled || tlb(i).io.hit
+    r_agu_paddr(i)   := (if (i < numLsu) Mux(translation_enabled, tlb(i).io.paddr, agu_vaddr) else agu_vaddr)
+    r_agu_tlb_hit(i) := (if (i < numLsu) !translation_enabled || tlb(i).io.hit else true.B)
     r_agu_src2(i)    := src_mem_2(i)
     r_agu_fsrc2(i)   := fsrc_mem_2(i)
 
@@ -1273,7 +1364,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val dtlb_req_sent      = RegInit(false.B)
   val dtlb_miss_vaddr    = RegInit(0.U(xLen.W))
   val dtlb_miss_is_store = RegInit(false.B)
-  val dtlb_miss_robIdx   = RegInit(0.U(log2Up(128).W))
+  val dtlb_miss_robIdx   = RegInit(0.U(robIdxWidth.W))
   val dtlb_miss_pc       = RegInit(0.U(xLen.W))
   val dtlb_miss_epoch    = RegInit(false.B)
   val dtlb_miss_snap     = RegInit(0.U(log2Up(renameSnapshotNum).W))
@@ -1291,7 +1382,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     dtlb_miss_vec(i)   := r_agu_val(i) && (is_st_i || is_ld_i) && !r_agu_tlb_hit(i)
   }
 
-  def dtlbRobDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + 128.U - io.robDeqPtr)
+  def dtlbRobDist(idx: UInt): UInt = Mux(idx >= io.robDeqPtr, idx - io.robDeqPtr, idx + robSize.U - io.robDeqPtr)
   val dtlb_0_older_1 = !dtlb_miss_vec(1) || (dtlb_miss_vec(0) && (dtlbRobDist(r_agu_uop(0).robIdx) <= dtlbRobDist(r_agu_uop(1).robIdx)))
   val cand_01_lane   = Mux(dtlb_0_older_1, 0.U(2.W), 1.U(2.W))
   val cand_01_valid  = dtlb_miss_vec(0) || dtlb_miss_vec(1)
@@ -1357,7 +1448,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   val older_miss_valid    = RegInit(false.B)
   val older_miss_vaddr    = RegInit(0.U(xLen.W))
   val older_miss_is_store = RegInit(false.B)
-  val older_miss_robIdx   = RegInit(0.U(log2Up(128).W))
+  val older_miss_robIdx   = RegInit(0.U(robIdxWidth.W))
   val older_miss_pc       = RegInit(0.U(xLen.W))
   val older_miss_epoch    = RegInit(false.B)
   val older_miss_snap     = RegInit(0.U(log2Up(renameSnapshotNum).W))
@@ -1465,7 +1556,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   }
 
   // FastTLB Refill from PTW (dTLB client only)
-  for (i <- 0 until 3) {
+  for (i <- 0 until numLsu) {
     tlb(i).io.refill.valid    := ptw.io.resp.valid && (ptw_client === 1.U) && !ptw_flush_cond && !ptw.io.resp.bits.page_fault && !ptw.io.resp.bits.access_fault
     tlb(i).io.refill.bits.vpn := ptw.io.resp.bits.vaddr(xLen - 1, 12)
     tlb(i).io.refill.bits.ppn := ptw.io.resp.bits.paddr(xLen - 1, 12)
@@ -1473,7 +1564,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     tlb(i).io.flush           := tlb_flush_signal
   }
 
-  for (i <- 0 until 3) {
+  for (i <- 0 until numLsu) {
     lsu(i).io.snoop_probe_valid := io.snoop_probe_valid
     lsu(i).io.snoop_probe_addr  := io.snoop_probe_addr
   }
@@ -1481,83 +1572,97 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   // MEM (CACHE ACCESS STAGE - CYCLE 3)
   // LSU 0 & LSU 1 (Load pipes)
   for (i <- 0 until 2) {
-    lsu(i).io.src1 := r_agu_paddr(i)
-    lsu(i).io.src2 := Mux(r_agu_uop(i).decode.is_fstore, r_agu_fsrc2(i), r_agu_src2(i))
-    lsu(i).io.imm  := 0.S
-    lsu(i).io.dec  := r_agu_uop(i).decode
+    if (i < numLsu) {
+      lsu(i).io.src1 := r_agu_paddr(i)
+      lsu(i).io.src2 := Mux(r_agu_uop(i).decode.is_fstore, r_agu_fsrc2(i), r_agu_src2(i))
+      lsu(i).io.imm  := 0.S
+      lsu(i).io.dec  := r_agu_uop(i).decode
 
-    val ld_mask = MuxCase("h000f".U(16.W), Seq(
-      (r_agu_uop(i).decode.is_lb || r_agu_uop(i).decode.is_lbu) -> ("h0001".U(16.W) << lsu(i).io.mem_addr(2, 0)),
-      (r_agu_uop(i).decode.is_lh || r_agu_uop(i).decode.is_lhu) -> ("h0003".U(16.W) << lsu(i).io.mem_addr(2, 0)),
-      (r_agu_uop(i).decode.is_lw || r_agu_uop(i).decode.is_lwu || r_agu_uop(i).decode.is_flw) -> ("h000f".U(16.W) << lsu(i).io.mem_addr(2, 0)),
-      (r_agu_uop(i).decode.is_ld || r_agu_uop(i).decode.is_fld) -> ("h00ff".U(16.W) << lsu(i).io.mem_addr(2, 0))
-    ))
+      val ld_mask = MuxCase("h000f".U(16.W), Seq(
+        (r_agu_uop(i).decode.is_lb || r_agu_uop(i).decode.is_lbu) -> ("h0001".U(16.W) << lsu(i).io.mem_addr(2, 0)),
+        (r_agu_uop(i).decode.is_lh || r_agu_uop(i).decode.is_lhu) -> ("h0003".U(16.W) << lsu(i).io.mem_addr(2, 0)),
+        (r_agu_uop(i).decode.is_lw || r_agu_uop(i).decode.is_lwu || r_agu_uop(i).decode.is_flw) -> ("h000f".U(16.W) << lsu(i).io.mem_addr(2, 0)),
+        (r_agu_uop(i).decode.is_ld || r_agu_uop(i).decode.is_fld) -> ("h00ff".U(16.W) << lsu(i).io.mem_addr(2, 0))
+      ))
 
-    sq.io.stlf_query(i).valid  := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload)
-    sq.io.stlf_query(i).robIdx := r_agu_uop(i).robIdx
-    sq.io.stlf_query(i).paddr  := lsu(i).io.mem_addr
-    sq.io.stlf_query(i).mask   := ld_mask
+      sq.io.stlf_query(i).valid  := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload)
+      sq.io.stlf_query(i).robIdx := r_agu_uop(i).robIdx
+      sq.io.stlf_query(i).paddr  := lsu(i).io.mem_addr
+      sq.io.stlf_query(i).mask   := ld_mask
 
-    lq.io.exec_update(i).valid  := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload)
-    lq.io.exec_update(i).robIdx := r_agu_uop(i).robIdx
-    lq.io.exec_update(i).paddr  := lsu(i).io.mem_addr
-    lq.io.exec_update(i).mask   := ld_mask
-    lq.io.exec_update(i).pc     := r_agu_uop(i).uop.pc
+      lq.io.exec_update(i).valid  := r_agu_val(i) && r_agu_tlb_hit(i) && (r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_fload)
+      lq.io.exec_update(i).robIdx := r_agu_uop(i).robIdx
+      lq.io.exec_update(i).paddr  := lsu(i).io.mem_addr
+      lq.io.exec_update(i).mask   := ld_mask
+      lq.io.exec_update(i).pc     := r_agu_uop(i).uop.pc
 
-    val stlf_resp = sq.io.stlf_resp(i)
-    val merged_mem_data = VecInit((0 until 16).map { b =>
-      val from_stlf = stlf_resp.hit && stlf_resp.wmask(b)
-      val stlf_byte = stlf_resp.wdata(8 * b + 7, 8 * b)
-      val dmem_byte = dmem.io.rdata(i)(8 * b + 7, 8 * b)
-      Mux(from_stlf, stlf_byte, dmem_byte)
-    })
-    lsu(i).io.mem_data := Cat(merged_mem_data.reverse)
+      val stlf_resp = sq.io.stlf_resp(i)
+      val merged_mem_data = VecInit((0 until 16).map { b =>
+        val from_stlf = stlf_resp.hit && stlf_resp.wmask(b)
+        val stlf_byte = stlf_resp.wdata(8 * b + 7, 8 * b)
+        val dmem_byte = dmem.io.rdata(i)(8 * b + 7, 8 * b)
+        Mux(from_stlf, stlf_byte, dmem_byte)
+      })
+      lsu(i).io.mem_data := Cat(merged_mem_data.reverse)
 
 
-    // Writeback to PRF / Write-back Staging (Port 4 for LSU 0, Port 5 for LSU 1)
-    val is_this_ld_fault = load_pmp_fault(i)
-    when(r_agu_val(i) && r_agu_tlb_hit(i) && r_agu_uop(i).pdest =/= 0.U && !is_this_ld_fault) {
-      when(r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_atomic) {
-        when(!r_agu_uop(i).decode.is_fload) {
-          next_regFile_wen(4 + i)   := true.B
-          next_regFile_waddr(4 + i) := r_agu_uop(i).pdest
-          next_regFile_wdata(4 + i) := wb_ld_data(i)
-        } .otherwise {
-          val fload_data = Mux(r_agu_uop(i).decode.is_fld, lsu(i).io.result(63, 0), Cat("hffffffff".U(32.W), lsu(i).io.result(31, 0)))
-          fpRegFile.io.wen(4 + i)   := true.B
-          fpRegFile.io.waddr(4 + i) := r_agu_uop(i).pdest
-          fpRegFile.io.wdata(4 + i) := fload_data
-          fpRC.io.wen(4 + i)        := true.B
-          fpRC.io.waddr(4 + i)      := r_agu_uop(i).pdest
-          fpRC.io.wdata(4 + i)      := fload_data
+      // Writeback to PRF / Write-back Staging (Port 4 for LSU 0, Port 5 for LSU 1)
+      val is_this_ld_fault = load_pmp_fault(i)
+      when(r_agu_val(i) && r_agu_tlb_hit(i) && r_agu_uop(i).pdest =/= 0.U && !is_this_ld_fault) {
+        when(r_agu_uop(i).decode.is_load || r_agu_uop(i).decode.is_atomic) {
+          when(!r_agu_uop(i).decode.is_fload) {
+            next_regFile_wen(4 + i)   := true.B
+            next_regFile_waddr(4 + i) := r_agu_uop(i).pdest
+            next_regFile_wdata(4 + i) := wb_ld_data(i)
+          } .otherwise {
+            if (hasFExtension) {
+              val fpRegFile = fpRegFileOpt.get
+              val fpRC = fpRCOpt.get
+              val fload_data = Mux(r_agu_uop(i).decode.is_fld, lsu(i).io.result(63, 0), Cat("hffffffff".U(32.W), lsu(i).io.result(31, 0)))
+              fpRegFile.io.wen(4 + i)   := true.B
+              fpRegFile.io.waddr(4 + i) := r_agu_uop(i).pdest
+              fpRegFile.io.wdata(4 + i) := fload_data
+              fpRC.io.wen(4 + i)        := true.B
+              fpRC.io.waddr(4 + i)      := r_agu_uop(i).pdest
+              fpRC.io.wdata(4 + i)      := fload_data
+            }
+          }
         }
       }
+
+      // Wakeup for Load pipes (Wakeup 4, 5)
+      val wu_mem_raw = io.mem_in(i).fire && io.mem_in(i).bits.pdest =/= 0.U
+      val r_wu_mem_val = RegNext(wu_mem_raw, false.B)
+      val r_wu_mem_pdest = RegNext(io.mem_in(i).bits.pdest, 0.U)
+      val r_wu_mem_fload = RegNext(decMem(i).is_fload, false.B)
+
+      io.wakeup(4 + i).valid := r_wu_mem_val
+      io.wakeup(4 + i).pdest := r_wu_mem_pdest
+      io.wakeup(4 + i).is_fp := r_wu_mem_fload
+    } else {
+      sq.io.stlf_query(i)  := 0.U.asTypeOf(sq.io.stlf_query(i))
+      lq.io.exec_update(i) := 0.U.asTypeOf(lq.io.exec_update(i))
+      io.wakeup(4 + i).valid := false.B
+      io.wakeup(4 + i).pdest := 0.U
+      io.wakeup(4 + i).is_fp := false.B
     }
-
-    // Wakeup for Load pipes (Wakeup 4, 5)
-    val wu_mem_raw = io.mem_in(i).fire && io.mem_in(i).bits.pdest =/= 0.U
-    val r_wu_mem_val = RegNext(wu_mem_raw, false.B)
-    val r_wu_mem_pdest = RegNext(io.mem_in(i).bits.pdest, 0.U)
-    val r_wu_mem_fload = RegNext(decMem(i).is_fload, false.B)
-
-    io.wakeup(4 + i).valid := r_wu_mem_val
-    io.wakeup(4 + i).pdest := r_wu_mem_pdest
-    io.wakeup(4 + i).is_fp := r_wu_mem_fload
   }
 
   // LSU 2 (Store pipe)
-  lsu(2).io.src1 := r_agu_paddr(2)
-  lsu(2).io.src2 := Mux(r_agu_uop(2).decode.is_fstore, r_agu_fsrc2(2), r_agu_src2(2))
-  lsu(2).io.imm  := 0.S
-  lsu(2).io.dec  := r_agu_uop(2).decode
-  lsu(2).io.mem_data := 0.U
+  if (numLsu > 2) {
+    lsu(2).io.src1 := r_agu_paddr(2)
+    lsu(2).io.src2 := Mux(r_agu_uop(2).decode.is_fstore, r_agu_fsrc2(2), r_agu_src2(2))
+    lsu(2).io.imm  := 0.S
+    lsu(2).io.dec  := r_agu_uop(2).decode
+    lsu(2).io.mem_data := 0.U
+  }
 
   val active_store_port = PriorityEncoder(is_store_agu.asUInt)
   val has_active_store  = is_store_agu.asUInt.orR
 
-  val lsu_mem_addr  = VecInit(lsu.map(_.io.mem_addr))
-  val lsu_mem_wmask = VecInit(lsu.map(_.io.mem_wmask))
-  val lsu_mem_wdata = VecInit(lsu.map(_.io.mem_wdata))
+  val lsu_mem_addr  = VecInit((0 until 3).map(i => if (i < numLsu) lsu(i).io.mem_addr else 0.U))
+  val lsu_mem_wmask = VecInit((0 until 3).map(i => if (i < numLsu) lsu(i).io.mem_wmask else 0.U))
+  val lsu_mem_wdata = VecInit((0 until 3).map(i => if (i < numLsu) lsu(i).io.mem_wdata else 0.U))
 
   sq.io.write.valid  := has_active_store && !is_store_pmp_fault
   sq.io.write.robIdx := r_agu_uop(active_store_port).robIdx
@@ -1576,7 +1681,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
   // DataMem connections
   dmem.io.raddr(0) := lsu(0).io.mem_addr
-  dmem.io.raddr(1) := lsu(1).io.mem_addr
+  dmem.io.raddr(1) := (if (numLsu > 1) lsu(1).io.mem_addr else 0.U)
   dmem.io.addr  := Mux(sq.io.drain.valid, sq.io.drain.paddr, lsu(0).io.mem_addr)
   dmem.io.wen   := sq.io.drain.valid
   dmem.io.wmask := sq.io.drain.wmask
@@ -1592,7 +1697,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
   // CLINT & PLIC Interrupt Notification Wiring (Day 17-20)
   val wfi_stalled   = RegInit(false.B)
-  val wfi_robIdx    = RegInit(0.U(log2Up(128).W))
+  val wfi_robIdx    = RegInit(0.U(robIdxWidth.W))
   val wfi_flushed   = io.redirect.valid && (io.redirect.is_exception || is_younger_than_redirect(wfi_robIdx))
   val wfi_wake_fire = WireDefault(false.B)
   val wfi_start     = exe_val_int(0) && exe_dec_int(0).is_wfi && !exe_int_is_flushed(0) && !is_async_interrupt && !csr.io.wfi_wake
@@ -1614,45 +1719,55 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   io.plic_meip         := dmem.io.plic_meip
 
   // AMX Dedicated Memory & Execution Connections (Phase 9)
-  dmem.io.amx_raddr := amx.io.mem_raddr
-  amx.io.mem_rdata  := dmem.io.amx_rdata
-  dmem.io.amx_wen   := amx.io.mem_wen
-  dmem.io.amx_waddr := amx.io.mem_waddr
-  dmem.io.amx_wdata := amx.io.mem_wdata
-
-  // Trigger AMX command when Lane 0 executes an AMX custom instruction
-  amx.io.cmd_valid := exe_val_int(0) && exe_dec_int(0).is_amx
-  amx.io.cmd_op    := Mux(exe_dec_int(0).is_tzero,     zaqal.backend.fu.amx.AMXOp.TZERO,
-                      Mux(exe_dec_int(0).is_tcfg,      zaqal.backend.fu.amx.AMXOp.TCFG,
-                      Mux(exe_dec_int(0).is_tld,       zaqal.backend.fu.amx.AMXOp.TLD,
-                      Mux(exe_dec_int(0).is_tst,       zaqal.backend.fu.amx.AMXOp.TST,
-                      Mux(exe_dec_int(0).is_tmma_i8,   zaqal.backend.fu.amx.AMXOp.TMMA_I8,
-                      Mux(exe_dec_int(0).is_tmma_bf16, zaqal.backend.fu.amx.AMXOp.TMMA_BF16,
-                                                       zaqal.backend.fu.amx.AMXOp.TMMA_FP32))))))
-  amx.io.tdest     := exe_dec_int(0).amx_tdest
-  amx.io.tsrc1     := exe_dec_int(0).amx_tsrc1
-  amx.io.tsrc2     := exe_dec_int(0).amx_tsrc2
-  amx.io.rs1_val   := src_int_1(0)
-  amx.io.rs2_val   := src_int_2(0)
-
-  // Track multicycle AMX in-flight state (TLD, TST, TMMA)
   val amx_inflight = RegInit(false.B)
-  val amx_rob_idx  = RegInit(0.U(log2Up(128).W))
-  val is_amx_multi0 = exe_dec_int(0).is_tld || exe_dec_int(0).is_tst ||
-                      exe_dec_int(0).is_tmma_i8 || exe_dec_int(0).is_tmma_bf16 || exe_dec_int(0).is_tmma_fp32
-
-  when(exe_val_int(0) && is_amx_multi0) {
-    amx_inflight := true.B
-    amx_rob_idx  := exe_uop_int(0).robIdx
+  val amx_rob_idx  = RegInit(0.U(robIdxWidth.W))
+  val is_amx_multi0 = if (enableAmx) {
+    exe_dec_int(0).is_tld || exe_dec_int(0).is_tst ||
+    exe_dec_int(0).is_tmma_i8 || exe_dec_int(0).is_tmma_bf16 || exe_dec_int(0).is_tmma_fp32
+  } else {
+    false.B
   }
-  when(amx.io.done) {
-    amx_inflight := false.B
+
+  if (enableAmx) {
+    val amx = amxOpt.get
+    dmem.io.amx_raddr := amx.io.mem_raddr
+    amx.io.mem_rdata  := dmem.io.amx_rdata
+    dmem.io.amx_wen   := amx.io.mem_wen
+    dmem.io.amx_waddr := amx.io.mem_waddr
+    dmem.io.amx_wdata := amx.io.mem_wdata
+
+    amx.io.cmd_valid := exe_val_int(0) && exe_dec_int(0).is_amx
+    amx.io.cmd_op    := Mux(exe_dec_int(0).is_tzero,     zaqal.backend.fu.amx.AMXOp.TZERO,
+                        Mux(exe_dec_int(0).is_tcfg,      zaqal.backend.fu.amx.AMXOp.TCFG,
+                        Mux(exe_dec_int(0).is_tld,       zaqal.backend.fu.amx.AMXOp.TLD,
+                        Mux(exe_dec_int(0).is_tst,       zaqal.backend.fu.amx.AMXOp.TST,
+                        Mux(exe_dec_int(0).is_tmma_i8,   zaqal.backend.fu.amx.AMXOp.TMMA_I8,
+                        Mux(exe_dec_int(0).is_tmma_bf16, zaqal.backend.fu.amx.AMXOp.TMMA_BF16,
+                                                         zaqal.backend.fu.amx.AMXOp.TMMA_FP32))))))
+    amx.io.tdest     := exe_dec_int(0).amx_tdest
+    amx.io.tsrc1     := exe_dec_int(0).amx_tsrc1
+    amx.io.tsrc2     := exe_dec_int(0).amx_tsrc2
+    amx.io.rs1_val   := src_int_1(0)
+    amx.io.rs2_val   := src_int_2(0)
+
+    when(exe_val_int(0) && is_amx_multi0) {
+      amx_inflight := true.B
+      amx_rob_idx  := exe_uop_int(0).robIdx
+    }
+    when(amx.io.done) {
+      amx_inflight := false.B
+    }
+  } else {
+    dmem.io.amx_raddr := 0.U
+    dmem.io.amx_wen   := false.B
+    dmem.io.amx_waddr := 0.U
+    dmem.io.amx_wdata := 0.U
   }
 
   val load_req_0 = r_agu_val(0) && r_agu_tlb_hit(0) && (r_agu_uop(0).decode.is_load || r_agu_uop(0).decode.is_fload) && !sq.io.stlf_resp(0).hit
   val load_req_1 = r_agu_val(1) && r_agu_tlb_hit(1) && (r_agu_uop(1).decode.is_load || r_agu_uop(1).decode.is_fload) && !sq.io.stlf_resp(1).hit
   val has_load_req = load_req_0 || load_req_1
-  val chosen_load_addr = Mux(load_req_0, lsu(0).io.mem_addr, lsu(1).io.mem_addr)
+  val chosen_load_addr = if (numLsu > 1) Mux(load_req_0, lsu(0).io.mem_addr, lsu(1).io.mem_addr) else lsu(0).io.mem_addr
   val chosen_load_pdest = Mux(load_req_0, r_agu_uop(0).pdest, r_agu_uop(1).pdest)
 
   val load_q = Module(new Queue(chiselTypeOf(io.dcache_req.bits), entries = 8, flow = true))
@@ -1684,116 +1799,129 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
 
 
   // ---------------- FP EXECUTION (FPU 0..3) ----------------
-  val fsrc1 = (0 until 4).map(i => r_fp_rdata(i * 3))
-  val fsrc2 = (0 until 4).map(i => r_fp_rdata(i * 3 + 1))
-  val fsrc3 = (0 until 4).map(i => r_fp_rdata(i * 3 + 2))
+  if (hasFExtension) {
+    val fpdiv = fpdivOpt.get
+    val fpRegFile = fpRegFileOpt.get
+    val fpRC = fpRCOpt.get
 
-  for (i <- 0 until 4) {
-    fpu(i).io.src1 := fsrc1(i)
-    fpu(i).io.src2 := fsrc2(i)
-    fpu(i).io.src3 := fsrc3(i)
-    fpu(i).io.dec  := exe_dec_fp(i)
-  }
+    val fsrc1 = (0 until 4).map(i => r_fp_rdata(i * 3))
+    val fsrc2 = (0 until 4).map(i => r_fp_rdata(i * 3 + 1))
+    val fsrc3 = (0 until 4).map(i => r_fp_rdata(i * 3 + 2))
 
-  // FP Misc on Lane 2 & 3
-  val srcFp_int_1 = bypass(exe_uop_fp(2).psrs1, r_int_rdata(14))
-  val srcFp_int_2 = bypass(exe_uop_fp(3).psrs1, r_int_rdata(15))
+    for (i <- 0 until numFpu) {
+      fpu(i).io.src1 := fsrc1(i)
+      fpu(i).io.src2 := fsrc2(i)
+      fpu(i).io.src3 := fsrc3(i)
+      fpu(i).io.dec  := exe_dec_fp(i)
+    }
 
-  fpmisc(0).io.src1    := fsrc1(2)
-  fpmisc(0).io.src2    := fsrc2(2)
-  fpmisc(0).io.rs1_int := srcFp_int_1
-  fpmisc(0).io.dec     := exe_dec_fp(2)
-  fpmisc(0).io.inst    := exe_uop_fp(2).uop.inst_raw
+    // FP Misc on Lane 2 & 3
+    val srcFp_int_1 = bypass(exe_uop_fp(2).psrs1, r_int_rdata(14))
+    val srcFp_int_2 = bypass(exe_uop_fp(3).psrs1, r_int_rdata(15))
 
-  fpmisc(1).io.src1    := fsrc1(3)
-  fpmisc(1).io.src2    := fsrc2(3)
-  fpmisc(1).io.rs1_int := srcFp_int_2
-  fpmisc(1).io.dec     := exe_dec_fp(3)
-  fpmisc(1).io.inst    := exe_uop_fp(3).uop.inst_raw
+    fpmisc(0).io.src1    := fsrc1(2)
+    fpmisc(0).io.src2    := fsrc2(2)
+    fpmisc(0).io.rs1_int := srcFp_int_1
+    fpmisc(0).io.dec     := exe_dec_fp(2)
+    fpmisc(0).io.inst    := exe_uop_fp(2).uop.inst_raw
 
-  // FP Divider on Lane 3
-  fpdiv.io.src1 := fsrc1(3)
-  fpdiv.io.src2 := fsrc2(3)
-  fpdiv.io.dec  := exe_dec_fp(3)
-  fpdiv.io.fire := exe_val_fp(3) && (exe_dec_fp(3).is_fdiv || exe_dec_fp(3).is_fsqrt)
-  val fpdiv_active = !fpdiv.io.ready || fpdiv.io.fire
-  val fpdiv_current_robIdx = Mux(fpdiv.io.fire, exe_uop_fp(3).robIdx, fpdiv_robIdx_latch)
-  val fpdiv_is_younger = is_younger_than_redirect(fpdiv_current_robIdx)
-  fpdiv.io.flush := fpdiv_active && io.redirect.valid && (io.redirect.is_exception || fpdiv_is_younger)
-  when(fpdiv.io.flush) { fpdiv_rd_latch := 0.U }
+    fpmisc(1).io.src1    := fsrc1(3)
+    fpmisc(1).io.src2    := fsrc2(3)
+    fpmisc(1).io.rs1_int := srcFp_int_2
+    fpmisc(1).io.dec     := exe_dec_fp(3)
+    fpmisc(1).io.inst    := exe_uop_fp(3).uop.inst_raw
 
-  // FP Writeback
-  for (i <- 0 until 4) {
-    val exe_is_fp_wb_to_fp = exe_dec_fp(i).is_fadd || exe_dec_fp(i).is_fsub || exe_dec_fp(i).is_fmul || exe_dec_fp(i).is_fmadd ||
-                             exe_dec_fp(i).is_fmsub || exe_dec_fp(i).is_fnmsub || exe_dec_fp(i).is_fnmadd ||
-                             exe_dec_fp(i).is_fmv_w_x || exe_dec_fp(i).is_fmv_d_x || exe_dec_fp(i).is_fcvt_i2f ||
-                             exe_dec_fp(i).is_fsgnj || exe_dec_fp(i).is_fminmax || exe_dec_fp(i).is_fcvt_s_d || exe_dec_fp(i).is_fcvt_d_s
+    // FP Divider on Lane 3
+    fpdiv.io.src1 := fsrc1(3)
+    fpdiv.io.src2 := fsrc2(3)
+    fpdiv.io.dec  := exe_dec_fp(3)
+    fpdiv.io.fire := exe_val_fp(3) && (exe_dec_fp(3).is_fdiv || exe_dec_fp(3).is_fsqrt)
+    val fpdiv_active = !fpdiv.io.ready || fpdiv.io.fire
+    val fpdiv_current_robIdx = Mux(fpdiv.io.fire, exe_uop_fp(3).robIdx, fpdiv_robIdx_latch)
+    val fpdiv_is_younger = is_younger_than_redirect(fpdiv_current_robIdx)
+    fpdiv.io.flush := fpdiv_active && io.redirect.valid && (io.redirect.is_exception || fpdiv_is_younger)
+    when(fpdiv.io.flush) { fpdiv_rd_latch := 0.U }
 
-    val exe_is_fp_wb_to_int = exe_dec_fp(i).is_fmv_x_w || exe_dec_fp(i).is_fmv_x_d || exe_dec_fp(i).is_fcvt_f2i || exe_dec_fp(i).is_feq || exe_dec_fp(i).is_flt || exe_dec_fp(i).is_fle || exe_dec_fp(i).is_fclass
+    // FP Writeback
+    for (i <- 0 until 4) {
+      val exe_is_fp_wb_to_fp = exe_dec_fp(i).is_fadd || exe_dec_fp(i).is_fsub || exe_dec_fp(i).is_fmul || exe_dec_fp(i).is_fmadd ||
+                               exe_dec_fp(i).is_fmsub || exe_dec_fp(i).is_fnmsub || exe_dec_fp(i).is_fnmadd ||
+                               exe_dec_fp(i).is_fmv_w_x || exe_dec_fp(i).is_fmv_d_x || exe_dec_fp(i).is_fcvt_i2f ||
+                               exe_dec_fp(i).is_fsgnj || exe_dec_fp(i).is_fminmax || exe_dec_fp(i).is_fcvt_s_d || exe_dec_fp(i).is_fcvt_d_s
 
-    when(exe_val_fp(i)) {
-      when(exe_uop_fp(i).pdest =/= 0.U) {
-        when(exe_is_fp_wb_to_fp) {
-          fpRegFile.io.wen(i)   := true.B
-          fpRegFile.io.waddr(i) := exe_uop_fp(i).pdest
-          val is_fpu_core = exe_dec_fp(i).is_fadd || exe_dec_fp(i).is_fsub || exe_dec_fp(i).is_fmul || exe_dec_fp(i).is_fmadd ||
-                            exe_dec_fp(i).is_fmsub || exe_dec_fp(i).is_fnmsub || exe_dec_fp(i).is_fnmadd
-          val misc_res = if (i >= 2) fpmisc(i - 2).io.result_fp else 0.U
-          val fp_res = Mux(is_fpu_core, fpu(i).io.result, misc_res)
-          fpRegFile.io.wdata(i) := fp_res
-          fpRC.io.wen(i)        := true.B
-          fpRC.io.waddr(i)      := exe_uop_fp(i).pdest
-          fpRC.io.wdata(i)      := fp_res
+      val exe_is_fp_wb_to_int = exe_dec_fp(i).is_fmv_x_w || exe_dec_fp(i).is_fmv_x_d || exe_dec_fp(i).is_fcvt_f2i || exe_dec_fp(i).is_feq || exe_dec_fp(i).is_flt || exe_dec_fp(i).is_fle || exe_dec_fp(i).is_fclass
+
+      when(exe_val_fp(i)) {
+        when(exe_uop_fp(i).pdest =/= 0.U) {
+          when(exe_is_fp_wb_to_fp) {
+            fpRegFile.io.wen(i)   := true.B
+            fpRegFile.io.waddr(i) := exe_uop_fp(i).pdest
+            val is_fpu_core = exe_dec_fp(i).is_fadd || exe_dec_fp(i).is_fsub || exe_dec_fp(i).is_fmul || exe_dec_fp(i).is_fmadd ||
+                              exe_dec_fp(i).is_fmsub || exe_dec_fp(i).is_fnmsub || exe_dec_fp(i).is_fnmadd
+            val misc_res = if (i >= 2) fpmisc(i - 2).io.result_fp else 0.U
+            val fpu_core_res = if (i < numFpu) fpu(i).io.result else 0.U
+            val fp_res = Mux(is_fpu_core, fpu_core_res, misc_res)
+            fpRegFile.io.wdata(i) := fp_res
+            fpRC.io.wen(i)        := true.B
+            fpRC.io.waddr(i)      := exe_uop_fp(i).pdest
+            fpRC.io.wdata(i)      := fp_res
+          }
+          when(exe_is_fp_wb_to_int && (i >= 2).B) {
+            next_regFile_wen(10)   := true.B
+            next_regFile_waddr(10) := exe_uop_fp(i).pdest
+            next_regFile_wdata(10) := Mux((i == 2).B, fpmisc(0).io.result_int, fpmisc(1).io.result_int)
+          }
         }
-        when(exe_is_fp_wb_to_int && (i >= 2).B) {
-          next_regFile_wen(10)   := true.B
-          next_regFile_waddr(10) := exe_uop_fp(i).pdest
-          next_regFile_wdata(10) := Mux((i == 2).B, fpmisc(0).io.result_int, fpmisc(1).io.result_int)
-        }
-      }
-      if (i == 3) {
-        when(fpdiv.io.fire && !fpdiv.io.flush) {
-          fpdiv_rd_latch := exe_uop_fp(3).pdest
-          fpdiv_snap_latch := exe_uop_fp(3).snapshotIdx
-          fpdiv_robIdx_latch := exe_uop_fp(3).robIdx
+        if (i == 3) {
+          when(fpdiv.io.fire && !fpdiv.io.flush) {
+            fpdiv_rd_latch := exe_uop_fp(3).pdest
+            fpdiv_snap_latch := exe_uop_fp(3).snapshotIdx
+            fpdiv_robIdx_latch := exe_uop_fp(3).robIdx
+          }
         }
       }
     }
+
+    // FP Wakeup (Wakeup 8..11)
+    for (i <- 0 until 3) {
+      val wu_fp_val = io.fp_in(i).fire && io.fp_in(i).bits.pdest =/= 0.U && !decFp(i).is_fdiv && !decFp(i).is_fsqrt
+      val r_wu_fp_val = RegNext(wu_fp_val, false.B)
+      val r_wu_fp_pdest = RegNext(io.fp_in(i).bits.pdest, 0.U)
+      val is_int_wb = if (i >= 2) decFp(i).is_fmv_x_w || decFp(i).is_fmv_x_d || decFp(i).is_fcvt_f2i || decFp(i).is_feq || decFp(i).is_flt || decFp(i).is_fle || decFp(i).is_fclass else false.B
+      val r_is_int_wb = RegNext(is_int_wb, false.B)
+
+      io.wakeup(8 + i).valid := r_wu_fp_val
+      io.wakeup(8 + i).pdest := r_wu_fp_pdest
+      io.wakeup(8 + i).is_fp := !r_is_int_wb
+    }
+
+    // FPDiv Writeback and Wakeup (Wakeup 12)
+    when(fpdiv.io.done) {
+      fpRegFile.io.wen(6)   := true.B
+      fpRegFile.io.waddr(6) := fpdiv_rd_latch
+      fpRegFile.io.wdata(6) := fpdiv.io.result
+      fpRC.io.wen(6)        := true.B
+      fpRC.io.waddr(6)      := fpdiv_rd_latch
+      fpRC.io.wdata(6)      := fpdiv.io.result
+    }
+
+    val wu_fpdiv_val = fpdiv.io.done && fpdiv_rd_latch =/= 0.U
+    val r_wu_fpdiv_val = RegNext(wu_fpdiv_val, false.B)
+    val r_wu_fpdiv_pdest = RegNext(fpdiv_rd_latch, 0.U)
+    io.wakeup(12).valid := r_wu_fpdiv_val
+    io.wakeup(12).pdest := r_wu_fpdiv_pdest
+    io.wakeup(12).is_fp := true.B
+  } else {
+    for (i <- 8 to 12) {
+      io.wakeup(i).valid := false.B
+      io.wakeup(i).pdest := 0.U
+      io.wakeup(i).is_fp := false.B
+    }
   }
-
-  // FP Wakeup (Wakeup 8..11)
-  for (i <- 0 until 3) {
-    val wu_fp_val = io.fp_in(i).fire && io.fp_in(i).bits.pdest =/= 0.U && !decFp(i).is_fdiv && !decFp(i).is_fsqrt
-    val r_wu_fp_val = RegNext(wu_fp_val, false.B)
-    val r_wu_fp_pdest = RegNext(io.fp_in(i).bits.pdest, 0.U)
-    val is_int_wb = if (i >= 2) decFp(i).is_fmv_x_w || decFp(i).is_fmv_x_d || decFp(i).is_fcvt_f2i || decFp(i).is_feq || decFp(i).is_flt || decFp(i).is_fle || decFp(i).is_fclass else false.B
-    val r_is_int_wb = RegNext(is_int_wb, false.B)
-
-    io.wakeup(8 + i).valid := r_wu_fp_val
-    io.wakeup(8 + i).pdest := r_wu_fp_pdest
-    io.wakeup(8 + i).is_fp := !r_is_int_wb
-  }
-
-  // FPDiv Writeback and Wakeup (Wakeup 12)
-  when(fpdiv.io.done) {
-    fpRegFile.io.wen(6)   := true.B
-    fpRegFile.io.waddr(6) := fpdiv_rd_latch
-    fpRegFile.io.wdata(6) := fpdiv.io.result
-    fpRC.io.wen(6)        := true.B
-    fpRC.io.waddr(6)      := fpdiv_rd_latch
-    fpRC.io.wdata(6)      := fpdiv.io.result
-  }
-
-  val wu_fpdiv_val = fpdiv.io.done && fpdiv_rd_latch =/= 0.U
-  val r_wu_fpdiv_val = RegNext(wu_fpdiv_val, false.B)
-  val r_wu_fpdiv_pdest = RegNext(fpdiv_rd_latch, 0.U)
-  io.wakeup(12).valid := r_wu_fpdiv_val
-  io.wakeup(12).pdest := r_wu_fpdiv_pdest
-  io.wakeup(12).is_fp := true.B
 
 
   io.debug_regs := regFile.io.debug_regs
-  io.debug_fp_regs := fpRegFile.io.debug_regs
+  io.debug_fp_regs := fpRegFileOpt.map(_.io.debug_regs).getOrElse(0.U.asTypeOf(io.debug_fp_regs))
 
   // ---------------- ROB WRITEBACK (14 PORTS) ----------------
   for (i <- 0 until 14) {
@@ -1804,7 +1932,7 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   }
 
   // ALU 0..3 (Ports 0..3)
-  for (i <- 0 until 4) {
+  for (i <- 0 until numAlu) {
     val is_div = if (i == 0) exe_is_div_op0 else if (i == 1) exe_is_div_op1 else false.B
     val is_mul = if (i == 0) exe_is_mul_op0 else if (i == 1) exe_is_mul_op1 else false.B
     val is_link = if (i == 0) exe_is_link0 else if (i == 1) exe_is_link1 else false.B
@@ -1814,16 +1942,16 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
     val is_vec_multi = if (i == 0) is_vec_multi0 else false.B
     val wb_val_int = exe_val_int(i) && (int_exc_type(i) === 0.U) && !exe_int_is_flushed(i) && !is_div && !is_mul && !is_amx_multi && !is_vec_multi && (if (i == 0) (!is_async_interrupt && !(exe_dec_int(0).is_wfi && !csr.io.wfi_wake)) else true.B)
     if (i == 0) {
-      wfi_wake_fire := wfi_stalled && !wfi_flushed && csr.io.wfi_wake && !wb_val_int && !(amx.io.done && amx_inflight) && !(vlsu.io.done && vec_inflight)
+      wfi_wake_fire := wfi_stalled && !wfi_flushed && csr.io.wfi_wake && !wb_val_int && !(amx_done && amx_inflight) && !(vlsu_done && vec_inflight)
     }
 
-    io.exuWriteback(i).valid := (if (i == 0) (wb_val_int || (amx.io.done && amx_inflight) || (vlsu.io.done && vec_inflight) || wfi_wake_fire) else wb_val_int)
-    io.exuWriteback(i).bits.robIdx := (if (i == 0) Mux(vlsu.io.done && vec_inflight, vec_rob_idx, Mux(amx.io.done && amx_inflight, amx_rob_idx, Mux(wfi_wake_fire, wfi_robIdx, exe_uop_int(i).robIdx))) else exe_uop_int(i).robIdx)
+    io.exuWriteback(i).valid := (if (i == 0) (wb_val_int || (amx_done && amx_inflight) || (vlsu_done && vec_inflight) || wfi_wake_fire) else wb_val_int)
+    io.exuWriteback(i).bits.robIdx := (if (i == 0) Mux(vlsu_done && vec_inflight, vec_rob_idx, Mux(amx_done && amx_inflight, amx_rob_idx, Mux(wfi_wake_fire, wfi_robIdx, exe_uop_int(i).robIdx))) else exe_uop_int(i).robIdx)
     io.exuWriteback(i).bits.data   := Mux(is_link, link_addr,
-                                      Mux(exe_dec_int(i).is_vset, vcfg.io.vl_out,
-                                      Mux(exe_dec_int(i).is_vec_arith && valu.io.is_reduction, valu.io.red_scalar,
+                                      Mux(exe_dec_int(i).is_vset, vcfg_vl_out,
+                                      Mux(exe_dec_int(i).is_vec_arith && valu_is_reduction, valu_red_scalar,
                                       Mux(exe_dec_int(i).is_csr, csr.io.csr_rdata, alu(i).io.result))))
-    if (i < 2) {
+    if (i < numBru) {
       io.exuWriteback(i).bits.exceptionVec := Mux(bru(i).io.exc_valid, bru(i).io.exc_cause, 0.U)
     }
   }
@@ -1842,28 +1970,31 @@ class Execute(val hartId: Int = 0)(implicit val p: Parameters) extends Module wi
   io.exuWriteback(6).bits.exceptionVec := Mux(store_pmp_fault(2), 7.U, Mux(load_pmp_fault(2), 5.U, 0.U))
 
   // Dividers 0 & 1 (Ports 7, 8)
-  for (i <- 0 until 2) {
+  for (i <- 0 until numDiv) {
     io.exuWriteback(7 + i).valid := div(i).io.done && div_rd_latch(i) =/= 0.U
     io.exuWriteback(7 + i).bits.robIdx := div_robIdx_latch(i)
     io.exuWriteback(7 + i).bits.data := div(i).io.result
   }
 
   // Multipliers 0 & 1 (Ports 9, 10)
-  for (i <- 0 until 2) {
+  for (i <- 0 until numMul) {
     io.exuWriteback(9 + i).valid := r2_mul_val(i)
     io.exuWriteback(9 + i).bits.robIdx := r2_mul_robIdx(i)
     io.exuWriteback(9 + i).bits.data := mul(i).io.result
   }
 
-  // FP 0/2 & FP 1/3 (Ports 11, 12)
-  io.exuWriteback(11).valid := exe_val_fp(0) || exe_val_fp(2)
-  io.exuWriteback(11).bits.robIdx := Mux(exe_val_fp(0), exe_uop_fp(0).robIdx, exe_uop_fp(2).robIdx)
+  if (hasFExtension) {
+    val fpdiv = fpdivOpt.get
+    // FP 0/2 & FP 1/3 (Ports 11, 12)
+    io.exuWriteback(11).valid := exe_val_fp(0) || exe_val_fp(2)
+    io.exuWriteback(11).bits.robIdx := Mux(exe_val_fp(0), exe_uop_fp(0).robIdx, exe_uop_fp(2).robIdx)
 
-  val exe_is_fpdiv = exe_dec_fp(3).is_fdiv || exe_dec_fp(3).is_fsqrt
-  io.exuWriteback(12).valid := exe_val_fp(1) || (exe_val_fp(3) && !exe_is_fpdiv)
-  io.exuWriteback(12).bits.robIdx := Mux(exe_val_fp(1), exe_uop_fp(1).robIdx, exe_uop_fp(3).robIdx)
+    val exe_is_fpdiv = exe_dec_fp(3).is_fdiv || exe_dec_fp(3).is_fsqrt
+    io.exuWriteback(12).valid := exe_val_fp(1) || (exe_val_fp(3) && !exe_is_fpdiv)
+    io.exuWriteback(12).bits.robIdx := Mux(exe_val_fp(1), exe_uop_fp(1).robIdx, exe_uop_fp(3).robIdx)
 
-  // FPDIV (Port 13)
-  io.exuWriteback(13).valid := fpdiv.io.done && fpdiv_rd_latch =/= 0.U
-  io.exuWriteback(13).bits.robIdx := fpdiv_robIdx_latch
+    // FPDIV (Port 13)
+    io.exuWriteback(13).valid := fpdiv.io.done && fpdiv_rd_latch =/= 0.U
+    io.exuWriteback(13).bits.robIdx := fpdiv_robIdx_latch
+  }
 }

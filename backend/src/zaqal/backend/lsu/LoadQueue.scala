@@ -8,7 +8,7 @@ import zaqal.common._
 class LoadQueueEntry(implicit val p: Parameters) extends Bundle with HasZaqalParameter {
   val valid        = Bool()
   val executed     = Bool()
-  val robIdx       = UInt(log2Up(128).W)
+  val robIdx       = UInt(robIdxWidth.W)
   val snapshotIdx  = UInt(log2Up(renameSnapshotNum).W)
   val paddr        = UInt(xLen.W)
   val mask         = UInt(16.W)
@@ -19,7 +19,7 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
   val io = IO(new Bundle {
     // 1. Allocation Interface (from Dispatch)
     val enq = Vec(decodeWidth, Flipped(Decoupled(new Bundle {
-      val robIdx      = UInt(log2Up(128).W)
+      val robIdx      = UInt(robIdxWidth.W)
       val snapshotIdx = UInt(log2Up(renameSnapshotNum).W)
       val pc          = UInt(xLen.W)
     })))
@@ -28,7 +28,7 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
     // 2. Execution Update (from Load AGUs in Execute stage)
     val exec_update = Vec(2, Input(new Bundle {
       val valid   = Bool()
-      val robIdx  = UInt(log2Up(128).W)
+      val robIdx  = UInt(robIdxWidth.W)
       val paddr   = UInt(xLen.W)
       val mask    = UInt(16.W)
       val pc      = UInt(xLen.W)
@@ -37,7 +37,7 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
     // 3. Store Execution Snoop Interface (Memory Violation Detection)
     val store_snoop = Input(new Bundle {
       val valid   = Bool()
-      val robIdx  = UInt(log2Up(128).W)
+      val robIdx  = UInt(robIdxWidth.W)
       val paddr   = UInt(xLen.W)
       val mask    = UInt(16.W)
       val pc      = UInt(xLen.W)
@@ -46,7 +46,7 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
     // 4. Memory Ordering Violation Alert
     val violation = Output(new Bundle {
       val valid       = Bool()
-      val loadRobIdx  = UInt(log2Up(128).W)
+      val loadRobIdx  = UInt(robIdxWidth.W)
       val snapshotIdx = UInt(log2Up(renameSnapshotNum).W)
       val loadPC      = UInt(xLen.W)
       val storePC     = UInt(xLen.W)
@@ -55,7 +55,7 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
     // 5. Commit Interface (from ROB)
     val commit = Input(new Bundle {
       val valid   = Vec(decodeWidth, Bool())
-      val robIdx  = Vec(decodeWidth, UInt(log2Up(128).W))
+      val robIdx  = Vec(decodeWidth, UInt(robIdxWidth.W))
     })
 
     // 6. Branch Mispredict / Exception Redirect
@@ -63,10 +63,10 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
       val valid        = Bool()
       val is_exception = Bool()
       val snapshotIdx  = UInt(log2Up(renameSnapshotNum).W)
-      val robIdx       = UInt(log2Up(128).W)
+      val robIdx       = UInt(robIdxWidth.W)
     })
 
-    val robHeadPtr   = Input(UInt(log2Up(128).W))
+    val robHeadPtr   = Input(UInt(robIdxWidth.W))
     val snptDeqPtr   = Input(UInt(log2Up(renameSnapshotNum).W))
   })
 
@@ -93,8 +93,8 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
   }
 
   def isYoungerInRob(idxA: UInt, idxB: UInt, head: UInt): Bool = {
-    val distA = Mux(idxA >= head, idxA - head, idxA + 128.U - head)
-    val distB = Mux(idxB >= head, idxB - head, idxB + 128.U - head)
+    val distA = Mux(idxA >= head, idxA - head, idxA + robSize.U - head)
+    val distB = Mux(idxB >= head, idxB - head, idxB + robSize.U - head)
     distA > distB
   }
 
@@ -185,8 +185,8 @@ class LoadQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends Mo
       enqPtr := 0.U
     } .otherwise {
       for (i <- 0 until numEntries) {
-        val distA = Mux(entries(i).robIdx >= io.robHeadPtr, entries(i).robIdx - io.robHeadPtr, entries(i).robIdx + 128.U - io.robHeadPtr)
-        val distB = Mux(io.redirect.robIdx >= io.robHeadPtr, io.redirect.robIdx - io.robHeadPtr, io.redirect.robIdx + 128.U - io.robHeadPtr)
+        val distA = Mux(entries(i).robIdx >= io.robHeadPtr, entries(i).robIdx - io.robHeadPtr, entries(i).robIdx + robSize.U - io.robHeadPtr)
+        val distB = Mux(io.redirect.robIdx >= io.robHeadPtr, io.redirect.robIdx - io.robHeadPtr, io.redirect.robIdx + robSize.U - io.robHeadPtr)
         when(distA > distB) {
           entries(i).valid    := false.B
           entries(i).executed := false.B

@@ -71,7 +71,7 @@ module Queue8_1_Anon(	// src/main/scala/chisel3/util/Decoupled.scala:243:7
                 reset,	// src/main/scala/chisel3/util/Decoupled.scala:243:7
                 io_enq_valid,	// src/main/scala/chisel3/util/Decoupled.scala:255:14
   input  [63:0] io_enq_bits_addr,	// src/main/scala/chisel3/util/Decoupled.scala:255:14
-  input  [6:0]  io_enq_bits_load_id,	// src/main/scala/chisel3/util/Decoupled.scala:255:14
+  input  [5:0]  io_enq_bits_load_id,	// src/main/scala/chisel3/util/Decoupled.scala:255:14
   input         io_deq_ready,	// src/main/scala/chisel3/util/Decoupled.scala:255:14
   output        io_deq_valid,	// src/main/scala/chisel3/util/Decoupled.scala:255:14
   output [63:0] io_deq_bits_addr,	// src/main/scala/chisel3/util/Decoupled.scala:255:14

@@ -116,12 +116,12 @@ class SSIT(implicit val p: Parameters) extends Module with HasZaqalParameter {
 class LFSTReq(implicit val p: Parameters) extends Bundle with HasZaqalParameter {
   val isStore = Bool()
   val ssid    = UInt(ssidWidth.W)
-  val robIdx  = UInt(log2Up(128).W)
+  val robIdx  = UInt(robIdxWidth.W)
 }
 
 class LFSTResp(implicit val p: Parameters) extends Bundle with HasZaqalParameter {
   val shouldWait = Bool()
-  val robIdx     = UInt(log2Up(128).W)
+  val robIdx     = UInt(robIdxWidth.W)
 }
 
 /**
@@ -136,26 +136,26 @@ class LFST(implicit val p: Parameters) extends Module with HasZaqalParameter {
     val resp = Vec(decodeWidth, Output(new LFSTResp))
 
     // Store execution / AGU resolution event (clears the wait condition)
-    val storeResolved = Input(Valid(UInt(log2Up(128).W)))
+    val storeResolved = Input(Valid(UInt(robIdxWidth.W)))
 
     // Pipeline Flush / Redirection handling
     val redirect = Input(new Bundle {
       val valid        = Bool()
       val is_exception = Bool()
-      val robIdx       = UInt(log2Up(128).W)
+      val robIdx       = UInt(robIdxWidth.W)
     })
 
-    val robHeadPtr = Input(UInt(log2Up(128).W))
+    val robHeadPtr = Input(UInt(robIdxWidth.W))
   })
 
   def isYoungerInRob(idxA: UInt, idxB: UInt, head: UInt): Bool = {
-    val distA = Mux(idxA >= head, idxA - head, idxA + 128.U - head)
-    val distB = Mux(idxB >= head, idxB - head, idxB + 128.U - head)
+    val distA = Mux(idxA >= head, idxA - head, idxA + robSize.U - head)
+    val distB = Mux(idxB >= head, idxB - head, idxB + robSize.U - head)
     distA > distB
   }
 
   val validVec  = RegInit(VecInit(Seq.fill(lfstEntries)(false.B)))
-  val robIdxVec = Reg(Vec(lfstEntries, UInt(log2Up(128).W)))
+  val robIdxVec = Reg(Vec(lfstEntries, UInt(robIdxWidth.W)))
 
   // 1. Dispatch Query & Allocation (Superscalar intra-bundle dependency forwarding)
   for (i <- 0 until decodeWidth) {
@@ -171,7 +171,7 @@ class LFST(implicit val p: Parameters) extends Module with HasZaqalParameter {
       WireInit(VecInit(Seq(false.B)))
     }
     val hitInBundle = hitInBundleVec.asUInt.orR
-    val bundleStoreRobIdx = WireDefault(0.U(log2Up(128).W))
+    val bundleStoreRobIdx = WireDefault(0.U(robIdxWidth.W))
     if (i > 0) {
       for (j <- 0 until i) {
         when(hitInBundleVec(j)) {
@@ -234,16 +234,16 @@ class StoreSet(implicit val p: Parameters) extends Module with HasZaqalParameter
     val dispatch_resp = Vec(decodeWidth, Output(new LFSTResp))
 
     // Memory Execution / Store AGU Resolution
-    val store_resolved = Input(Valid(UInt(log2Up(128).W)))
+    val store_resolved = Input(Valid(UInt(robIdxWidth.W)))
 
     // Redirection / Pipeline Flush
     val redirect = Input(new Bundle {
       val valid        = Bool()
       val is_exception = Bool()
-      val robIdx       = UInt(log2Up(128).W)
+      val robIdx       = UInt(robIdxWidth.W)
     })
 
-    val robHeadPtr = Input(UInt(log2Up(128).W))
+    val robHeadPtr = Input(UInt(robIdxWidth.W))
 
     // Training on Memory Ordering Violation
     val update = Input(new MemPredUpdateReq)

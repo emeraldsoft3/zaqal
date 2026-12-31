@@ -14,7 +14,6 @@ ITTageTable_1.sv
 ITTageTable_2.sv
 ITTagePredictor.sv
 SCPredictor.sv
-RAS.sv
 chooserTable_2048x2.sv
 BPUComposer.sv
 BPU.sv

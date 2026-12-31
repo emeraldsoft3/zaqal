@@ -17,7 +17,7 @@ class ICache(implicit val p: Parameters) extends Module with HasZaqalParameter {
   })
 
   // Basic Cache Parameters (Simplified direct-mapped for now, can be scaled later)
-  val numLines = 64
+  val numLines = icacheLines
   val blockBytes = (instBits / 8) * fetchWidth
   val lineBits = log2Ceil(numLines)
   val blockOffsetBits = log2Ceil(blockBytes)

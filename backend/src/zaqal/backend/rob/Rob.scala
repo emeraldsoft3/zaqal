@@ -11,20 +11,19 @@ class Rob(val numWb: Int = 14)(implicit val p: Parameters) extends Module with H
     val enq = Vec(decodeWidth, Flipped(Decoupled(new DecodedMicroOp)))
     val exuWriteback = Vec(numWb, Flipped(ValidIO(new ExuOutput)))
     val commits = Output(new RobCommitIO)
-    val commitRobIdx = Output(Vec(decodeWidth, UInt(log2Up(128).W)))
-    val robDeqPtr = Output(UInt(log2Up(128).W))
-    val allocPtrs = Output(Vec(decodeWidth, UInt(log2Up(128).W)))
+    val commitRobIdx = Output(Vec(decodeWidth, UInt(robIdxWidth.W)))
+    val robDeqPtr = Output(UInt(robIdxWidth.W))
+    val allocPtrs = Output(Vec(decodeWidth, UInt(robIdxWidth.W)))
     val bpu_redirect = Input(new BPURedirect)
     val csr_commit_only = Input(Bool())
     val flushOut = Output(Valid(new BPURedirect))
     val robFull = Output(Bool())
     val headNotReady = Output(Bool())
     val cpu_halt = Output(Bool())
-    val flushed_pdest = Output(Vec(128, Valid(UInt(phyRegIdxWidth.W))))
+    val flushed_pdest = Output(Vec(robSize, Valid(UInt(phyRegIdxWidth.W))))
   })
   
   // Phase 7 Day 1-5: ROB Core buffer logic, Pointer Management, & Circular Commitment
-  val robSize = 128
   val initEntry = WireDefault(0.U.asTypeOf(new RobEntryBundle))
   val robEntries = RegInit(VecInit.fill(robSize)(initEntry))
   

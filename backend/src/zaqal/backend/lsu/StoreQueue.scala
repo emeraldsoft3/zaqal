@@ -10,7 +10,7 @@ class StoreQueueEntry(implicit val p: Parameters) extends Bundle with HasZaqalPa
   val committed    = Bool()
   val addr_valid   = Bool()
   val data_valid   = Bool()
-  val robIdx       = UInt(log2Up(128).W)
+  val robIdx       = UInt(robIdxWidth.W)
   val snapshotIdx  = UInt(log2Up(renameSnapshotNum).W)
   val paddr        = UInt(xLen.W)
   val wmask        = UInt(16.W)
@@ -21,7 +21,7 @@ class StoreQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends M
   val io = IO(new Bundle {
     // 1. Allocation Interface (from Dispatch)
     val enq = Vec(decodeWidth, Flipped(Decoupled(new Bundle {
-      val robIdx      = UInt(log2Up(128).W)
+      val robIdx      = UInt(robIdxWidth.W)
       val snapshotIdx = UInt(log2Up(renameSnapshotNum).W)
     })))
     val enq_indices = Output(Vec(decodeWidth, UInt(log2Up(numEntries).W)))
@@ -30,7 +30,7 @@ class StoreQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends M
     // 2. Execution / Write Interface (from Memory Stage AGU & PRF)
     val write = Input(new Bundle {
       val valid   = Bool()
-      val robIdx  = UInt(log2Up(128).W)
+      val robIdx  = UInt(robIdxWidth.W)
       val paddr   = UInt(xLen.W)
       val wmask   = UInt(16.W)
       val wdata   = UInt((xLen * 2).W)
@@ -39,7 +39,7 @@ class StoreQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends M
     // 3. Store-to-Load Forwarding (STLF) Query (from Load AGUs)
     val stlf_query = Vec(2, Input(new Bundle {
       val valid   = Bool()
-      val robIdx  = UInt(log2Up(128).W)
+      val robIdx  = UInt(robIdxWidth.W)
       val paddr   = UInt(xLen.W)
       val mask    = UInt(16.W)
     }))
@@ -52,7 +52,7 @@ class StoreQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends M
     // 4. Commit Interface (from ROB)
     val commit = Input(new Bundle {
       val valid   = Vec(decodeWidth, Bool())
-      val robIdx  = Vec(decodeWidth, UInt(log2Up(128).W))
+      val robIdx  = Vec(decodeWidth, UInt(robIdxWidth.W))
     })
 
     // 5. Commit Drain to L1 Data Cache / DataMem
@@ -69,10 +69,10 @@ class StoreQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends M
       val valid        = Bool()
       val is_exception = Bool()
       val snapshotIdx  = UInt(log2Up(renameSnapshotNum).W)
-      val robIdx       = UInt(log2Up(128).W)
+      val robIdx       = UInt(robIdxWidth.W)
     })
 
-    val robHeadPtr   = Input(UInt(log2Up(128).W))
+    val robHeadPtr   = Input(UInt(robIdxWidth.W))
     val snptDeqPtr   = Input(UInt(log2Up(renameSnapshotNum).W))
   })
 
@@ -97,8 +97,8 @@ class StoreQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends M
   io.count := currentCount
 
   def isOlderInRob(idxA: UInt, idxB: UInt, head: UInt): Bool = {
-    val distA = Mux(idxA >= head, idxA - head, idxA + 128.U - head)
-    val distB = Mux(idxB >= head, idxB - head, idxB + 128.U - head)
+    val distA = Mux(idxA >= head, idxA - head, idxA + robSize.U - head)
+    val distB = Mux(idxB >= head, idxB - head, idxB + robSize.U - head)
     distA < distB
   }
 
@@ -154,7 +154,7 @@ class StoreQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends M
   class StlfCandidate extends Bundle {
     val valid  = Bool()
     val idx    = UInt(log2Up(numEntries).W)
-    val robIdx = UInt(log2Up(128).W)
+    val robIdx = UInt(robIdxWidth.W)
     val wdata  = UInt((xLen * 2).W)
     val wmask  = UInt(16.W)
   }
@@ -253,8 +253,8 @@ class StoreQueue(val numEntries: Int = 16)(implicit val p: Parameters) extends M
   when(io.redirect.valid) {
     val rem_valids = Wire(Vec(numEntries, Bool()))
     for (i <- 0 until numEntries) {
-      val distA = Mux(entries(i).robIdx >= io.robHeadPtr, entries(i).robIdx - io.robHeadPtr, entries(i).robIdx + 128.U - io.robHeadPtr)
-      val distB = Mux(io.redirect.robIdx >= io.robHeadPtr, io.redirect.robIdx - io.robHeadPtr, io.redirect.robIdx + 128.U - io.robHeadPtr)
+      val distA = Mux(entries(i).robIdx >= io.robHeadPtr, entries(i).robIdx - io.robHeadPtr, entries(i).robIdx + robSize.U - io.robHeadPtr)
+      val distB = Mux(io.redirect.robIdx >= io.robHeadPtr, io.redirect.robIdx - io.robHeadPtr, io.redirect.robIdx + robSize.U - io.robHeadPtr)
       val should_flush = !entries(i).committed && (io.redirect.is_exception || (distA > distB))
 
       when(should_flush) {
